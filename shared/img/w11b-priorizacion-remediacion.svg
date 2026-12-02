@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Prioritizing remediation: four signals — priorizar la remediación</title>
+  <desc id="d">Cuatro señales alimentan la decisión de qué remediar primero: CVSS (cuán grave), EPSS (cuán probable es la explotación en 30 días), el catálogo KEV de CISA (si ya se explota) y el contexto del activo (criticidad, exposición, datos y controles). Abajo, cuatro niveles de prioridad de ejemplo, de P1 (actuar ya) a P4 (ciclo normal o aceptación formal del riesgo).</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Prioritizing remediation: four signals</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">CVSS dice cuán grave; EPSS, cuán probable; KEV, si ya está ocurriendo; el contexto del activo, cuánto te importa.</text>
+
+  <!-- Tarjetas -->
+  <rect x="30" y="84" width="214" height="152" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="112" font-size="16" font-weight="700" fill="#e8eef5">CVSS</text>
+  <text x="46" y="132" font-size="12.5" font-weight="700" fill="#3b82f6">How bad?</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="46" y="154">Severidad técnica de 0 a 10.</text>
+    <text x="46" y="172">v4.0: base + threat +</text>
+    <text x="46" y="190">environmental.</text>
+  </g>
+  <text x="46" y="211" font-size="11" font-style="italic" fill="#8b9bb4">No sabe si se explota ni</text>
+  <text x="46" y="226" font-size="11" font-style="italic" fill="#8b9bb4">si tu activo está expuesto.</text>
+
+  <rect x="272" y="84" width="214" height="152" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="288" y="112" font-size="16" font-weight="700" fill="#e8eef5">EPSS</text>
+  <text x="288" y="132" font-size="12.5" font-weight="700" fill="#22d3ee">How likely?</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="288" y="154">Probabilidad (0 a 1) de</text>
+    <text x="288" y="172">explotación en 30 días.</text>
+    <text x="288" y="190">Modelo de FIRST, diario.</text>
+  </g>
+  <text x="288" y="211" font-size="11" font-style="italic" fill="#8b9bb4">Probabilidad no es impacto:</text>
+  <text x="288" y="226" font-size="11" font-style="italic" fill="#8b9bb4">combínalo con CVSS.</text>
+
+  <rect x="514" y="84" width="214" height="152" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="530" y="112" font-size="16" font-weight="700" fill="#e8eef5">CISA KEV</text>
+  <text x="530" y="132" font-size="12.5" font-weight="700" fill="#ef4444">Already exploited?</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="530" y="154">Explotación activa</text>
+    <text x="530" y="172">confirmada, con acción</text>
+    <text x="530" y="190">de remediación clara.</text>
+  </g>
+  <text x="530" y="211" font-size="11" font-style="italic" fill="#8b9bb4">BOD 22-01: plazos para las</text>
+  <text x="530" y="226" font-size="11" font-style="italic" fill="#8b9bb4">agencias federales de EE. UU.</text>
+
+  <rect x="756" y="84" width="214" height="152" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="772" y="112" font-size="16" font-weight="700" fill="#e8eef5">Asset context</text>
+  <text x="772" y="132" font-size="12.5" font-weight="700" fill="#a78bfa">How much does it matter?</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="772" y="154">Criticidad, exposición a</text>
+    <text x="772" y="172">Internet, datos y</text>
+    <text x="772" y="190">controles compensatorios.</text>
+  </g>
+  <text x="772" y="211" font-size="11" font-style="italic" fill="#8b9bb4">Lo aportas tú: CMDB, BIA,</text>
+  <text x="772" y="226" font-size="11" font-style="italic" fill="#8b9bb4">clasificación de datos.</text>
+
+  <!-- Convergencia -->
+  <g stroke="#8b9bb4" stroke-width="2" fill="none">
+    <line x1="137" y1="236" x2="137" y2="250"/>
+    <line x1="379" y1="236" x2="379" y2="250"/>
+    <line x1="621" y1="236" x2="621" y2="250"/>
+    <line x1="863" y1="236" x2="863" y2="250"/>
+    <line x1="137" y1="250" x2="863" y2="250"/>
+    <line x1="500" y1="250" x2="500" y2="268" marker-end="url(#arr)"/>
+  </g>
+  <text x="500" y="288" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Decision tiers · ejemplo de política interna (los plazos los fija tu organización, no un estándar)</text>
+
+  <!-- Niveles -->
+  <rect x="30" y="298" width="940" height="48" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <rect x="30" y="298" width="130" height="48" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="95" y="327" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">P1 · Act now</text>
+  <text x="178" y="327" font-size="13" fill="#e8eef5">En KEV o con explotación pública + activo expuesto a Internet o crítico</text>
+  <text x="952" y="327" font-size="12.5" fill="#fecaca" text-anchor="end">cambio de emergencia</text>
+
+  <rect x="30" y="354" width="940" height="48" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="30" y="354" width="130" height="48" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="383" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">P2 · Next</text>
+  <text x="178" y="383" font-size="13" fill="#e8eef5">EPSS alto o CVSS crítico en un activo expuesto, sin explotación confirmada</text>
+  <text x="952" y="383" font-size="12.5" fill="#fde68a" text-anchor="end">días</text>
+
+  <rect x="30" y="410" width="940" height="48" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="30" y="410" width="130" height="48" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+  <text x="95" y="439" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">P3 · Planned</text>
+  <text x="178" y="439" font-size="13" fill="#e8eef5">CVSS alto en un activo interno crítico o con datos sensibles, sin señales de explotación</text>
+  <text x="952" y="439" font-size="12.5" fill="#bfdbfe" text-anchor="end">semanas</text>
+
+  <rect x="30" y="466" width="940" height="48" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <rect x="30" y="466" width="130" height="48" rx="10" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="95" y="495" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">P4 · Routine</text>
+  <text x="178" y="495" font-size="13" fill="#e8eef5">Activo aislado, EPSS bajo, datos sin valor o hallazgo informativo</text>
+  <text x="952" y="495" font-size="12.5" fill="#bbf7d0" text-anchor="end">ciclo normal o aceptación formal</text>
+
+  <text x="30" y="540" font-size="12" font-style="italic" fill="#8b9bb4">¿No puedes parchear ya? Aplica un control compensatorio temporal (virtual patching, aislamiento) con dueño y fecha de cierre.</text>
+</svg>

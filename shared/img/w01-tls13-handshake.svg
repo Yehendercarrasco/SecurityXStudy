@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">TLS 1.3 handshake step by step — el handshake de TLS 1.3</title>
+  <desc id="d">Cliente y servidor intercambian valores ECDHE en el primer mensaje de cada uno, derivan claves, el servidor envía su cadena de certificados y firma el handshake con su clave privada, y ambos confirman con Finished antes de enviar datos cifrados.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93c5fd"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+  </defs>
+  <rect width="1000" height="700" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">TLS 1.3 handshake (1-RTT)</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Aquí se juntan TODAS las piezas: Diffie-Hellman efímero, certificados, firma digital, hash/HMAC y cifrado simétrico.</text>
+  <rect x="40" y="80" width="200" height="44" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="140" y="108" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Client (browser)</text>
+  <rect x="760" y="80" width="200" height="44" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="860" y="108" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Server</text>
+  <line x1="140" y1="126" x2="140" y2="640" stroke="#2d3a4f" stroke-width="3"/>
+  <line x1="860" y1="126" x2="860" y2="640" stroke="#2d3a4f" stroke-width="3"/>
+
+  <!-- 1 ClientHello -->
+  <line x1="146" y1="160" x2="852" y2="160" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="170" cy="146" r="11" fill="#3b82f6"/><text x="170" y="150.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="190" y="151" font-size="13.5" font-weight="700" fill="#e8eef5">ClientHello</text>
+  <text x="290" y="151" font-size="12" fill="#cbd5e1">versiones · cipher suites · <tspan fill="#fbbf24" font-weight="700">key_share</tspan> (valor ECDHE público) · SNI: www.example.com</text>
+
+  <!-- 2 ServerHello -->
+  <line x1="854" y1="210" x2="148" y2="210" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="830" cy="196" r="11" fill="#a78bfa"/><text x="830" y="200.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">2</text>
+  <text x="810" y="201" font-size="13.5" font-weight="700" fill="#e8eef5" text-anchor="end">ServerHello</text>
+  <text x="700" y="201" font-size="12" fill="#cbd5e1" text-anchor="end">cipher suite elegida · <tspan fill="#fbbf24" font-weight="700">key_share</tspan> del servidor</text>
+
+  <!-- secreto -->
+  <rect x="200" y="226" width="600" height="46" rx="10" fill="#3b2a0b" stroke="#f59e0b"/>
+  <text x="500" y="246" font-size="13" font-weight="700" fill="#fde68a" text-anchor="middle">Ambos calculan el mismo secreto (ECDHE) → derivan claves con HKDF</text>
+  <text x="500" y="264" font-size="11.5" fill="#fcd34d" text-anchor="middle">🔒 desde aquí, todo el handshake viaja cifrado</text>
+
+  <!-- 3-6 server flight -->
+  <line x1="854" y1="300" x2="148" y2="300" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="830" cy="288" r="11" fill="#a78bfa"/><text x="830" y="292.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">3</text>
+  <text x="810" y="293" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="end">{EncryptedExtensions}</text>
+  <line x1="854" y1="342" x2="148" y2="342" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="830" cy="330" r="11" fill="#a78bfa"/><text x="830" y="334.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">4</text>
+  <text x="810" y="335" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="end">{Certificate}</text>
+  <text x="690" y="335" font-size="12" fill="#cbd5e1" text-anchor="end">leaf + intermediates (la chain)</text>
+  <line x1="854" y1="384" x2="148" y2="384" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="830" cy="372" r="11" fill="#a78bfa"/><text x="830" y="376.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">5</text>
+  <text x="810" y="377" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="end">{CertificateVerify}</text>
+  <text x="640" y="377" font-size="12" fill="#cbd5e1" text-anchor="end">firma de todo el handshake con la <tspan fill="#fbbf24" font-weight="700">private key</tspan></text>
+  <line x1="854" y1="426" x2="148" y2="426" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="830" cy="414" r="11" fill="#a78bfa"/><text x="830" y="418.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">6</text>
+  <text x="810" y="419" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="end">{Finished}</text>
+  <text x="730" y="419" font-size="12" fill="#cbd5e1" text-anchor="end">HMAC del handshake: "nadie lo alteró"</text>
+
+  <!-- validación cliente -->
+  <rect x="160" y="444" width="520" height="92" rx="10" fill="#1a2332" stroke="#22c55e"/>
+  <text x="176" y="466" font-size="13" font-weight="700" fill="#86efac">El cliente comprueba (si algo falla → aviso y se corta):</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="176" y="486">• cadena → raíz del trust store, fechas, hostname ∈ SAN, revocación</text>
+    <text x="176" y="505">• verifica CertificateVerify con la <tspan fill="#c4b5fd" font-weight="700">public key del certificado</tspan></text>
+    <text x="176" y="524">   → el servidor tiene la private key = es el dueño legítimo</text>
+  </g>
+
+  <line x1="146" y1="566" x2="852" y2="566" stroke="#93c5fd" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="170" cy="552" r="11" fill="#3b82f6"/><text x="170" y="556.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <text x="190" y="557" font-size="13" font-weight="700" fill="#e8eef5">{Finished}</text>
+
+  <line x1="146" y1="612" x2="852" y2="612" stroke="#22c55e" stroke-width="3" marker-end="url(#ag)" marker-start="url(#ag)"/>
+  <circle cx="170" cy="598" r="11" fill="#22c55e"/><text x="170" y="602.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">8</text>
+  <text x="190" y="603" font-size="13" font-weight="700" fill="#86efac">Application data</text>
+  <text x="330" y="603" font-size="12" fill="#cbd5e1">cifrada con AES-GCM o ChaCha20-Poly1305 (simétrica, AEAD)</text>
+
+  <rect x="30" y="646" width="940" height="44" rx="8" fill="#2a2140" stroke="#a78bfa"/>
+  <text x="50" y="665" font-size="12.5" fill="#e8eef5"><tspan font-weight="700">Ojo:</tspan> en TLS 1.3 la clave pública del certificado NO cifra la clave de sesión: sirve para VERIFICAR la firma (paso 5).</text>
+  <text x="50" y="682" font-size="12" fill="#cbd5e1">En TLS 1.2 con "RSA key exchange" sí se cifraba (el buzón), pero sin forward secrecy: por eso TLS 1.3 lo eliminó.</text>
+</svg>

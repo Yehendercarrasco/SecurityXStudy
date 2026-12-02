@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Purdue model con DMZ industrial (IDMZ)</title>
+  <desc id="d">Niveles del modelo Purdue: 5 y 4 son la zona empresarial (IT); el nivel 3.5 es la DMZ industrial con el mirror de la historian, relés de parches y antivirus, transferencia de archivos y el jump host; los niveles 3 a 0 son la zona industrial (OT): operaciones de planta, supervisión (HMI, SCADA), control básico (PLC, RTU, SIS) y el proceso físico. Firewalls a ambos lados de la DMZ. Ningún flujo cruza directo de IT a OT.</desc>
+  <defs>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="720" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Purdue model con DMZ industrial (IDMZ)</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Ningún flujo cruza directo entre IT y OT: todo termina en la DMZ industrial (Level 3.5), protegida por firewalls a ambos lados.</text>
+
+  <!-- Etiquetas de nivel -->
+  <g font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <rect x="30" y="98" width="110" height="30" rx="15" fill="#243044" stroke="#3b82f6"/><text x="85" y="118">Level 5</text>
+    <rect x="30" y="162" width="110" height="30" rx="15" fill="#243044" stroke="#3b82f6"/><text x="85" y="182">Level 4</text>
+    <rect x="30" y="244" width="110" height="44" rx="15" fill="#243044" stroke="#f59e0b"/><text x="85" y="263">Level 3.5</text><text x="85" y="280" font-size="11.5" fill="#f59e0b">IDMZ</text>
+    <rect x="30" y="340" width="110" height="30" rx="15" fill="#243044" stroke="#22c55e"/><text x="85" y="360">Level 3</text>
+    <rect x="30" y="404" width="110" height="30" rx="15" fill="#243044" stroke="#22c55e"/><text x="85" y="424">Level 2</text>
+    <rect x="30" y="468" width="110" height="30" rx="15" fill="#243044" stroke="#22c55e"/><text x="85" y="488">Level 1</text>
+    <rect x="30" y="532" width="110" height="30" rx="15" fill="#243044" stroke="#22c55e"/><text x="85" y="552">Level 0</text>
+  </g>
+
+  <!-- Bandas -->
+  <rect x="150" y="84" width="590" height="58" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="166" y="108" font-size="14" font-weight="700" fill="#e8eef5">Enterprise network</text>
+  <text x="166" y="129" font-size="12.5" fill="#cbd5e1">Internet, cloud, correo, servicios corporativos</text>
+
+  <rect x="150" y="148" width="590" height="58" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="166" y="172" font-size="14" font-weight="700" fill="#e8eef5">Business planning &amp; logistics</text>
+  <text x="166" y="193" font-size="12.5" fill="#cbd5e1">ERP, AD corporativo, puestos de usuario, servidores de negocio</text>
+
+  <line x1="150" y1="216" x2="740" y2="216" stroke="#22c55e" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="400" y="207" width="90" height="18" rx="9" fill="#14532d" stroke="#22c55e"/>
+  <text x="445" y="220" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">firewall</text>
+
+  <rect x="150" y="226" width="590" height="80" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 4"/>
+  <g font-size="12.5" font-weight="600" fill="#e8eef5" text-anchor="middle">
+    <rect x="166" y="244" width="130" height="44" rx="8" fill="#243044" stroke="#22d3ee"/><text x="231" y="271">Historian mirror</text>
+    <rect x="306" y="244" width="130" height="44" rx="8" fill="#243044" stroke="#2d3a4f"/><text x="371" y="271">Patch / AV relay</text>
+    <rect x="446" y="244" width="130" height="44" rx="8" fill="#243044" stroke="#2d3a4f"/><text x="511" y="271">File transfer</text>
+    <rect x="586" y="244" width="130" height="44" rx="8" fill="#243044" stroke="#a78bfa"/><text x="651" y="271">Jump host + MFA</text>
+  </g>
+
+  <line x1="150" y1="316" x2="740" y2="316" stroke="#22c55e" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="400" y="307" width="90" height="18" rx="9" fill="#14532d" stroke="#22c55e"/>
+  <text x="445" y="320" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">firewall</text>
+
+  <rect x="150" y="326" width="590" height="58" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="166" y="350" font-size="14" font-weight="700" fill="#e8eef5">Site operations</text>
+  <text x="166" y="371" font-size="12.5" fill="#cbd5e1">Historian de planta, AD de OT, servidor de parches OT, MES</text>
+
+  <rect x="150" y="390" width="590" height="58" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="166" y="414" font-size="14" font-weight="700" fill="#e8eef5">Area supervisory control</text>
+  <text x="166" y="435" font-size="12.5" fill="#cbd5e1">HMI, servidor SCADA, engineering workstation, alarmas</text>
+
+  <rect x="150" y="454" width="590" height="58" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="166" y="478" font-size="14" font-weight="700" fill="#e8eef5">Basic control</text>
+  <text x="166" y="499" font-size="12.5" fill="#cbd5e1">PLC, RTU, IED · SIS en su propia zona de safety</text>
+
+  <rect x="150" y="518" width="590" height="58" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="166" y="542" font-size="14" font-weight="700" fill="#e8eef5">Physical process</text>
+  <text x="166" y="563" font-size="12.5" fill="#cbd5e1">Sensores, actuadores, válvulas, bombas, motores</text>
+
+  <!-- Flujos -->
+  <line x1="231" y1="325" x2="231" y2="292" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrC)"/>
+  <circle cx="246" cy="302" r="9" fill="#0e7490"/><text x="246" y="306" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <line x1="231" y1="207" x2="231" y2="240" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrC)"/>
+  <circle cx="246" cy="232" r="9" fill="#0e7490"/><text x="246" y="236" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <line x1="700" y1="143" x2="700" y2="240" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrV)"/>
+  <circle cx="716" cy="232" r="9" fill="#6d28d9"/><text x="716" y="236" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <line x1="700" y1="289" x2="700" y2="386" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrV)"/>
+  <path d="M741,177 H752 V483 H745" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+  <circle cx="752" cy="330" r="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="752" y="334.5" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">✗</text>
+
+  <!-- Columna derecha: zonas -->
+  <rect x="772" y="84" width="198" height="122" rx="10" fill="#1a2332" stroke="#3b82f6"/>
+  <text x="786" y="106" font-size="14" font-weight="700" fill="#3b82f6">Enterprise zone (IT)</text>
+  <text x="786" y="128" font-size="12.5" fill="#cbd5e1">Prioridad: C → I → A</text>
+  <text x="786" y="152" font-size="12" fill="#8b9bb4" font-style="italic">Parches frecuentes,</text>
+  <text x="786" y="169" font-size="12" fill="#8b9bb4" font-style="italic">escaneo activo,</text>
+  <text x="786" y="186" font-size="12" fill="#8b9bb4" font-style="italic">equipos de 3-5 años</text>
+
+  <rect x="772" y="226" width="198" height="80" rx="10" fill="#1a2332" stroke="#f59e0b"/>
+  <text x="786" y="248" font-size="14" font-weight="700" fill="#f59e0b">IDMZ</text>
+  <text x="786" y="270" font-size="12.5" fill="#cbd5e1">Todo flujo IT ↔ OT</text>
+  <text x="786" y="288" font-size="12.5" fill="#cbd5e1">termina y se rompe aquí</text>
+
+  <rect x="772" y="326" width="198" height="250" rx="10" fill="#1a2332" stroke="#22c55e"/>
+  <text x="786" y="348" font-size="14" font-weight="700" fill="#22c55e">Industrial zone (OT)</text>
+  <text x="786" y="370" font-size="12.5" fill="#cbd5e1">Prioridad: safety, luego</text>
+  <text x="786" y="388" font-size="12.5" fill="#cbd5e1">disponibilidad, integridad</text>
+  <text x="786" y="406" font-size="12.5" fill="#cbd5e1">y confidencialidad</text>
+  <text x="786" y="432" font-size="12" fill="#8b9bb4" font-style="italic">Parches en paradas</text>
+  <text x="786" y="449" font-size="12" fill="#8b9bb4" font-style="italic">planificadas, monitoreo</text>
+  <text x="786" y="466" font-size="12" fill="#8b9bb4" font-style="italic">pasivo, equipos que</text>
+  <text x="786" y="483" font-size="12" fill="#8b9bb4" font-style="italic">duran 15-30 años</text>
+  <text x="786" y="512" font-size="12" fill="#8b9bb4" font-style="italic">Los niveles 0-1 incluyen</text>
+  <text x="786" y="529" font-size="12" fill="#8b9bb4" font-style="italic">la zona de safety (SIS),</text>
+  <text x="786" y="546" font-size="12" fill="#8b9bb4" font-style="italic">independiente del control</text>
+
+  <!-- Leyenda de flujos -->
+  <rect x="30" y="592" width="940" height="110" rx="12" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="50" y="616" font-size="14" font-weight="700" fill="#e8eef5">Flujos permitidos y prohibidos</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="60" cy="638" r="9" fill="#0e7490"/><text x="60" y="642" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="78" y="642">La historian de planta replica hacia el mirror (sale desde OT)</text>
+    <circle cx="60" cy="664" r="9" fill="#0e7490"/><text x="60" y="668" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="78" y="668">Los usuarios de negocio consultan el mirror, no la planta</text>
+    <circle cx="520" cy="638" r="9" fill="#6d28d9"/><text x="520" y="642" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="538" y="642">Proveedor: MFA en el jump host, sesión aprobada y grabada</text>
+    <circle cx="520" cy="664" r="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="520" y="668.5" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">✗</text>
+    <text x="538" y="668">Prohibido: tráfico directo de IT (L4) a PLC o HMI</text>
+  </g>
+  <text x="50" y="690" font-size="11.5" fill="#8b9bb4" font-style="italic">Regla de oro: lo que IT necesita de OT se replica en la DMZ; lo que OT necesita de fuera (parches, firmas AV) se deposita en la DMZ y se recoge desde dentro.</text>
+</svg>

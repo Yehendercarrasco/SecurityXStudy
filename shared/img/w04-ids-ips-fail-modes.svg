@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">IDS out-of-band vs IPS inline, fail-open vs fail-closed</title>
+  <desc id="d">A la izquierda, un IDS recibe una copia del tráfico desde un TAP o un puerto SPAN y solo alerta al SIEM. A la derecha, un IPS está en el camino del tráfico y decide pasar o descartar cada paquete. Abajo, qué ocurre si el IPS falla: en fail-open el tráfico sigue sin inspección y en fail-closed se detiene.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="580" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">IDS vs IPS: placement and fail modes</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">El motor de detección suele ser el mismo (Snort, Suricata): lo que cambia es la posición, copia frente a camino del tráfico.</text>
+
+  <!-- ===== IDS ===== -->
+  <rect x="20" y="76" width="470" height="290" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="40" y="102" font-size="16" font-weight="700" fill="#e8eef5">IDS · out-of-band <tspan font-size="13" font-weight="400" fill="#8b9bb4">(pasivo)</tspan></text>
+
+  <rect x="40" y="124" width="110" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="95" y="152" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Router</text>
+  <rect x="360" y="124" width="110" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="415" y="152" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Switch</text>
+  <line x1="152" y1="147" x2="358" y2="147" stroke="#8b9bb4" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="162" y="139" font-size="11" fill="#8b9bb4" font-style="italic">producción</text>
+  <rect x="243" y="140" width="24" height="14" rx="3" fill="#0e3a44" stroke="#22d3ee" stroke-width="2"/>
+  <text x="274" y="139" font-size="11" font-weight="700" fill="#22d3ee">TAP</text>
+
+  <line x1="255" y1="155" x2="255" y2="214" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrC)"/>
+  <text x="262" y="190" font-size="11" fill="#22d3ee">copia</text>
+  <polyline points="415,170 415,244 342,244" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrC)"/>
+  <text x="422" y="212" font-size="11" fill="#22d3ee">o SPAN</text>
+
+  <rect x="170" y="216" width="170" height="56" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="255" y="239" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">IDS sensor</text>
+  <text x="255" y="258" font-size="11.5" fill="#8b9bb4" text-anchor="middle">sin IP en la interfaz</text>
+
+  <rect x="40" y="224" width="80" height="40" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="80" y="249" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">SIEM</text>
+  <line x1="170" y1="244" x2="122" y2="244" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrC)"/>
+  <text x="127" y="236" font-size="11" fill="#22d3ee">alerta</text>
+
+  <g font-size="12.5">
+    <text x="40" y="304" fill="#22c55e">✓ <tspan fill="#cbd5e1">Sin latencia ni nuevo punto de fallo</tspan></text>
+    <text x="40" y="326" fill="#ef4444">✗ <tspan fill="#cbd5e1">No bloquea: solo alerta (como mucho, TCP reset)</tspan></text>
+  </g>
+  <text x="40" y="350" font-size="12" fill="#8b9bb4" font-style="italic">Si el IDS cae, el tráfico sigue: solo pierdes visibilidad.</text>
+
+  <!-- ===== IPS ===== -->
+  <rect x="510" y="76" width="470" height="290" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="530" y="102" font-size="16" font-weight="700" fill="#e8eef5">IPS · inline <tspan font-size="13" font-weight="400" fill="#8b9bb4">(activo)</tspan></text>
+
+  <rect x="530" y="124" width="100" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="580" y="152" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Router</text>
+  <rect x="680" y="116" width="130" height="62" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="745" y="142" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">IPS</text>
+  <text x="745" y="162" font-size="11.5" fill="#8b9bb4" text-anchor="middle">inspect → verdict</text>
+  <rect x="860" y="124" width="100" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="910" y="152" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Switch</text>
+
+  <line x1="630" y1="147" x2="678" y2="147" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="810" y1="147" x2="858" y2="147" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="820" y="139" font-size="11.5" font-weight="700" fill="#22c55e">pass</text>
+  <line x1="745" y1="178" x2="745" y2="222" stroke="#ef4444" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="754" y="206" font-size="12" font-weight="700" fill="#ef4444">drop / reset ✗</text>
+  <text x="680" y="248" font-size="12" fill="#cbd5e1">Cada paquete solo sale si el veredicto es</text>
+  <text x="680" y="265" font-size="12" fill="#cbd5e1"><tspan font-weight="700" fill="#22c55e">pass</tspan>: el tráfico atraviesa el IPS.</text>
+
+  <g font-size="12.5">
+    <text x="530" y="304" fill="#22c55e">✓ <tspan fill="#cbd5e1">Bloquea en línea: drop, reset, normalización</tspan></text>
+    <text x="530" y="326" fill="#ef4444">✗ <tspan fill="#cbd5e1">Añade latencia, límite de throughput y un SPOF</tspan></text>
+  </g>
+  <text x="530" y="350" font-size="12" fill="#8b9bb4" font-style="italic">Un falso positivo corta tráfico legítimo: empieza en modo detección.</text>
+
+  <!-- ===== Fail modes ===== -->
+  <text x="30" y="392" font-size="15" font-weight="700" fill="#e8eef5">¿Y si el IPS falla, se satura o reinicia? Lo decide el diseño:</text>
+
+  <rect x="20" y="404" width="470" height="126" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="40" y="430" font-size="16" font-weight="700" fill="#f59e0b">Fail-open <tspan fill="#e8eef5">(bypass)</tspan></text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="40" y="453">El tráfico sigue <tspan font-weight="700" fill="#e8eef5">sin inspección</tspan> → prioriza disponibilidad y safety</text>
+    <text x="40" y="474">Ejemplos: red clínica, OT, producción (+ alerta inmediata)</text>
+  </g>
+  <text x="40" y="500" font-size="12" fill="#e8eef5" font-family="Consolas, monospace">iptables -I FORWARD -j NFQUEUE --queue-bypass</text>
+  <text x="40" y="519" font-size="11" fill="#8b9bb4" font-style="italic">en hardware: bypass switch con heartbeat</text>
+
+  <rect x="510" y="404" width="470" height="126" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="530" y="430" font-size="16" font-weight="700" fill="#ef4444">Fail-closed</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="530" y="453">El tráfico <tspan font-weight="700" fill="#e8eef5">se detiene</tspan> → prioriza la confidencialidad</text>
+    <text x="530" y="474">Ejemplo: zona de pagos (CDE), con el IPS en par HA</text>
+  </g>
+  <text x="530" y="500" font-size="12" fill="#e8eef5" font-family="Consolas, monospace">iptables -I FORWARD -j NFQUEUE --queue-num 0</text>
+  <text x="530" y="519" font-size="11" fill="#8b9bb4" font-style="italic">sin un programa escuchando en la cola, NFQUEUE descarta</text>
+
+  <text x="30" y="560" font-size="12" fill="#cbd5e1"><tspan font-weight="700" fill="#22d3ee">TAP vs SPAN:</tspan> el TAP copia todo, incluidas tramas con errores; el SPAN depende del switch y puede descartar copias bajo carga.</text>
+</svg>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Automated patching por anillos con canary, health gates y rollback</title>
+  <desc id="d">El parche sale de la fuente y se prueba en pre-producción; después avanza por cuatro anillos (canary, pilot, broad y critical). Entre anillo y anillo una health gate mide la telemetría: si falla, el despliegue se detiene y se revierte; si el último gate pasa, se verifica con un reescaneo y se informa. Debajo, la ventana de mantenimiento, el parche de emergencia y el caso de las cargas inmutables.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Automated patching: anillos, canary, ventanas y rollback</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada anillo es una puerta: si la telemetría de salud falla, el despliegue se detiene y se revierte antes de llegar a lo crítico.</text>
+
+  <!-- Fila 1: fuente y anillos -->
+  <rect x="25" y="88" width="174" height="152" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="45" cy="114" r="11" fill="#3b82f6"/><text x="45" y="118.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="63" y="119" font-size="15" font-weight="700" fill="#e8eef5">Source + test</text>
+  <text x="41" y="138" font-size="11.5" fill="#8b9bb4" font-style="italic">origen, inventario y pruebas</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="41" y="160">Feeds del fabricante,</text>
+    <text x="41" y="178">WSUS / Intune, repos</text>
+    <text x="41" y="196">espejo; prueba en un</text>
+    <text x="41" y="214">pre-prod idéntico</text>
+  </g>
+
+  <rect x="219" y="88" width="174" height="152" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="239" cy="114" r="11" fill="#3b82f6"/><text x="239" y="118.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="257" y="119" font-size="15" font-weight="700" fill="#e8eef5">Ring 0</text>
+  <text x="235" y="138" font-size="13" font-weight="700" fill="#22d3ee">Canary · ~1-2 %</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="235" y="160">IT y SOC: detecta</text>
+    <text x="235" y="178">lo obvio en horas</text>
+    <text x="235" y="196">(arranque, VPN,</text>
+    <text x="235" y="214">agentes, apps clave)</text>
+  </g>
+
+  <rect x="413" y="88" width="174" height="152" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="433" cy="114" r="11" fill="#3b82f6"/><text x="433" y="118.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="451" y="119" font-size="15" font-weight="700" fill="#e8eef5">Ring 1</text>
+  <text x="429" y="138" font-size="13" font-weight="700" fill="#22d3ee">Pilot · ~10 %</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="429" y="160">Usuarios de cada área,</text>
+    <text x="429" y="178">modelo de hardware y</text>
+    <text x="429" y="196">app crítica: aflora lo</text>
+    <text x="429" y="214">que el lab no ve</text>
+  </g>
+
+  <rect x="607" y="88" width="174" height="152" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="627" cy="114" r="11" fill="#3b82f6"/><text x="627" y="118.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="645" y="119" font-size="15" font-weight="700" fill="#e8eef5">Ring 2</text>
+  <text x="623" y="138" font-size="13" font-weight="700" fill="#22d3ee">Broad · el resto</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="623" y="160">Endpoints y servidores</text>
+    <text x="623" y="178">no críticos, dentro de</text>
+    <text x="623" y="196">su ventana de</text>
+    <text x="623" y="214">mantenimiento</text>
+  </g>
+
+  <rect x="801" y="88" width="174" height="152" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="821" cy="114" r="11" fill="#3b82f6"/><text x="821" y="118.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="839" y="119" font-size="15" font-weight="700" fill="#e8eef5">Ring 3</text>
+  <text x="817" y="138" font-size="13" font-weight="700" fill="#22d3ee">Critical · al final</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="817" y="160">DC, bases de datos,</text>
+    <text x="817" y="178">OT/legacy: más soak</text>
+    <text x="817" y="196">y rolling, nodo a</text>
+    <text x="817" y="214">nodo (drain → patch)</text>
+  </g>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="201" y1="164" x2="217" y2="164"/>
+    <line x1="395" y1="164" x2="411" y2="164"/>
+    <line x1="589" y1="164" x2="605" y2="164"/>
+    <line x1="783" y1="164" x2="799" y2="164"/>
+  </g>
+
+  <!-- Fila 2: health gates -->
+  <g stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3">
+    <line x1="209" y1="172" x2="209" y2="256"/>
+    <line x1="403" y1="172" x2="403" y2="256"/>
+    <line x1="597" y1="172" x2="597" y2="256"/>
+    <line x1="791" y1="172" x2="791" y2="256"/>
+  </g>
+  <rect x="25" y="258" width="950" height="44" rx="12" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="43" y="277" font-size="14" font-weight="700" fill="#e8eef5">Health gates</text>
+  <text x="140" y="277" font-size="12.5" fill="#cbd5e1">entre anillos: soak time + telemetría (crashes, servicios caídos, rendimiento, tickets de usuarios) → continuar o detener</text>
+  <text x="43" y="294" font-size="11.5" fill="#8b9bb4" font-style="italic">Decisión automática y medible: los umbrales se definen antes del despliegue, no por intuición en mitad del problema.</text>
+
+  <g stroke-width="2">
+    <line x1="500" y1="304" x2="500" y2="323" stroke="#ef4444" stroke-dasharray="5 4" marker-end="url(#arrR)"/>
+    <line x1="822" y1="304" x2="822" y2="323" stroke="#22c55e" marker-end="url(#arrG)"/>
+  </g>
+  <text x="510" y="318" font-size="11.5" fill="#fca5a5" font-style="italic">un gate falla</text>
+  <text x="832" y="318" font-size="11.5" fill="#86efac" font-style="italic">el último gate pasa</text>
+
+  <!-- Fila 3 -->
+  <rect x="25" y="326" width="303" height="138" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="43" y="351" font-size="15" font-weight="700" fill="#e8eef5">Maintenance window + change</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="43" y="374">Cambio estándar preaprobado para el</text>
+    <text x="43" y="392">ciclo mensual; ventanas y reinicios</text>
+    <text x="43" y="410">anunciados; los clústeres se parchean</text>
+    <text x="43" y="428">por nodos: drain → patch → health</text>
+    <text x="43" y="446">check → rejoin.</text>
+  </g>
+
+  <rect x="348" y="326" width="303" height="138" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="366" y="351" font-size="15" font-weight="700" fill="#e8eef5">Halt + rollback</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="366" y="374">Gate en rojo: se detiene el anillo y</text>
+    <text x="366" y="392">se revierte: desinstalar el parche,</text>
+    <text x="366" y="410">snapshot, imagen anterior o blue/green.</text>
+    <text x="366" y="428">Ojo: firmware o esquemas de BD pueden</text>
+    <text x="366" y="446">no tener vuelta atrás → más pruebas.</text>
+  </g>
+
+  <rect x="671" y="326" width="304" height="138" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="689" y="351" font-size="15" font-weight="700" fill="#e8eef5">Verify + report</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="689" y="374">Reescaneo autenticado: ¿se cerró de</text>
+    <text x="689" y="392">verdad? Cumplimiento por anillo y por</text>
+    <text x="689" y="410">dueño. Lo que no se parchea → excepción</text>
+    <text x="689" y="428">con dueño, fecha de revisión y control</text>
+    <text x="689" y="446">compensatorio.</text>
+  </g>
+
+  <!-- Fila 4 -->
+  <rect x="25" y="480" width="465" height="100" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="43" y="505" font-size="15" font-weight="700" fill="#e8eef5">Emergency patch (KEV / explotación activa)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="43" y="527">Mismo camino, comprimido: canary en horas y el resto el</text>
+    <text x="43" y="545">mismo día o el siguiente. Sin parche disponible: mitigación</text>
+    <text x="43" y="563">del fabricante, virtual patching (WAF/IPS) o aislar el activo.</text>
+  </g>
+
+  <rect x="510" y="480" width="465" height="100" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="528" y="505" font-size="15" font-weight="700" fill="#e8eef5">Immutable workloads (contenedores, imágenes)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="528" y="527">No se parchea en caliente: se reconstruye la imagen con la</text>
+    <text x="528" y="545">base actualizada, se escanea, se firma y se redespliega por</text>
+    <text x="528" y="563">anillos. Rollback = volver a la versión anterior de la imagen.</text>
+  </g>
+</svg>

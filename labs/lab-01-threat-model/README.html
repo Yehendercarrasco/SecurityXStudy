@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 01 — Threat model a payment API | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-01-threat-model-a-payment-api">Lab 01 — Threat model a payment API</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Diriges el taller de threat modeling de la nueva API de pagos de una fintech (ficticia) antes de su lanzamiento: ordenas el proceso, colocas las trust boundaries, clasificas amenazas con STRIDE, priorizas con un attack tree, eliges controles, mapeas el modelo a ATT&amp;CK para revisar la detección y conviertes una amenaza en abuse case. <strong>Duración:</strong> ~50 min · <strong>Objetivo CAS-005:</strong> 1.4.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Seguir el proceso de <strong>threat modeling</strong>: alcance y activos, DFD, amenazas, priorización, respuesta y validación.</li><li>Reconocer cuándo un flujo cruza una <strong>trust boundary</strong> (el webhook de un socio «de confianza»).</li><li>Clasificar amenazas con <strong>STRIDE per element</strong> y asociar cada categoría a su familia de controles.</li><li>Priorizar con un <strong>attack tree</strong> (OR = mínimo, AND = suma) y <strong>recalcular</strong> tras aplicar controles.</li><li>Mapear comportamientos esperados a tácticas de <strong>MITRE ATT&amp;CK</strong> y priorizar un <strong>detection gap</strong>.</li><li>Redactar un <strong>abuse case</strong> verificable y decidir qué cambios obligan a actualizar el modelo.</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>10 pasos con artefactos (notas de arquitectura, diseño de un webhook, un attack tree, la cobertura de detección del SOC) y cinco tipos de tarea: selección única, selección múltiple, respuesta corta, emparejar y ordenar. Enunciados en inglés, como en el examen; pistas y explicaciones en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-03-grc-threat/teoria.html#threat-modeling">Threat modeling como disciplina de diseño</a></li><li><a href="../../semana-03-grc-threat/teoria.html#aplicabilidad">Sistema existente vs en diseño</a></li><li><a href="../../semana-03-grc-threat/teoria.html#dfd">DFD y trust boundaries</a></li><li><a href="../../semana-03-grc-threat/teoria.html#stride">STRIDE</a></li><li><a href="../../semana-03-grc-threat/teoria.html#attack">MITRE ATT&amp;CK</a></li><li><a href="../../semana-03-grc-threat/teoria.html#abuse-cases">Abuse cases</a> y <a href="../../semana-03-grc-threat/teoria.html#attack-trees">attack trees</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 01 — Threat model a payment API</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

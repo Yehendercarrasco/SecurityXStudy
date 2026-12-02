@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="Segoe UI, system-ui, sans-serif" role="img">
+<title>Incident response lifecycle</title><desc>NIST SP 800-61 Rev. 2 phases as a cycle: preparation, detection and analysis, containment eradication recovery, post-incident activity</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker></defs>
+<rect width="1000" height="520" rx="14" fill="#111823" stroke="#2d3a4f"/>
+<text x="30" y="38" font-size="20" font-weight="bold" fill="#e8eef5">Incident response lifecycle (NIST SP 800-61 Rev. 2)</text>
+<text x="30" y="60" font-size="13" fill="#8b9bb4">Ciclo de respuesta a incidentes: cuatro fases, y la última alimenta la primera</text>
+<rect x="60" y="100" width="380" height="140" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+<text x="250" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#e8eef5">1  Preparation</text>
+<text x="250" y="156" text-anchor="middle" font-size="12.5" fill="#cbd5e1">IR plan, playbooks, contact list, tooling,</text>
+<text x="250" y="176" text-anchor="middle" font-size="12.5" fill="#cbd5e1">logging, training, tabletop exercises</text>
+<text x="250" y="206" text-anchor="middle" font-size="12" font-style="italic" fill="#8b9bb4">Lo que no preparas, lo improvisas de madrugada</text>
+<rect x="560" y="100" width="380" height="140" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+<text x="750" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#e8eef5">2  Detection and Analysis</text>
+<text x="750" y="156" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Validate the alert, scope, severity,</text>
+<text x="750" y="176" text-anchor="middle" font-size="12.5" fill="#cbd5e1">collect evidence, document, notify</text>
+<text x="750" y="206" text-anchor="middle" font-size="12" font-style="italic" fill="#8b9bb4">¿Es un incidente real y de qué tamaño?</text>
+<rect x="560" y="300" width="380" height="140" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+<text x="750" y="328" text-anchor="middle" font-size="16" font-weight="bold" fill="#e8eef5">3  Containment, Eradication, Recovery</text>
+<text x="750" y="356" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Isolate, remove root cause, restore from</text>
+<text x="750" y="376" text-anchor="middle" font-size="12.5" fill="#cbd5e1">a clean state, monitor for reinfection</text>
+<text x="750" y="406" text-anchor="middle" font-size="12" font-style="italic" fill="#8b9bb4">Primero parar el daño, luego limpiar y volver</text>
+<rect x="60" y="300" width="380" height="140" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+<text x="250" y="328" text-anchor="middle" font-size="16" font-weight="bold" fill="#e8eef5">4  Post-Incident Activity</text>
+<text x="250" y="356" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Lessons learned, root cause, report,</text>
+<text x="250" y="376" text-anchor="middle" font-size="12.5" fill="#cbd5e1">metrics, update controls and playbooks</text>
+<text x="250" y="406" text-anchor="middle" font-size="12" font-style="italic" fill="#8b9bb4">Aquí se gana la mejora para el siguiente</text>
+<line x1="440" y1="170" x2="556" y2="170" stroke="#8b9bb4" stroke-width="2" marker-end="url(#a)"/>
+<line x1="750" y1="242" x2="750" y2="296" stroke="#8b9bb4" stroke-width="2" marker-end="url(#a)"/>
+<line x1="556" y1="370" x2="444" y2="370" stroke="#8b9bb4" stroke-width="2" marker-end="url(#a)"/>
+<line x1="250" y1="298" x2="250" y2="244" stroke="#8b9bb4" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="480" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Durante la fase 3 puedes volver a la 2: los nuevos hallazgos amplían el alcance.</text>
+<text x="500" y="502" text-anchor="middle" font-size="12" font-style="italic" fill="#8b9bb4">La Rev. 3 (abril de 2025) lo reorganiza en torno a las funciones de CSF 2.0; el vocabulario sigue vigente.</text>
+</svg>

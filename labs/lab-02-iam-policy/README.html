@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 02 — Enterprise access design | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-02-enterprise-access-design">Lab 02 — Enterprise access design</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#como-sacarle-partido">Cómo sacarle partido</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En pocas palabras</span></div><div class="callout-body"><p>Rediseñas el acceso de <strong>Altamira Logistics</strong> (4.200 empleados, entorno híbrido, 40 SaaS) como lo haría un arquitecto: eliges modelos de control de acceso, detectas violaciones de segregación, revisas acceso condicional y logs, eliminas secretos de las cuentas de servicio y automatizas el ciclo joiner-mover-leaver. Escenario y preguntas en inglés, retroalimentación en español.</p></div></aside>
+<ul><li><strong>Objetivos CAS-005:</strong> 2.4 (diseño de acceso, autenticación y autorización) y 3.1 (troubleshooting de IAM).</li><li><strong>Duración:</strong> unos 45 minutos · 13 pasos · tareas de tipo single, multi, match, order e input.</li><li><strong>Abrir el lab:</strong> <a href="index.html">index.html</a></li></ul>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Elegir <strong>RBAC o ABAC</strong> a partir de requisitos reales y reconocer la <strong>role explosion</strong>.</li><li>Encontrar una violación de <strong>separation of duties</strong> en una matriz de asignaciones.</li><li>Situar <strong>PEP, PDP, PIP y PAP</strong> en una plataforma con API gateway y OPA.</li><li>Leer una política de <strong>conditional access</strong> y un sign-in log (report-only, device code phishing).</li><li>Sustituir secretos estáticos por <strong>gMSA</strong>, <strong>managed identities</strong>, <strong>workload identity federation</strong> y certificados cortos; acotar una trust policy OIDC.</li><li>Diagnosticar un <strong>mover</strong> con privilege creep y ordenar un proceso <strong>leaver</strong>.</li><li>Eliminar <strong>standing privileges</strong> con JIT/PAM, reforzar la <strong>recuperación de cuenta</strong> y limpiar <strong>logs</strong> con secretos.</li></ul>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-05-arch-access/teoria.html#provisioning">Provisioning, JML y SCIM</a></li><li><a href="../../semana-05-arch-access/teoria.html#service-accounts">Service accounts y workload identities</a></li><li><a href="../../semana-05-arch-access/teoria.html#conditional-access">Conditional access</a></li><li><a href="../../semana-05-arch-access/teoria.html#pdp-pep">Policy decision and enforcement points</a></li><li><a href="../../semana-05-arch-access/teoria.html#modelos">Access control models y privilegios (SoD, JIT)</a></li><li><a href="../../semana-05-arch-access/teoria.html#logging">Logging and auditing</a></li></ul>
+<h2 id="como-sacarle-partido">Cómo sacarle partido<a class="anchor" href="#como-sacarle-partido" aria-hidden="true">#</a></h2>
+<ul><li class="task"><input type="checkbox" class="task-check"> Lee cada artefacto completo antes de mirar las opciones: en las PBQ la respuesta está en un detalle (un <code>state</code>, un <code>sub</code>, un rol de más).</li><li class="task"><input type="checkbox" class="task-check"> Usa la pista solo después de decidir; apunta en tu error log los pasos fallados y el término en inglés que te confundió.</li><li class="task"><input type="checkbox" class="task-check"> Repite el lab sin pistas al final de la semana: objetivo ≥ 85 %.</li></ul>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

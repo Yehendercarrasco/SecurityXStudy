@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Envelope encryption with a KMS: encrypt, decrypt, rotate</title>
+  <desc id="d">La aplicación pide al KMS una clave de datos (DEK), cifra los datos en local con AES-GCM y guarda junto al ciphertext la DEK envuelta por la clave maestra (KEK), que nunca sale del HSM. Para leer, envía la DEK envuelta al KMS, que comprueba permisos, la desenvuelve y lo registra. Rotar la KEK no re-cifra los datos; re-envolver mueve solo las DEKs; borrar la KEK destruye criptográficamente todos los datos.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="720" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Envelope encryption with a KMS: encrypt, decrypt, rotate</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Los datos se cifran con una DEK local; la DEK se guarda envuelta por una KEK que nunca sale del KMS/HSM</text>
+
+  <!-- ===== ENCRYPT ===== -->
+  <text x="30" y="94" font-size="13" font-weight="700" fill="#22d3ee">ENCRYPT · cifrar</text>
+  <rect x="30" y="102" width="250" height="172" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="48" y="128" font-size="15" font-weight="700" fill="#e8eef5">KMS / HSM</text>
+  <rect x="48" y="140" width="214" height="26" rx="8" fill="#2a2414" stroke="#f59e0b"/>
+  <text x="155" y="157.5" font-size="12" font-weight="700" fill="#fde68a" text-anchor="middle">KEK (KMS key) · no exportable</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="48" y="192">Genera una DEK aleatoria y</text>
+    <text x="48" y="210">devuelve dos copias: la DEK</text>
+    <text x="48" y="228">en claro y la DEK envuelta</text>
+    <text x="48" y="246">(cifrada) con la KEK</text>
+  </g>
+  <text x="48" y="266" font-size="11.5" font-style="italic" fill="#8b9bb4">Cada llamada queda en el audit log</text>
+
+  <rect x="380" y="102" width="240" height="172" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="398" y="128" font-size="15" font-weight="700" fill="#e8eef5">Application</text>
+  <text x="398" y="152" font-size="12.5" fill="#cbd5e1">pide: GenerateDataKey(KeyId)</text>
+  <circle cx="409" cy="186" r="11" fill="#3b82f6"/><text x="409" y="190.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <circle cx="409" cy="236" r="11" fill="#3b82f6"/><text x="409" y="240.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="428" y="190">Cifra los datos con la DEK</text>
+    <text x="428" y="208">(AES-256-GCM, en local)</text>
+    <text x="428" y="240">Borra la DEK en claro</text>
+    <text x="428" y="258">de la memoria</text>
+  </g>
+
+  <rect x="720" y="102" width="250" height="172" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="738" y="128" font-size="15" font-weight="700" fill="#e8eef5">Storage</text>
+  <text x="808" y="128" font-size="12" font-style="italic" fill="#8b9bb4">S3 · base de datos · disco</text>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="738" y="142" width="214" height="26" rx="8" fill="#0e2a33" stroke="#22d3ee"/><text x="845" y="159.5" fill="#a5f3fc">ciphertext + tag</text>
+    <rect x="738" y="176" width="214" height="26" rx="8" fill="#2a2414" stroke="#f59e0b"/><text x="845" y="193.5" fill="#fde68a">wrapped DEK</text>
+    <rect x="738" y="210" width="214" height="26" rx="8" fill="#243044" stroke="#2d3a4f"/><text x="845" y="227.5" fill="#cbd5e1">IV · KeyId · contexto</text>
+  </g>
+  <text x="738" y="262" font-size="11.5" font-style="italic" fill="#8b9bb4">Se guardan juntos, en el mismo objeto</text>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="378" y1="150" x2="284" y2="150"/>
+    <line x1="284" y1="200" x2="378" y2="200"/>
+    <line x1="622" y1="188" x2="716" y2="188"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="331" cy="150" r="11" fill="#3b82f6"/><text x="331" y="154.5">1</text>
+    <circle cx="331" cy="200" r="11" fill="#3b82f6"/><text x="331" y="204.5">2</text>
+    <circle cx="669" cy="188" r="11" fill="#3b82f6"/><text x="669" y="192.5">5</text>
+  </g>
+
+  <!-- ===== DECRYPT ===== -->
+  <text x="30" y="306" font-size="13" font-weight="700" fill="#22d3ee">DECRYPT · descifrar</text>
+  <rect x="30" y="314" width="250" height="140" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="48" y="340" font-size="15" font-weight="700" fill="#e8eef5">KMS / HSM</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="48" y="364">Comprueba key policy, IAM y</text>
+    <text x="48" y="382">encryption context (AAD);</text>
+    <text x="48" y="400">desenvuelve la DEK y lo</text>
+    <text x="48" y="418">registra en el audit log</text>
+  </g>
+  <text x="48" y="442" font-size="11.5" font-style="italic" fill="#8b9bb4">Sin permiso de Decrypt → no hay datos</text>
+
+  <rect x="380" y="314" width="240" height="140" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="398" y="340" font-size="15" font-weight="700" fill="#e8eef5">Application</text>
+  <text x="398" y="364" font-size="12.5" fill="#cbd5e1">pide: Decrypt(wrapped DEK)</text>
+  <circle cx="409" cy="396" r="11" fill="#3b82f6"/><text x="409" y="400.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="428" y="400">Descifra en local y verifica</text>
+    <text x="428" y="418">el tag; luego borra la DEK</text>
+  </g>
+  <text x="398" y="442" font-size="11.5" font-style="italic" fill="#8b9bb4">Tag inválido → error, no datos</text>
+
+  <rect x="720" y="314" width="250" height="140" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="738" y="340" font-size="15" font-weight="700" fill="#e8eef5">Storage</text>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="738" y="356" width="214" height="26" rx="8" fill="#0e2a33" stroke="#22d3ee"/><text x="845" y="373.5" fill="#a5f3fc">ciphertext + tag</text>
+    <rect x="738" y="390" width="214" height="26" rx="8" fill="#2a2414" stroke="#f59e0b"/><text x="845" y="407.5" fill="#fde68a">wrapped DEK</text>
+  </g>
+  <text x="738" y="442" font-size="11.5" font-style="italic" fill="#8b9bb4">El app lee ambos del objeto</text>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="716" y1="384" x2="622" y2="384"/>
+    <line x1="378" y1="352" x2="284" y2="352"/>
+    <line x1="284" y1="410" x2="378" y2="410"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="669" cy="384" r="11" fill="#3b82f6"/><text x="669" y="388.5">6</text>
+    <circle cx="331" cy="352" r="11" fill="#3b82f6"/><text x="331" y="356.5">7</text>
+    <circle cx="331" cy="410" r="11" fill="#3b82f6"/><text x="331" y="414.5">8</text>
+  </g>
+
+  <!-- ===== ROTATE ===== -->
+  <text x="30" y="488" font-size="13" font-weight="700" fill="#22d3ee">ROTATE · rotar (y destruir)</text>
+  <rect x="30" y="498" width="300" height="160" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="526" font-size="15" font-weight="700" fill="#e8eef5">KEK rotation</text>
+  <text x="50" y="544" font-size="12" font-style="italic" fill="#8b9bb4">rotar la clave maestra</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="570">Nueva versión de la KEK para las</text>
+    <text x="50" y="588">DEKs nuevas; las versiones viejas</text>
+    <text x="50" y="606">se conservan para descifrar.</text>
+    <text x="50" y="630" font-weight="700" fill="#fde68a">No re-cifra ni un byte de datos.</text>
+  </g>
+
+  <rect x="350" y="498" width="300" height="160" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="370" y="526" font-size="15" font-weight="700" fill="#e8eef5">Re-wrap (ReEncrypt)</text>
+  <text x="370" y="544" font-size="12" font-style="italic" fill="#8b9bb4">re-envolver las DEKs</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="370" y="570">Desenvuelve cada DEK y la vuelve</text>
+    <text x="370" y="588">a envolver con la KEK nueva (u</text>
+    <text x="370" y="606">otra KEK). Mueve bytes de clave,</text>
+    <text x="370" y="630" font-weight="700" fill="#a5f3fc">no gigas de datos: minutos, no días.</text>
+  </g>
+
+  <rect x="670" y="498" width="300" height="160" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="690" y="526" font-size="15" font-weight="700" fill="#e8eef5">Crypto-shredding</text>
+  <text x="690" y="544" font-size="12" font-style="italic" fill="#8b9bb4">borrado criptográfico</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="690" y="570">Borrar la KEK (tras el periodo de</text>
+    <text x="690" y="588">espera) inutiliza todas sus DEKs:</text>
+    <text x="690" y="606">los datos siguen en disco, pero</text>
+    <text x="690" y="630" font-weight="700" fill="#fecaca">ya nadie puede leerlos. Irreversible.</text>
+  </g>
+
+  <text x="30" y="684" font-size="11.5" font-style="italic" fill="#8b9bb4">¿Por qué no cifrar todo directamente en el KMS? Encrypt admite como máximo 4 KB (AWS KMS), cada llamada añade latencia y coste,</text>
+  <text x="30" y="701" font-size="11.5" font-style="italic" fill="#8b9bb4">y la KEK no debe salir del HSM. La DEK local escala, y una DEK por objeto o por tenant limita el blast radius.</text>
+</svg>

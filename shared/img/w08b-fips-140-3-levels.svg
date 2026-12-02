@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">FIPS 140-3: los cuatro niveles de seguridad</title>
+  <desc id="d">Escalera de cuatro niveles. Level 1: requisitos básicos, sin protección física específica ni autenticación obligatoria. Level 2: evidencia de manipulación (tamper-evident) y autenticación basada en roles. Level 3: detección y respuesta a la manipulación con zeroization de los parámetros críticos y autenticación basada en identidad. Level 4: envolvente completa, protección ambiental y autenticación multifactor.</desc>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">FIPS 140-3: los cuatro niveles de seguridad</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada nivel incluye todo lo del anterior y añade protección física y autenticación más fuertes (alineado con ISO/IEC 19790).</text>
+
+  <!-- Leyenda -->
+  <rect x="30" y="88" width="450" height="142" rx="12" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="50" y="114" font-size="15" font-weight="700" fill="#e8eef5">Cómo leerlo</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="138"><tspan font-weight="700" fill="#e8eef5">Física:</tspan> qué ocurre si alguien abre o manipula el módulo</text>
+    <text x="50" y="160"><tspan font-weight="700" fill="#e8eef5">Autenticación:</tspan> cómo demuestra el operador quién es</text>
+    <text x="50" y="182"><tspan font-weight="700" fill="#e8eef5">CSP</tspan> (critical security parameters): claves, PIN, semillas</text>
+    <text x="50" y="204"><tspan font-weight="700" fill="#e8eef5">Zeroization:</tspan> borrado activo e inmediato de las CSP</text>
+  </g>
+  <text x="50" y="222" font-size="11.5" fill="#8b9bb4" font-style="italic">más nivel = más protección física y de autenticación →</text>
+
+  <!-- Level 1 -->
+  <rect x="30" y="300" width="225" height="200" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="328" font-size="18" font-weight="700" fill="#e8eef5">Level 1</text>
+  <text x="46" y="349" font-size="13" font-weight="700" fill="#3b82f6">Requisitos básicos</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="46" y="376">Física: componentes de</text>
+    <text x="46" y="393">calidad de producción</text>
+    <text x="46" y="418">Autenticación: no exigida</text>
+    <text x="46" y="443" fill="#8b9bb4" font-style="italic">Ejemplo: librería</text>
+    <text x="46" y="460" fill="#8b9bb4" font-style="italic">criptográfica de software</text>
+  </g>
+
+  <!-- Level 2 -->
+  <rect x="267" y="245" width="225" height="255" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="283" y="273" font-size="18" font-weight="700" fill="#e8eef5">Level 2</text>
+  <text x="283" y="294" font-size="13" font-weight="700" fill="#22d3ee">Tamper-evident</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="283" y="321">Física: + deja evidencia de</text>
+    <text x="283" y="338">la manipulación (sellos,</text>
+    <text x="283" y="355">recubrimientos, cerraduras)</text>
+    <text x="283" y="380">Autenticación: role-based</text>
+    <text x="283" y="405" fill="#8b9bb4" font-style="italic">Ejemplo: tokens USB,</text>
+    <text x="283" y="422" fill="#8b9bb4" font-style="italic">algunos SED y appliances</text>
+  </g>
+
+  <!-- Level 3 -->
+  <rect x="504" y="190" width="225" height="310" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="520" y="218" font-size="18" font-weight="700" fill="#e8eef5">Level 3</text>
+  <text x="520" y="239" font-size="13" font-weight="700" fill="#22c55e">Detecta y responde</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="520" y="266">Física: + carcasa robusta y</text>
+    <text x="520" y="283">sensores: si la abren,</text>
+    <text x="520" y="300"><tspan font-weight="700" fill="#e8eef5">zeroization</tspan> de las CSP</text>
+    <text x="520" y="325">Autenticación:</text>
+    <text x="520" y="342">identity-based</text>
+    <text x="520" y="367" fill="#8b9bb4" font-style="italic">Ejemplo: HSM de red y</text>
+    <text x="520" y="384" fill="#8b9bb4" font-style="italic">HSM cloud dedicados</text>
+  </g>
+  <rect x="520" y="404" width="193" height="76" rx="8" fill="#14532d" stroke="#22c55e"/>
+  <text x="616" y="426" font-size="12.5" font-weight="700" fill="#e8eef5" text-anchor="middle">El nivel más pedido</text>
+  <text x="616" y="445" font-size="11.5" fill="#bbf7d0" text-anchor="middle">para Root CA, firma de</text>
+  <text x="616" y="462" font-size="11.5" fill="#bbf7d0" text-anchor="middle">código y KMS corporativo</text>
+
+  <!-- Level 4 -->
+  <rect x="741" y="135" width="225" height="365" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="757" y="163" font-size="18" font-weight="700" fill="#e8eef5">Level 4</text>
+  <text x="757" y="184" font-size="13" font-weight="700" fill="#a78bfa">Envolvente completa</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="757" y="211">Física: + detecta intrusión</text>
+    <text x="757" y="228">desde cualquier dirección</text>
+    <text x="757" y="245">y responde al instante</text>
+    <text x="757" y="270">+ protección ambiental:</text>
+    <text x="757" y="287">voltaje y temperatura</text>
+    <text x="757" y="304">fuera de rango (EFP)</text>
+    <text x="757" y="329">Autenticación: multi-factor</text>
+    <text x="757" y="354" fill="#8b9bb4" font-style="italic">Ejemplo: módulos en</text>
+    <text x="757" y="371" fill="#8b9bb4" font-style="italic">zonas físicamente</text>
+    <text x="757" y="388" fill="#8b9bb4" font-style="italic">no protegidas</text>
+  </g>
+
+  <rect x="757" y="404" width="193" height="76" rx="8" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="853" y="426" font-size="12.5" font-weight="700" fill="#e8eef5" text-anchor="middle">Raro y caro</text>
+  <text x="853" y="445" font-size="11.5" fill="#ddd6fe" text-anchor="middle">solo cuando el módulo queda</text>
+  <text x="853" y="462" font-size="11.5" fill="#ddd6fe" text-anchor="middle">al alcance del atacante</text>
+
+  <!-- Nota inferior -->
+  <rect x="30" y="516" width="936" height="66" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="542" font-size="13" font-weight="700" fill="#f59e0b">Validated ≠ compliant</text>
+  <text x="216" y="542" font-size="12.5" fill="#cbd5e1">«FIPS 140-3 validated» = certificado del CMVP (NIST + Canadian Centre for Cyber Security).</text>
+  <text x="50" y="566" font-size="12.5" fill="#cbd5e1">El certificado cubre un módulo, una versión y su modo aprobado; «designed to meet» o «compliant» no es una validación.</text>
+</svg>

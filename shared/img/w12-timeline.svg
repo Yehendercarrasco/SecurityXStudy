@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Timeline reconstruction: normalizar a UTC</title>
+  <desc id="d">Seis eventos de un incidente registrados por fuentes con formatos y zonas horarias distintas (EST, UTC, CET, epoch) se convierten a UTC y se reordenan. Leídas tal cual, las horas sugieren que el acceso SMB ocurrió después de la exfiltración; en UTC ocurrió 38 minutos antes.</desc>
+  <defs>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Timeline reconstruction</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada fuente guarda la hora a su manera: conviértelo todo a UTC antes de ordenar (ejemplo del kit, 26 de noviembre de 2026).</text>
+
+  <text x="46" y="96" font-size="12" font-weight="700" fill="#8b9bb4">FUENTE (CÓMO GUARDA LA HORA)</text>
+  <text x="300" y="96" font-size="12" font-weight="700" fill="#8b9bb4">HORA REGISTRADA</text>
+  <text x="618" y="96" font-size="12" font-weight="700" fill="#8b9bb4">NORMALIZADO A UTC</text>
+
+  <!-- Filas (orden "tal cual", por la hora que muestran) -->
+  <g>
+    <rect x="30" y="108" width="440" height="60" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+    <text x="46" y="133" font-size="13.5" font-weight="700" fill="#e8eef5">Mail gateway</text>
+    <text x="46" y="153" font-size="12" font-style="italic" fill="#8b9bb4">consola en EST (UTC−5)</text>
+    <text x="300" y="144" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b">03:14:05 −05:00</text>
+  </g>
+  <g>
+    <rect x="30" y="176" width="440" height="60" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+    <text x="46" y="201" font-size="13.5" font-weight="700" fill="#e8eef5">EDR</text>
+    <text x="46" y="221" font-size="12" font-style="italic" fill="#8b9bb4">UTC</text>
+    <text x="300" y="212" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b">08:21:40Z</text>
+  </g>
+  <g>
+    <rect x="30" y="244" width="440" height="60" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+    <text x="46" y="269" font-size="13.5" font-weight="700" fill="#e8eef5">Visor de eventos (ID 4698)</text>
+    <text x="46" y="289" font-size="12" font-style="italic" fill="#8b9bb4">muestra hora local CET (UTC+1)</text>
+    <text x="300" y="280" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b">09:30:11 +01:00</text>
+  </g>
+  <g>
+    <rect x="30" y="312" width="440" height="60" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+    <text x="46" y="337" font-size="13.5" font-weight="700" fill="#e8eef5">Proxy</text>
+    <text x="46" y="357" font-size="12" font-style="italic" fill="#8b9bb4">UTC</text>
+    <text x="300" y="348" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b">09:40:00Z</text>
+  </g>
+  <g>
+    <rect x="30" y="380" width="440" height="60" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+    <text x="46" y="405" font-size="13.5" font-weight="700" fill="#e8eef5">File server (log de aplicación)</text>
+    <text x="46" y="425" font-size="12" font-style="italic" fill="#8b9bb4">hora local CET (UTC+1)</text>
+    <text x="300" y="416" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b">10:02:33 +01:00</text>
+  </g>
+  <g>
+    <rect x="30" y="448" width="440" height="60" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+    <text x="46" y="473" font-size="13.5" font-weight="700" fill="#e8eef5">Zeek dns.log</text>
+    <text x="46" y="493" font-size="12" font-style="italic" fill="#8b9bb4">ts en epoch (siempre UTC)</text>
+    <text x="300" y="484" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b">1795681312</text>
+  </g>
+
+  <!-- Eje UTC -->
+  <line x1="600" y1="112" x2="600" y2="500" stroke="#3b82f6" stroke-width="3"/>
+  <g fill="#22d3ee">
+    <circle cx="600" cy="138" r="6"/>
+    <circle cx="600" cy="204" r="6"/>
+    <circle cx="600" cy="270" r="6"/>
+    <circle cx="600" cy="336" r="6"/>
+    <circle cx="600" cy="402" r="6"/>
+    <circle cx="600" cy="468" r="6"/>
+  </g>
+
+  <!-- Conexiones fila -> posición real -->
+  <g stroke="#22d3ee" stroke-width="1.8" fill="none" marker-end="url(#arrC)">
+    <path d="M472,138 L590,138"/>
+    <path d="M472,206 L590,204"/>
+    <path d="M472,274 C530,274 540,336 590,336"/>
+    <path d="M472,342 C530,342 540,468 590,468"/>
+    <path d="M472,410 C525,410 545,402 590,402"/>
+    <path d="M472,478 C530,478 540,270 590,270"/>
+  </g>
+
+  <!-- Etiquetas UTC -->
+  <g font-size="13" font-weight="700" fill="#e8eef5">
+    <text x="618" y="134">08:14:05Z</text>
+    <text x="618" y="200">08:21:40Z</text>
+    <text x="618" y="266">08:21:52Z</text>
+    <text x="618" y="332">08:30:11Z</text>
+    <text x="618" y="398">09:02:33Z</text>
+    <text x="618" y="464">09:40:00Z</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="700" y="134">Phishing entregado (INV-20931)</text>
+    <text x="700" y="200">WINWORD → powershell -enc</text>
+    <text x="700" y="266">DNS cdn-invoice-sync.example</text>
+    <text x="700" y="332">Tarea programada creada</text>
+    <text x="700" y="398">SMB a \\fs01\finance</text>
+    <text x="700" y="464">POST de 1,8 GB (exfiltración)</text>
+  </g>
+  <g font-size="11" font-style="italic" fill="#8b9bb4">
+    <text x="618" y="152">Initial access</text>
+    <text x="618" y="218">Execution</text>
+    <text x="618" y="284">Command and control</text>
+    <text x="618" y="350">Persistence</text>
+    <text x="618" y="416">Lateral movement / collection</text>
+    <text x="618" y="482">Exfiltration</text>
+  </g>
+
+  <rect x="30" y="532" width="940" height="84" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <text x="48" y="557" font-size="12.5" font-weight="700" fill="#f59e0b">La trampa:</text>
+  <text x="128" y="557" font-size="12.5" fill="#cbd5e1">leídas tal cual, el SMB (10:02) parece posterior a la subida (09:40); en UTC ocurrió 38 minutos antes.</text>
+  <text x="48" y="582" font-size="12" fill="#cbd5e1">NTFS y .evtx guardan UTC (el visor muestra hora local) · FAT y muchos logs de aplicación usan hora local · Zeek usa epoch UTC</text>
+  <text x="48" y="602" font-size="12" fill="#cbd5e1">Verifica además el desfase de reloj de cada equipo (NTP) con un evento ancla visto en dos fuentes.</text>
+</svg>

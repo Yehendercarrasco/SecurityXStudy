@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Concatenation vs parameterized query — separar código de datos</title>
+  <desc id="d">A la izquierda, la aplicación concatena el valor del usuario en la cadena SQL y el parser recibe código y dato mezclados, de modo que un delimitador dentro del dato puede cambiar la estructura de la consulta. A la derecha, la plantilla con marcadores se analiza primero y el valor viaja aparte como literal tipado, sin pasar nunca por el parser.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Separate code from data: concatenation vs parameterized query</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Concatenar mezcla el dato del usuario con el código SQL; parametrizar fija la estructura antes de que llegue el dato.</text>
+
+  <!-- Panel izquierdo: concatenación -->
+  <rect x="30" y="86" width="455" height="388" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="50" y="116" font-size="16" font-weight="700" fill="#e8eef5">String concatenation</text>
+  <text x="50" y="136" font-size="12" font-style="italic" fill="#8b9bb4">Concatenación de texto del usuario (inseguro · CWE-89)</text>
+
+  <rect x="50" y="152" width="415" height="64" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="66" y="174" font-size="13" font-weight="700" fill="#e8eef5">App code</text>
+  <text x="66" y="200" font-size="12.5" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">sql = "…WHERE status = '" + status + "'"</text>
+
+  <line x1="257" y1="218" x2="257" y2="248" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="238" font-size="12" font-style="italic" fill="#8b9bb4">llega a la BD como una sola cadena</text>
+
+  <rect x="50" y="254" width="226" height="36" rx="6" fill="#243044" stroke="#3b82f6"/>
+  <text x="163" y="277" font-size="12" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">SELECT … WHERE status = '</text>
+  <rect x="282" y="254" width="128" height="36" rx="6" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="346" y="277" font-size="12" text-anchor="middle" fill="#fecaca">valor del usuario</text>
+  <rect x="416" y="254" width="49" height="36" rx="6" fill="#243044" stroke="#3b82f6"/>
+  <text x="440" y="277" font-size="12" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">'</text>
+  <text x="163" y="306" font-size="11" text-anchor="middle" fill="#8b9bb4">código</text>
+  <text x="346" y="306" font-size="11" text-anchor="middle" fill="#fca5a5">dato (lo controla el usuario)</text>
+
+  <line x1="257" y1="312" x2="257" y2="336" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="50" y="340" width="415" height="66" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="66" y="361" font-size="14" font-weight="700" fill="#e8eef5">SQL parser</text>
+  <text x="66" y="381" font-size="12.5" fill="#cbd5e1">Recibe código y dato mezclados en el mismo texto</text>
+  <text x="66" y="398" font-size="12.5" fill="#cbd5e1">y no puede saber qué parte escribió el usuario.</text>
+
+  <rect x="50" y="416" width="415" height="50" rx="10" fill="#450a0a" stroke="#ef4444"/>
+  <text x="257" y="438" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">✗ Data can become code</text>
+  <text x="257" y="456" font-size="11.5" fill="#fecaca" text-anchor="middle">una comilla dentro del dato cambia la estructura de la consulta</text>
+
+  <!-- Panel derecho: parametrizada -->
+  <rect x="515" y="86" width="455" height="388" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="535" y="116" font-size="16" font-weight="700" fill="#e8eef5">Parameterized query</text>
+  <text x="535" y="136" font-size="12" font-style="italic" fill="#8b9bb4">Consulta parametrizada / prepared statement (corregido)</text>
+
+  <rect x="535" y="152" width="415" height="64" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="551" y="172" font-size="13" font-weight="700" fill="#e8eef5">App code</text>
+  <text x="551" y="191" font-size="12.5" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">sql = "…WHERE status = ?"</text>
+  <text x="551" y="209" font-size="12.5" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">ps.setString(1, status)</text>
+
+  <!-- paso 1: plantilla -->
+  <line x1="650" y1="218" x2="650" y2="254" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="622" cy="236" r="11" fill="#3b82f6"/><text x="622" y="240.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="662" y="234" font-size="12.5" font-weight="700" fill="#e8eef5">template</text>
+  <text x="662" y="249" font-size="11" fill="#8b9bb4">solo código</text>
+
+  <rect x="535" y="258" width="250" height="66" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="551" y="279" font-size="14" font-weight="700" fill="#e8eef5">SQL parser</text>
+  <text x="551" y="298" font-size="12.5" fill="#cbd5e1">Analiza solo la plantilla:</text>
+  <text x="551" y="315" font-size="12.5" fill="#22c55e">la estructura queda fijada</text>
+
+  <!-- paso 2: valor -->
+  <line x1="866" y1="218" x2="866" y2="342" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+  <circle cx="838" cy="256" r="11" fill="#3b82f6"/><text x="838" y="260.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="878" y="276" font-size="12.5" font-weight="700" fill="#e8eef5">value</text>
+  <text x="878" y="292" font-size="11" fill="#8b9bb4">viaja aparte,</text>
+  <text x="878" y="306" font-size="11" fill="#8b9bb4">como dato</text>
+
+  <line x1="660" y1="324" x2="660" y2="342" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="535" y="346" width="415" height="60" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="551" y="365" font-size="14" font-weight="700" fill="#e8eef5">Bind &amp; execute</text>
+  <text x="551" y="383" font-size="12.5" fill="#cbd5e1">El valor entra como literal tipado en un hueco ya definido</text>
+  <text x="551" y="399" font-size="12.5" fill="#cbd5e1">y nunca se analiza como SQL.</text>
+
+  <rect x="535" y="416" width="415" height="50" rx="10" fill="#14532d" stroke="#22c55e"/>
+  <text x="742" y="438" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">✓ Data stays data</text>
+  <text x="742" y="456" font-size="11.5" fill="#bbf7d0" text-anchor="middle">la estructura se fijó antes de que llegara el dato</text>
+
+  <!-- Nota inferior -->
+  <rect x="30" y="488" width="940" height="56" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="50" y="511" font-size="12.5" fill="#cbd5e1">Mismo principio: shell → lista de argumentos (sin shell) · LDAP → escape según RFC 4515 · plantillas → datos como variables.</text>
+  <text x="50" y="531" font-size="12" font-style="italic" fill="#8b9bb4">Ojo: los identificadores (ORDER BY, nombres de tabla) no admiten marcadores → mapéalos contra un allow list de columnas.</text>
+</svg>

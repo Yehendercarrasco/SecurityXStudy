@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Estructura de un informe de pentest y flujo hallazgo a retest</title>
+<desc id="d">Arriba, las secciones de un informe de pentest. Abajo, el flujo de un hallazgo: triage, remediación o aceptación del riesgo, retest y cierre, con un bucle si el retest falla.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker></defs>
+<rect width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+<text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Informe de pentest y ciclo de remediación</text>
+<text x="30" y="62" font-size="13" fill="#8b9bb4">Cada audiencia lee una parte distinta; cada hallazgo termina en un retest o en una aceptación formal.</text>
+<text x="30" y="96" font-size="15" font-weight="700" fill="#3b82f6">Report structure</text>
+<g fill="#1a2332" stroke-width="2">
+<rect x="30" y="108" width="176" height="128" rx="11" stroke="#a78bfa"/>
+<rect x="218" y="108" width="176" height="128" rx="11" stroke="#3b82f6"/>
+<rect x="406" y="108" width="176" height="128" rx="11" stroke="#ef4444"/>
+<rect x="594" y="108" width="176" height="128" rx="11" stroke="#22d3ee"/>
+<rect x="782" y="108" width="188" height="128" rx="11" stroke="#22c55e"/>
+</g>
+<g font-size="15" font-weight="700" fill="#e8eef5"><text x="44" y="136">Executive</text><text x="44" y="154">summary</text><text x="232" y="136">Scope and</text><text x="232" y="154">methodology</text><text x="420" y="136">Findings and</text><text x="420" y="154">severity</text><text x="608" y="136">Evidence</text><text x="796" y="136">Recommendations</text></g>
+<g font-size="12.5" fill="#cbd5e1">
+<text x="44" y="180">Riesgo en lenguaje</text><text x="44" y="198">de negocio. Lo lee</text><text x="44" y="216">la dirección.</text>
+<text x="232" y="180">Qué se probó, cuándo,</text><text x="232" y="198">con qué reglas y</text><text x="232" y="216">limitaciones.</text>
+<text x="420" y="180">CVSS, impacto, ruta</text><text x="420" y="198">de ataque. Lo lee el</text><text x="420" y="216">equipo de seguridad.</text>
+<text x="608" y="160">Capturas, logs y pasos</text><text x="608" y="180">para reproducir. Lo</text><text x="608" y="198">lee quien corrige.</text>
+<text x="796" y="160">Remediación concreta,</text><text x="796" y="180">prioridad y compensating</text><text x="796" y="198">controls.</text>
+</g>
+<text x="30" y="290" font-size="15" font-weight="700" fill="#3b82f6">Finding lifecycle</text>
+<g fill="#1a2332" stroke-width="2">
+<rect x="30" y="306" width="170" height="86" rx="11" stroke="#ef4444"/>
+<rect x="240" y="306" width="170" height="86" rx="11" stroke="#f59e0b"/>
+<rect x="450" y="306" width="170" height="86" rx="11" stroke="#3b82f6"/>
+<rect x="660" y="306" width="140" height="86" rx="11" stroke="#22d3ee"/>
+<rect x="840" y="306" width="130" height="86" rx="11" stroke="#22c55e"/>
+</g>
+<g font-size="15" font-weight="700" fill="#e8eef5"><text x="44" y="334">Finding</text><text x="254" y="334">Triage</text><text x="464" y="334">Remediate</text><text x="674" y="334">Retest</text><text x="854" y="334">Closed</text></g>
+<g font-size="12.5" fill="#cbd5e1">
+<text x="44" y="358">Severidad inicial</text><text x="44" y="376">y evidencia.</text>
+<text x="254" y="358">Contexto: activo,</text><text x="254" y="376">exposición, explotable.</text>
+<text x="464" y="358">Parche, config o</text><text x="464" y="376">control compensatorio.</text>
+<text x="674" y="358">Se reproduce la</text><text x="674" y="376">prueba original.</text>
+<text x="854" y="358">Verificado.</text><text x="854" y="376">Evidencia.</text>
+</g>
+<g stroke="#8b9bb4" stroke-width="2" fill="none" marker-end="url(#arr)">
+<path d="M200 349 L236 349"/><path d="M410 349 L446 349"/><path d="M620 349 L656 349"/><path d="M800 349 L836 349"/>
+</g>
+<path d="M730 392 L730 440 L535 440 L535 396" stroke="#ef4444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<text x="570" y="432" font-size="12" font-style="italic" fill="#ef4444">Retest falla: vuelve a remediación</text>
+<path d="M325 392 L325 480 L880 480 L880 396" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<text x="340" y="472" font-size="12" font-style="italic" fill="#f59e0b">Risk acceptance formal (con dueño, motivo y fecha de revisión)</text>
+<text x="30" y="530" font-size="12" fill="#8b9bb4">Prioriza por severidad en contexto (no solo CVSS): explotabilidad, exposición y criticidad del activo.</text>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Cyber Kill Chain vs MITRE ATT&amp;CK — romper la cadena</title>
+  <desc id="d">Las siete fases de la Cyber Kill Chain de Lockheed Martin, cada una junto a las tácticas de MITRE ATT&amp;CK Enterprise que le corresponden de forma aproximada y al control del defensor que rompe ese eslabón.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="650" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Cyber Kill Chain vs MITRE ATT&amp;CK: romper la cadena</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Siete fases secuenciales (Lockheed Martin) frente a las tácticas de ATT&amp;CK Enterprise; a la derecha, el control que corta cada eslabón.</text>
+
+  <g font-size="13" font-weight="700">
+    <text x="30" y="92" fill="#ef4444">Cyber Kill Chain (Lockheed Martin)</text>
+    <text x="330" y="92" fill="#cbd5e1">ATT&amp;CK Enterprise tactics (aprox.)</text>
+    <text x="670" y="92" fill="#22c55e">Break the chain: control del defensor</text>
+  </g>
+
+  <!-- columna 1: fases -->
+  <g fill="#1a2332" stroke="#ef4444" stroke-width="2">
+    <rect x="30" y="104" width="270" height="62" rx="10"/>
+    <rect x="30" y="172" width="270" height="62" rx="10"/>
+    <rect x="30" y="240" width="270" height="62" rx="10"/>
+    <rect x="30" y="308" width="270" height="62" rx="10"/>
+    <rect x="30" y="376" width="270" height="62" rx="10"/>
+    <rect x="30" y="444" width="270" height="62" rx="10"/>
+    <rect x="30" y="512" width="270" height="62" rx="10"/>
+  </g>
+  <g fill="#3b82f6">
+    <circle cx="54" cy="135" r="11"/><circle cx="54" cy="203" r="11"/><circle cx="54" cy="271" r="11"/>
+    <circle cx="54" cy="339" r="11"/><circle cx="54" cy="407" r="11"/><circle cx="54" cy="475" r="11"/>
+    <circle cx="54" cy="543" r="11"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="54" y="139.5">1</text><text x="54" y="207.5">2</text><text x="54" y="275.5">3</text>
+    <text x="54" y="343.5">4</text><text x="54" y="411.5">5</text><text x="54" y="479.5">6</text>
+    <text x="54" y="547.5">7</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#e8eef5">
+    <text x="76" y="131">Reconnaissance</text>
+    <text x="76" y="199">Weaponization</text>
+    <text x="76" y="267">Delivery</text>
+    <text x="76" y="335">Exploitation</text>
+    <text x="76" y="403">Installation</text>
+    <text x="76" y="471">Command and Control</text>
+    <text x="76" y="539">Actions on Objectives</text>
+  </g>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="76" y="150">estudia al objetivo y su superficie</text>
+    <text x="76" y="218">exploit + carga, fuera de tu red</text>
+    <text x="76" y="286">correo, web o USB llevan el arma</text>
+    <text x="76" y="354">se ejecuta código del atacante</text>
+    <text x="76" y="422">instala persistencia en el equipo</text>
+    <text x="76" y="490">canal remoto para dar órdenes</text>
+    <text x="76" y="558">robo, cifrado o sabotaje</text>
+  </g>
+
+  <!-- conectores -->
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="302" y1="135" x2="326" y2="135"/><line x1="302" y1="203" x2="326" y2="203"/>
+    <line x1="302" y1="271" x2="326" y2="271"/><line x1="302" y1="339" x2="326" y2="339"/>
+    <line x1="302" y1="407" x2="326" y2="407"/><line x1="302" y1="475" x2="326" y2="475"/>
+    <line x1="302" y1="543" x2="326" y2="543"/>
+    <line x1="642" y1="135" x2="666" y2="135"/><line x1="642" y1="203" x2="666" y2="203"/>
+    <line x1="642" y1="271" x2="666" y2="271"/><line x1="642" y1="339" x2="666" y2="339"/>
+    <line x1="642" y1="407" x2="666" y2="407"/><line x1="642" y1="475" x2="666" y2="475"/>
+    <line x1="642" y1="543" x2="666" y2="543"/>
+  </g>
+
+  <!-- columna 2: tácticas ATT&amp;CK -->
+  <g fill="#243044" stroke="#2d3a4f" stroke-width="1.5">
+    <rect x="330" y="104" width="310" height="62" rx="10"/>
+    <rect x="330" y="172" width="310" height="62" rx="10"/>
+    <rect x="330" y="240" width="310" height="62" rx="10"/>
+    <rect x="330" y="308" width="310" height="62" rx="10"/>
+    <rect x="330" y="376" width="310" height="62" rx="10"/>
+    <rect x="330" y="444" width="310" height="62" rx="10"/>
+    <rect x="330" y="512" width="310" height="62" rx="10"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5">
+    <text x="346" y="140">Reconnaissance</text>
+    <text x="346" y="208">Resource Development</text>
+    <text x="346" y="276">Initial Access</text>
+    <text x="346" y="344">Initial Access · Execution</text>
+    <text x="346" y="403">Persistence · Privilege Escalation</text>
+    <text x="346" y="421">Defense Evasion</text>
+    <text x="346" y="480">Command and Control</text>
+  </g>
+  <g font-size="12.5" font-weight="700" fill="#e8eef5">
+    <text x="346" y="530">Credential Access · Discovery</text>
+    <text x="346" y="547">Lateral Movement · Collection</text>
+    <text x="346" y="564">Exfiltration · Impact</text>
+  </g>
+
+  <!-- columna 3: controles -->
+  <g fill="#1a2332" stroke="#22c55e" stroke-width="2">
+    <rect x="670" y="104" width="300" height="62" rx="10"/>
+    <rect x="670" y="172" width="300" height="62" rx="10"/>
+    <rect x="670" y="240" width="300" height="62" rx="10"/>
+    <rect x="670" y="308" width="300" height="62" rx="10"/>
+    <rect x="670" y="376" width="300" height="62" rx="10"/>
+    <rect x="670" y="444" width="300" height="62" rx="10"/>
+    <rect x="670" y="512" width="300" height="62" rx="10"/>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="686" y="131">Reducir la presencia pública, EASM</text>
+    <text x="686" y="149">y vigilar escaneos (threat intel)</text>
+    <text x="686" y="199">Ocurre fuera de tu red: threat intel</text>
+    <text x="686" y="217">para anticipar sus herramientas</text>
+    <text x="686" y="267">Filtro de correo + sandbox, proxy web,</text>
+    <text x="686" y="285">awareness y MFA phishing-resistant</text>
+    <text x="686" y="335">Parcheo ágil, hardening y</text>
+    <text x="686" y="353">exploit protection del EDR</text>
+    <text x="686" y="403">EDR, application allowlisting,</text>
+    <text x="686" y="421">least privilege y FIM</text>
+    <text x="686" y="471">Egress filtering, DNS filtering,</text>
+    <text x="686" y="489">proxy y NDR (beaconing)</text>
+    <text x="686" y="539">Segmentación, PAM, DLP y</text>
+    <text x="686" y="557">backups inmutables</text>
+  </g>
+
+  <text x="30" y="604" font-size="12.5" fill="#cbd5e1">Cuanto antes rompes la cadena, menos cuesta; pero asume brecha y detecta también en las fases finales (defense in depth).</text>
+  <text x="30" y="626" font-size="11.5" fill="#8b9bb4" font-style="italic">Mapeo aproximado: ATT&amp;CK no es lineal y el atacante repite tácticas (por ejemplo, Discovery tras cada movimiento lateral).</text>
+</svg>

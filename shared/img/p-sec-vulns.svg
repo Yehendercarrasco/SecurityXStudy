@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Vulnerability management lifecycle</title>
+  <desc id="d">Un ciclo continuo: lo que no se vuelve a verificar no se considera cerrado.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b9bb4"/></marker></defs>
+  <rect width="1000" height="500" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Vulnerability management lifecycle</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Seis pasos que se repiten; el ritmo lo marca la criticidad y el compliance.</text>
+  <rect x="40" y="110" width="280" height="130" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="66" cy="140" r="11" fill="#3b82f6"/><text x="66" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="86" y="146" font-size="16" font-weight="700" fill="#e8eef5">Discover</text>
+  <text x="58" y="176" font-size="12.5" fill="#cbd5e1">Inventario de activos</text>
+  <text x="58" y="202" font-size="11.5" font-style="italic" fill="#8b9bb4">Sin inventario no hay</text>
+  <text x="58" y="219" font-size="11.5" font-style="italic" fill="#8b9bb4">cobertura</text>
+  <rect x="360" y="110" width="280" height="130" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="386" cy="140" r="11" fill="#3b82f6"/><text x="386" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="406" y="146" font-size="16" font-weight="700" fill="#e8eef5">Scan</text>
+  <text x="378" y="176" font-size="12.5" fill="#cbd5e1">Escaneo con credenciales</text>
+  <text x="378" y="202" font-size="11.5" font-style="italic" fill="#8b9bb4">Authenticated scan: menos</text>
+  <text x="378" y="219" font-size="11.5" font-style="italic" fill="#8b9bb4">falsos positivos</text>
+  <rect x="680" y="110" width="280" height="130" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="706" cy="140" r="11" fill="#3b82f6"/><text x="706" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="726" y="146" font-size="16" font-weight="700" fill="#e8eef5">Prioritize</text>
+  <text x="698" y="176" font-size="12.5" fill="#cbd5e1">CVSS + contexto</text>
+  <text x="698" y="202" font-size="11.5" font-style="italic" fill="#8b9bb4">Exploitability, KEV,</text>
+  <text x="698" y="219" font-size="11.5" font-style="italic" fill="#8b9bb4">valor del activo</text>
+  <rect x="680" y="320" width="280" height="130" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="706" cy="350" r="11" fill="#3b82f6"/><text x="706" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="726" y="356" font-size="16" font-weight="700" fill="#e8eef5">Remediate</text>
+  <text x="698" y="386" font-size="12.5" fill="#cbd5e1">Parchear o mitigar</text>
+  <text x="698" y="412" font-size="11.5" font-style="italic" fill="#8b9bb4">Patch, compensating control</text>
+  <text x="698" y="429" font-size="11.5" font-style="italic" fill="#8b9bb4">o accept</text>
+  <rect x="360" y="320" width="280" height="130" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="386" cy="350" r="11" fill="#3b82f6"/><text x="386" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="406" y="356" font-size="16" font-weight="700" fill="#e8eef5">Verify</text>
+  <text x="378" y="386" font-size="12.5" fill="#cbd5e1">Reescaneo</text>
+  <text x="378" y="412" font-size="11.5" font-style="italic" fill="#8b9bb4">Confirmar que el hallazgo</text>
+  <text x="378" y="429" font-size="11.5" font-style="italic" fill="#8b9bb4">se cerró</text>
+  <rect x="40" y="320" width="280" height="130" rx="12" fill="#1a2332" stroke="#8b9bb4" stroke-width="2"/>
+  <circle cx="66" cy="350" r="11" fill="#3b82f6"/><text x="66" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <text x="86" y="356" font-size="16" font-weight="700" fill="#e8eef5">Report</text>
+  <text x="58" y="386" font-size="12.5" fill="#cbd5e1">Métricas y mejora</text>
+  <text x="58" y="412" font-size="11.5" font-style="italic" fill="#8b9bb4">MTTR, SLA, excepciones</text>
+  <text x="58" y="429" font-size="11.5" font-style="italic" fill="#8b9bb4">aprobadas</text>
+  <line x1="322" y1="175" x2="358" y2="175" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="642" y1="175" x2="678" y2="175" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="820" y1="242" x2="820" y2="318" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="678" y1="385" x2="642" y2="385" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="358" y1="385" x2="322" y2="385" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M40 385 H18 V175 H38" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="500" y="290" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Ciclo continuo</text>
+  <text x="500" y="480" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Un zero-day o un KEV nuevo puede saltarse la cola normal: parche de emergencia o mitigación temporal.</text>
+</svg>

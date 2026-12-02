@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Risk management cycle with appetite, tolerance and capacity</title>
+  <desc id="d">Ciclo de seis pasos (frame, identify, analyze, evaluate, treat, monitor) alrededor del risk register, y una barra vertical con las zonas de risk appetite, risk tolerance y risk capacity, con un KRI threshold de alerta temprana.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Risk management cycle, appetite and tolerance</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Ciclo continuo (ISO 31000 / NIST SP 800-39) con comunicación en todas las fases; la junta fija las zonas de la derecha</text>
+
+  <!-- Flechas del ciclo (sentido horario) -->
+  <g stroke="#8b9bb4" stroke-width="2" fill="none">
+    <path d="M388,140 Q455,140 466,198" marker-end="url(#arr)"/>
+    <line x1="470" y1="279" x2="470" y2="399" marker-end="url(#arr)"/>
+    <path d="M466,479 Q455,548 392,550" marker-end="url(#arr)"/>
+    <path d="M212,550 Q145,548 134,483" marker-end="url(#arr)"/>
+    <line x1="130" y1="401" x2="130" y2="281" marker-end="url(#arr)"/>
+    <path d="M134,201 Q145,140 208,140" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Nodos -->
+  <g font-size="12" fill="#cbd5e1" text-anchor="middle">
+    <rect x="212" y="103" width="176" height="74" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="232" cy="124" r="11" fill="#3b82f6"/><text x="232" y="128.5" font-size="12" font-weight="700" fill="#fff">1</text>
+    <text x="308" y="129" font-size="14" font-weight="700" fill="#e8eef5">Frame / context</text>
+    <text x="300" y="150">alcance, criterios,</text>
+    <text x="300" y="166">risk appetite</text>
+
+    <rect x="382" y="203" width="176" height="74" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="402" cy="224" r="11" fill="#3b82f6"/><text x="402" y="228.5" font-size="12" font-weight="700" fill="#fff">2</text>
+    <text x="478" y="229" font-size="14" font-weight="700" fill="#e8eef5">Identify</text>
+    <text x="470" y="250">activos, amenazas,</text>
+    <text x="470" y="266">vulnerabilidades</text>
+
+    <rect x="382" y="403" width="176" height="74" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="402" cy="424" r="11" fill="#3b82f6"/><text x="402" y="428.5" font-size="12" font-weight="700" fill="#fff">3</text>
+    <text x="478" y="429" font-size="14" font-weight="700" fill="#e8eef5">Analyze</text>
+    <text x="470" y="450">likelihood × impact</text>
+    <text x="470" y="466">cuali- o cuantitativo</text>
+
+    <rect x="212" y="513" width="176" height="74" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="232" cy="534" r="11" fill="#3b82f6"/><text x="232" y="538.5" font-size="12" font-weight="700" fill="#fff">4</text>
+    <text x="308" y="539" font-size="14" font-weight="700" fill="#e8eef5">Evaluate</text>
+    <text x="300" y="560">comparar con appetite</text>
+    <text x="300" y="576">y tolerance · priorizar</text>
+
+    <rect x="42" y="403" width="176" height="74" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="62" cy="424" r="11" fill="#3b82f6"/><text x="62" y="428.5" font-size="12" font-weight="700" fill="#fff">5</text>
+    <text x="138" y="429" font-size="14" font-weight="700" fill="#e8eef5">Treat</text>
+    <text x="130" y="450">mitigate · transfer</text>
+    <text x="130" y="466">avoid · accept</text>
+
+    <rect x="42" y="203" width="176" height="74" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="62" cy="224" r="11" fill="#3b82f6"/><text x="62" y="228.5" font-size="12" font-weight="700" fill="#fff">6</text>
+    <text x="138" y="229" font-size="14" font-weight="700" fill="#e8eef5">Monitor &amp; review</text>
+    <text x="130" y="250">KRIs, validation,</text>
+    <text x="130" y="266">re-evaluación</text>
+  </g>
+
+  <!-- Risk register -->
+  <rect x="222" y="298" width="156" height="104" rx="12" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="300" y="326" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Risk register</text>
+  <text x="300" y="347" font-size="12" fill="#cbd5e1" text-anchor="middle">owner · inherent /</text>
+  <text x="300" y="364" font-size="12" fill="#cbd5e1" text-anchor="middle">residual · respuesta</text>
+  <text x="300" y="388" font-size="11" font-style="italic" fill="#8b9bb4" text-anchor="middle">fuente única de verdad</text>
+
+  <!-- Panel de zonas -->
+  <rect x="610" y="90" width="360" height="510" rx="12" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <text x="630" y="119" font-size="16" font-weight="700" fill="#e8eef5">Risk level zones</text>
+  <text x="630" y="139" font-size="12" font-style="italic" fill="#8b9bb4">Qué decide la junta y qué se escala</text>
+  <text x="665" y="164" font-size="11" font-style="italic" fill="#8b9bb4" text-anchor="middle">más riesgo ↑</text>
+
+  <rect x="640" y="172" width="50" height="48" fill="#3b0a0a" stroke="#ef4444" stroke-width="1.5"/>
+  <rect x="640" y="220" width="50" height="100" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
+  <rect x="640" y="320" width="50" height="110" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="640" y="430" width="50" height="140" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+
+  <g font-size="12" fill="#cbd5e1">
+    <text x="705" y="192" font-weight="700" fill="#fecaca">Por encima de la capacity</text>
+    <text x="705" y="209">insolvencia o pérdida de la licencia</text>
+
+    <line x1="634" y1="220" x2="700" y2="220" stroke="#ef4444" stroke-width="2.5"/>
+    <text x="705" y="236" font-size="13" font-weight="700" fill="#e8eef5">Risk capacity <tspan font-size="11" font-weight="400" font-style="italic" fill="#8b9bb4">(línea límite)</tspan></text>
+    <text x="705" y="256">Fuera de tolerancia:</text>
+    <text x="705" y="273">tratar ya o escalar a la</text>
+    <text x="705" y="290">dirección / junta</text>
+
+    <line x1="634" y1="320" x2="700" y2="320" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="705" y="336" font-size="13" font-weight="700" fill="#e8eef5">Risk tolerance <tspan font-size="11" font-weight="400" font-style="italic" fill="#8b9bb4">(línea límite)</tspan></text>
+    <line x1="640" y1="352" x2="690" y2="352" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="705" y="356" font-style="italic" fill="#fcd34d">KRI threshold: alerta temprana</text>
+    <text x="705" y="382">Dentro de tolerancia: plan</text>
+    <text x="705" y="399">de tratamiento con dueño</text>
+    <text x="705" y="416">y fecha, o aceptación formal</text>
+
+    <line x1="634" y1="430" x2="700" y2="430" stroke="#22c55e" stroke-width="2.5"/>
+    <text x="705" y="446" font-size="13" font-weight="700" fill="#e8eef5">Risk appetite <tspan font-size="11" font-weight="400" font-style="italic" fill="#8b9bb4">(línea límite)</tspan></text>
+    <text x="705" y="472">Dentro del appetite:</text>
+    <text x="705" y="489">aceptar (documentado por</text>
+    <text x="705" y="506">el risk owner) y monitorizar</text>
+  </g>
+  <text x="665" y="590" font-size="11" font-style="italic" fill="#8b9bb4" text-anchor="middle">menos riesgo</text>
+
+  <text x="500" y="626" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Appetite = cuánto riesgo QUEREMOS asumir · Tolerance = desviación aceptable para un objetivo · Capacity = cuánto PODEMOS soportar</text>
+</svg>

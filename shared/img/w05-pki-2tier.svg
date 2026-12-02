@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Enterprise PKI architecture: two-tier hierarchy, templates and enrollment channels</title>
+  <desc id="d">Una raíz offline firma dos CA emisoras online; las emisoras emiten según plantillas a través de canales de inscripción como auto-enrollment, ACME, SCEP mediante una RA, EST o aprobación manual; CRL y certificados de CA se publican por HTTP y un responder OCSP informa del estado.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="670" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Enterprise PKI: two-tier hierarchy</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">La raíz vive apagada y solo firma CAs; las emisoras hacen el trabajo diario según plantillas; la publicación (CDP/AIA/OCSP) mantiene viva la validación.</text>
+
+  <!-- Policy CA (3-tier) -->
+  <rect x="30" y="84" width="280" height="104" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="46" y="110" font-size="15" font-weight="700" fill="#e8eef5">Policy CA <tspan font-size="12" font-weight="400" fill="#8b9bb4">(solo en 3-tier)</tspan></text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="46" y="132">Capa intermedia offline entre la raíz</text>
+    <text x="46" y="150">y las emisoras: separa políticas por</text>
+    <text x="46" y="168">región, filial o nivel de garantía.</text>
+  </g>
+
+  <!-- Root -->
+  <rect x="340" y="84" width="320" height="104" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="356" y="110" font-size="16" font-weight="700" fill="#e8eef5">Root CA <tspan font-size="12.5" font-weight="400" fill="#8b9bb4">· offline</tspan></text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="356" y="132">Clave en HSM; apagada y desconectada</text>
+    <text x="356" y="150">Validez larga (≈ 20 años) · solo firma CAs</text>
+    <text x="356" y="168">Se enciende en ceremonia: firmar CA o CRL</text>
+  </g>
+
+  <!-- Publicación -->
+  <rect x="700" y="84" width="270" height="104" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="716" y="110" font-size="15" font-weight="700" fill="#e8eef5">Publication (CDP / AIA)</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="716" y="132">HTTP de alta disponibilidad con las</text>
+    <text x="716" y="150">CRL y los certificados de cada CA.</text>
+    <text x="716" y="168">Si la CRL caduca, la validación falla.</text>
+  </g>
+  <line x1="662" y1="136" x2="696" y2="136" stroke="#8b9bb4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <!-- signs arrows -->
+  <path d="M430,190 C430,206 200,204 190,220" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M520,190 C520,204 506,206 505,220" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="330" y="212" font-size="12" font-weight="600" fill="#f59e0b">signs</text>
+  <text x="530" y="212" font-size="12" font-weight="600" fill="#f59e0b">signs</text>
+
+  <!-- Issuing CAs -->
+  <rect x="40" y="224" width="290" height="106" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="56" y="250" font-size="15" font-weight="700" fill="#e8eef5">Issuing CA 01 <tspan font-size="12" font-weight="400" fill="#8b9bb4">· online</tspan></text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="56" y="272">HSM · integrada en AD (AD CS)</text>
+    <text x="56" y="290">≈ 10 años · CA:TRUE, pathLen 0</text>
+    <text x="56" y="308">Emite end-entity según templates</text>
+  </g>
+  <rect x="360" y="224" width="290" height="106" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="376" y="250" font-size="15" font-weight="700" fill="#e8eef5">Issuing CA 02 <tspan font-size="12" font-weight="400" fill="#8b9bb4">· online</tspan></text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="376" y="272">Segunda emisora: capacidad,</text>
+    <text x="376" y="290">otra región o continuidad si 01</text>
+    <text x="376" y="308">cae o debe sustituirse</text>
+  </g>
+
+  <!-- OCSP -->
+  <rect x="700" y="224" width="270" height="106" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="716" y="250" font-size="15" font-weight="700" fill="#e8eef5">OCSP responder</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="716" y="272">Responde good / revoked / unknown</text>
+    <text x="716" y="290">firmado con un cert delegado</text>
+    <text x="716" y="308">(EKU OCSPSigning, vida corta)</text>
+  </g>
+  <line x1="652" y1="277" x2="696" y2="277" stroke="#8b9bb4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <!-- Templates -->
+  <rect x="30" y="350" width="940" height="100" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="46" y="374" font-size="15" font-weight="700" fill="#e8eef5">Certificate templates <tspan font-size="12.5" font-weight="400" fill="#8b9bb4">— qué se emite, a quién, con qué EKU, validez, origen del subject y aprobación</tspan></text>
+  <g font-size="12.5">
+    <rect x="46" y="388" width="172" height="48" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="58" y="408" font-weight="700" fill="#e8eef5">Web Server</text>
+    <text x="58" y="426" font-size="11.5" fill="#8b9bb4">serverAuth · SAN DNS</text>
+    <rect x="230" y="388" width="172" height="48" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="242" y="408" font-weight="700" fill="#e8eef5">Workstation Auth</text>
+    <text x="242" y="426" font-size="11.5" fill="#8b9bb4">clientAuth (802.1X, VPN)</text>
+    <rect x="414" y="388" width="172" height="48" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="426" y="408" font-weight="700" fill="#e8eef5">Smart Card Logon</text>
+    <text x="426" y="426" font-size="11.5" fill="#8b9bb4">usuario · UPN en el SAN</text>
+    <rect x="598" y="388" width="172" height="48" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="610" y="408" font-weight="700" fill="#e8eef5">Code Signing</text>
+    <text x="610" y="426" font-size="11.5" fill="#8b9bb4">con aprobación manual</text>
+    <rect x="782" y="388" width="172" height="48" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="794" y="408" font-weight="700" fill="#e8eef5">OCSP Response Signing</text>
+    <text x="794" y="426" font-size="11.5" fill="#8b9bb4">para el responder</text>
+  </g>
+
+  <!-- Channels -->
+  <text x="30" y="474" font-size="13" font-weight="700" fill="#22d3ee">ENROLLMENT CHANNELS <tspan font-weight="400" fill="#8b9bb4">(cómo llegan las solicitudes a la CA)</tspan></text>
+  <g font-size="12">
+    <rect x="46" y="484" width="172" height="96" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="58" y="506" font-size="13.5" font-weight="700" fill="#e8eef5">Auto-enrollment</text>
+    <text x="58" y="526" fill="#cbd5e1">GPO + permiso</text>
+    <text x="58" y="543" fill="#cbd5e1">Autoenroll: equipos y</text>
+    <text x="58" y="560" fill="#cbd5e1">usuarios Windows</text>
+    <rect x="230" y="484" width="172" height="96" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="242" y="506" font-size="13.5" font-weight="700" fill="#e8eef5">ACME</text>
+    <text x="242" y="526" fill="#cbd5e1">servidores web, Linux,</text>
+    <text x="242" y="543" fill="#cbd5e1">Kubernetes; renovación</text>
+    <text x="242" y="560" fill="#cbd5e1">100 % automática</text>
+    <rect x="414" y="484" width="172" height="96" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+    <text x="426" y="506" font-size="13.5" font-weight="700" fill="#e8eef5">RA: NDES / SCEP</text>
+    <text x="426" y="526" fill="#cbd5e1">el MDM pide en nombre</text>
+    <text x="426" y="543" fill="#cbd5e1">de móviles y equipos de</text>
+    <text x="426" y="560" fill="#cbd5e1">red (challenge único)</text>
+    <rect x="598" y="484" width="172" height="96" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="610" y="506" font-size="13.5" font-weight="700" fill="#e8eef5">EST</text>
+    <text x="610" y="526" fill="#cbd5e1">inscripción sobre HTTPS</text>
+    <text x="610" y="543" fill="#cbd5e1">con autenticación TLS:</text>
+    <text x="610" y="560" fill="#cbd5e1">IoT y equipos de red</text>
+    <rect x="782" y="484" width="172" height="96" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="794" y="506" font-size="13.5" font-weight="700" fill="#e8eef5">Manual + approval</text>
+    <text x="794" y="526" fill="#cbd5e1">CSR revisado por un</text>
+    <text x="794" y="543" fill="#cbd5e1">CA manager / RA officer</text>
+    <text x="794" y="560" fill="#cbd5e1">(alto valor, pocos)</text>
+  </g>
+
+  <text x="30" y="610" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">CA vs RA:</tspan> la RA verifica la identidad y aprueba; solo la CA firma con su clave privada. Separarlas reparte el poder (separation of duties).</text>
+  <text x="30" y="632" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Consumidores:</tspan> endpoints, servidores web, APIs, móviles, switches/AP (802.1X). Confían porque la raíz está en su trust store (GPO o MDM).</text>
+  <text x="30" y="654" font-size="11" font-style="italic" fill="#8b9bb4">Microsoft recomienda la jerarquía de dos niveles para la mayoría de las organizaciones; un solo nivel no se recomienda en producción.</text>
+</svg>

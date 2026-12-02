@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">VLAN y trunk 802.1Q</title>
+  <desc id="d">Dos switches conectados por un trunk 802.1Q que lleva tramas etiquetadas de las VLAN 10 y 20. Los puertos de acceso pertenecen a una VLAN y no llevan etiqueta. Un router o switch L3 enruta entre VLAN y un firewall aplica reglas entre ellas.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker></defs>
+  <rect width="1000" height="480" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">VLAN + trunk 802.1Q</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Un switch físico se comporta como varios switches lógicos; el trunk lleva todos por un solo cable.</text>
+  <rect x="40" y="170" width="260" height="130" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="56" y="196" font-size="15" font-weight="700" fill="#e8eef5">Switch A (L2)</text>
+  <text x="56" y="218" font-size="12" fill="#cbd5e1">Fa0/1 access VLAN 10</text>
+  <text x="56" y="238" font-size="12" fill="#cbd5e1">Fa0/2 access VLAN 20</text>
+  <text x="56" y="258" font-size="12" fill="#cbd5e1">Gi0/1 trunk</text>
+  <text x="56" y="284" font-size="11" fill="#8b9bb4" font-style="italic">Access = sin etiqueta hacia el host</text>
+  <rect x="700" y="170" width="260" height="130" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="716" y="196" font-size="15" font-weight="700" fill="#e8eef5">Switch B (L2)</text>
+  <text x="716" y="218" font-size="12" fill="#cbd5e1">Fa0/1 access VLAN 10</text>
+  <text x="716" y="238" font-size="12" fill="#cbd5e1">Fa0/2 access VLAN 20</text>
+  <text x="716" y="258" font-size="12" fill="#cbd5e1">Gi0/1 trunk</text>
+  <path d="M300 245 H700" stroke="#f59e0b" stroke-width="5"/>
+  <text x="500" y="232" font-size="14" font-weight="700" fill="#f59e0b" text-anchor="middle">802.1Q trunk</text>
+  <text x="500" y="268" font-size="12" fill="#cbd5e1" text-anchor="middle">Eth + TAG VID=10 + IP...  |  Eth + TAG VID=20 + IP...</text>
+  <text x="500" y="288" font-size="11.5" fill="#8b9bb4" font-style="italic" text-anchor="middle">native VLAN = la única sin etiqueta (no uses la 1)</text>
+  <g font-size="12" fill="#e8eef5">
+    <rect x="40" y="340" width="120" height="50" rx="8" fill="#243044" stroke="#22c55e" stroke-width="2"/><text x="100" y="361" text-anchor="middle" font-weight="700">PC-A1</text><text x="100" y="379" text-anchor="middle" fill="#cbd5e1">VLAN 10</text>
+    <rect x="180" y="340" width="120" height="50" rx="8" fill="#243044" stroke="#a78bfa" stroke-width="2"/><text x="240" y="361" text-anchor="middle" font-weight="700">SRV-A2</text><text x="240" y="379" text-anchor="middle" fill="#cbd5e1">VLAN 20</text>
+    <rect x="700" y="340" width="120" height="50" rx="8" fill="#243044" stroke="#22c55e" stroke-width="2"/><text x="760" y="361" text-anchor="middle" font-weight="700">PC-B1</text><text x="760" y="379" text-anchor="middle" fill="#cbd5e1">VLAN 10</text>
+    <rect x="840" y="340" width="120" height="50" rx="8" fill="#243044" stroke="#a78bfa" stroke-width="2"/><text x="900" y="361" text-anchor="middle" font-weight="700">SRV-B2</text><text x="900" y="379" text-anchor="middle" fill="#cbd5e1">VLAN 20</text>
+  </g>
+  <g stroke="#8b9bb4" stroke-width="2"><path d="M100 340 V300"/><path d="M240 340 V300"/><path d="M760 340 V300"/><path d="M900 340 V300"/></g>
+  <rect x="380" y="78" width="240" height="64" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="500" y="102" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Router / L3 switch + firewall</text>
+  <text x="500" y="122" font-size="12" fill="#cbd5e1" text-anchor="middle">Inter-VLAN routing y ACL entre VLAN</text>
+  <path d="M440 142 V228" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="640" y="104" font-size="11.5" fill="#8b9bb4" font-style="italic">Cada VLAN = un dominio de</text>
+  <text x="640" y="120" font-size="11.5" fill="#8b9bb4" font-style="italic">broadcast. Entre VLAN solo</text>
+  <text x="640" y="136" font-size="11.5" fill="#8b9bb4" font-style="italic">se pasa por un dispositivo L3.</text>
+  <text x="40" y="430" font-size="12.5" fill="#cbd5e1">Ataque típico: VLAN hopping (switch spoofing por DTP, o double tagging). Defensa: puertos de usuario en access fijo, DTP off, native VLAN dedicada.</text>
+  <text x="40" y="452" font-size="12.5" fill="#cbd5e1">Una VLAN segmenta a L2; la seguridad entre VLAN la da el dispositivo L3 o el firewall que las interconecta.</text>
+</svg>

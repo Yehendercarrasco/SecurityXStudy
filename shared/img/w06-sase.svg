@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SASE = SD-WAN + SSE, y la base: SDN</title>
+  <desc id="d">Sucursales, usuarios remotos y sede se conectan a los PoPs de un servicio SASE, que aplica en la nube SWG, CASB, ZTNA, FWaaS y DLP antes de llegar a Internet, SaaS, IaaS o apps privadas. Debajo, SDN separa el control plane del data plane mediante APIs northbound y southbound.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="660" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Deperimeterization: SASE = SD-WAN + SSE</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">La seguridad sale del datacenter y se aplica en el edge cloud, cerca del usuario, con una única política para todos.</text>
+
+  <!-- orígenes -->
+  <g fill="#1a2332" stroke="#3b82f6" stroke-width="2">
+    <rect x="30" y="90" width="220" height="90" rx="12"/>
+    <rect x="30" y="196" width="220" height="70" rx="12"/>
+    <rect x="30" y="282" width="220" height="90" rx="12"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#e8eef5">
+    <text x="46" y="114">Branch office</text>
+    <text x="46" y="220">Remote users</text>
+    <text x="46" y="306">HQ / data center</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="46" y="134" fill="#22d3ee" font-weight="700">SD-WAN edge</text>
+    <text x="46" y="152">MPLS + broadband + LTE</text>
+    <text x="46" y="170">local Internet breakout</text>
+    <text x="46" y="240">agente SSE / ZTNA</text>
+    <text x="46" y="256">casa, hotel, cliente</text>
+    <text x="46" y="326" fill="#22d3ee" font-weight="700">SD-WAN edge</text>
+    <text x="46" y="344">apps privadas (connector)</text>
+    <text x="46" y="362">sin backhaul obligatorio</text>
+  </g>
+
+  <!-- nube SASE -->
+  <rect x="290" y="84" width="410" height="296" rx="14" fill="#14271f" stroke="#22c55e" stroke-width="2"/>
+  <text x="306" y="110" font-size="16" font-weight="700" fill="#e8eef5">SASE cloud</text>
+  <text x="400" y="110" font-size="12" fill="#8b9bb4">PoPs globales del proveedor</text>
+  <rect x="306" y="124" width="378" height="176" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="322" y="146" font-size="13" font-weight="700" fill="#e8eef5">SSE — Security Service Edge</text>
+  <g fill="#243044" stroke="#3b82f6" stroke-width="1.5">
+    <rect x="322" y="158" width="112" height="56" rx="8"/>
+    <rect x="444" y="158" width="112" height="56" rx="8"/>
+    <rect x="566" y="158" width="112" height="56" rx="8"/>
+    <rect x="322" y="224" width="112" height="56" rx="8"/>
+    <rect x="444" y="224" width="112" height="56" rx="8"/>
+    <rect x="566" y="224" width="112" height="56" rx="8" stroke="#22c55e"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <text x="378" y="181">SWG</text>
+    <text x="500" y="181">CASB</text>
+    <text x="622" y="181">ZTNA</text>
+    <text x="378" y="247">FWaaS</text>
+    <text x="500" y="247">DLP</text>
+    <text x="622" y="247">Single policy</text>
+  </g>
+  <g font-size="11" fill="#8b9bb4" text-anchor="middle">
+    <text x="378" y="200">filtrado web</text>
+    <text x="500" y="200">SaaS, shadow IT</text>
+    <text x="622" y="200">apps privadas</text>
+    <text x="378" y="266">firewall L3-L7</text>
+    <text x="500" y="266">datos sensibles</text>
+    <text x="622" y="266">una consola + logs</text>
+  </g>
+  <rect x="306" y="312" width="378" height="54" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="322" y="334" font-size="13" font-weight="700" fill="#e8eef5">SD-WAN (network)</text>
+  <text x="322" y="352" font-size="11.5" fill="#8b9bb4">orquestación central, rutas por aplicación, QoS</text>
+
+  <!-- destinos -->
+  <g fill="#1a2332" stroke="#22d3ee" stroke-width="2">
+    <rect x="740" y="90" width="230" height="60" rx="12"/>
+    <rect x="740" y="166" width="230" height="60" rx="12"/>
+    <rect x="740" y="242" width="230" height="60" rx="12"/>
+    <rect x="740" y="318" width="230" height="60" rx="12"/>
+  </g>
+  <g font-size="13.5" font-weight="700" fill="#e8eef5">
+    <text x="756" y="116">Internet / web</text>
+    <text x="756" y="192">SaaS apps</text>
+    <text x="756" y="268">IaaS / PaaS</text>
+    <text x="756" y="344">Private apps (DC)</text>
+  </g>
+  <g font-size="11" fill="#8b9bb4">
+    <text x="756" y="134">navegación general</text>
+    <text x="756" y="210">M365, Salesforce…</text>
+    <text x="756" y="286">tus VPC / VNet</text>
+    <text x="756" y="362">vía connector ZTNA</text>
+  </g>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="252" y1="135" x2="287" y2="135"/>
+    <line x1="252" y1="231" x2="287" y2="231"/>
+    <line x1="252" y1="327" x2="287" y2="327"/>
+    <line x1="702" y1="120" x2="737" y2="120"/>
+    <line x1="702" y1="196" x2="737" y2="196"/>
+    <line x1="702" y1="272" x2="737" y2="272"/>
+    <line x1="702" y1="348" x2="737" y2="348"/>
+  </g>
+
+  <!-- ecuación -->
+  <rect x="30" y="396" width="940" height="44" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="500" y="424" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">SASE = <tspan fill="#22d3ee">SD-WAN (red)</tspan> + <tspan fill="#60a5fa">SSE (seguridad: SWG · CASB · ZTNA · FWaaS)</tspan>, entregado como servicio cloud</text>
+
+  <!-- SDN -->
+  <rect x="30" y="456" width="940" height="184" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="50" y="482" font-size="15" font-weight="700" fill="#e8eef5">SDN — Software-Defined Networking</text>
+  <text x="50" y="500" font-size="12" fill="#8b9bb4">separa el control plane (decide) del data plane (reenvía) y lo hace programable por API</text>
+  <g fill="#243044" stroke-width="2">
+    <rect x="50" y="516" width="220" height="60" rx="10" stroke="#3b82f6"/>
+    <rect x="390" y="516" width="220" height="60" rx="10" stroke="#a78bfa"/>
+    <rect x="730" y="516" width="220" height="60" rx="10" stroke="#3b82f6"/>
+  </g>
+  <g font-size="13.5" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <text x="160" y="541">Apps / orchestration</text>
+    <text x="500" y="541">SDN controller</text>
+    <text x="840" y="541">Switches / routers</text>
+  </g>
+  <g font-size="11" fill="#8b9bb4" text-anchor="middle">
+    <text x="160" y="560">automatización, seguridad</text>
+    <text x="500" y="560">control plane centralizado</text>
+    <text x="840" y="560">data plane: solo reenvían</text>
+  </g>
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="272" y1="546" x2="387" y2="546"/>
+    <line x1="612" y1="546" x2="727" y2="546"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="330" y="538" fill="#e8eef5">northbound API</text>
+    <text x="330" y="562" fill="#8b9bb4">REST</text>
+    <text x="670" y="538" fill="#e8eef5">southbound API</text>
+    <text x="670" y="562" fill="#8b9bb4">OpenFlow, NETCONF</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="604">SD-WAN es la idea de SDN aplicada al WAN: un orquestador central decide rutas por aplicación; los edges ejecutan.</text>
+    <text x="50" y="624">Riesgo: el controller es un objetivo de alto valor → autenticación fuerte, TLS en las APIs, RBAC y alta disponibilidad.</text>
+  </g>
+</svg>

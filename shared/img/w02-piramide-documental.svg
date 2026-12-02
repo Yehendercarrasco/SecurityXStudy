@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Security program documentation hierarchy — jerarquía documental</title>
+  <desc id="d">Pirámide con policy arriba, standard y baseline en el medio y procedure en la base; guideline como recomendación aparte; proceso de excepciones; a la derecha, un ejemplo de los cinco documentos para el tema autenticación.</desc>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Security program documentation hierarchy</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Jerarquía documental: de la intención de la dirección a los pasos concretos (mismo tema: autenticación)</text>
+
+  <!-- Pirámide -->
+  <polygon points="165,95 355,95 390,190 130,190" fill="#1a2332" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/>
+  <text x="260" y="127" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">POLICY</text>
+  <text x="260" y="149" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Qué y por qué (intención)</text>
+  <text x="260" y="171" font-size="12" font-weight="600" fill="#a78bfa" text-anchor="middle">Obligatoria · aprueba board/CEO</text>
+
+  <polygon points="127,198 393,198 428,293 92,293" fill="#1a2332" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="260" y1="200" x2="260" y2="291" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="188" y="226" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">STANDARD</text>
+  <text x="188" y="246" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Qué exactamente</text>
+  <text x="188" y="264" font-size="12" fill="#cbd5e1" text-anchor="middle">Obligatorio y medible</text>
+  <text x="188" y="282" font-size="12" font-weight="600" fill="#3b82f6" text-anchor="middle">aprueba CISO/comité</text>
+  <text x="336" y="226" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">BASELINE</text>
+  <text x="336" y="246" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Config. mínima</text>
+  <text x="336" y="264" font-size="12" fill="#cbd5e1" text-anchor="middle">por plataforma</text>
+  <text x="336" y="282" font-size="12" font-weight="600" fill="#3b82f6" text-anchor="middle">(CIS / STIG)</text>
+
+  <polygon points="89,301 431,301 466,396 54,396" fill="#1a2332" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/>
+  <text x="260" y="331" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">PROCEDURE</text>
+  <text x="260" y="353" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Cómo, paso a paso (SOP)</text>
+  <text x="260" y="374" font-size="12" font-weight="600" fill="#22c55e" text-anchor="middle">Obligatorio · aprueba el dueño del proceso</text>
+
+  <rect x="54" y="408" width="412" height="72" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="260" y="436" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">GUIDELINE</text>
+  <text x="260" y="458" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Recomendación (should) · no obligatoria · ayuda a cumplir</text>
+
+  <text x="260" y="502" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Arriba: más estable y abstracto · Abajo: más detallado, cambia más a menudo</text>
+
+  <rect x="30" y="516" width="460" height="104" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="542" font-size="15" font-weight="700" fill="#e8eef5">Exception process</text>
+  <text x="200" y="542" font-size="12" font-style="italic" fill="#8b9bb4">si un activo no puede cumplir</text>
+  <text x="50" y="565" font-size="12.5" fill="#cbd5e1">Justificación de negocio → análisis de riesgo →</text>
+  <text x="50" y="585" font-size="12.5" fill="#cbd5e1">controles compensatorios → aprueba el risk owner →</text>
+  <text x="50" y="605" font-size="12.5" fill="#cbd5e1">caduca (p. ej. 90 días) y queda en el risk register</text>
+
+  <!-- Ejemplo -->
+  <text x="520" y="110" font-size="16" font-weight="700" fill="#e8eef5">Ejemplo: autenticación</text>
+
+  <rect x="520" y="124" width="450" height="72" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="538" y="147" font-size="14" font-weight="700" fill="#a78bfa">Policy</text>
+  <text x="538" y="168" font-size="12.5" fill="#cbd5e1">«Todo acceso a los sistemas se autenticará con una fuerza</text>
+  <text x="538" y="186" font-size="12.5" fill="#cbd5e1">proporcional a la clasificación de los datos.»</text>
+
+  <rect x="520" y="204" width="450" height="94" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="538" y="227" font-size="14" font-weight="700" fill="#3b82f6">Standard</text>
+  <text x="538" y="248" font-size="12.5" fill="#cbd5e1">MFA en todo acceso remoto y administrativo.</text>
+  <text x="538" y="266" font-size="12.5" fill="#cbd5e1">Contraseña como único factor: ≥ 15 caracteres y sin</text>
+  <text x="538" y="284" font-size="12.5" fill="#cbd5e1">caducidad periódica (NIST SP 800-63B-4).</text>
+
+  <rect x="520" y="306" width="450" height="56" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="538" y="328" font-size="14" font-weight="700" fill="#3b82f6">Baseline</text>
+  <text x="538" y="349" font-size="12.5" fill="#cbd5e1">Windows Server 2022: GPO derivada del CIS Benchmark L1</text>
+
+  <rect x="520" y="370" width="450" height="92" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <text x="538" y="392" font-size="14" font-weight="700" fill="#22c55e">Procedure</text>
+  <text x="538" y="413" font-size="12.5" fill="#cbd5e1">Reset de MFA en el service desk: 1) callback al teléfono</text>
+  <text x="538" y="431" font-size="12.5" fill="#cbd5e1">registrado en RR. HH. 2) ticket 3) aprobación del manager</text>
+  <text x="538" y="449" font-size="12.5" fill="#cbd5e1">4) registrar la evidencia</text>
+
+  <rect x="520" y="470" width="450" height="72" rx="10" fill="#243044" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="538" y="492" font-size="14" font-weight="700" fill="#22d3ee">Guideline</text>
+  <text x="538" y="513" font-size="12.5" fill="#cbd5e1">Usa frases de paso y un gestor de contraseñas; no</text>
+  <text x="538" y="531" font-size="12.5" fill="#cbd5e1">reutilices contraseñas personales.</text>
+
+  <text x="520" y="574" font-size="12" font-style="italic" fill="#8b9bb4">MUST / SHALL = obligatorio: policy, standard, baseline, procedure</text>
+  <text x="520" y="594" font-size="12" font-style="italic" fill="#8b9bb4">SHOULD / MAY = recomendado: guideline</text>
+  <text x="520" y="614" font-size="12" font-style="italic" fill="#8b9bb4">El auditor prueba lo medible: standards, baselines y procedures</text>
+</svg>

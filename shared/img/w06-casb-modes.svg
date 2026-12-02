@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">CASB deployment modes — forward proxy, reverse proxy, API-based y discovery</title>
+  <desc id="d">Tres modos de CASB y el descubrimiento de shadow IT por logs: qué ve cada modo, si bloquea en línea y qué dispositivos cubre.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="680" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">CASB deployment modes</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Qué ve cada modo, si puede bloquear en tiempo real y qué dispositivos cubre. En la práctica se combinan (multimode CASB).</text>
+
+  <!-- carriles -->
+  <rect x="30" y="82" width="940" height="136" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="30" y="232" width="940" height="136" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="30" y="382" width="940" height="136" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="30" y="532" width="940" height="126" rx="12" fill="#1a2332" stroke="#8b9bb4" stroke-width="2"/>
+
+  <g font-size="16" font-weight="700" fill="#e8eef5">
+    <text x="50" y="114">Forward proxy</text>
+    <text x="50" y="264">Reverse proxy</text>
+    <text x="50" y="414">API-based</text>
+    <text x="50" y="564">Shadow IT discovery</text>
+  </g>
+  <g font-size="12.5" fill="#8b9bb4">
+    <text x="50" y="134">inline · proxy de salida</text>
+    <text x="50" y="284">inline · delante de la app</text>
+    <text x="50" y="434">out-of-band · fuera de banda</text>
+    <text x="50" y="584">log-based · solo visibilidad</text>
+  </g>
+
+  <!-- nodos -->
+  <g fill="#243044" stroke-width="2">
+    <rect x="250" y="96" width="200" height="50" rx="10" stroke="#3b82f6"/>
+    <rect x="500" y="96" width="210" height="50" rx="10" stroke="#22c55e"/>
+    <rect x="760" y="96" width="190" height="50" rx="10" stroke="#22d3ee"/>
+
+    <rect x="250" y="246" width="150" height="50" rx="10" stroke="#3b82f6"/>
+    <rect x="428" y="246" width="130" height="50" rx="10" stroke="#a78bfa"/>
+    <rect x="586" y="246" width="190" height="50" rx="10" stroke="#22c55e"/>
+    <rect x="804" y="246" width="146" height="50" rx="10" stroke="#22d3ee"/>
+
+    <rect x="250" y="396" width="150" height="50" rx="10" stroke="#3b82f6"/>
+    <rect x="500" y="396" width="210" height="50" rx="10" stroke="#22d3ee"/>
+    <rect x="800" y="396" width="150" height="50" rx="10" stroke="#22c55e"/>
+
+    <rect x="250" y="546" width="200" height="50" rx="10" stroke="#3b82f6"/>
+    <rect x="500" y="546" width="210" height="50" rx="10" stroke="#22c55e"/>
+    <rect x="760" y="546" width="190" height="50" rx="10" stroke="#22d3ee"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <text x="350" y="117">Managed device</text>
+    <text x="605" y="117">CASB / SWG proxy</text>
+    <text x="855" y="117">Any cloud app</text>
+
+    <text x="325" y="267">Any device</text>
+    <text x="493" y="267">IdP (SSO)</text>
+    <text x="681" y="267">CASB reverse proxy</text>
+    <text x="877" y="267">Sanctioned app</text>
+
+    <text x="325" y="417">User</text>
+    <text x="605" y="417">Sanctioned SaaS tenant</text>
+    <text x="875" y="417">CASB</text>
+
+    <text x="350" y="567">Firewall / proxy logs</text>
+    <text x="605" y="567">CASB discovery</text>
+    <text x="855" y="567">Cloud app inventory</text>
+  </g>
+  <g font-size="11" fill="#8b9bb4" text-anchor="middle">
+    <text x="350" y="135">agente o PAC file</text>
+    <text x="605" y="135">TLS inspection + políticas</text>
+    <text x="855" y="135">sancionadas + shadow IT</text>
+
+    <text x="325" y="285">incluido BYOD</text>
+    <text x="493" y="285">redirige al CASB</text>
+    <text x="681" y="285">URL rewriting</text>
+    <text x="877" y="285">CRM, M365…</text>
+
+    <text x="325" y="435">cualquier dispositivo</text>
+    <text x="605" y="435">archivos, enlaces, actividad</text>
+    <text x="875" y="435">conector API</text>
+
+    <text x="350" y="585">lo que ya registras</text>
+    <text x="605" y="585">parsea y clasifica</text>
+    <text x="855" y="585">uso + risk score</text>
+  </g>
+
+  <!-- flechas -->
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="452" y1="121" x2="496" y2="121"/>
+    <line x1="712" y1="121" x2="756" y2="121"/>
+    <line x1="402" y1="271" x2="424" y2="271"/>
+    <line x1="560" y1="271" x2="582" y2="271"/>
+    <line x1="778" y1="271" x2="800" y2="271"/>
+    <line x1="402" y1="421" x2="496" y2="421"/>
+    <line x1="452" y1="571" x2="496" y2="571"/>
+    <line x1="712" y1="571" x2="756" y2="571"/>
+  </g>
+  <line x1="714" y1="421" x2="796" y2="421" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+  <text x="449" y="412" font-size="11" fill="#8b9bb4" text-anchor="middle">directo</text>
+  <text x="755" y="412" font-size="11" fill="#22d3ee" text-anchor="middle">API (OAuth)</text>
+
+  <!-- notas -->
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="250" y="176"><tspan fill="#22c55e" font-weight="700">✓</tspan> Ve todo el tráfico cloud del equipo, incluido shadow IT, y bloquea en tiempo real</text>
+    <text x="250" y="198"><tspan fill="#ef4444" font-weight="700">✗</tspan> Exige agente o PAC y TLS inspection en el equipo; los BYOD sin agente quedan fuera</text>
+    <text x="250" y="326"><tspan fill="#22c55e" font-weight="700">✓</tspan> Sin agente: controla sesión, descargas y copiar/pegar en equipos no gestionados</text>
+    <text x="250" y="348"><tspan fill="#ef4444" font-weight="700">✗</tspan> Solo apps sancionadas integradas con el IdP; el URL rewriting puede romper funciones</text>
+    <text x="250" y="476"><tspan fill="#22c55e" font-weight="700">✓</tspan> Ve datos en reposo, enlaces compartidos y actividad, incluso lo previo al despliegue</text>
+    <text x="250" y="498"><tspan fill="#ef4444" font-weight="700">✗</tspan> No bloquea en línea: remedia después (quarantine, revoke link); no descubre shadow IT</text>
+    <text x="250" y="626">Analiza logs que ya tienes: qué apps cloud se usan, quién las usa y cuántos datos suben.</text>
+    <text x="250" y="646" font-size="12" fill="#8b9bb4" font-style="italic">Después decides app por app: sancionar, tolerar con controles o bloquear.</text>
+  </g>
+</svg>

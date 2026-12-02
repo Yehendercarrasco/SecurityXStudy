@@ -1,0 +1,19 @@
+# Progreso personal exportado desde "Mi progreso" (no se comparte)
+securityx-progreso-*.json
+*.progress.json
+
+# Copias de seguridad y temporales
+*.tar.gz
+*.zip
+*.bak
+*.tmp
+*.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
+node_modules/

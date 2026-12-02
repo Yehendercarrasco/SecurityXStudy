@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">IEEE 802.1X con EAP-TLS</title>
+  <desc id="d">El supplicant habla EAPOL con el authenticator (switch o AP); el authenticator encapsula EAP en RADIUS hacia el servidor de autenticación; ambos lados presentan certificados; si se acepta, el puerto se autoriza y se asigna VLAN.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">IEEE 802.1X + EAP-TLS</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El puerto está cerrado (solo EAPOL) hasta que el servidor RADIUS aprueba al equipo: el switch no decide, solo retransmite.</text>
+
+  <rect x="30" y="85" width="220" height="64" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="140" y="112" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">Supplicant</text>
+  <text x="140" y="132" font-size="12" fill="#8b9bb4" text-anchor="middle">portátil + certificado cliente</text>
+  <rect x="390" y="85" width="220" height="64" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="500" y="112" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">Authenticator</text>
+  <text x="500" y="132" font-size="12" fill="#8b9bb4" text-anchor="middle">switch / AP (RADIUS client)</text>
+  <rect x="750" y="85" width="220" height="64" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="860" y="112" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">RADIUS server</text>
+  <text x="860" y="132" font-size="12" fill="#8b9bb4" text-anchor="middle">NPS / ISE / FreeRADIUS · UDP 1812</text>
+  <g stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 5"><line x1="140" y1="149" x2="140" y2="470"/><line x1="500" y1="149" x2="500" y2="470"/><line x1="860" y1="149" x2="860" y2="470"/></g>
+
+  <circle cx="52" cy="194" r="11" fill="#3b82f6"/><text x="52" y="199" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="152" y="188" font-size="12.5" fill="#cbd5e1">EAPOL-Start / Identity request</text>
+  <line x1="142" y1="198" x2="498" y2="198" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <circle cx="52" cy="244" r="11" fill="#3b82f6"/><text x="52" y="249" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="512" y="238" font-size="12.5" fill="#cbd5e1">RADIUS Access-Request (EAP encapsulado)</text>
+  <line x1="502" y1="248" x2="858" y2="248" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <circle cx="52" cy="304" r="11" fill="#3b82f6"/><text x="52" y="309" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="512" y="298" font-size="12.5" fill="#cbd5e1">Certificados en ambos sentidos (TLS mutuo)</text>
+  <line x1="858" y1="308" x2="142" y2="308" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrA)"/>
+  <text x="152" y="338" font-size="12" fill="#8b9bb4" font-style="italic">El túnel EAP-TLS viaja dentro de EAPOL y RADIUS; el switch no lo ve en claro.</text>
+
+  <circle cx="52" cy="384" r="11" fill="#3b82f6"/><text x="52" y="389" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="512" y="378" font-size="12.5" fill="#cbd5e1">Access-Accept + VLAN / dACL / SGT</text>
+  <line x1="858" y1="388" x2="502" y2="388" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <circle cx="52" cy="434" r="11" fill="#3b82f6"/><text x="52" y="439" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="152" y="428" font-size="12.5" fill="#cbd5e1">EAP-Success: puerto AUTHORIZED, tráfico normal</text>
+  <line x1="498" y1="438" x2="142" y2="438" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="470" cy="292" r="11" fill="#ef4444"/><text x="470" y="297">A</text>
+    <circle cx="800" cy="232" r="11" fill="#ef4444"/><text x="800" y="237">B</text>
+    <circle cx="300" cy="292" r="11" fill="#ef4444"/><text x="300" y="297">C</text>
+  </g>
+
+  <rect x="30" y="488" width="940" height="132" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="48" y="514"><tspan font-weight="700" fill="#ef4444">A</tspan> El cliente no confía en la CA del servidor: alerta TLS "unknown ca"; el equipo no entra. Solución: distribuir la CA raíz (GPO/MDM).</text>
+    <text x="48" y="540"><tspan font-weight="700" fill="#ef4444">B</tspan> El switch y el RADIUS no comparten el shared secret (o falta el RADIUS client): el Access-Request se descarta, sin respuesta.</text>
+    <text x="48" y="566"><tspan font-weight="700" fill="#ef4444">C</tspan> Certificado de cliente caducado, revocado o de una CA no aceptada por el servidor: alerta "certificate expired" / Access-Reject.</text>
+    <text x="48" y="598" font-size="12" fill="#8b9bb4" font-style="italic">Regla útil: mira primero el log del RADIUS. Si no hay entrada, el problema está antes (puerto, supplicant, shared secret); si la hay, el motivo viene escrito.</text>
+  </g>
+</svg>

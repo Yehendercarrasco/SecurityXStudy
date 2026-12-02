@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Rule-based languages — Sigma, YARA, RITA y Snort</title>
+  <desc id="d">Cuatro columnas comparan qué inspecciona cada lenguaje de reglas, un fragmento de su sintaxis, dónde se ejecuta y la pista típica del enunciado: Sigma sobre logs, YARA sobre archivos y memoria, RITA sobre logs de Zeek y Snort sobre paquetes.</desc>
+  <rect x="0" y="0" width="1000" height="520" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Rule-based languages: qué inspecciona cada uno</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Elige por el tipo de dato: logs, archivos o memoria, metadatos de conexiones o paquetes en tránsito.</text>
+
+  <!-- Sigma -->
+  <rect x="30" y="86" width="220" height="410" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="48" y="114" font-size="17" font-weight="700" fill="#e8eef5">Sigma</text>
+  <text x="48" y="133" font-size="12" font-style="italic" fill="#8b9bb4">detección genérica en YAML</text>
+  <text x="48" y="162" font-size="12" fill="#8b9bb4">Inspecciona</text>
+  <text x="48" y="181" font-size="14" font-weight="700" fill="#22d3ee">Logs (eventos)</text>
+  <rect x="44" y="196" width="192" height="136" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#cbd5e1">
+    <text x="54" y="218">logsource:</text>
+    <text x="66" y="236">product: windows</text>
+    <text x="54" y="254">detection:</text>
+    <text x="66" y="272">sel:</text>
+    <text x="78" y="290">Image|endswith: …</text>
+    <text x="66" y="308">condition: sel</text>
+  </g>
+  <text x="48" y="360" font-size="12" fill="#8b9bb4">Se ejecuta</text>
+  <text x="48" y="379" font-size="12.5" fill="#cbd5e1">convertida (pySigma) a la</text>
+  <text x="48" y="397" font-size="12.5" fill="#cbd5e1">consulta del SIEM: SPL, KQL…</text>
+  <text x="48" y="438" font-size="12" fill="#8b9bb4">Pista del enunciado</text>
+  <text x="48" y="458" font-size="12.5" font-style="italic" fill="#e8eef5">“share with partners that</text>
+  <text x="48" y="476" font-size="12.5" font-style="italic" fill="#e8eef5">use different SIEMs”</text>
+
+  <!-- YARA -->
+  <rect x="270" y="86" width="220" height="410" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="288" y="114" font-size="17" font-weight="700" fill="#e8eef5">YARA</text>
+  <text x="288" y="133" font-size="12" font-style="italic" fill="#8b9bb4">patrones en bytes</text>
+  <text x="288" y="162" font-size="12" fill="#8b9bb4">Inspecciona</text>
+  <text x="288" y="181" font-size="14" font-weight="700" fill="#a78bfa">Archivos y memoria</text>
+  <rect x="284" y="196" width="192" height="136" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#cbd5e1">
+    <text x="294" y="218">strings:</text>
+    <text x="306" y="236">$s1 = "checkin" wide</text>
+    <text x="306" y="254">$h = { 4D 5A ?? }</text>
+    <text x="294" y="272">condition:</text>
+    <text x="306" y="290">$h at 0 and $s1 and</text>
+    <text x="306" y="308">filesize &lt; 2MB</text>
+  </g>
+  <text x="288" y="360" font-size="12" fill="#8b9bb4">Se ejecuta</text>
+  <text x="288" y="379" font-size="12.5" fill="#cbd5e1">escáner yara, EDR, sandbox,</text>
+  <text x="288" y="397" font-size="12.5" fill="#cbd5e1">Volatility (yarascan)</text>
+  <text x="288" y="438" font-size="12" fill="#8b9bb4">Pista del enunciado</text>
+  <text x="288" y="458" font-size="12.5" font-style="italic" fill="#e8eef5">“identify files of a malware</text>
+  <text x="288" y="476" font-size="12.5" font-style="italic" fill="#e8eef5">family by strings”</text>
+
+  <!-- RITA -->
+  <rect x="510" y="86" width="220" height="410" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="528" y="114" font-size="17" font-weight="700" fill="#e8eef5">RITA</text>
+  <text x="528" y="133" font-size="12" font-style="italic" fill="#8b9bb4">estadística, sin firmas</text>
+  <text x="528" y="162" font-size="12" fill="#8b9bb4">Inspecciona</text>
+  <text x="528" y="181" font-size="14" font-weight="700" fill="#22c55e">Logs de Zeek</text>
+  <rect x="524" y="196" width="192" height="136" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#cbd5e1">
+    <text x="534" y="218">rita import \</text>
+    <text x="546" y="236">--database=hq \</text>
+    <text x="546" y="254">--logs=/zeek/logs/</text>
+    <text x="534" y="272">rita view hq</text>
+    <text x="534" y="290"># filtro en la TUI:</text>
+    <text x="546" y="308">beacon:&gt;=90</text>
+  </g>
+  <text x="528" y="360" font-size="12" fill="#8b9bb4">Detecta</text>
+  <text x="528" y="379" font-size="12.5" fill="#cbd5e1">beaconing, long connections,</text>
+  <text x="528" y="397" font-size="12.5" fill="#cbd5e1">DNS tunneling, threat intel</text>
+  <text x="528" y="438" font-size="12" fill="#8b9bb4">Pista del enunciado</text>
+  <text x="528" y="458" font-size="12.5" font-style="italic" fill="#e8eef5">“periodic connections at</text>
+  <text x="528" y="476" font-size="12.5" font-style="italic" fill="#e8eef5">regular intervals”</text>
+
+  <!-- Snort / Suricata -->
+  <rect x="750" y="86" width="220" height="410" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="768" y="114" font-size="17" font-weight="700" fill="#e8eef5">Snort / Suricata</text>
+  <text x="768" y="133" font-size="12" font-style="italic" fill="#8b9bb4">firmas de red (IDS/IPS)</text>
+  <text x="768" y="162" font-size="12" fill="#8b9bb4">Inspecciona</text>
+  <text x="768" y="181" font-size="14" font-weight="700" fill="#3b82f6">Paquetes en vivo</text>
+  <rect x="764" y="196" width="192" height="136" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#cbd5e1">
+    <text x="774" y="218">alert tcp $HOME_NET any</text>
+    <text x="786" y="236">-&gt; $EXTERNAL_NET 443</text>
+    <text x="774" y="254">(msg:"…";</text>
+    <text x="786" y="272">content:"…";</text>
+    <text x="786" y="290">sid:1000001;</text>
+    <text x="786" y="308">rev:1;)</text>
+  </g>
+  <text x="768" y="360" font-size="12" fill="#8b9bb4">Se ejecuta</text>
+  <text x="768" y="379" font-size="12.5" fill="#cbd5e1">sensor IDS (alerta) o IPS</text>
+  <text x="768" y="397" font-size="12.5" fill="#cbd5e1">inline (puede bloquear)</text>
+  <text x="768" y="438" font-size="12" fill="#8b9bb4">Pista del enunciado</text>
+  <text x="768" y="458" font-size="12.5" font-style="italic" fill="#e8eef5">“inspect packets for a</text>
+  <text x="768" y="476" font-size="12.5" font-style="italic" fill="#e8eef5">known C2 signature”</text>
+</svg>

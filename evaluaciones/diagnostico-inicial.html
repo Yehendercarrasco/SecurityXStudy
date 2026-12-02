@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico inicial | SecurityX CAS-005</title>
+<link rel="stylesheet" href="../shared/styles.css">
+<script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs" style="margin-bottom:12px"><a href="../index.html">Hub</a> <span>›</span> <a href="../index.html#evaluaciones">Evaluaciones</a> <span>›</span> <span>Diagnóstico inicial</span></div>
+  <div id="quizApp"></div>
+</div>
+<script src="../shared/sx-core.js"></script>
+<script src="../shared/glossary-data.js"></script>
+<script src="../shared/course-data.js"></script>
+<script src="../shared/banks/bank-d1.js"></script>
+<script src="../shared/banks/bank-d2.js"></script>
+<script src="../shared/banks/bank-d3.js"></script>
+<script src="../shared/banks/bank-d4.js"></script>
+<script src="../shared/quiz-engine.js"></script>
+<script>
+QuizEngine.init({
+ "id": "diagnostico",
+ "title": "Diagnóstico inicial CAS-005",
+ "subtitle": "40 preguntas de los 4 dominios (proporción del examen) · modo práctica, sin límite de tiempo",
+ "mode": "practice",
+ "select": {
+  "ids": [
+   "1.1-10",
+   "1.2-01",
+   "1.3-02",
+   "1.4-11",
+   "1.5-11",
+   "1.1-11",
+   "1.2-13",
+   "1.3-14",
+   "2.1-04",
+   "2.2-07",
+   "2.3-15",
+   "2.4-12",
+   "2.5-05",
+   "2.6-02",
+   "2.1-07",
+   "2.2-03",
+   "2.3-02",
+   "2.4-08",
+   "2.5-08",
+   "3.1-06",
+   "3.2-01",
+   "3.3-15",
+   "3.4-10",
+   "3.5-10",
+   "3.6-12",
+   "3.7-06",
+   "3.8-05",
+   "3.1-07",
+   "3.2-11",
+   "3.3-02",
+   "3.4-05",
+   "4.1-17",
+   "4.2-01",
+   "4.3-08",
+   "4.4-19",
+   "4.1-06",
+   "4.2-15",
+   "4.3-05",
+   "4.4-08",
+   "4.1-08"
+  ]
+ },
+ "verdictText": "Es un diagnóstico, no un examen: la nota de hoy no importa. Usa el % por dominio y por objetivo para decidir dónde poner más horas.",
+ "intro": "\u003cp>Hazlo el \u003cstrong>día 1\u003c/strong>, antes de estudiar: no importa la nota, importa saber dónde estás. Al terminar verás tu % por dominio y por objetivo; anótalo en \u003ca href='../progreso.html'>Mi progreso\u003c/a>.\u003c/p>"
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Threat, vulnerability, risk, control</title>
+  <desc id="d">Cuatro piezas que el examen usa con precisión. Sin amenaza o sin vulnerabilidad no hay riesgo.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b9bb4"/></marker></defs>
+  <rect width="1000" height="470" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">From threat to control</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Amenaza + vulnerabilidad + activo expuesto = riesgo; el control lo reduce a riesgo residual.</text>
+  <rect x="30" y="100" width="215" height="170" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="46" y="132" font-size="16" font-weight="700" fill="#e8eef5">Threat</text>
+  <text x="46" y="152" font-size="12" font-style="italic" fill="#8b9bb4">Amenaza</text>
+  <text x="46" y="184" font-size="12.5" fill="#cbd5e1">Quién o qué puede</text>
+  <text x="46" y="202" font-size="12.5" fill="#cbd5e1">causar daño</text>
+  <rect x="44" y="222" width="187" height="32" rx="6" fill="#0b1016" stroke="#2d3a4f"/>
+  <text x="54" y="243" font-size="12" fill="#ef4444" font-family="Consolas, monospace">Ransomware gang</text>
+  <line x1="247" y1="185" x2="273" y2="185" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="275" y="100" width="215" height="170" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="291" y="132" font-size="16" font-weight="700" fill="#e8eef5">Vulnerability</text>
+  <text x="291" y="152" font-size="12" font-style="italic" fill="#8b9bb4">Debilidad</text>
+  <text x="291" y="184" font-size="12.5" fill="#cbd5e1">Fallo que se puede</text>
+  <text x="291" y="202" font-size="12.5" fill="#cbd5e1">explotar</text>
+  <rect x="289" y="222" width="187" height="32" rx="6" fill="#0b1016" stroke="#2d3a4f"/>
+  <text x="299" y="243" font-size="12" fill="#f59e0b" font-family="Consolas, monospace">Unpatched VPN</text>
+  <line x1="492" y1="185" x2="518" y2="185" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="520" y="100" width="215" height="170" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="536" y="132" font-size="16" font-weight="700" fill="#e8eef5">Risk</text>
+  <text x="536" y="152" font-size="12" font-style="italic" fill="#8b9bb4">Riesgo</text>
+  <text x="536" y="184" font-size="12.5" fill="#cbd5e1">Probabilidad e impacto</text>
+  <text x="536" y="202" font-size="12.5" fill="#cbd5e1">sobre un activo</text>
+  <rect x="534" y="222" width="187" height="32" rx="6" fill="#0b1016" stroke="#2d3a4f"/>
+  <text x="544" y="243" font-size="12" fill="#a78bfa" font-family="Consolas, monospace">Likelihood x impact</text>
+  <line x1="737" y1="185" x2="763" y2="185" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="765" y="100" width="215" height="170" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="781" y="132" font-size="16" font-weight="700" fill="#e8eef5">Control</text>
+  <text x="781" y="152" font-size="12" font-style="italic" fill="#8b9bb4">Medida</text>
+  <text x="781" y="184" font-size="12.5" fill="#cbd5e1">Reduce probabilidad</text>
+  <text x="781" y="202" font-size="12.5" fill="#cbd5e1">o impacto</text>
+  <rect x="779" y="222" width="187" height="32" rx="6" fill="#0b1016" stroke="#2d3a4f"/>
+  <text x="789" y="243" font-size="12" fill="#22c55e" font-family="Consolas, monospace">Patch + MFA</text>
+  <rect x="30" y="296" width="940" height="64" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="50" y="322" font-size="14" font-weight="700" fill="#e8eef5">Risk = Likelihood x Impact (concepto)</text>
+  <text x="50" y="344" font-size="12.5" fill="#cbd5e1">Tratamiento: mitigate, transfer, avoid o accept. Lo que queda tras los controles es el residual risk.</text>
+  <rect x="30" y="378" width="940" height="64" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="50" y="404" font-size="14" font-weight="700" fill="#e8eef5">Cómo lo lee el examen</text>
+  <text x="50" y="426" font-size="12.5" fill="#cbd5e1">"Zero-day" = vulnerabilidad sin parche. "Exploit" = código que la aprovecha. "Threat actor" = quien lo usa.</text>
+</svg>

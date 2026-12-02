@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 17 — IAM help desk | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-17-iam-help-desk">Lab 17 — IAM help desk</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Atiendes la cola de tickets de identidad de una empresa ficticia (Northwind Retail): diagnosticas errores de Kerberos, SAML, OIDC, MFA, 802.1X y políticas de AWS a partir de artefactos reales, y cierras con la respuesta y la prevención en el endpoint. <strong>Duración:</strong> ~60 min · <strong>Objetivos CAS-005:</strong> 3.1 y 3.2.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Leer el evento <strong>4769</strong> y el código <strong>0x25</strong> (clock skew), calcular el exceso sobre la tolerancia de 5 minutos y localizar un <strong>SPN duplicado</strong> con <code>setspn -X</code>.</li><li>Depurar una <strong>assertion SAML</strong> (NotOnOrAfter y Audience) y un error de <strong>redirect_uri</strong> en OIDC.</li><li>Clasificar errores de validación de <strong>JWT</strong> (kid, aud, exp, scope, iss) y distinguir 401 de 403.</li><li>Reconocer una ráfaga de <strong>MFA fatigue</strong> en un log del IdP y decidir la respuesta.</li><li>Interpretar un log de RADIUS con <strong>EAP-TLS</strong> y un certificado de cliente caducado.</li><li>Corregir una <strong>trust policy</strong> de AWS (Principal y Action) y entender el orden explicit deny &gt; allow.</li><li>Mapear evidencias de endpoint (Sysmon, 4624, 1102, 4728, 4104) a <strong>TTPs</strong> y técnicas de ATT&amp;CK.</li><li>Ordenar la <strong>respuesta a incidente</strong> en un equipo comprometido y elegir controles preventivos (allow-list, EPM + LAPS, Credential Guard).</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>13 tickets con artefactos (eventos de Windows, XML de SAML, JSON de registro OIDC, logs de gateway, debug de FreeRADIUS, política de AWS, Sysmon) y cinco tipos de tarea: selección única, selección múltiple, respuesta corta, emparejar y ordenar. Enunciados en inglés, como en el examen; pistas y explicaciones en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-07-eng-iam/teoria.html#kerberos">Kerberos desde el punto de vista del administrador</a></li><li><a href="../../semana-07-eng-iam/teoria.html#saml-ts">Troubleshooting de SAML</a></li><li><a href="../../semana-07-eng-iam/teoria.html#oidc-ts">Troubleshooting de OAuth y OIDC</a></li><li><a href="../../semana-07-eng-iam/teoria.html#mfa">MFA, bucles de SSO y SAE</a></li><li><a href="../../semana-07-eng-iam/teoria.html#dot1x">IEEE 802.1X y EAP</a></li><li><a href="../../semana-07-eng-iam/teoria.html#cloud-iam">Cloud IAM: políticas de acceso y de confianza</a></li><li><a href="../../semana-07-eng-iam/teoria.html#ttps">TTPs: fichas defensivas</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 17 — IAM help desk</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

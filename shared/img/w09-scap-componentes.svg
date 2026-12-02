@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SCAP — cómo encajan XCCDF, OVAL, CPE, CVE y CVSS</title>
+  <desc id="d">Un data stream SCAP contiene un benchmark XCCDF cuyas reglas apuntan a definiciones OVAL. El escáner evalúa ese contenido contra el host y produce resultados XCCDF, ARF e informes. CPE indica a qué plataformas aplica, CCE identifica ajustes, CVE identifica vulnerabilidades y CVSS las puntúa.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="660" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">SCAP: cómo encajan las piezas</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">XCCDF dice QUÉ comprobar, OVAL CÓMO comprobarlo en la máquina, CPE A QUÉ plataforma aplica; CVE identifica y CVSS puntúa.</text>
+
+  <!-- Contenedor: data stream -->
+  <rect x="25" y="90" width="430" height="360" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="45" y="117" font-size="16" font-weight="700" fill="#e8eef5">SCAP content (data stream)</text>
+  <text x="45" y="136" font-size="11.5" fill="#8b9bb4" font-style="italic">p. ej. ssg-rhel9-ds.xml (SCAP Security Guide), benchmarks DISA STIG / CIS</text>
+
+  <rect x="45" y="150" width="390" height="120" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="63" y="175" font-size="15" font-weight="700" fill="#e8eef5">XCCDF Benchmark</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="63" y="196">Profiles (CIS L1, STIG, PCI-DSS) seleccionan Rules</text>
+    <text x="63" y="215">Rule = título, severidad, ident (CCE), fix y &lt;check&gt;</text>
+    <text x="63" y="234">Resultados: TestResult con pass / fail / ... + score</text>
+  </g>
+  <text x="63" y="257" font-size="11.5" fill="#a78bfa" font-style="italic">= el checklist: QUÉ se exige</text>
+
+  <line x1="240" y1="271" x2="240" y2="297" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+  <text x="252" y="289" font-size="12" fill="#22d3ee" font-family="Consolas, 'Courier New', monospace">check-content-ref</text>
+
+  <rect x="45" y="300" width="390" height="135" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="63" y="325" font-size="15" font-weight="700" fill="#e8eef5">OVAL definitions</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="63" y="345">Definition → criteria (AND / OR) → tests</text>
+    <text x="63" y="364">Test = object (qué mirar) + state (valor esperado)</text>
+    <text x="63" y="383">Ej.: object = PermitRootLogin en /etc/ssh/sshd_config</text>
+    <text x="63" y="402">state = "no" → true / false para esa máquina</text>
+  </g>
+  <text x="63" y="424" font-size="11.5" fill="#60a5fa" font-style="italic">= la prueba técnica: CÓMO se comprueba</text>
+
+  <!-- Escáner y host -->
+  <line x1="456" y1="215" x2="487" y2="215" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="490" y="150" width="200" height="132" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="508" y="176" font-size="15" font-weight="700" fill="#e8eef5">SCAP scanner</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="508" y="197">OpenSCAP (oscap),</text>
+    <text x="508" y="215">DISA SCC y escáneres</text>
+    <text x="508" y="233">comerciales</text>
+  </g>
+  <text x="508" y="256" font-size="11.5" fill="#8b9bb4" font-style="italic">evalúa el contenido</text>
+  <text x="508" y="272" font-size="11.5" fill="#8b9bb4" font-style="italic">contra cada host</text>
+
+  <line x1="590" y1="285" x2="590" y2="317" stroke="#8b9bb4" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <rect x="490" y="320" width="200" height="98" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="508" y="346" font-size="15" font-weight="700" fill="#e8eef5">Target host</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="508" y="366">RHEL 9, Windows...</text>
+    <text x="508" y="384">system characteristics</text>
+  </g>
+  <text x="508" y="404" font-size="11.5" fill="#8b9bb4" font-style="italic">(lo que realmente hay)</text>
+
+  <!-- Resultados -->
+  <line x1="691" y1="215" x2="722" y2="215" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="725" y="90" width="250" height="360" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="743" y="117" font-size="16" font-weight="700" fill="#e8eef5">Results</text>
+  <text x="743" y="136" font-size="11.5" fill="#8b9bb4" font-style="italic">lo que produce el escaneo</text>
+  <text x="743" y="162" font-size="12.5" fill="#cbd5e1">XCCDF rule-result por regla:</text>
+  <g font-size="12" fill="#e8eef5" font-family="Consolas, 'Courier New', monospace">
+    <text x="743" y="182">pass · fail · error</text>
+    <text x="743" y="199">unknown · notapplicable</text>
+    <text x="743" y="216">notchecked · notselected</text>
+    <text x="743" y="233">informational · fixed</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="743" y="260">Score del perfil (p. ej. 78.5)</text>
+    <text x="743" y="284">ARF: informe estándar</text>
+    <text x="743" y="302">(Asset Reporting Format)</text>
+    <text x="743" y="326">Report HTML para humanos</text>
+    <text x="743" y="350">Fix: oscap xccdf generate fix</text>
+    <text x="743" y="368">→ script Bash / Ansible</text>
+  </g>
+  <text x="743" y="398" font-size="11.5" fill="#8b9bb4" font-style="italic">Exit code 2 = al menos una</text>
+  <text x="743" y="414" font-size="11.5" fill="#8b9bb4" font-style="italic">regla en fail o unknown</text>
+
+  <!-- Diccionarios y métricas -->
+  <text x="145" y="477" font-size="13" font-weight="700" fill="#e8eef5">Identification &amp; scoring</text>
+  <text x="500" y="477" font-size="12" fill="#8b9bb4" font-style="italic">diccionarios y métricas comunes a todas las herramientas</text>
+
+  <line x1="127" y1="490" x2="127" y2="453" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <rect x="25" y="492" width="205" height="148" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="43" y="517" font-size="16" font-weight="700" fill="#e8eef5">CPE</text>
+  <text x="43" y="535" font-size="11" fill="#8b9bb4" font-style="italic">Common Platform Enumeration</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="43" y="557">Nombre estándar de la</text>
+    <text x="43" y="575">plataforma (a / o / h):</text>
+    <text x="43" y="593">decide a qué hosts aplica</text>
+  </g>
+  <g font-size="11" fill="#22d3ee" font-family="Consolas, 'Courier New', monospace">
+    <text x="43" y="613">cpe:2.3:a:example:webapp:</text>
+    <text x="43" y="628">2.4.1:*:*:*:*:*:*:*</text>
+  </g>
+
+  <line x1="352" y1="490" x2="352" y2="453" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <rect x="250" y="492" width="205" height="148" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="268" y="517" font-size="16" font-weight="700" fill="#e8eef5">CCE</text>
+  <text x="268" y="535" font-size="11" fill="#8b9bb4" font-style="italic">Common Configuration Enumeration</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="268" y="557">ID de un ajuste de</text>
+    <text x="268" y="575">configuración; la Rule</text>
+    <text x="268" y="593">lo cita en su &lt;ident&gt;</text>
+  </g>
+  <text x="268" y="613" font-size="11" fill="#22d3ee" font-family="Consolas, 'Courier New', monospace">CCE-NNNNN-N (formato)</text>
+  <text x="268" y="629" font-size="11" fill="#8b9bb4" font-style="italic">(SCAP, no listado en 3.6)</text>
+
+  <rect x="490" y="492" width="225" height="148" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="508" y="517" font-size="16" font-weight="700" fill="#e8eef5">CVE</text>
+  <text x="508" y="535" font-size="11" fill="#8b9bb4" font-style="italic">Common Vulnerabilities and Exposures</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="508" y="557">ID único de una</text>
+    <text x="508" y="575">vulnerabilidad pública; las</text>
+    <text x="508" y="593">OVAL de vulnerabilidad lo citan</text>
+  </g>
+  <text x="508" y="613" font-size="11" fill="#22d3ee" font-family="Consolas, 'Courier New', monospace">CVE-AAAA-NNNNN (formato)</text>
+  <text x="508" y="629" font-size="11" fill="#8b9bb4" font-style="italic">(año + número; lo asigna una CNA)</text>
+
+  <line x1="716" y1="566" x2="747" y2="566" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <line x1="862" y1="490" x2="862" y2="453" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrC)"/>
+  <rect x="750" y="492" width="225" height="148" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="768" y="517" font-size="16" font-weight="700" fill="#e8eef5">CVSS</text>
+  <text x="768" y="535" font-size="11" fill="#8b9bb4" font-style="italic">Common Vulnerability Scoring System</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="768" y="557">Severidad 0.0-10.0 a partir</text>
+    <text x="768" y="575">de un vector de métricas</text>
+    <text x="768" y="593">(v3.1 y v4.0, de FIRST)</text>
+  </g>
+  <text x="768" y="613" font-size="11" fill="#22d3ee" font-family="Consolas, 'Courier New', monospace">AV:N/AC:L/PR:N/UI:N</text>
+  <text x="768" y="629" font-size="11" fill="#8b9bb4" font-style="italic">ordena los hallazgos</text>
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">El mismo dato en YAML, JSON, XML y TOML</title>
+  <desc id="d">La configuración de un job de escaneo nocturno escrita en los cuatro formatos, con las trampas típicas de cada uno (indentación y tipos implícitos de YAML, falta de comentarios y claves duplicadas en JSON, entidades externas en XML, tipos estrictos en TOML) y la defensa recomendada.</desc>
+  <rect x="0" y="0" width="1000" height="660" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">El mismo dato en YAML, JSON, XML y TOML</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Configuración de un job de escaneo nocturno: el mismo dato en cuatro sintaxis; cambian las reglas, los tipos y las trampas.</text>
+
+  <!-- YAML -->
+  <rect x="25" y="85" width="218" height="555" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="41" y="112" font-size="16" font-weight="700" fill="#e8eef5">YAML</text>
+  <text x="41" y="131" font-size="11" fill="#8b9bb4" font-style="italic">Kubernetes · Ansible · CI/CD</text>
+  <rect x="33" y="143" width="202" height="250" rx="8" fill="#0d131c" stroke="#2d3a4f"/>
+  <g font-size="11.5" fill="#e8eef5" font-family="Consolas, 'Courier New', monospace">
+    <text x="41" y="163" fill="#8b9bb4"># nightly scan job</text>
+    <text x="41" y="180">job: nightly-vuln-scan</text>
+    <text x="41" y="197">enabled: true</text>
+    <text x="41" y="214">schedule: "0 2 * * *"</text>
+    <text x="41" y="231">targets:</text>
+    <text x="41" y="248">&#160;&#160;- 10.0.10.0/24</text>
+    <text x="41" y="265">&#160;&#160;- 10.0.20.0/24</text>
+    <text x="41" y="282">notify:</text>
+    <text x="41" y="299">&#160;&#160;channel: "#soc-alerts"</text>
+    <text x="41" y="316">&#160;&#160;severity_min: 7.0</text>
+  </g>
+  <text x="41" y="420" font-size="13" font-weight="700" fill="#fca5a5">Trampas</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="41" y="440">• Indentación = estructura</text>
+    <text x="51" y="457">(solo espacios, nunca tabs)</text>
+    <text x="41" y="474">• YAML 1.1: NO, off, yes → bool</text>
+    <text x="51" y="491">(el "Norway problem")</text>
+    <text x="41" y="508">• 1.10 → 1.1 (float); 22:22 →</text>
+    <text x="51" y="525">1342 (base 60): entrecomilla</text>
+    <text x="41" y="542">• " #" sin comillas = comentario</text>
+  </g>
+  <text x="41" y="576" font-size="13" font-weight="700" fill="#22c55e">Defensa</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="41" y="595">safe_load(); un Loader inseguro</text>
+    <text x="41" y="612">con datos externos → RCE</text>
+  </g>
+
+  <!-- JSON -->
+  <rect x="250" y="85" width="234" height="555" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="266" y="112" font-size="16" font-weight="700" fill="#e8eef5">JSON</text>
+  <text x="266" y="131" font-size="11" fill="#8b9bb4" font-style="italic">APIs REST · políticas IAM · logs</text>
+  <rect x="258" y="143" width="218" height="250" rx="8" fill="#0d131c" stroke="#2d3a4f"/>
+  <g font-size="11.5" fill="#e8eef5" font-family="Consolas, 'Courier New', monospace">
+    <text x="266" y="163">{</text>
+    <text x="266" y="180">&#160;&#160;"job": "nightly-vuln-scan",</text>
+    <text x="266" y="197">&#160;&#160;"enabled": true,</text>
+    <text x="266" y="214">&#160;&#160;"schedule": "0 2 * * *",</text>
+    <text x="266" y="231">&#160;&#160;"targets": [</text>
+    <text x="266" y="248">&#160;&#160;&#160;&#160;"10.0.10.0/24",</text>
+    <text x="266" y="265">&#160;&#160;&#160;&#160;"10.0.20.0/24"</text>
+    <text x="266" y="282">&#160;&#160;],</text>
+    <text x="266" y="299">&#160;&#160;"notify": {</text>
+    <text x="266" y="316">&#160;&#160;&#160;&#160;"channel": "#soc-alerts",</text>
+    <text x="266" y="333">&#160;&#160;&#160;&#160;"severity_min": 7.0</text>
+    <text x="266" y="350">&#160;&#160;}</text>
+    <text x="266" y="367">}</text>
+  </g>
+  <text x="266" y="420" font-size="13" font-weight="700" fill="#fca5a5">Trampas</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="266" y="440">• Sin comentarios (RFC 8259)</text>
+    <text x="266" y="457">• Coma final {"a": 1,} → error</text>
+    <text x="266" y="474">• Claves con comillas dobles</text>
+    <text x="266" y="491">• Claves duplicadas: resultado</text>
+    <text x="276" y="508">impredecible según el parser</text>
+    <text x="266" y="525">• Enteros grandes: precisión JS</text>
+  </g>
+  <text x="266" y="576" font-size="13" font-weight="700" fill="#22c55e">Defensa</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="266" y="595">Valida con JSON Schema; rechaza</text>
+    <text x="266" y="612">claves duplicadas (I-JSON)</text>
+  </g>
+
+  <!-- XML -->
+  <rect x="491" y="85" width="262" height="555" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="507" y="112" font-size="16" font-weight="700" fill="#e8eef5">XML</text>
+  <text x="507" y="131" font-size="11" fill="#8b9bb4" font-style="italic">SAML · SCAP (XCCDF, OVAL) · .NET</text>
+  <rect x="499" y="143" width="246" height="250" rx="8" fill="#0d131c" stroke="#2d3a4f"/>
+  <g font-size="11.5" fill="#e8eef5" font-family="Consolas, 'Courier New', monospace">
+    <text x="507" y="163">&lt;?xml version="1.0"?&gt;</text>
+    <text x="507" y="180" fill="#8b9bb4">&lt;!-- nightly scan job --&gt;</text>
+    <text x="507" y="197">&lt;scanJob name="nightly-vuln-scan"</text>
+    <text x="507" y="214">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;enabled="true"&gt;</text>
+    <text x="507" y="231">&#160;&#160;&lt;schedule&gt;0 2 * * *&lt;/schedule&gt;</text>
+    <text x="507" y="248">&#160;&#160;&lt;target&gt;10.0.10.0/24&lt;/target&gt;</text>
+    <text x="507" y="265">&#160;&#160;&lt;target&gt;10.0.20.0/24&lt;/target&gt;</text>
+    <text x="507" y="282">&#160;&#160;&lt;notify channel="#soc-alerts"</text>
+    <text x="507" y="299">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;severityMin="7.0"/&gt;</text>
+    <text x="507" y="316">&lt;/scanJob&gt;</text>
+  </g>
+  <text x="507" y="420" font-size="13" font-weight="700" fill="#fca5a5">Trampas</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="507" y="440">• Todo es texto: los tipos los define</text>
+    <text x="517" y="457">un esquema (XSD), no la sintaxis</text>
+    <text x="507" y="474">• Verboso; atributos vs. elementos</text>
+    <text x="507" y="491">• Billion laughs: entidades anidadas</text>
+    <text x="517" y="508">que se expanden → DoS de memoria</text>
+    <text x="507" y="525">• XXE: una entidad externa lee</text>
+    <text x="517" y="542">archivos locales o hace SSRF</text>
+  </g>
+  <text x="507" y="576" font-size="13" font-weight="700" fill="#22c55e">Defensa</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="507" y="595">Desactiva DTD y entidades externas;</text>
+    <text x="507" y="612">en Python, defusedxml</text>
+  </g>
+
+  <!-- TOML -->
+  <rect x="760" y="85" width="215" height="555" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="776" y="112" font-size="16" font-weight="700" fill="#e8eef5">TOML</text>
+  <text x="776" y="131" font-size="11" fill="#8b9bb4" font-style="italic">pyproject.toml · Cargo.toml</text>
+  <rect x="768" y="143" width="199" height="250" rx="8" fill="#0d131c" stroke="#2d3a4f"/>
+  <g font-size="11.5" fill="#e8eef5" font-family="Consolas, 'Courier New', monospace">
+    <text x="776" y="163" fill="#8b9bb4"># nightly scan job</text>
+    <text x="776" y="180">job = "nightly-vuln-scan"</text>
+    <text x="776" y="197">enabled = true</text>
+    <text x="776" y="214">schedule = "0 2 * * *"</text>
+    <text x="776" y="231">targets = ["10.0.10.0/24",</text>
+    <text x="776" y="248">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"10.0.20.0/24"]</text>
+    <text x="776" y="282">[notify]</text>
+    <text x="776" y="299">channel = "#soc-alerts"</text>
+    <text x="776" y="316">severity_min = 7.0</text>
+  </g>
+  <text x="776" y="420" font-size="13" font-weight="700" fill="#fca5a5">Trampas</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="776" y="440">• Strings siempre con comillas</text>
+    <text x="776" y="457">• country = NO → error</text>
+    <text x="786" y="474">(no se convierte en false)</text>
+    <text x="776" y="491">• [tabla] y [[array de tablas]]</text>
+    <text x="776" y="508">• Fechas nativas (RFC 3339)</text>
+    <text x="776" y="525">• Booleanos: solo true / false</text>
+  </g>
+  <text x="776" y="576" font-size="13" font-weight="700" fill="#22c55e">Defensa</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="776" y="595">Tipos explícitos: menos</text>
+    <text x="776" y="612">sorpresas (tomllib, Py 3.11+)</text>
+  </g>
+</svg>

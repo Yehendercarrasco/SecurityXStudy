@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Identity lifecycle: joiner-mover-leaver + SCIM provisioning</title>
+  <desc id="d">Recursos Humanos es la fuente autoritativa; sus eventos de alta, traslado y baja llegan al IdP, que calcula accesos y los propaga a cada aplicación mediante SCIM 2.0.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="580" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Identity lifecycle: joiner-mover-leaver + SCIM</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El ciclo de vida se automatiza desde la fuente autoritativa (RR. HH.) hasta cada aplicación: alta, cambio y baja sin tickets manuales.</text>
+
+  <!-- Fila 1: HR -> IdP -> apps -->
+  <rect x="30" y="88" width="250" height="150" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="50" y="116" font-size="16" font-weight="700" fill="#e8eef5">HR system (HRIS)</text>
+  <text x="50" y="136" font-size="12" font-style="italic" fill="#8b9bb4">Authoritative source · fuente autoritativa</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="164">Alta, traslado y baja con fecha</text>
+    <text x="50" y="184">Puesto, departamento, manager</text>
+    <text x="50" y="204">Tipo: empleado / contractor</text>
+    <text x="50" y="224">(y fecha de fin del contrato)</text>
+  </g>
+
+  <line x1="282" y1="163" x2="368" y2="163" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="325" y="152" font-size="12" font-weight="600" fill="#22d3ee" text-anchor="middle">evento HR</text>
+  <text x="325" y="182" font-size="11" fill="#8b9bb4" text-anchor="middle">hire/transfer</text>
+  <text x="325" y="196" font-size="11" fill="#8b9bb4" text-anchor="middle">/termination</text>
+
+  <rect x="372" y="88" width="256" height="150" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="392" y="116" font-size="16" font-weight="700" fill="#e8eef5">IdP + IGA</text>
+  <text x="392" y="136" font-size="12" font-style="italic" fill="#8b9bb4">Identity governance &amp; administration</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="392" y="164">Calcula accesos (roles/atributos)</text>
+    <text x="392" y="184">Comprueba separation of duties</text>
+    <text x="392" y="204">Lanza SCIM hacia cada app</text>
+    <text x="392" y="224">Registra todo en el audit log</text>
+  </g>
+
+  <line x1="630" y1="163" x2="716" y2="163" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="673" y="152" font-size="12" font-weight="600" fill="#22d3ee" text-anchor="middle">SCIM 2.0</text>
+  <text x="673" y="182" font-size="11" fill="#8b9bb4" text-anchor="middle">HTTPS +</text>
+  <text x="673" y="196" font-size="11" fill="#8b9bb4" text-anchor="middle">bearer token</text>
+
+  <rect x="720" y="88" width="250" height="150" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="740" y="116" font-size="16" font-weight="700" fill="#e8eef5">Target apps</text>
+  <text x="740" y="136" font-size="12" font-style="italic" fill="#8b9bb4">SCIM service providers</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="740" y="164">SaaS (CRM, ERP, ticketing)</text>
+    <text x="740" y="184">AD / LDAP vía conector</text>
+    <text x="740" y="204">Cloud IAM (grupos, roles)</text>
+    <text x="740" y="224" font-family="Consolas, monospace" font-size="12">/Users  /Groups</text>
+  </g>
+
+  <!-- Fila 2: J / M / L -->
+  <rect x="30" y="266" width="300" height="226" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="50" y="294" font-size="16" font-weight="700" fill="#e8eef5">Joiner <tspan font-size="13" font-weight="400" fill="#8b9bb4">(alta)</tspan></text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="322">1. RR. HH. registra la contratación</text>
+    <text x="50" y="344">2. Identity proofing antes de entregar</text>
+    <text x="66" y="362">la primera credencial</text>
+    <text x="50" y="384">3. El IdP crea la cuenta con el acceso</text>
+    <text x="66" y="402">de nacimiento (birthright) del puesto</text>
+    <text x="50" y="424">4. SCIM: <tspan font-family="Consolas, monospace" font-size="12" fill="#22d3ee">POST /Users</tspan> en cada app</text>
+  </g>
+  <rect x="46" y="440" width="268" height="38" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <text x="58" y="464" font-size="12" fill="#bbf7d0">Meta: productivo el día 1, nada de más</text>
+
+  <rect x="350" y="266" width="300" height="226" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="370" y="294" font-size="16" font-weight="700" fill="#e8eef5">Mover <tspan font-size="13" font-weight="400" fill="#8b9bb4">(cambio de puesto)</tspan></text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="370" y="322">1. RR. HH. registra el traslado</text>
+    <text x="370" y="344">2. El IdP añade el acceso nuevo</text>
+    <text x="386" y="362">y QUITA el del puesto anterior</text>
+    <text x="370" y="384">3. SCIM: <tspan font-family="Consolas, monospace" font-size="12" fill="#22d3ee">PATCH /Groups/{id}</tspan></text>
+    <text x="370" y="406">4. El nuevo manager revisa y certifica</text>
+    <text x="386" y="424">el acceso (access review)</text>
+  </g>
+  <rect x="366" y="440" width="268" height="38" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <text x="378" y="464" font-size="12" fill="#fde68a">Riesgo: privilege creep (acumulación)</text>
+
+  <rect x="670" y="266" width="300" height="226" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="690" y="294" font-size="16" font-weight="700" fill="#e8eef5">Leaver <tspan font-size="13" font-weight="400" fill="#8b9bb4">(baja)</tspan></text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="690" y="322">1. RR. HH. registra la baja (o urgente)</text>
+    <text x="690" y="344">2. El IdP deshabilita la cuenta y</text>
+    <text x="706" y="362">revoca sesiones y refresh tokens</text>
+    <text x="690" y="384">3. SCIM: <tspan font-family="Consolas, monospace" font-size="12" fill="#22d3ee">PATCH active:false</tspan></text>
+    <text x="690" y="406">4. Rota secretos compartidos; recupera</text>
+    <text x="706" y="424">badge y equipos; DELETE tras retención</text>
+  </g>
+  <rect x="686" y="440" width="268" height="38" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <text x="698" y="464" font-size="12" fill="#fecaca">Riesgo: orphaned accounts (huérfanas)</text>
+
+  <text x="30" y="522" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Sin automatización:</tspan> las bajas dependen de tickets y siempre queda alguna cuenta viva en un SaaS olvidado.</text>
+  <text x="30" y="544" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Con SCIM:</tspan> el IdP es el SCIM client; cada app expone el endpoint estándar y el cambio llega en minutos.</text>
+  <text x="30" y="566" font-size="11" font-style="italic" fill="#8b9bb4">SCIM 2.0 = RFC 7643 (esquema) + RFC 7644 (protocolo REST con JSON: application/scim+json).</text>
+</svg>

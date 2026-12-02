@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Policy decision and enforcement points: PEP, PDP, PIP, PAP</title>
+  <desc id="d">El PEP intercepta la petición y pregunta al PDP; el PDP evalúa las políticas que vienen del PAP con atributos del PIP y devuelve permit o deny; el PEP aplica la decisión. A la derecha, la correspondencia con NIST SP 800-207.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Policy decision &amp; enforcement points</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Separar quién decide (PDP) de quién aplica (PEP) permite una política única, auditable y reutilizable en todas las apps.</text>
+
+  <!-- PAP -->
+  <rect x="30" y="92" width="170" height="104" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="118" font-size="16" font-weight="700" fill="#e8eef5">PAP</text>
+  <text x="46" y="136" font-size="11.5" font-style="italic" fill="#8b9bb4">Policy Administration Pt.</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="46" y="158">Escribe y aprueba las</text>
+    <text x="46" y="174">políticas (policy as code</text>
+    <text x="46" y="190">+ revisión + versión)</text>
+  </g>
+
+  <!-- PDP -->
+  <rect x="245" y="92" width="190" height="104" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="261" y="118" font-size="16" font-weight="700" fill="#e8eef5">PDP</text>
+  <text x="261" y="136" font-size="11.5" font-style="italic" fill="#8b9bb4">Policy Decision Point</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="261" y="158">Evalúa la petición contra</text>
+    <text x="261" y="174">las políticas → Permit /</text>
+    <text x="261" y="190">Deny (+ obligations)</text>
+  </g>
+
+  <!-- PIP -->
+  <rect x="480" y="92" width="170" height="104" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="496" y="118" font-size="16" font-weight="700" fill="#e8eef5">PIP</text>
+  <text x="496" y="136" font-size="11.5" font-style="italic" fill="#8b9bb4">Policy Information Pt.</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="496" y="158">Aporta atributos: HR,</text>
+    <text x="496" y="174">directorio, MDM, CMDB,</text>
+    <text x="496" y="190">riesgo, clasificación</text>
+  </g>
+
+  <line x1="202" y1="144" x2="241" y2="144" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="221" y="214" font-size="11" fill="#8b9bb4" text-anchor="middle">políticas</text>
+  <line x1="478" y1="144" x2="439" y2="144" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="459" cy="222" r="11" fill="#3b82f6"/><text x="459" y="226.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="459" y="246" font-size="11" fill="#8b9bb4" text-anchor="middle">atributos</text>
+
+  <!-- Subject, PEP, Resource -->
+  <rect x="30" y="290" width="150" height="80" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="105" y="322" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Subject</text>
+  <text x="105" y="342" font-size="12" fill="#cbd5e1" text-anchor="middle">usuario, servicio</text>
+  <text x="105" y="358" font-size="12" fill="#cbd5e1" text-anchor="middle">o dispositivo</text>
+
+  <rect x="245" y="280" width="190" height="100" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="261" y="306" font-size="16" font-weight="700" fill="#e8eef5">PEP</text>
+  <text x="261" y="324" font-size="11.5" font-style="italic" fill="#8b9bb4">Policy Enforcement Point</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="261" y="346">API gateway, proxy, sidecar,</text>
+    <text x="261" y="364">VPN, o la propia app</text>
+  </g>
+
+  <rect x="500" y="290" width="150" height="80" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="575" y="322" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Resource</text>
+  <text x="575" y="342" font-size="12" fill="#cbd5e1" text-anchor="middle">API, datos, app,</text>
+  <text x="575" y="358" font-size="12" fill="#cbd5e1" text-anchor="middle">servidor</text>
+
+  <line x1="182" y1="330" x2="241" y2="330" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="211" cy="306" r="11" fill="#3b82f6"/><text x="211" y="310.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+
+  <line x1="310" y1="278" x2="310" y2="200" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="290" cy="240" r="11" fill="#3b82f6"/><text x="290" y="244.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <line x1="370" y1="200" x2="370" y2="276" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+  <circle cx="390" cy="240" r="11" fill="#3b82f6"/><text x="390" y="244.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+
+  <line x1="437" y1="330" x2="496" y2="330" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+  <circle cx="466" cy="306" r="11" fill="#3b82f6"/><text x="466" y="310.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+
+  <!-- leyenda pasos -->
+  <rect x="30" y="398" width="620" height="112" rx="12" fill="#1a2332" stroke="#2d3a4f"/>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="46" y="422"><tspan font-weight="700" fill="#e8eef5">1</tspan> La petición llega al PEP (nunca directa al recurso).</text>
+    <text x="46" y="442"><tspan font-weight="700" fill="#e8eef5">2</tspan> El PEP pregunta al PDP: sujeto + acción + recurso + contexto.</text>
+    <text x="46" y="462"><tspan font-weight="700" fill="#e8eef5">3</tspan> El PDP pide al PIP los atributos que le faltan.</text>
+    <text x="46" y="482"><tspan font-weight="700" fill="#e8eef5">4</tspan> Decisión: Permit / Deny (XACML añade NotApplicable e Indeterminate).</text>
+    <text x="46" y="502"><tspan font-weight="700" fill="#e8eef5">5</tspan> El PEP aplica: deja pasar o bloquea, cumple obligations y registra.</text>
+  </g>
+
+  <!-- NIST SP 800-207 -->
+  <rect x="680" y="92" width="290" height="418" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="696" y="118" font-size="16" font-weight="700" fill="#e8eef5">NIST SP 800-207 (Zero Trust)</text>
+  <text x="696" y="136" font-size="11.5" font-style="italic" fill="#8b9bb4">Los mismos papeles con otros nombres</text>
+  <text x="696" y="162" font-size="12" font-weight="700" fill="#a78bfa">CONTROL PLANE</text>
+  <rect x="696" y="170" width="258" height="122" rx="8" fill="#243044" stroke="#a78bfa"/>
+  <text x="708" y="190" font-size="12.5" font-weight="700" fill="#e8eef5">PDP =</text>
+  <text x="708" y="210" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Policy Engine (PE):</tspan> decide</text>
+  <text x="724" y="227" font-size="12" fill="#cbd5e1">y registra la decisión</text>
+  <text x="708" y="251" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Policy Administrator (PA):</tspan></text>
+  <text x="724" y="268" font-size="12" fill="#cbd5e1">la ejecuta: ordena al PEP abrir</text>
+  <text x="724" y="284" font-size="12" fill="#cbd5e1">o cerrar la sesión</text>
+  <text x="696" y="316" font-size="12" font-weight="700" fill="#3b82f6">DATA PLANE</text>
+  <rect x="696" y="324" width="258" height="58" rx="8" fill="#243044" stroke="#3b82f6"/>
+  <text x="708" y="345" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">PEP:</tspan> habilita, monitoriza y</text>
+  <text x="708" y="362" font-size="12.5" fill="#cbd5e1">termina la conexión entre</text>
+  <text x="708" y="377" font-size="12.5" fill="#cbd5e1">sujeto y recurso</text>
+  <text x="696" y="406" font-size="12" font-weight="700" fill="#22d3ee">FUENTES DE DATOS (≈ PIP)</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="696" y="426">CDM (estado de los activos), compliance,</text>
+    <text x="696" y="444">threat intelligence, activity logs, data</text>
+    <text x="696" y="462">access policies, PKI, ID management,</text>
+    <text x="696" y="480">SIEM</text>
+  </g>
+  <text x="696" y="500" font-size="11" font-style="italic" fill="#8b9bb4">El PDP vive en el control plane; el PEP, en el data plane.</text>
+
+  <!-- ejemplos -->
+  <rect x="30" y="526" width="940" height="56" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <text x="46" y="549" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Ejemplos reales:</tspan> OPA/Rego o Cedar como PDP con un API gateway o sidecar Envoy como PEP · conditional access del IdP</text>
+  <text x="46" y="569" font-size="12.5" fill="#cbd5e1">(PDP) + la app que exige el token (PEP) · XACML 3.0 (OASIS) como estándar clásico con PEP, PDP, PIP y PAP.</text>
+</svg>

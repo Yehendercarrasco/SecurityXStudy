@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SAML 2.0 SP-initiated SSO — flujo paso a paso</title>
+  <desc id="d">El usuario pide un recurso al proveedor de servicio; este lo redirige al proveedor de identidad con un AuthnRequest; el IdP autentica y devuelve una assertion firmada por POST al ACS del SP, que la valida y crea la sesión.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="700" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">SAML 2.0: SP-initiated SSO</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El navegador transporta los mensajes; el SP confía en la assertion porque la firma el IdP con la clave cuyo certificado ya conoce.</text>
+
+  <!-- lifelines -->
+  <g stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="150" y1="142" x2="150" y2="644"/>
+    <line x1="500" y1="142" x2="500" y2="644"/>
+    <line x1="850" y1="142" x2="850" y2="644"/>
+  </g>
+
+  <!-- participantes -->
+  <rect x="40" y="84" width="220" height="56" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="150" y="108" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">User + browser</text>
+  <text x="150" y="128" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">user agent: el mensajero</text>
+  <rect x="390" y="84" width="220" height="56" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="500" y="108" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">Service provider (SP)</text>
+  <text x="500" y="128" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">app.altamira.example</text>
+  <rect x="740" y="84" width="220" height="56" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="850" y="108" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">Identity provider (IdP)</text>
+  <text x="850" y="128" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">login.altamira.example</text>
+
+  <line x1="614" y1="112" x2="736" y2="112" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="675" y="104" font-size="11" fill="#a78bfa" text-anchor="middle">trust (metadata)</text>
+  <text x="675" y="128" font-size="11" fill="#8b9bb4" text-anchor="middle">pactada antes</text>
+
+  <!-- 1 -->
+  <line x1="152" y1="184" x2="496" y2="184" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="176" cy="168" r="11" fill="#3b82f6"/><text x="176" y="172.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="196" y="173" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">GET /reports</tspan> (todavía no hay sesión en el SP)</text>
+
+  <!-- 2 -->
+  <line x1="498" y1="238" x2="154" y2="238" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+  <circle cx="176" cy="222" r="11" fill="#3b82f6"/><text x="176" y="226.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="196" y="227" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">302 Redirect</tspan> al IdP con un SAMLRequest</text>
+  <text x="196" y="256" font-size="11" fill="#8b9bb4">AuthnRequest ID=_a91f · HTTP-Redirect binding</text>
+
+  <!-- 3 -->
+  <line x1="152" y1="304" x2="846" y2="304" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+  <circle cx="176" cy="288" r="11" fill="#3b82f6"/><text x="176" y="292.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <rect x="192" y="278" width="440" height="19" fill="#111823"/>
+  <text x="196" y="293" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">GET /sso</tspan>?SAMLRequest=…&amp;RelayState=/reports</text>
+
+  <!-- 4 -->
+  <rect x="740" y="324" width="220" height="62" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="724" cy="355" r="11" fill="#3b82f6"/><text x="724" y="359.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="850" y="346" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">Autentica al usuario</text>
+  <text x="850" y="364" font-size="12" fill="#cbd5e1" text-anchor="middle">password + MFA, o reutiliza</text>
+  <text x="850" y="379" font-size="12" fill="#cbd5e1" text-anchor="middle">la sesión SSO ya abierta</text>
+
+  <!-- 5 -->
+  <line x1="848" y1="424" x2="154" y2="424" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+  <circle cx="176" cy="408" r="11" fill="#3b82f6"/><text x="176" y="412.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <rect x="192" y="398" width="440" height="19" fill="#111823"/>
+  <text x="196" y="413" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">200 OK</tspan>: formulario HTML que se auto-envía (POST)</text>
+  <rect x="192" y="432" width="380" height="16" fill="#111823"/>
+  <text x="196" y="444" font-size="11" fill="#8b9bb4">SAMLResponse con la Assertion firmada · HTTP-POST binding</text>
+
+  <!-- 6 -->
+  <line x1="152" y1="480" x2="496" y2="480" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+  <circle cx="176" cy="464" r="11" fill="#3b82f6"/><text x="176" y="468.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <text x="196" y="469" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">POST /acs</tspan> (SAMLResponse + RelayState)</text>
+
+  <!-- IdP-initiated note -->
+  <rect x="24" y="500" width="464" height="104" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="40" y="524" font-size="13" font-weight="700" fill="#f59e0b">IdP-initiated SSO (la variante)</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="40" y="545">El usuario empieza en el portal del IdP: el flujo arranca</text>
+    <text x="40" y="563">en el paso 5, sin AuthnRequest. Sin InResponseTo, el SP</text>
+    <text x="40" y="581">no puede atar la respuesta a una petición suya: más</text>
+    <text x="40" y="599">riesgo de replay e inyección de sesión. Prefiere SP-initiated.</text>
+  </g>
+
+  <!-- 7 -->
+  <rect x="516" y="500" width="460" height="104" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="536" cy="521" r="11" fill="#3b82f6"/><text x="536" y="525.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <text x="556" y="526" font-size="13" font-weight="700" fill="#e8eef5">El SP valida la assertion antes de abrir sesión</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="532" y="550">✓ Firma XML con el cert del IdP</text>
+    <text x="532" y="570">✓ Issuer = entityID del IdP</text>
+    <text x="532" y="590">✓ Audience = mi entityID</text>
+    <text x="756" y="550">✓ Destination = mi URL de ACS</text>
+    <text x="756" y="570">✓ InResponseTo = _a91f</text>
+    <text x="756" y="590">✓ NotBefore / NotOnOrAfter</text>
+  </g>
+
+  <!-- 8 -->
+  <line x1="498" y1="634" x2="154" y2="634" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="176" cy="618" r="11" fill="#3b82f6"/><text x="176" y="622.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+  <text x="196" y="623" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Set-Cookie</tspan> (sesión local del SP) + 302 a /reports</text>
+
+  <text x="30" y="666" font-size="11.5" font-style="italic" fill="#8b9bb4">SP e IdP no se hablan directamente en los bindings Redirect/POST: todo pasa por el navegador. La relación de confianza (entityID, URLs de SSO/ACS,</text>
+  <text x="30" y="684" font-size="11.5" font-style="italic" fill="#8b9bb4">certificado de firma) se configuró antes intercambiando metadata. Si alguien roba la clave de firma del IdP, puede fabricar assertions válidas ("Golden SAML").</text>
+</svg>

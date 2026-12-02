@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Capas de defensa del endpoint</title>
+  <desc id="d">Seis capas apiladas: reducir la superficie de ataque, controlar qué se ejecuta, limitar privilegios, filtrar red local, detectar y responder, y registrar; con MDM y aislamiento del navegador como controles transversales.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+  </defs>
+  <rect width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Endpoint defense in depth</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada capa asume que la anterior puede fallar: previene, detecta o contiene un paso distinto de la cadena de ataque.</text>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <rect x="30" y="84" width="640" height="68" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+    <text x="48" y="108" font-size="15" font-weight="700" fill="#e8eef5">1. Attack surface reduction</text>
+    <text x="48" y="128">Baseline CIS/STIG, parches, quitar servicios y software, SMBv1/LLMNR fuera, ASR rules.</text>
+    <text x="48" y="144" font-size="11.5" fill="#22c55e" font-weight="700">PREVENIR · menos cosas que atacar</text>
+
+    <rect x="30" y="160" width="640" height="68" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+    <text x="48" y="184" font-size="15" font-weight="700" fill="#e8eef5">2. Application control (allow-list)</text>
+    <text x="48" y="204">WDAC / AppLocker: solo corre lo firmado o aprobado; lo desconocido no se ejecuta.</text>
+    <text x="48" y="220" font-size="11.5" fill="#22c55e" font-weight="700">PREVENIR · unauthorized execution</text>
+
+    <rect x="30" y="236" width="640" height="68" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+    <text x="48" y="260" font-size="15" font-weight="700" fill="#e8eef5">3. Endpoint privilege management</text>
+    <text x="48" y="280">Sin admin local permanente, Windows LAPS, Credential Guard / LSA protection, UAC.</text>
+    <text x="48" y="296" font-size="11.5" fill="#22c55e" font-weight="700">PREVENIR · privilege escalation, credential dumping, lateral movement</text>
+
+    <rect x="30" y="312" width="640" height="68" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="48" y="336" font-size="15" font-weight="700" fill="#e8eef5">4. Host firewall + HIPS / HIDS + FIM</text>
+    <text x="48" y="356">Default deny entrante, bloqueo de SMB/WinRM entre estaciones, integridad de ficheros clave.</text>
+    <text x="48" y="372" font-size="11.5" fill="#3b82f6" font-weight="700">PREVENIR Y DETECTAR · lateral movement, tampering</text>
+
+    <rect x="30" y="388" width="640" height="68" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="48" y="412" font-size="15" font-weight="700" fill="#e8eef5">5. Anti-malware + EDR</text>
+    <text x="48" y="432">Firmas, heurística y comportamiento; telemetría continua; aislar el equipo y matar procesos.</text>
+    <text x="48" y="448" font-size="11.5" fill="#3b82f6" font-weight="700">DETECTAR Y RESPONDER · injections, evasion, comportamiento anómalo</text>
+
+    <rect x="30" y="464" width="640" height="68" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <text x="48" y="488" font-size="15" font-weight="700" fill="#e8eef5">6. Event logging &amp; monitoring</text>
+    <text x="48" y="508">4688 con línea de comandos, Sysmon, PowerShell 4104, reenvío al SIEM con el reloj sincronizado.</text>
+    <text x="48" y="524" font-size="11.5" fill="#22d3ee" font-weight="700">VER · sin telemetría no hay detección ni forense</text>
+  </g>
+
+  <line x1="690" y1="118" x2="690" y2="498" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="760" y="84" width="210" height="228" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="776" y="110" font-size="15" font-weight="700" fill="#e8eef5">MDM / UEM</text>
+  <text x="776" y="130" font-size="12.5" fill="#cbd5e1">Cifrado, PIN, versión de</text>
+  <text x="776" y="146" font-size="12.5" fill="#cbd5e1">SO, jailbreak/root,</text>
+  <text x="776" y="162" font-size="12.5" fill="#cbd5e1">contenedor corporativo,</text>
+  <text x="776" y="178" font-size="12.5" fill="#cbd5e1">remote wipe selectivo.</text>
+  <text x="776" y="206" font-size="12.5" fill="#a78bfa" font-weight="700">Alimenta el conditional</text>
+  <text x="776" y="222" font-size="12.5" fill="#a78bfa" font-weight="700">access con el estado de</text>
+  <text x="776" y="238" font-size="12.5" fill="#a78bfa" font-weight="700">cumplimiento (compliance).</text>
+  <text x="776" y="274" font-size="11.5" fill="#8b9bb4" font-style="italic">Transversal: móviles y</text>
+  <text x="776" y="290" font-size="11.5" fill="#8b9bb4" font-style="italic">portátiles BYOD / COPE.</text>
+
+  <rect x="760" y="328" width="210" height="204" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="776" y="354" font-size="15" font-weight="700" fill="#e8eef5">Browser isolation</text>
+  <text x="776" y="374" font-size="12.5" fill="#cbd5e1">La web se ejecuta en un</text>
+  <text x="776" y="390" font-size="12.5" fill="#cbd5e1">contenedor remoto o</text>
+  <text x="776" y="406" font-size="12.5" fill="#cbd5e1">aislado; al equipo solo</text>
+  <text x="776" y="422" font-size="12.5" fill="#cbd5e1">llega el renderizado.</text>
+  <text x="776" y="450" font-size="12.5" fill="#f59e0b" font-weight="700">Corta la ruta navegador →</text>
+  <text x="776" y="466" font-size="12.5" fill="#f59e0b" font-weight="700">endpoint (drive-by,</text>
+  <text x="776" y="482" font-size="12.5" fill="#f59e0b" font-weight="700">enlaces de phishing).</text>
+
+  <rect x="30" y="552" width="940" height="68" rx="12" fill="#243044" stroke="#2d3a4f"/>
+  <text x="48" y="578" font-size="13" fill="#cbd5e1">Configuration management mantiene todo esto en pie: el <tspan font-weight="700" fill="#e8eef5">baseline</tspan> se aplica con GPO / Intune / Ansible y se mide el <tspan font-weight="700" fill="#e8eef5">drift</tspan>.</text>
+  <text x="48" y="600" font-size="12" fill="#8b9bb4" font-style="italic">Sin esa disciplina, las capas se degradan: una excepción "temporal" de application control o un admin local olvidado reabre el camino.</text>
+</svg>

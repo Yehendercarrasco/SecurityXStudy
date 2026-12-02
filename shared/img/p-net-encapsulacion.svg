@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">OSI vs TCP/IP, PDU y dónde actúa cada control</title>
+  <desc id="d">Tabla de las siete capas OSI alineadas con las cuatro capas TCP/IP, la unidad de datos de cada capa y los controles de seguridad que operan en ella; debajo, la encapsulación de datos a segmento, paquete y trama.</desc>
+  <rect width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">OSI vs TCP/IP: capas, PDU y controles</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Cada control entiende hasta una capa: lo que está por encima de ella le resulta opaco.</text>
+  <g font-size="12" font-style="italic" fill="#8b9bb4">
+    <text x="30" y="86">OSI model</text><text x="262" y="86">TCP/IP</text><text x="420" y="86">PDU</text><text x="575" y="86">Controls (qué actúa aquí)</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#e8eef5">
+    <rect x="30" y="94" width="220" height="40" rx="8" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/><text x="44" y="119">7 Application</text>
+    <rect x="30" y="138" width="220" height="40" rx="8" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/><text x="44" y="163">6 Presentation</text>
+    <rect x="30" y="182" width="220" height="40" rx="8" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/><text x="44" y="207">5 Session</text>
+    <rect x="30" y="226" width="220" height="40" rx="8" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="44" y="251">4 Transport</text>
+    <rect x="30" y="270" width="220" height="40" rx="8" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="44" y="295">3 Network</text>
+    <rect x="30" y="314" width="220" height="40" rx="8" fill="#1a2332" stroke="#22c55e" stroke-width="2"/><text x="44" y="339">2 Data Link</text>
+    <rect x="30" y="358" width="220" height="40" rx="8" fill="#1a2332" stroke="#22c55e" stroke-width="2"/><text x="44" y="383">1 Physical</text>
+  </g>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="152" y="119">HTTP, DNS, SMTP</text><text x="152" y="163">TLS, cifrado</text><text x="152" y="207">sesiones, RPC</text>
+    <text x="152" y="251">TCP / UDP, puertos</text><text x="152" y="295">IP, routing</text><text x="152" y="339">Ethernet, MAC</text><text x="152" y="383">cable, radio</text>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5">
+    <rect x="260" y="94" width="150" height="128" rx="8" fill="#243044" stroke="#a78bfa" stroke-width="2"/><text x="272" y="162">Application</text>
+    <rect x="260" y="226" width="150" height="40" rx="8" fill="#243044" stroke="#3b82f6" stroke-width="2"/><text x="272" y="251">Transport</text>
+    <rect x="260" y="270" width="150" height="40" rx="8" fill="#243044" stroke="#3b82f6" stroke-width="2"/><text x="272" y="295">Internet</text>
+    <rect x="260" y="314" width="150" height="84" rx="8" fill="#243044" stroke="#22c55e" stroke-width="2"/><text x="272" y="360">Network Access</text>
+  </g>
+  <g font-size="12.5" fill="#22d3ee" font-weight="700">
+    <text x="420" y="162">Data</text><text x="420" y="251">Segment / Datagram</text><text x="420" y="295">Packet</text><text x="420" y="339">Frame</text><text x="420" y="383">Bits</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="575" y="112" font-weight="700" fill="#f59e0b">WAF · proxy · email gateway</text>
+    <text x="575" y="130">NGFW (app-ID) · SWG · IPS con firmas L7</text>
+    <text x="575" y="150" font-weight="700" fill="#f59e0b">TLS (capa 6 en OSI)</text>
+    <text x="575" y="168">terminación TLS en proxy o load balancer</text>
+    <text x="575" y="207">gestión de sesión (cookies, tokens)</text>
+    <text x="575" y="245" font-weight="700" fill="#f59e0b">Stateful firewall · load balancer L4</text>
+    <text x="575" y="262">filtra por puerto y estado de conexión</text>
+    <text x="575" y="289" font-weight="700" fill="#f59e0b">Router · L3 switch · ACL · IPsec</text>
+    <text x="575" y="306">decide por IP destino (tabla de rutas)</text>
+    <text x="575" y="333" font-weight="700" fill="#f59e0b">Switch L2 · VLAN · port security · 802.1X</text>
+    <text x="575" y="350">decide por MAC destino</text>
+    <text x="575" y="383" font-weight="700" fill="#f59e0b">Hub · cableado · radio del AP</text>
+  </g>
+  <text x="30" y="432" font-size="16" font-weight="700" fill="#e8eef5">Encapsulation: al enviar, cada capa añade su cabecera</text>
+  <g font-size="12.5" font-weight="700" text-anchor="middle" fill="#e8eef5">
+    <rect x="360" y="442" width="160" height="30" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/><text x="440" y="462">Data</text>
+    <rect x="300" y="478" width="60" height="30" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="330" y="498">TCP</text>
+    <rect x="360" y="478" width="160" height="30" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/><text x="440" y="498">Data</text>
+    <rect x="240" y="514" width="60" height="30" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="270" y="534">IP</text>
+    <rect x="300" y="514" width="60" height="30" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="330" y="534">TCP</text>
+    <rect x="360" y="514" width="160" height="30" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/><text x="440" y="534">Data</text>
+    <rect x="160" y="550" width="80" height="30" fill="#1a2332" stroke="#22c55e" stroke-width="2"/><text x="200" y="570">Eth</text>
+    <rect x="240" y="550" width="60" height="30" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="270" y="570">IP</text>
+    <rect x="300" y="550" width="60" height="30" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="330" y="570">TCP</text>
+    <rect x="360" y="550" width="160" height="30" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/><text x="440" y="570">Data</text>
+    <rect x="520" y="550" width="60" height="30" fill="#1a2332" stroke="#22c55e" stroke-width="2"/><text x="550" y="570">FCS</text>
+  </g>
+  <g font-size="12" fill="#8b9bb4" font-style="italic">
+    <text x="610" y="462">Application data</text><text x="610" y="498">Segment (L4)</text><text x="610" y="534">Packet (L3)</text><text x="610" y="570">Frame (L2)</text>
+  </g>
+</svg>

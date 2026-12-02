@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de nivelación | SecurityX CAS-005</title>
+<link rel="stylesheet" href="../shared/styles.css">
+<script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs" style="margin-bottom:12px"><a href="../index.html">Hub</a> <span>›</span> <a href="../index.html#evaluaciones">Evaluaciones</a> <span>›</span> <span>Diagnóstico de nivelación</span></div>
+  <div id="quizApp"></div>
+</div>
+<script src="../shared/sx-core.js"></script>
+<script src="../shared/glossary-data.js"></script>
+<script src="../shared/course-data.js"></script>
+
+<script src="../shared/quiz-engine.js"></script>
+<script>
+QuizEngine.init({
+ "id": "diag-nivelacion",
+ "title": "Diagnóstico de nivelación: lo que SecurityX da por sabido",
+ "subtitle": "25 preguntas · 5 por certificación previa (Network+, Security+, Cloud+, CySA+, PenTest+) · modo práctica",
+ "mode": "practice",
+ "questions": [
+  {
+   "id": "net-17",
+   "type": "single",
+   "diff": 2,
+   "domain": "Network+",
+   "ref": "semana-00-nivelacion/teoria-network-plus.html#np-routing",
+   "stem": "A firewall ACL contains these rules, evaluated top-down: 10 deny ip 198.51.100.0/24 any; 20 permit tcp any host 203.0.113.10 eq 443. A user at 198.51.100.50 cannot reach the HTTPS server. What is the cause?",
+   "stem_es": "Un ACL de firewall contiene estas reglas, evaluadas de arriba abajo: 10 deny ip 198.51.100.0/24 any; 20 permit tcp any host 203.0.113.10 eq 443. Un usuario en 198.51.100.50 no alcanza el servidor HTTPS. ¿Cuál es la causa?",
+   "choices": [
+    "The implicit deny at the end of the list overrides rule 20",
+    "Rule 10 matches first and denies the traffic",
+    "Rule 20 is stateless and needs a return rule",
+    "ACLs only evaluate the destination port"
+   ],
+   "answer": 1,
+   "rationale": [
+    "El implicit deny solo se aplica si ninguna regla coincide; aquí la regla 10 ya coincidió antes.",
+    "Las ACL se evalúan de arriba abajo y gana la primera coincidencia: la regla 10 deniega a toda esa subred.",
+    "El problema no es el retorno: el paquete de ida ni siquiera llega a evaluarse con la regla 20.",
+    "Las ACL extendidas evalúan origen, destino, protocolo y puerto."
+   ],
+   "explanation": "**First match wins**. Para permitir al servidor, la regla permit debe ir **antes** del deny general (orden de reglas).",
+   "pool": "net"
+  },
+  {
+   "id": "net-02",
+   "type": "single",
+   "diff": 1,
+   "domain": "Network+",
+   "ref": "semana-00-nivelacion/teoria-network-plus.html#np-modelos",
+   "stem": "A technician captures traffic and sees source and destination MAC addresses that change at every router hop while the source and destination IP addresses stay the same. Which protocol data unit contains the MAC addresses?",
+   "stem_es": "Un técnico captura tráfico y ve que las MAC origen y destino cambian en cada salto de router mientras las IP origen y destino permanecen iguales. ¿Qué unidad de datos del protocolo contiene las direcciones MAC?",
+   "choices": [
+    "Segment",
+    "Frame",
+    "Packet",
+    "Datagram"
+   ],
+   "answer": 1,
+   "rationale": [
+    "El segmento es la PDU de TCP (capa 4) y lleva puertos, no MAC.",
+    "La trama (frame) es la PDU de la capa 2 y lleva MAC origen/destino; se reescribe en cada salto.",
+    "El paquete (packet) es la PDU de la capa 3 y lleva IP, que viaja de extremo a extremo.",
+    "El datagrama es la PDU de UDP (capa 4) y lleva puertos, no MAC."
+   ],
+   "explanation": "Encapsulación: data → segment/datagram (L4) → packet (L3) → **frame (L2)**. Las MAC cambian en cada salto; las IP no (salvo NAT).",
+   "pool": "net"
+  },
+  {
+   "id": "net-13",
+   "type": "single",
+   "diff": 1,
+   "domain": "Network+",
+   "ref": "semana-00-nivelacion/teoria-network-plus.html#np-servicios",
+   "stem": "A company monitors routers and switches with SNMP. A scan reveals the devices still answer to the community string \"public\". Which action BEST improves security while keeping monitoring?",
+   "stem_es": "Una empresa monitoriza routers y switches con SNMP. Un escaneo revela que siguen respondiendo a la community string \"public\". ¿Qué acción mejora MEJOR la seguridad manteniendo la monitorización?",
+   "choices": [
+    "Rename the community string to a longer, complex value",
+    "Block UDP 161 on all management interfaces",
+    "Move SNMP to TCP port 8161",
+    "Migrate to SNMPv3 with authentication and encryption"
+   ],
+   "answer": 3,
+   "rationale": [
+    "Cambiar la community string sigue enviándola en claro en v1/v2c.",
+    "Bloquear el 161 corta la monitorización, que debía mantenerse.",
+    "Cambiar el puerto es seguridad por oscuridad y no añade cifrado.",
+    "SNMPv3 añade autenticación de usuario y cifrado (authPriv) manteniendo la monitorización."
+   ],
+   "explanation": "v1/v2c = community string en claro. **SNMPv3 (authPriv)** es la respuesta a *most secure SNMP version*.",
+   "pool": "net"
+  },
+  {
+   "id": "net-21",
+   "type": "single",
+   "diff": 2,
+   "domain": "Network+",
+   "ref": "semana-00-nivelacion/teoria-network-plus.html#np-dispositivos",
+   "stem": "A security architect must deploy a sensor that blocks known exploit traffic before it reaches the servers. The sensor will sit directly in the traffic path. Which device meets this requirement?",
+   "stem_es": "Un arquitecto de seguridad debe desplegar un sensor que bloquee tráfico de exploits conocidos antes de llegar a los servidores. El sensor irá directamente en la ruta del tráfico. ¿Qué dispositivo cumple el requisito?",
+   "choices": [
+    "An IDS connected to a SPAN port",
+    "A network TAP feeding a packet recorder",
+    "A passive NetFlow collector",
+    "An inline IPS"
+   ],
+   "answer": 3,
+   "rationale": [
+    "Un IDS en SPAN recibe una copia: detecta y alerta, pero no puede bloquear.",
+    "Un TAP con grabador captura tráfico para análisis, sin bloquear.",
+    "NetFlow ofrece metadatos de flujos con fines de visibilidad, sin bloqueo.",
+    "Un IPS en línea inspecciona y descarta el tráfico malicioso antes de que llegue al destino."
+   ],
+   "explanation": "Pistas: *block* + *in the traffic path / inline* = **IPS**. *Detect only* + SPAN/TAP = IDS. Valora el modo de fallo (fail-open/closed).",
+   "pool": "net"
+  },
+  {
+   "id": "net-23",
+   "type": "single",
+   "diff": 2,
+   "domain": "Network+",
+   "ref": "semana-00-nivelacion/teoria-network-plus.html#np-wan",
+   "stem": "A company needs to securely connect two branch offices over the Internet. Each office already has a firewall capable of terminating tunnels, and all traffic between the sites must be encrypted. Which solution BEST meets the requirement?",
+   "stem_es": "Una empresa necesita conectar de forma segura dos sucursales por Internet. Cada oficina ya tiene un firewall capaz de terminar túneles y todo el tráfico entre sedes debe ir cifrado. ¿Qué solución cumple MEJOR el requisito?",
+   "choices": [
+    "A site-to-site IPsec VPN in tunnel mode",
+    "A clientless TLS VPN portal for each user",
+    "Split tunneling on every branch laptop",
+    "A WPA3-Enterprise wireless bridge"
+   ],
+   "answer": 0,
+   "rationale": [
+    "IPsec site-to-site en modo túnel cifra todo el tráfico entre las dos redes terminándolo en los firewalls.",
+    "Un portal TLS clientless sirve a usuarios remotos individuales, no a enlazar redes completas.",
+    "Split tunneling deja parte del tráfico fuera del túnel, contra el requisito de cifrarlo todo.",
+    "WPA3-Enterprise protege acceso Wi-Fi local, no un enlace entre sucursales por Internet."
+   ],
+   "explanation": "*Two sites* + *Internet* + *encrypted* = **site-to-site IPsec (tunnel mode)**. TLS VPN/clientless es para **remote access**.",
+   "pool": "net"
+  },
+  {
+   "id": "sec-05",
+   "type": "single",
+   "diff": 2,
+   "domain": "Security+",
+   "ref": "semana-00-nivelacion/teoria-security-plus.html#sp-cambio",
+   "stem": "An engineer receives a request to open a port on a production firewall urgently. Which of the following should the engineer do FIRST under a mature change management process?",
+   "stem_es": "Un ingeniero recibe la petición urgente de abrir un puerto en un firewall de producción. ¿Qué debe hacer PRIMERO bajo un proceso maduro de gestión de cambios?",
+   "choices": [
+    "Open the port and document it afterwards",
+    "Block the request until the next audit",
+    "Run an impact analysis and get emergency-path approval",
+    "Test the change directly in production with a small group of users"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Saltarse la aprobación crea un cambio no autorizado, aunque se documente después.",
+    "Bloquear sin evaluar ignora una necesidad real; existe una vía de emergencia.",
+    "Impact analysis y aprobación por la vía de emergencia: acelera sin saltarse el control.",
+    "Probar en producción sin aprobación introduce riesgo evitable."
+   ],
+   "explanation": "Los cambios urgentes siguen un proceso acelerado pero **con análisis de impacto y aprobación**. Documentar después no sustituye aprobar antes.",
+   "pool": "sec"
+  },
+  {
+   "id": "sec-06",
+   "type": "single",
+   "diff": 1,
+   "domain": "Security+",
+   "ref": "semana-00-nivelacion/teoria-security-plus.html#sp-cripto",
+   "stem": "A company needs to prove that a signed purchase order came from a specific employee and that the employee cannot later deny sending it. Which of the following provides this?",
+   "stem_es": "Una empresa necesita demostrar que una orden de compra firmada vino de un empleado concreto y que este no pueda negar después haberla enviado. ¿Qué lo proporciona?",
+   "choices": [
+    "A SHA-256 hash of the document",
+    "AES encryption of the document",
+    "A digital signature",
+    "Base64 encoding"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Un hash da integridad, pero cualquiera puede calcularlo; no identifica a la persona.",
+    "El cifrado simétrico da confidencialidad, no no repudio.",
+    "La firma digital usa la clave privada del firmante: da autenticidad, integridad y non-repudiation.",
+    "Base64 es codificación sin clave; no protege nada."
+   ],
+   "explanation": "Pista: *cannot deny* y *specific employee* apuntan a **non-repudiation** y por tanto a **digital signature**.",
+   "pool": "sec"
+  },
+  {
+   "id": "sec-13",
+   "type": "single",
+   "diff": 2,
+   "domain": "Security+",
+   "ref": "semana-00-nivelacion/teoria-security-plus.html#sp-ataques",
+   "stem": "A web application displays a search term back to the user without sanitizing it, and a tester shows that a script embedded in a link runs in another user's browser. Which of the following is the BEST fix?",
+   "stem_es": "Una aplicación web muestra el término buscado al usuario sin sanearlo, y un tester demuestra que un script incluido en un enlace se ejecuta en el navegador de otro usuario. ¿Cuál es la MEJOR corrección?",
+   "choices": [
+    "Use parameterized queries",
+    "Enable full-disk encryption on the web server",
+    "Apply output encoding and CSP",
+    "Add a second firewall in front of the server"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Las consultas parametrizadas frenan SQL injection, no XSS.",
+    "El cifrado de disco no influye en lo que el navegador ejecuta.",
+    "Output encoding y CSP atacan la causa del XSS (salida sin codificar).",
+    "Un firewall adicional no corrige un fallo del código de la aplicación."
+   ],
+   "explanation": "Es **XSS reflejado**. La defensa correcta es **output encoding** y **CSP**. Un WAF ayuda, pero no corrige el código.",
+   "pool": "sec"
+  },
+  {
+   "id": "sec-23",
+   "type": "single",
+   "diff": 2,
+   "domain": "Security+",
+   "ref": "semana-00-nivelacion/teoria-security-plus.html#sp-gobierno",
+   "stem": "A database is valued at 400,000 USD. A breach would destroy 50% of its value, and the event is expected once every four years. Which of the following is the ALE?",
+   "stem_es": "Una base de datos vale 400.000 USD. Una brecha destruiría el 50 % de su valor y se espera una vez cada cuatro años. ¿Cuál es el ALE?",
+   "choices": [
+    "50,000 USD",
+    "100,000 USD",
+    "200,000 USD",
+    "800,000 USD"
+   ],
+   "answer": 0,
+   "rationale": [
+    "SLE = 400.000 x 0,5 = 200.000; ARO = 0,25; ALE = 200.000 x 0,25 = 50.000.",
+    "Resultaría de usar un ARO de 0,5 (una vez cada dos años), que no es el caso.",
+    "Es el SLE, no el ALE: falta multiplicar por el ARO.",
+    "No procede de ninguna combinación correcta de las fórmulas."
+   ],
+   "explanation": "**ALE = SLE x ARO**. SLE = AV x EF = 200.000; ARO = 1/4 = 0,25; ALE = 50.000 USD.",
+   "pool": "sec"
+  },
+  {
+   "id": "sec-09",
+   "type": "single",
+   "diff": 2,
+   "domain": "Security+",
+   "ref": "semana-00-nivelacion/teoria-security-plus.html#sp-amenazas",
+   "stem": "A software vendor's signed update was compromised, and hundreds of its customers installed the malicious version. Which of the following BEST describes this attack?",
+   "stem_es": "Una actualización firmada de un proveedor de software fue comprometida y cientos de clientes instalaron la versión maliciosa. ¿Qué describe MEJOR este ataque?",
+   "choices": [
+    "Watering hole attack",
+    "Supply chain attack",
+    "Pretexting",
+    "Typosquatting"
+   ],
+   "answer": 1,
+   "rationale": [
+    "Un watering hole compromete un sitio visitado por el objetivo, no una actualización de software.",
+    "Supply chain: se compromete a un proveedor de confianza para llegar a sus clientes.",
+    "Pretexting es una historia falsa para obtener información; aquí no hay engaño a personas.",
+    "Typosquatting usa dominios parecidos; el escenario no menciona dominios falsos."
+   ],
+   "explanation": "Pista: *vendor's signed update*. La confianza heredada en el proveedor es la vía de entrada: **supply chain**.",
+   "pool": "sec"
+  },
+  {
+   "id": "cloud-14",
+   "type": "single",
+   "diff": 1,
+   "domain": "Cloud+",
+   "ref": "semana-00-nivelacion/teoria-cloud-plus.html#cl-despliegue",
+   "stem": "A company must migrate a legacy application to the cloud within weeks, with minimal changes to the code, even if it does not use cloud-native features yet. Which of the following migration strategies BEST fits?",
+   "stem_es": "Una empresa debe migrar una aplicación legada a la nube en semanas, con cambios mínimos en el código, aunque aún no use funciones cloud-native. ¿Qué estrategia de migración encaja MEJOR?",
+   "choices": [
+    "Refactor into microservices",
+    "Rehost (lift-and-shift)",
+    "Repurchase as a SaaS product",
+    "Rebuild as serverless functions"
+   ],
+   "answer": 1,
+   "rationale": [
+    "Refactor es lento y caro: contradice 'semanas' y 'cambios mínimos'.",
+    "Rehost mueve la VM tal cual: rápido y de bajo cambio.",
+    "Repurchase implica sustituir y migrar datos: no es 'minimal changes' en semanas.",
+    "Reconstruir como serverless es un rediseño completo."
+   ],
+   "explanation": "*Minimal changes* + *quickly* = **rehost / lift-and-shift**.",
+   "pool": "cloud"
+  },
+  {
+   "id": "cloud-10",
+   "type": "single",
+   "diff": 2,
+   "domain": "Cloud+",
+   "ref": "semana-00-nivelacion/teoria-cloud-plus.html#cl-red",
+   "stem": "An application in a VPC reads from a managed storage service. The security policy forbids this traffic from traversing the public Internet. Which of the following BEST meets the requirement?",
+   "stem_es": "Una aplicación en una VPC lee de un servicio de almacenamiento gestionado. La política prohíbe que este tráfico cruce Internet. ¿Qué cumple MEJOR el requisito?",
+   "choices": [
+    "Place the application in a public subnet with a restrictive security group",
+    "Route traffic through a NAT gateway",
+    "Create a private endpoint for the storage service",
+    "Use a CDN in front of the storage service"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Una subnet pública y un SG restrictivo siguen enviando el tráfico por Internet hacia el servicio.",
+    "El NAT gateway saca el tráfico a Internet (salida): no cumple la restricción.",
+    "El private endpoint da una IP privada en la VPC al servicio PaaS: el tráfico no sale a Internet.",
+    "Una CDN está pensada para distribuir contenido público y no resuelve el requisito."
+   ],
+   "explanation": "*Without traversing the Internet* hacia un PaaS = **private endpoint / PrivateLink**.",
+   "pool": "cloud"
+  },
+  {
+   "id": "cloud-01",
+   "type": "single",
+   "diff": 1,
+   "domain": "Cloud+",
+   "ref": "semana-00-nivelacion/teoria-cloud-plus.html#cl-modelos",
+   "stem": "A company moves its internal web application from VMs it manages to a managed application platform. The security team wants to know which task the company no longer performs. Which of the following is it?",
+   "stem_es": "Una empresa mueve su aplicación web interna de VMs que gestiona a una plataforma de aplicaciones gestionada. El equipo de seguridad quiere saber qué tarea deja de realizar. ¿Cuál es?",
+   "choices": [
+    "Patching the underlying operating system",
+    "Managing user access to the application",
+    "Classifying the data the application stores",
+    "Reviewing the application code for flaws"
+   ],
+   "answer": 0,
+   "rationale": [
+    "En PaaS el proveedor mantiene y parchea el sistema operativo y el runtime.",
+    "Las identidades y accesos son siempre responsabilidad del cliente, sea cual sea el modelo.",
+    "La clasificación y protección de los datos sigue siendo del cliente.",
+    "El código de la aplicación lo escribe y lo revisa el cliente también en PaaS."
+   ],
+   "explanation": "En **PaaS** el proveedor se queda con el SO y el runtime; el cliente conserva **código, configuración, identidades y datos**. Pista: *managed platform*.",
+   "pool": "cloud"
+  },
+  {
+   "id": "cloud-05",
+   "type": "single",
+   "diff": 1,
+   "domain": "Cloud+",
+   "ref": "semana-00-nivelacion/teoria-cloud-plus.html#cl-almacenamiento",
+   "stem": "A company needs a storage service for petabytes of log files and backups, accessed through an HTTP API, with versioning and automatic transition to cheaper tiers. Which of the following is the BEST fit?",
+   "stem_es": "Una empresa necesita almacenamiento para petabytes de logs y backups, accedido por API HTTP, con versionado y paso automático a niveles más baratos. ¿Qué encaja MEJOR?",
+   "choices": [
+    "Block storage attached to a VM",
+    "File storage mounted over SMB",
+    "Object storage with lifecycle policies",
+    "Instance-local ephemeral disks"
+   ],
+   "answer": 2,
+   "rationale": [
+    "El block storage se acopla a una VM y no escala a petabytes con tiers por API.",
+    "El file storage se monta como carpeta; no ofrece el versionado y los tiers del object storage a esa escala.",
+    "El object storage es plano, escala enormemente, se accede por API y admite versionado y lifecycle.",
+    "Los discos efímeros se pierden al parar la instancia: inadecuados para backups."
+   ],
+   "explanation": "*Petabytes* + *HTTP API* + *tiers/versioning* = **object storage** con **lifecycle policy**.",
+   "pool": "cloud"
+  },
+  {
+   "id": "cloud-24",
+   "type": "single",
+   "diff": 2,
+   "domain": "Cloud+",
+   "ref": "semana-00-nivelacion/teoria-cloud-plus.html#cl-troubleshooting",
+   "stem": "A new application tier cannot connect to the database. The connection attempt times out with no error message. The IAM policies are correct and DNS resolves the database name properly. Which of the following should the engineer check NEXT?",
+   "stem_es": "Una nueva capa de aplicación no puede conectarse a la base de datos. El intento se agota por timeout sin mensaje de error. Las políticas IAM son correctas y el DNS resuelve bien el nombre. ¿Qué debe comprobar el ingeniero a continuación?",
+   "choices": [
+    "The database encryption algorithm",
+    "The load balancer's TLS certificate expiry date",
+    "Security group, NACL and route table rules",
+    "The CI/CD pipeline's artifact signature"
+   ],
+   "answer": 2,
+   "rationale": [
+    "El algoritmo de cifrado no provoca un timeout de conexión.",
+    "Un certificado caducado genera errores TLS, no un timeout silencioso.",
+    "Un timeout apunta a red: reglas de SG o NACL ausentes (o sin retorno) o rutas incorrectas; los flow logs lo confirman.",
+    "La firma del artefacto afecta al despliegue, no a la conectividad en ejecución."
+   ],
+   "explanation": "**Timeout** = piensa en **red** (SG/NACL/rutas); **403/denied** = piensa en **identidad**.",
+   "pool": "cloud"
+  },
+  {
+   "id": "cysa-17",
+   "type": "single",
+   "diff": 2,
+   "domain": "CySA+",
+   "ref": "semana-00-nivelacion/teoria-cysa-plus.html#cy-malware",
+   "stem": "After analyzing a malware sample, a team wants to find other files across hundreds of endpoints that share the same byte patterns and strings, even if their hashes differ. Which of the following is the BEST tool?",
+   "stem_es": "Tras analizar una muestra, un equipo quiere encontrar en cientos de endpoints otros archivos con los mismos patrones de bytes y cadenas aunque sus hashes difieran. ¿Cuál es la MEJOR herramienta?",
+   "choices": [
+    "A SHA-256 hash blocklist",
+    "A DNS sinkhole",
+    "A YARA rule",
+    "A NetFlow collector"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Una lista de hashes solo detecta archivos idénticos; cualquier variación cambia el hash.",
+    "Un sinkhole redirige consultas DNS, no busca archivos en endpoints.",
+    "YARA identifica familias por patrones y condiciones, aunque el hash sea distinto.",
+    "NetFlow ve tráfico de red, no el contenido de archivos en disco."
+   ],
+   "explanation": "Pista: *same patterns* + *different hashes* = **YARA**. Los hashes solo identifican archivos exactos.",
+   "pool": "cysa"
+  },
+  {
+   "id": "cysa-03",
+   "type": "single",
+   "diff": 1,
+   "domain": "CySA+",
+   "ref": "semana-00-nivelacion/teoria-cysa-plus.html#cy-logs",
+   "stem": "An analyst reviews the Windows Security log and sees 40 events with ID 4625 for the same account within two minutes, followed by one event with ID 4624 from the same source IP. Which of the following is the MOST likely explanation?",
+   "stem_es": "Un analista ve 40 eventos 4625 para la misma cuenta en dos minutos, seguidos de un 4624 desde la misma IP origen. ¿Cuál es la explicación MÁS probable?",
+   "choices": [
+    "The account was locked out by a password policy change",
+    "A service restarted and re-authenticated normally",
+    "A brute-force attack eventually guessed the password",
+    "The audit log was cleared by an administrator"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Un cambio de política no explica un éxito posterior desde la misma IP tras decenas de fallos.",
+    "Un servicio que se reinicia no genera 40 fallos seguidos desde una misma IP externa.",
+    "Muchos fallos (4625) seguidos de un éxito (4624) desde el mismo origen es el patrón de fuerza bruta exitosa.",
+    "El borrado del log genera el evento 1102, no 4625/4624."
+   ],
+   "explanation": "Patrón clásico: **4625 repetidos + 4624** = *successful brute force*. 1102 sería el borrado de auditoría.",
+   "pool": "cysa"
+  },
+  {
+   "id": "cysa-09",
+   "type": "single",
+   "diff": 2,
+   "domain": "CySA+",
+   "ref": "semana-00-nivelacion/teoria-cysa-plus.html#cy-ioc",
+   "stem": "A CISO asks the security team for intelligence to decide which sectors and attacker groups should shape the three-year security investment plan. Which of the following types of threat intelligence BEST fits?",
+   "stem_es": "Un CISO pide inteligencia para decidir qué sectores y grupos deben orientar el plan de inversión a tres años. ¿Qué tipo de inteligencia encaja MEJOR?",
+   "choices": [
+    "Tactical intelligence with detection signatures",
+    "Strategic intelligence",
+    "A list of IP addresses as raw indicators",
+    "Operational intelligence on a single active campaign"
+   ],
+   "answer": 1,
+   "rationale": [
+    "La inteligencia táctica es para analistas e ingenieros (TTPs, IoC y reglas), no para decisiones de presupuesto.",
+    "La inteligencia estratégica orienta decisiones de largo plazo de la dirección: tendencias, sectores y motivaciones.",
+    "Las listas de IPs son indicadores perecederos y de bajo nivel.",
+    "La operacional describe campañas concretas para responsables de seguridad, no un plan trianual."
+   ],
+   "explanation": "Pista: *long-term investment* + *CISO* = **strategic** intelligence.",
+   "pool": "cysa"
+  },
+  {
+   "id": "cysa-13",
+   "type": "single",
+   "diff": 2,
+   "domain": "CySA+",
+   "ref": "semana-00-nivelacion/teoria-cysa-plus.html#cy-red",
+   "stem": "An analyst needs to investigate unusual outbound traffic from three months ago and only has NetFlow records for that period. Which of the following can the analyst determine from NetFlow alone?",
+   "stem_es": "Un analista investiga tráfico saliente inusual de hace tres meses y solo tiene registros NetFlow de ese periodo. ¿Qué puede determinar solo con NetFlow?",
+   "choices": [
+    "The file names that were transferred",
+    "The credentials used in the session",
+    "Source, destination, ports, volume and timing of connections",
+    "The exact commands run by the attacker on the compromised host"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Los nombres de archivo van en el contenido, que NetFlow no almacena.",
+    "Las credenciales viajan en el contenido (y normalmente cifradas); NetFlow solo guarda metadatos.",
+    "NetFlow guarda metadatos de conexión: quién habló con quién, por dónde, cuánto y cuándo.",
+    "Los comandos están en el contenido o en los logs del host, no en los flujos."
+   ],
+   "explanation": "**Flow data** = metadatos ligeros de larga retención; **PCAP** = contenido completo pero costoso.",
+   "pool": "cysa"
+  },
+  {
+   "id": "cysa-11",
+   "type": "single",
+   "diff": 1,
+   "domain": "CySA+",
+   "ref": "semana-00-nivelacion/teoria-cysa-plus.html#cy-hunting",
+   "stem": "A threat hunt covering three months of authentication and endpoint logs finds no evidence of the hypothesized technique. Which of the following is the BEST way to conclude the hunt?",
+   "stem_es": "Una búsqueda sobre tres meses de logs de autenticación y de endpoint no encuentra evidencia de la técnica hipotética. ¿Cuál es la MEJOR forma de concluirla?",
+   "choices": [
+    "Document the hypothesis, data sources, period and visibility gaps",
+    "Discard the results without recording anything",
+    "Declare the environment fully secure against that technique",
+    "Open a major incident to be safe"
+   ],
+   "answer": 0,
+   "rationale": [
+    "Un descarte documentado deja constancia de cobertura y de huecos de visibilidad para futuros hunts.",
+    "Sin registro, el trabajo se repite y no se aprende nada.",
+    "Ausencia de evidencia en esas fuentes no prueba ausencia total; afirmar seguridad es excesivo.",
+    "No hay indicios de incidente; abrirlo sin base desperdicia recursos."
+   ],
+   "explanation": "Resultados posibles: detección nueva, incidente o **documented dismissal**. Incluye siempre los huecos de visibilidad.",
+   "pool": "cysa"
+  },
+  {
+   "id": "pentest-21",
+   "type": "single",
+   "diff": 2,
+   "domain": "PenTest+",
+   "ref": "semana-00-nivelacion/teoria-pentest-plus.html#pt-informe",
+   "stem": "A critical vulnerability in a legacy payment appliance cannot be patched because the vendor no longer supports it. The business needs the appliance for six more months. Which of the following is the BEST course of action?",
+   "stem_es": "Una vulnerabilidad crítica en un appliance de pagos antiguo no se puede parchear porque el fabricante ya no lo soporta. El negocio necesita el equipo seis meses más. ¿Cuál es la MEJOR línea de actuación?",
+   "choices": [
+    "Ignore the finding because no patch exists",
+    "Disable all logging to reduce the attack surface",
+    "Replace the appliance immediately, regardless of cost or the business timeline",
+    "Isolate it, add monitoring, and formally accept the residual risk"
+   ],
+   "answer": 3,
+   "rationale": [
+    "Ignorar un hallazgo crítico no es gestión de riesgo.",
+    "Quitar logs elimina visibilidad y no reduce la superficie.",
+    "Sustituir de inmediato sin considerar el coste ni el plazo del negocio no es la mejor opción práctica.",
+    "Se aplican compensating controls y una aceptación formal del riesgo residual con fecha de revisión."
+   ],
+   "explanation": "Pistas: *cannot be patched* + *six more months* = **compensating controls** más **risk acceptance** formal y temporal.",
+   "pool": "pentest"
+  },
+  {
+   "id": "pentest-06",
+   "type": "single",
+   "diff": 2,
+   "domain": "PenTest+",
+   "ref": "semana-00-nivelacion/teoria-pentest-plus.html#pt-tipos",
+   "stem": "A CISO wants to know whether the SOC would detect and contain a patient adversary who is trying to reach the customer database over several weeks. Which of the following activities BEST answers this question?",
+   "stem_es": "Un CISO quiere saber si el SOC detectaría y contendría a un adversario paciente que intenta llegar a la base de datos de clientes durante varias semanas. ¿Qué actividad responde MEJOR a la pregunta?",
+   "choices": [
+    "A monthly authenticated vulnerability assessment",
+    "A white box code review of the customer application",
+    "A time-boxed external penetration test with a fixed list of targets",
+    "A red team exercise with a defined business objective"
+   ],
+   "answer": 3,
+   "rationale": [
+    "Un assessment lista debilidades; no mide la detección ni la respuesta.",
+    "La revisión de código busca fallos del software, no pone a prueba al SOC.",
+    "Un pentest con objetivos fijos y tiempo limitado se centra en explotar debilidades, no en medir la detección sostenida.",
+    "El red team persigue un objetivo de negocio con sigilo y duración larga, y mide detección y respuesta."
+   ],
+   "explanation": "Pistas: *patient adversary*, *several weeks*, *detect and contain* = **red team exercise**.",
+   "pool": "pentest"
+  },
+  {
+   "id": "pentest-15",
+   "type": "single",
+   "diff": 2,
+   "domain": "PenTest+",
+   "ref": "semana-00-nivelacion/teoria-pentest-plus.html#pt-recon",
+   "stem": "A pentest report shows that the testers learned the company's database product and version from public job postings and from verbose server banners. Which of the following actions would BEST reduce the information available to attackers?",
+   "stem_es": "Un informe de pentest muestra que los testers conocieron el producto y la versión de la base de datos por ofertas de empleo públicas y banners detallados de servidores. ¿Qué acción reduciría MEJOR la información disponible para los atacantes?",
+   "choices": [
+    "Deploy an intrusion prevention system in front of the servers",
+    "Trim public disclosures and suppress verbose banners",
+    "Require MFA for all internal administrators",
+    "Increase the log retention period"
+   ],
+   "answer": 1,
+   "rationale": [
+    "El IPS bloquea tráfico malicioso, pero no oculta información que ya es pública.",
+    "Se reduce la fuente pasiva (ofertas) y la activa (banners y errores), que es lo que se pide.",
+    "MFA protege cuentas; no reduce la información expuesta.",
+    "Más retención no cambia lo que un atacante puede ver."
+   ],
+   "explanation": "Pista: *reduce the information available* = **reducir la superficie y la información publicada**. No sustituye al parcheo.",
+   "pool": "pentest"
+  },
+  {
+   "id": "pentest-09",
+   "type": "single",
+   "diff": 1,
+   "domain": "PenTest+",
+   "ref": "semana-00-nivelacion/teoria-pentest-plus.html#pt-fases",
+   "stem": "An analyst reviews logs and finds that a standard user account was added to the Domain Admins group at 3 a.m. by a process the user does not normally run. Which of the following MITRE ATT&CK tactics does this MOST likely represent?",
+   "stem_es": "Un analista revisa logs y ve que una cuenta de usuario estándar se añadió al grupo Domain Admins a las 3 a.m. mediante un proceso que el usuario no ejecuta normalmente. ¿Qué táctica de MITRE ATT&CK representa MÁS probablemente?",
+   "choices": [
+    "Reconnaissance",
+    "Exfiltration",
+    "Execution",
+    "Privilege escalation"
+   ],
+   "answer": 3,
+   "rationale": [
+    "Reconnaissance es recopilar información previa; no modifica grupos.",
+    "Exfiltration consiste en sacar datos, no en cambiar permisos.",
+    "Execution es hacer correr código; aquí el cambio relevante es de privilegios.",
+    "Añadir una cuenta a un grupo privilegiado es obtener más permisos: privilege escalation."
+   ],
+   "explanation": "Pista: *added to Domain Admins* = **privilege escalation**. Controles: least privilege, PAM y alertas sobre cambios en grupos privilegiados.",
+   "pool": "pentest"
+  },
+  {
+   "id": "pentest-03",
+   "type": "single",
+   "diff": 2,
+   "domain": "PenTest+",
+   "ref": "semana-00-nivelacion/teoria-pentest-plus.html#pt-engagement",
+   "stem": "During an authorized test of the corporate network, the testers find a scheduled task and an unknown account that indicate another attacker already has access to a file server. Which of the following should the testers do NEXT?",
+   "stem_es": "Durante una prueba autorizada de la red corporativa, los testers encuentran una tarea programada y una cuenta desconocida que indican que otro atacante ya tiene acceso a un servidor de archivos. ¿Qué deben hacer A CONTINUACIÓN?",
+   "choices": [
+    "Remove the unknown account to protect the client",
+    "Continue the test as planned and describe the finding only in the final report",
+    "Stop that testing and notify the designated client contact",
+    "Collect the attacker's data to identify the intruder"
+   ],
+   "answer": 2,
+   "rationale": [
+    "Eliminar la cuenta altera la evidencia y excede el alcance; esa decisión es del equipo de respuesta.",
+    "Esperar al informe final deja a un atacante real dentro durante semanas.",
+    "Un compromiso real convierte la situación en un incidente: se detiene y se escala al contacto designado para activar la respuesta.",
+    "Recopilar datos del intruso excede el alcance y puede contaminar la evidencia."
+   ],
+   "explanation": "Pista: *another attacker already has access* = incidente real. El procedimiento de **escalation** pactado en las ROE manda detener y notificar.",
+   "pool": "pentest"
+  }
+ ],
+ "shuffleQuestions": false,
+ "passMark": 70,
+ "verdictText": "Es un diagnóstico, no un examen: la nota global no importa. Mira el % de cada certificación: debajo tienes qué módulos estudiar completos y cuáles basta con repasar.",
+ "domainHeading": "Por certificación previa",
+ "domainOrder": [
+  "Network+",
+  "Security+",
+  "Cloud+",
+  "CySA+",
+  "PenTest+"
+ ],
+ "domainLinks": {
+  "Network+": "../semana-00-nivelacion/teoria-network-plus.html",
+  "Security+": "../semana-00-nivelacion/teoria-security-plus.html",
+  "Cloud+": "../semana-00-nivelacion/teoria-cloud-plus.html",
+  "CySA+": "../semana-00-nivelacion/teoria-cysa-plus.html",
+  "PenTest+": "../semana-00-nivelacion/teoria-pentest-plus.html"
+ },
+ "intro": "\u003cp>CompTIA recomienda llegar a SecurityX con el nivel de cinco certificaciones previas. Este diagnóstico mide \u003cstrong>solo la base\u003c/strong> que el curso da por sabida, en bloques de 5 preguntas por certificación.\u003c/p>\u003cp>Al terminar, mira tu % por bloque:\u003c/p>\u003cul>\u003cli>\u003cstrong>Menos de 70 %:\u003c/strong> estudia ese módulo exprés completo (60-90 min).\u003c/li>\u003cli>\u003cstrong>70 % o más:\u003c/strong> lee en diagonal los recuadros EXAM y pulsa \u003cem>Completar\u003c/em>: con 3/3 queda en verde.\u003c/li>\u003c/ul>\u003cp>Módulos:\u003c/p>\u003cul>\u003cli>\u003cstrong>Network+\u003c/strong> → \u003ca href='../semana-00-nivelacion/teoria-network-plus.html'>módulo Network+ exprés\u003c/a>\u003c/li>\u003cli>\u003cstrong>Security+\u003c/strong> → \u003ca href='../semana-00-nivelacion/teoria-security-plus.html'>módulo Security+ exprés\u003c/a>\u003c/li>\u003cli>\u003cstrong>Cloud+\u003c/strong> → \u003ca href='../semana-00-nivelacion/teoria-cloud-plus.html'>módulo Cloud+ exprés\u003c/a>\u003c/li>\u003cli>\u003cstrong>CySA+\u003c/strong> → \u003ca href='../semana-00-nivelacion/teoria-cysa-plus.html'>módulo CySA+ exprés\u003c/a>\u003c/li>\u003cli>\u003cstrong>PenTest+\u003c/strong> → \u003ca href='../semana-00-nivelacion/teoria-pentest-plus.html'>módulo PenTest+ exprés\u003c/a>\u003c/li>\u003c/ul>"
+});
+</script>
+</body>
+</html>

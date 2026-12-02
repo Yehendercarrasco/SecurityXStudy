@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 08 — NOC escalations: network infrastructure troubleshooting | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-08-noc-escalations-network-infrastructure-troubleshootin">Lab 08 — NOC escalations: network infrastructure troubleshooting</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Eres el ingeniero de seguridad de red de nivel 3 de una empresa logística (ficticia) y resuelves diez tickets escalados por el NOC tras una ventana de mantenimiento: lees el artefacto, encuentras la causa raíz y eliges el arreglo que no degrada la seguridad. <strong>Duración:</strong> ~55 min · <strong>Objetivo CAS-005:</strong> 3.3.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Detectar <strong>configuration drift</strong> con un diff contra la golden config y el calendario de cambios.</li><li>Leer <code>show vlan brief</code> y <code>show interfaces trunk</code> y corregir un <strong>trunk</strong> sin provocar una caída mayor.</li><li>Interpretar un log de <strong>IKEv2</strong> (<code>NO_PROPOSAL_CHOSEN</code>) y arreglar un túnel sin rebajar el concentrador.</li><li>Diagnosticar un <strong>PMTUD black hole</strong> con pings DF y calcular el <strong>MSS</strong> correcto.</li><li>Encontrar una regla <strong>sombreada</strong> en los contadores de una ACL y reordenarla.</li><li>Cerrar unas <strong>zone transfers</strong> abiertas con TSIG a partir de un <code>dig AXFR</code> real.</li><li>Diagnosticar <strong>TLS</strong> con <code>openssl s_client</code> y clasificar errores de certificado, versión y <em>cipher mismatch</em>.</li><li>Afinar un <strong>falso positivo</strong> del IDS sin crear un punto ciego.</li><li>Ordenar la respuesta a un <strong>DDoS</strong> en curso a partir de datos de flujo.</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>10 pasos (un ticket por paso) con artefactos realistas: diff de configuración, salidas <code>show</code> de Cisco, log de strongSwan, pings con DF, <code>dig AXFR</code> y <code>named.conf</code>, <code>openssl s_client</code>, eventos <code>eve.json</code> de Suricata y un resumen de NetFlow. Cinco tipos de tarea: selección única, selección múltiple, respuesta corta, emparejar y ordenar. Enunciados en inglés, como en el examen; pistas, explicaciones y debriefs en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-08-eng-network-hw/teoria.html#config-drift">Configuration drift</a> y <a href="../../semana-08-eng-network-hw/teoria.html#switching-errors">switching errors</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#vpn-errors">VPN/tunnel errors: fases de IKE, NAT-T, MTU y MSS</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#acl">Network ACL issues</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#zone-transfers">Zone transfers</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#tls-errors">TLS errors y cipher mismatch</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#ids-ips">IPS/IDS issues</a> y <a href="../../semana-08-eng-network-hw/teoria.html#ddos">DoS/DDoS</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 08 — NOC escalations</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

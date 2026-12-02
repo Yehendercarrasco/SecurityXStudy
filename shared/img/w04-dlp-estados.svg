@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">DLP at rest, in transit and in use — dónde se coloca y cómo detecta</title>
+  <desc id="d">Tres columnas: DLP en reposo con data discovery en servidores de archivos, bases de datos y almacenamiento cloud; DLP en tránsito en la pasarela de correo, el forward proxy con ICAP y el CASB; DLP en uso con un agente en el endpoint. Debajo, el motor de detección con expresiones regulares y validación Luhn, palabras clave, exact data match, document fingerprinting, clasificadores de machine learning y etiquetas. Abajo, el aviso de que la DLP de red no ve el tráfico cifrado sin inspección TLS.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="580" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">Data loss prevention (DLP): states and detection</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">La DLP encuentra el dato sensible, vigila cómo se mueve y aplica la política según el contenido, el contexto y quién lo mueve.</text>
+
+  <!-- ===== At rest ===== -->
+  <rect x="30" y="80" width="300" height="228" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="48" y="106" font-size="16" font-weight="700" fill="#e8eef5">Data at rest <tspan font-size="13" font-weight="400" fill="#22d3ee">+ data discovery</tspan></text>
+  <g font-size="12" font-weight="700" fill="#e8eef5"><text x="48" y="136">Dónde</text><text x="48" y="197">Cómo</text><text x="48" y="258">Acciones</text></g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="48" y="154">file servers · bases de datos</text>
+    <text x="48" y="171">almacenamiento cloud · SaaS</text>
+    <text x="48" y="215">escaneos programados que</text>
+    <text x="48" y="232">localizan y clasifican los datos</text>
+    <text x="48" y="276">cifrar · mover · cuarentena</text>
+    <text x="48" y="293">ajustar permisos · etiquetar</text>
+  </g>
+
+  <!-- ===== In transit ===== -->
+  <rect x="350" y="80" width="300" height="228" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="368" y="106" font-size="16" font-weight="700" fill="#e8eef5">Data in transit <tspan font-size="13" font-weight="400" fill="#8b9bb4">(in motion)</tspan></text>
+  <g font-size="12" font-weight="700" fill="#e8eef5"><text x="368" y="136">Dónde</text><text x="368" y="197">Cómo</text><text x="368" y="258">Acciones</text></g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="368" y="154">pasarela de correo (MTA)</text>
+    <text x="368" y="171">forward proxy + ICAP · CASB</text>
+    <text x="368" y="215">inspecciona el contenido</text>
+    <text x="368" y="232">saliente antes de que salga</text>
+    <text x="368" y="276">bloquear · cifrar · cuarentena</text>
+    <text x="368" y="293">pedir justificación al usuario</text>
+  </g>
+
+  <!-- ===== In use ===== -->
+  <rect x="670" y="80" width="300" height="228" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="688" y="106" font-size="16" font-weight="700" fill="#e8eef5">Data in use <tspan font-size="13" font-weight="400" fill="#8b9bb4">(endpoint)</tspan></text>
+  <g font-size="12" font-weight="700" fill="#e8eef5"><text x="688" y="136">Dónde</text><text x="688" y="197">Controla</text><text x="688" y="258">Acciones</text></g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="688" y="154">agente DLP en el puesto</text>
+    <text x="688" y="171">(ve el dato antes de cifrarse)</text>
+    <text x="688" y="215">USB · impresión · portapapeles</text>
+    <text x="688" y="232">subidas por el navegador</text>
+    <text x="688" y="276">bloquear · avisar al usuario</text>
+    <text x="688" y="293">registrar · cifrar en USB</text>
+  </g>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="180" y1="308" x2="180" y2="330"/>
+    <line x1="500" y1="308" x2="500" y2="330"/>
+    <line x1="820" y1="308" x2="820" y2="330"/>
+  </g>
+
+  <!-- ===== Motor de detección ===== -->
+  <rect x="30" y="332" width="940" height="142" rx="12" fill="#151d2a" stroke="#3b82f6" stroke-width="2"/>
+  <text x="48" y="357" font-size="15" font-weight="700" fill="#e8eef5">DLP detection engine <tspan font-size="13" font-weight="400" fill="#8b9bb4">· cómo reconoce el dato sensible</tspan></text>
+  <g opacity="1">
+    <rect x="46" y="368" width="290" height="44" rx="10" fill="#243044" stroke="#2d3a4f"/>
+    <text x="60" y="386" font-size="13" font-weight="700" fill="#e8eef5">Regex + validación</text>
+    <text x="60" y="403" font-size="11.5" fill="#8b9bb4">patrón de tarjeta + algoritmo de Luhn</text>
+    <rect x="356" y="368" width="290" height="44" rx="10" fill="#243044" stroke="#2d3a4f"/>
+    <text x="370" y="386" font-size="13" font-weight="700" fill="#e8eef5">Keywords / diccionarios</text>
+    <text x="370" y="403" font-size="11.5" fill="#8b9bb4">"diagnóstico", códigos de proyecto</text>
+    <rect x="666" y="368" width="290" height="44" rx="10" fill="#243044" stroke="#22c55e"/>
+    <text x="680" y="386" font-size="13" font-weight="700" fill="#e8eef5">EDM (Exact Data Match)</text>
+    <text x="680" y="403" font-size="11.5" fill="#8b9bb4">hashes de valores reales: muy precisa</text>
+    <rect x="46" y="420" width="290" height="44" rx="10" fill="#243044" stroke="#2d3a4f"/>
+    <text x="60" y="438" font-size="13" font-weight="700" fill="#e8eef5">Document fingerprinting</text>
+    <text x="60" y="455" font-size="11.5" fill="#8b9bb4">copias totales o parciales de un modelo</text>
+    <rect x="356" y="420" width="290" height="44" rx="10" fill="#243044" stroke="#2d3a4f"/>
+    <text x="370" y="438" font-size="13" font-weight="700" fill="#e8eef5">ML classifiers</text>
+    <text x="370" y="455" font-size="11.5" fill="#8b9bb4">entrenados con ejemplos (CV, código)</text>
+    <rect x="666" y="420" width="290" height="44" rx="10" fill="#243044" stroke="#2d3a4f"/>
+    <text x="680" y="438" font-size="13" font-weight="700" fill="#e8eef5">Labels / tags</text>
+    <text x="680" y="455" font-size="11.5" fill="#8b9bb4">la etiqueta de clasificación decide</text>
+  </g>
+
+  <!-- ===== Aviso TLS ===== -->
+  <rect x="30" y="488" width="940" height="74" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="48" y="511" font-size="14" font-weight="700" fill="#f59e0b">⚠ El problema del TLS</text>
+  <text x="48" y="531" font-size="12.5" fill="#cbd5e1">Una DLP de red en un tap solo ve bytes cifrados. Soluciones: TLS interception en el forward proxy (contenido a la DLP vía ICAP),</text>
+  <text x="48" y="549" font-size="12.5" fill="#cbd5e1">con exclusiones por privacidad y pinning; DLP en el endpoint, antes del cifrado; o las APIs del SaaS (CASB) para lo que ya está en la nube.</text>
+</svg>

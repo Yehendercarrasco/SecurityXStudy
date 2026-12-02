@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Subnetting rápido: de /24 a cuatro /26</title>
+  <desc id="d">La red 192.0.2.0/24 se divide en cuatro subredes /26 de 64 direcciones: 0-63, 64-127, 128-191 y 192-255, mostrando dirección de red, rango utilizable y broadcast de cada una, y el método del tamaño de bloque.</desc>
+  <rect width="1000" height="520" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">Subnetting en 3 pasos: 192.0.2.0/24 a /26</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Pedir 2 bits más de red = 4 subredes; quedan 6 bits de host: 2^6 = 64 direcciones por subred.</text>
+  <rect x="30" y="78" width="940" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="106" font-size="15" font-weight="700" fill="#e8eef5">192.0.2.0/24</text>
+  <text x="190" y="106" font-size="13" fill="#cbd5e1">256 direcciones · máscara 255.255.255.0 · 254 hosts utilizables</text>
+  <path d="M500 126 V148" stroke="#8b9bb4" stroke-width="2" fill="none"/>
+  <text x="512" y="142" font-size="12" fill="#8b9bb4" font-style="italic">/24 + 2 bits = /26, máscara 255.255.255.192</text>
+  <g font-size="13">
+    <rect x="30" y="156" width="223" height="196" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+    <text x="44" y="180" font-size="15" font-weight="700" fill="#e8eef5">192.0.2.0/26</text>
+    <text x="44" y="206" fill="#cbd5e1">Red: .0</text><text x="44" y="228" fill="#cbd5e1">Hosts: .1 a .62</text><text x="44" y="250" fill="#cbd5e1">Broadcast: .63</text>
+    <text x="44" y="278" fill="#22d3ee">62 hosts</text><text x="44" y="300" fill="#8b9bb4" font-style="italic">p. ej. usuarios</text>
+    <rect x="263" y="156" width="223" height="196" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="277" y="180" font-size="15" font-weight="700" fill="#e8eef5">192.0.2.64/26</text>
+    <text x="277" y="206" fill="#cbd5e1">Red: .64</text><text x="277" y="228" fill="#cbd5e1">Hosts: .65 a .126</text><text x="277" y="250" fill="#cbd5e1">Broadcast: .127</text>
+    <text x="277" y="278" fill="#22d3ee">62 hosts</text><text x="277" y="300" fill="#8b9bb4" font-style="italic">p. ej. servidores</text>
+    <rect x="496" y="156" width="223" height="196" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+    <text x="510" y="180" font-size="15" font-weight="700" fill="#e8eef5">192.0.2.128/26</text>
+    <text x="510" y="206" fill="#cbd5e1">Red: .128</text><text x="510" y="228" fill="#cbd5e1">Hosts: .129 a .190</text><text x="510" y="250" fill="#cbd5e1">Broadcast: .191</text>
+    <text x="510" y="278" fill="#22d3ee">62 hosts</text><text x="510" y="300" fill="#8b9bb4" font-style="italic">p. ej. invitados</text>
+    <rect x="729" y="156" width="241" height="196" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+    <text x="743" y="180" font-size="15" font-weight="700" fill="#e8eef5">192.0.2.192/26</text>
+    <text x="743" y="206" fill="#cbd5e1">Red: .192</text><text x="743" y="228" fill="#cbd5e1">Hosts: .193 a .254</text><text x="743" y="250" fill="#cbd5e1">Broadcast: .255</text>
+    <text x="743" y="278" fill="#22d3ee">62 hosts</text><text x="743" y="300" fill="#8b9bb4" font-style="italic">p. ej. gestión</text>
+  </g>
+  <rect x="30" y="372" width="940" height="128" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="46" y="398" font-size="15" font-weight="700" fill="#e8eef5">Método del tamaño de bloque</text>
+  <g font-size="13" fill="#cbd5e1">
+    <circle cx="56" cy="422" r="11" fill="#3b82f6"/><text x="56" y="427" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="78" y="427">Octeto interesante de la máscara: /26 = 192. Bloque = 256 - 192 = 64.</text>
+    <circle cx="56" cy="448" r="11" fill="#3b82f6"/><text x="56" y="453" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="78" y="453">Las redes empiezan en múltiplos del bloque: 0, 64, 128, 192. Tu IP cae en el múltiplo más cercano por debajo.</text>
+    <circle cx="56" cy="474" r="11" fill="#3b82f6"/><text x="56" y="479" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="78" y="479">Broadcast = siguiente red - 1. Hosts = de red + 1 a broadcast - 1. Cantidad = 2^(bits de host) - 2.</text>
+  </g>
+</svg>

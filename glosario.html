@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario EN ↔ ES | SecurityX CAS-005</title>
+<link rel="stylesheet" href="shared/styles.css">
+<script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<div class="wrap wrap-wide">
+  <div class="crumbs" style="margin-bottom:12px"><a href="index.html">Hub</a> <span>›</span> <span>Glosario</span></div>
+  <div class="card">
+    <h1 style="margin-top:0">Glosario de examen EN ↔ ES</h1>
+    <p class="meta">Cada término con su traducción, qué significa y una frase en inglés tal como la leerías en una pregunta. Fuente: los glosarios de cada semana.</p>
+    <div class="grid-2"><input type="text" id="gq" placeholder="Buscar en inglés o español (p. ej. revoke, sobre, stapling)..."><select id="gw"><option value="">Todas las semanas</option></select></div>
+    <p class="meta" id="gcount"></p>
+    <div class="table-wrap"><table class="table glossary-table"><thead><tr><th>English</th><th>Español</th><th>Qué significa</th><th>Cómo lo verás en una pregunta</th><th>Semana</th></tr></thead><tbody id="gbody"></tbody></table></div>
+  </div>
+</div>
+<script src="shared/sx-core.js"></script>
+<script src="shared/glossary-data.js"></script>
+<script>
+(function () {
+  var G = (window.SX_GLOSSARY || []).slice().sort(function (a, b) { return a.en.localeCompare(b.en); });
+  var weeks = {}; G.forEach(function (t) { weeks[t.w] = 1; });
+  var sel = document.getElementById("gw");
+  var LBL = {"p-cloud":"Nivelación · Cloud+","p-cysa":"Nivelación · CySA+","p-net":"Nivelación · Network+","p-pt":"Nivelación · PenTest+","p-sec":"Nivelación · Security+","w01":"Semana 01","w02":"Semana 02","w03":"Semana 03","w04":"Semana 04","w05":"Semana 05","w06":"Semana 06","w07":"Semana 07","w08":"Semana 08","w08b":"Semana 08 (B)","w09":"Semana 09","w10":"Semana 10","w11":"Semana 11","w11b":"Semana 11 (B)","w12":"Semana 12"};
+  Object.keys(weeks).sort(function (a, b) { return (a[0] === "p" ? "0" : "1") + a < (b[0] === "p" ? "0" : "1") + b ? -1 : 1; }).forEach(function (w) { var o = document.createElement("option"); o.value = w; o.textContent = LBL[w] || w; sel.appendChild(o); });
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function render() {
+    var q = norm(document.getElementById("gq").value.trim()), w = sel.value, n = 0, h = "";
+    G.forEach(function (t) {
+      if (w && t.w !== w) return;
+      if (q && norm(t.en + " " + t.es + " " + t.def).indexOf(q) < 0) return;
+      n++;
+      h += "<tr><td><strong>" + SX.fmtText(t.en) + "</strong></td><td>" + SX.fmtText(t.es) + "</td><td>" + SX.fmtText(t.def) + '</td><td class="ex">' + SX.fmt(t.ex) + "</td><td>" + SX.esc(LBL[t.w] || t.w) + "</td></tr>";
+    });
+    document.getElementById("gbody").innerHTML = h;
+    document.getElementById("gcount").textContent = n + " de " + G.length + " términos";
+  }
+  document.getElementById("gq").addEventListener("input", render);
+  sel.addEventListener("change", render);
+  try { var q0 = new URLSearchParams(location.search).get("q"); if (q0) document.getElementById("gq").value = q0; } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>

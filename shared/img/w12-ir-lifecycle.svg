@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">NIST SP 800-61: Rev. 2 frente a Rev. 3</title>
+  <desc id="d">A la izquierda, el ciclo de cuatro fases de la Rev. 2: preparación, detección y análisis, contención, erradicación y recuperación, y actividad posterior. A la derecha, el modelo de la Rev. 3: Govern, Identify y Protect como preparación; Detect, Respond y Recover como respuesta; e Improvement (ID.IM) recibiendo lecciones de todas las funciones.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">NIST SP 800-61: Rev. 2 vs Rev. 3</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Del ciclo de cuatro fases (2012) a la respuesta integrada en la gestión del riesgo con CSF 2.0 (abril de 2025).</text>
+
+  <!-- Panel Rev. 2 -->
+  <rect x="30" y="86" width="410" height="490" rx="12" fill="#1a2332" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="50" y="114" font-size="16" font-weight="700" fill="#e8eef5">Rev. 2 (2012)</text>
+  <text x="50" y="133" font-size="12" font-style="italic" fill="#8b9bb4">Ciclo de 4 fases · retirada el 3 de abril de 2025</text>
+
+  <rect x="55" y="158" width="165" height="62" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="76" cy="189" r="11" fill="#3b82f6"/><text x="76" y="193.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="94" y="194" font-size="14" font-weight="700" fill="#e8eef5">Preparation</text>
+
+  <rect x="250" y="158" width="165" height="62" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="271" cy="189" r="11" fill="#3b82f6"/><text x="271" y="193.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="289" y="185" font-size="14" font-weight="700" fill="#e8eef5">Detection &amp;</text>
+  <text x="289" y="203" font-size="14" font-weight="700" fill="#e8eef5">Analysis</text>
+
+  <rect x="250" y="300" width="165" height="80" rx="10" fill="#243044" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="271" cy="340" r="11" fill="#3b82f6"/><text x="271" y="344.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="289" y="327" font-size="14" font-weight="700" fill="#e8eef5">Containment,</text>
+  <text x="289" y="345" font-size="14" font-weight="700" fill="#e8eef5">Eradication &amp;</text>
+  <text x="289" y="363" font-size="14" font-weight="700" fill="#e8eef5">Recovery</text>
+
+  <rect x="55" y="300" width="165" height="62" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="76" cy="331" r="11" fill="#3b82f6"/><text x="76" y="335.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="94" y="327" font-size="14" font-weight="700" fill="#e8eef5">Post-Incident</text>
+  <text x="94" y="345" font-size="14" font-weight="700" fill="#e8eef5">Activity</text>
+
+  <line x1="222" y1="189" x2="246" y2="189" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="310" y1="222" x2="310" y2="296" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="380" y1="298" x2="380" y2="224" stroke="#8b9bb4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <line x1="248" y1="331" x2="224" y2="331" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="137" y1="298" x2="137" y2="224" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="420">• Contener ANTES de erradicar.</text>
+    <text x="50" y="442">• Preservar evidencia antes de reimaginar.</text>
+    <text x="50" y="464">• Criterios de contención: daño, evidencia,</text>
+    <text x="62" y="483">servicio, tiempo, eficacia y duración.</text>
+    <text x="50" y="505">• Línea discontinua: si aparecen más</text>
+    <text x="62" y="524">sistemas afectados, se vuelve al análisis.</text>
+  </g>
+  <text x="50" y="556" font-size="11" font-style="italic" fill="#8b9bb4">Lessons learned (fase 4) realimentan Preparation.</text>
+
+  <!-- Panel Rev. 3 -->
+  <rect x="470" y="86" width="500" height="490" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="490" y="114" font-size="16" font-weight="700" fill="#e8eef5">Rev. 3 (abril de 2025)</text>
+  <text x="490" y="133" font-size="12" font-style="italic" fill="#8b9bb4">CSF 2.0 Community Profile · las 6 funciones</text>
+
+  <text x="490" y="162" font-size="12" font-weight="700" fill="#8b9bb4" letter-spacing="1">INCIDENT RESPONSE</text>
+  <rect x="500" y="172" width="140" height="58" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="570" y="198" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Detect</text>
+  <text x="570" y="217" font-size="12" fill="#cbd5e1" text-anchor="middle">DE</text>
+  <rect x="650" y="172" width="140" height="58" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="720" y="198" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Respond</text>
+  <text x="720" y="217" font-size="12" fill="#cbd5e1" text-anchor="middle">RS</text>
+  <rect x="800" y="172" width="140" height="58" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="870" y="198" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Recover</text>
+  <text x="870" y="217" font-size="12" fill="#cbd5e1" text-anchor="middle">RC</text>
+
+  <rect x="545" y="274" width="350" height="58" rx="10" fill="#14302a" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="720" y="298" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Improvement (ID.IM)</text>
+  <text x="720" y="318" font-size="12" fill="#bbf7d0" text-anchor="middle">lecciones de todas las funciones, en cualquier momento</text>
+
+  <text x="490" y="372" font-size="12" font-weight="700" fill="#8b9bb4" letter-spacing="1">PREPARATION</text>
+  <rect x="500" y="382" width="140" height="58" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="570" y="408" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Govern</text>
+  <text x="570" y="427" font-size="12" fill="#cbd5e1" text-anchor="middle">GV</text>
+  <rect x="650" y="382" width="140" height="58" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="720" y="408" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Identify</text>
+  <text x="720" y="427" font-size="12" fill="#cbd5e1" text-anchor="middle">ID</text>
+  <rect x="800" y="382" width="140" height="58" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="870" y="408" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Protect</text>
+  <text x="870" y="427" font-size="12" fill="#cbd5e1" text-anchor="middle">PR</text>
+
+  <g stroke="#22c55e" stroke-width="2" stroke-dasharray="5 4" fill="none">
+    <line x1="600" y1="234" x2="600" y2="270" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <line x1="720" y1="234" x2="720" y2="270" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <line x1="840" y1="234" x2="840" y2="270" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <line x1="600" y1="336" x2="600" y2="378" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <line x1="720" y1="336" x2="720" y2="378" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <line x1="840" y1="336" x2="840" y2="378" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+  </g>
+
+  <text x="490" y="478" font-size="12.5" font-weight="700" fill="#e8eef5">Equivalencias Rev. 2 → Rev. 3</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="490" y="500">Preparation → Govern · Identify · Protect</text>
+    <text x="490" y="520">Detection &amp; Analysis → Detect   |   Cont., Erad. &amp; Rec. → Respond · Recover</text>
+    <text x="490" y="540">Post-Incident Activity → Improvement (ID.IM)</text>
+  </g>
+  <text x="490" y="562" font-size="11" font-style="italic" fill="#8b9bb4">Fuente: NIST SP 800-61r3, sección 2.1 (Fig. 2 y Tabla 1)</text>
+</svg>

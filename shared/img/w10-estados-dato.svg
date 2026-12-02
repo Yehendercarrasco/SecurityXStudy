@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Data states and their cryptographic controls</title>
+  <desc id="d">Tres columnas: datos en reposo, en tránsito y en uso. Para cada estado se indica dónde está el dato, la amenaza típica, los controles criptográficos (cifrado de disco, TDE, cifrado de campo, TLS, IPsec, cifrado de mensaje, computación confidencial, cifrado homomórfico, computación multiparte) y su límite. Debajo, la gestión de claves sostiene los tres.</desc>
+  <rect x="0" y="0" width="1000" height="620" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Data states and their cryptographic controls</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada estado del dato tiene amenazas distintas; ningún control por sí solo cubre los tres</text>
+
+  <rect x="30" y="84" width="300" height="448" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="350" y="84" width="300" height="448" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="670" y="84" width="300" height="448" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+
+  <!-- icons -->
+  <g fill="#243044" stroke="#22d3ee" stroke-width="2">
+    <path d="M52,106 v30 a22,7 0 0 0 44,0 v-30"/>
+    <ellipse cx="74" cy="106" rx="22" ry="7"/>
+    <path d="M52,121 a22,7 0 0 0 44,0" fill="none"/>
+  </g>
+  <g stroke="#22d3ee" stroke-width="2">
+    <rect x="368" y="108" width="26" height="22" rx="4" fill="#243044"/>
+    <line x1="398" y1="119" x2="424" y2="119" stroke="#8b9bb4"/>
+    <path d="M420,114 L428,119 L420,124 z" fill="#8b9bb4" stroke="none"/>
+    <rect x="430" y="108" width="26" height="22" rx="4" fill="#243044"/>
+  </g>
+  <g stroke="#22d3ee" stroke-width="2">
+    <rect x="694" y="100" width="40" height="40" rx="6" fill="#243044"/>
+    <rect x="704" y="110" width="20" height="20" rx="3" fill="none"/>
+    <line x1="702" y1="94" x2="702" y2="100"/><line x1="714" y1="94" x2="714" y2="100"/><line x1="726" y1="94" x2="726" y2="100"/>
+    <line x1="702" y1="140" x2="702" y2="146"/><line x1="714" y1="140" x2="714" y2="146"/><line x1="726" y1="140" x2="726" y2="146"/>
+  </g>
+
+  <g font-size="16" font-weight="700" fill="#e8eef5">
+    <text x="112" y="118">Data at rest</text>
+    <text x="470" y="118">Data in transit</text>
+    <text x="748" y="118">Data in use</text>
+  </g>
+  <g font-size="12" font-style="italic" fill="#8b9bb4">
+    <text x="112" y="136">datos en reposo (almacenados)</text>
+    <text x="470" y="136">datos en movimiento</text>
+    <text x="748" y="136">datos en procesamiento</text>
+  </g>
+
+  <g font-size="11.5" font-weight="700" fill="#8b9bb4">
+    <text x="50" y="174">DÓNDE</text><text x="370" y="174">DÓNDE</text><text x="690" y="174">DÓNDE</text>
+    <text x="50" y="236">AMENAZA TÍPICA</text><text x="370" y="236">AMENAZA TÍPICA</text><text x="690" y="236">AMENAZA TÍPICA</text>
+    <text x="50" y="298" fill="#22d3ee">CONTROLES CRIPTOGRÁFICOS</text><text x="370" y="298" fill="#22d3ee">CONTROLES CRIPTOGRÁFICOS</text><text x="690" y="298" fill="#22d3ee">CONTROLES CRIPTOGRÁFICOS</text>
+    <text x="50" y="436" fill="#fca5a5">LÍMITE</text><text x="370" y="436" fill="#fca5a5">LÍMITE</text><text x="690" y="436" fill="#fca5a5">LÍMITE</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="192">Discos, SSD, bases de datos, backups,</text>
+    <text x="50" y="210">snapshots, almacenamiento de objetos</text>
+    <text x="50" y="254">Robo o pérdida del soporte, copia de</text>
+    <text x="50" y="272">un backup o snapshot, acceso al storage</text>
+    <text x="50" y="318">• FDE / SED (BitLocker, LUKS, Opal)</text>
+    <text x="50" y="338">• TDE en la base de datos</text>
+    <text x="50" y="358">• Cifrado de campo o de aplicación</text>
+    <text x="50" y="378">• Envelope encryption con KMS/HSM</text>
+    <text x="50" y="398">• Crypto erase al retirar el soporte</text>
+    <text x="50" y="454">No frena a un usuario o app ya</text>
+    <text x="50" y="472">autenticados: el dato se descifra al</text>
+    <text x="50" y="490">leerlo (SQL injection, cuenta robada)</text>
+
+    <text x="370" y="192">Red LAN/WAN/Internet, APIs, colas,</text>
+    <text x="370" y="210">replicación, email entre servidores</text>
+    <text x="370" y="254">Sniffing, MITM, downgrade, replay,</text>
+    <text x="370" y="272">manipulación de mensajes</text>
+    <text x="370" y="318">• TLS 1.3 y mTLS (web services)</text>
+    <text x="370" y="338">• IPsec, SSH, WireGuard (tunnels)</text>
+    <text x="370" y="358">• De mensaje: JWS/JWE, S/MIME, PGP</text>
+    <text x="370" y="378">• Forward secrecy (ECDHE efímero)</text>
+    <text x="370" y="398">• Híbrido PQC contra HNDL</text>
+    <text x="370" y="454">Protege el trayecto, no los extremos:</text>
+    <text x="370" y="472">donde se termina el TLS (proxy, load</text>
+    <text x="370" y="490">balancer) el dato vuelve a estar en claro</text>
+
+    <text x="690" y="192">RAM, registros de CPU, GPU, mientras</text>
+    <text x="690" y="210">el dato se procesa</text>
+    <text x="690" y="254">Admin o hipervisor malicioso, volcado</text>
+    <text x="690" y="272">de memoria, malware con privilegios</text>
+    <text x="690" y="318">• Confidential computing (TEE): SGX,</text>
+    <text x="702" y="338">TDX, SEV-SNP, Arm CCA, Nitro Enclaves</text>
+    <text x="690" y="358">• Remote attestation antes de dar claves</text>
+    <text x="690" y="378">• Homomorphic encryption</text>
+    <text x="690" y="398">• Secure multiparty computation</text>
+    <text x="690" y="454">Coste en rendimiento y complejidad;</text>
+    <text x="690" y="472">confías en el fabricante del chip y</text>
+    <text x="690" y="490">existen ataques side-channel</text>
+  </g>
+
+  <rect x="30" y="548" width="940" height="56" rx="12" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="572" font-size="14" font-weight="700" fill="#fde68a">Debajo de todo: key management</text>
+  <text x="50" y="592" font-size="12.5" fill="#cbd5e1">KMS/HSM, rotación, separación de funciones y logs. Si la clave cae, cae el control en los tres estados a la vez.</text>
+</svg>

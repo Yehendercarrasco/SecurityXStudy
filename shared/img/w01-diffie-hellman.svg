@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Diffie-Hellman key exchange — la mezcla de pinturas</title>
+  <desc id="d">Ana y Beto parten de un color público, añaden cada uno un color secreto, intercambian las mezclas y vuelven a añadir su secreto: ambos obtienen el mismo color final sin haberlo enviado nunca.</desc>
+  <rect width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Diffie-Hellman: acordar un secreto delante de todos</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Nadie envía la clave. Cada lado la CALCULA. Mezclar pintura es fácil; separar una mezcla en sus colores, imposible.</text>
+  <!-- cabeceras -->
+  <rect x="30" y="80" width="280" height="36" rx="8" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/><text x="170" y="104" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Ana</text>
+  <rect x="360" y="80" width="280" height="36" rx="8" fill="#1a2332" stroke="#ef4444" stroke-width="2"/><text x="500" y="104" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Canal público (Eve lo ve todo)</text>
+  <rect x="690" y="80" width="280" height="36" rx="8" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/><text x="830" y="104" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Beto</text>
+  <!-- fila 1 -->
+  <text x="30" y="150" font-size="12.5" fill="#8b9bb4" font-weight="700">1 · Color común público</text>
+  <circle cx="500" cy="170" r="20" fill="#facc15" stroke="#e8eef5"/><text x="530" y="175" font-size="12.5" fill="#cbd5e1">amarillo  (en la práctica: p y g)</text>
+  <!-- fila 2 -->
+  <text x="30" y="222" font-size="12.5" fill="#8b9bb4" font-weight="700">2 · Cada uno elige un secreto</text>
+  <circle cx="120" cy="250" r="20" fill="#dc2626" stroke="#e8eef5"/><text x="150" y="246" font-size="12.5" fill="#cbd5e1">rojo = secreto de Ana</text><text x="150" y="263" font-size="11" fill="#8b9bb4">nunca sale de su equipo</text>
+  <circle cx="760" cy="250" r="20" fill="#2563eb" stroke="#e8eef5"/><text x="790" y="246" font-size="12.5" fill="#cbd5e1">azul = secreto de Beto</text><text x="790" y="263" font-size="11" fill="#8b9bb4">nunca sale de su equipo</text>
+  <!-- fila 3 -->
+  <text x="30" y="294" font-size="12.5" fill="#8b9bb4" font-weight="700">3 · Mezclan y se envían la mezcla</text>
+  <circle cx="120" cy="336" r="20" fill="#f97316" stroke="#e8eef5"/><text x="150" y="341" font-size="12.5" fill="#cbd5e1">amarillo + rojo = naranja</text>
+  <circle cx="760" cy="336" r="20" fill="#16a34a" stroke="#e8eef5"/><text x="790" y="341" font-size="12.5" fill="#cbd5e1">amarillo + azul = verde</text>
+  <path d="M145,360 C330,390 670,390 735,362" fill="none" stroke="#f97316" stroke-width="2.5"/>
+  <path d="M735,322 C670,304 330,304 145,322" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="470" cy="336" r="14" fill="#f97316"/><circle cx="530" cy="336" r="14" fill="#16a34a"/>
+  <text x="500" y="410" font-size="12" fill="#fca5a5" text-anchor="middle">Eve ve: amarillo, naranja y verde… pero no puede "desmezclar"</text>
+  <!-- fila 4 -->
+  <text x="30" y="450" font-size="12.5" fill="#8b9bb4" font-weight="700">4 · Cada uno añade SU secreto a lo que recibió</text>
+  <circle cx="120" cy="482" r="22" fill="#78350f" stroke="#e8eef5" stroke-width="2"/><text x="152" y="478" font-size="12.5" fill="#cbd5e1">verde + rojo = <tspan font-weight="700" fill="#fbbf24">marrón</tspan></text><text x="152" y="495" font-size="11" fill="#8b9bb4">= shared secret</text>
+  <circle cx="760" cy="482" r="22" fill="#78350f" stroke="#e8eef5" stroke-width="2"/><text x="792" y="478" font-size="12.5" fill="#cbd5e1">naranja + azul = <tspan font-weight="700" fill="#fbbf24">marrón</tspan></text><text x="792" y="495" font-size="11" fill="#8b9bb4">¡el mismo color!</text>
+  <!-- números -->
+  <rect x="30" y="520" width="940" height="64" rx="10" fill="#1a2332" stroke="#f59e0b"/>
+  <text x="50" y="544" font-size="12.5" fill="#e8eef5" font-family="Consolas, monospace">Con números: p=23, g=5 · Ana a=6 → A = 5^6 mod 23 = 8 · Beto b=15 → B = 5^15 mod 23 = 19</text>
+  <text x="50" y="566" font-size="12.5" fill="#fbbf24" font-family="Consolas, monospace">Ana: 19^6 mod 23 = 2   Beto: 8^15 mod 23 = 2   → secreto compartido = 2 (en la vida real, números de 256+ bits)</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Self-encrypting drive (SED): claves, pre-boot authentication y crypto erase</title>
+  <desc id="d">Un SED cifra siempre con una DEK generada dentro del disco. La credencial de la pre-boot authentication desbloquea la KEK, que desenvuelve la DEK. Al encender, el disco está bloqueado y presenta la shadow MBR con la PBA. El crypto erase destruye la DEK y genera otra: los datos quedan ilegibles en segundos; después se verifica, se emite un certificado de sanitización y se actualiza el inventario.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Self-encrypting drive (SED): claves, PBA y crypto erase</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El disco cifra siempre; tu credencial solo desbloquea la clave que cifra los datos. Destruir esa clave equivale a borrar el disco.</text>
+
+  <!-- Columna 1: jerarquía de claves -->
+  <rect x="30" y="86" width="290" height="450" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="114" font-size="16" font-weight="700" fill="#e8eef5">Key hierarchy</text>
+  <text x="50" y="134" font-size="12" fill="#8b9bb4" font-style="italic">jerarquía de claves dentro del disco</text>
+  <rect x="50" y="148" width="250" height="56" rx="8" fill="#243044" stroke="#a78bfa"/>
+  <text x="64" y="170" font-size="13.5" font-weight="700" fill="#a78bfa">Authentication key</text>
+  <text x="64" y="190" font-size="12.5" fill="#cbd5e1">PIN o contraseña de la PBA</text>
+  <line x1="175" y1="206" x2="175" y2="232" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="187" y="224" font-size="11.5" fill="#8b9bb4" font-style="italic">desbloquea</text>
+  <rect x="50" y="236" width="250" height="56" rx="8" fill="#243044" stroke="#f59e0b"/>
+  <text x="64" y="258" font-size="13.5" font-weight="700" fill="#f59e0b">KEK <tspan font-size="12" font-weight="400" fill="#cbd5e1">· key encryption key</tspan></text>
+  <text x="64" y="278" font-size="12.5" fill="#cbd5e1">envuelve (cifra) a la DEK</text>
+  <line x1="175" y1="294" x2="175" y2="320" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="187" y="312" font-size="11.5" fill="#8b9bb4" font-style="italic">desenvuelve</text>
+  <rect x="50" y="324" width="250" height="56" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="64" y="346" font-size="13.5" font-weight="700" fill="#f59e0b">DEK / MEK (AES-256)</text>
+  <text x="64" y="366" font-size="12.5" fill="#cbd5e1">nace dentro del disco y no sale</text>
+  <line x1="175" y1="382" x2="175" y2="408" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="187" y="400" font-size="11.5" fill="#8b9bb4" font-style="italic">cifra / descifra</text>
+  <rect x="50" y="412" width="250" height="56" rx="8" fill="#243044" stroke="#3b82f6"/>
+  <text x="64" y="434" font-size="13.5" font-weight="700" fill="#3b82f6">Medio físico (NAND)</text>
+  <text x="64" y="454" font-size="12.5" fill="#cbd5e1">siempre cifrado</text>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="50" y="494">Sin credencial configurada, el disco</text>
+    <text x="50" y="510">descifra para cualquiera: activa el</text>
+    <text x="50" y="526">bloqueo (TCG Opal / Enterprise)</text>
+  </g>
+
+  <!-- Columna 2: PBA -->
+  <rect x="350" y="86" width="300" height="450" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="370" y="114" font-size="16" font-weight="700" fill="#e8eef5">Pre-boot authentication</text>
+  <text x="370" y="134" font-size="12" fill="#8b9bb4" font-style="italic">PBA: antes de que arranque el SO</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <rect x="370" y="146" width="260" height="66" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <circle cx="390" cy="166" r="11" fill="#3b82f6"/><text x="390" y="170.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="410" y="171" font-size="13.5" font-weight="700" fill="#e8eef5">Encendido</text>
+    <text x="384" y="191">arranca bloqueado y presenta</text>
+    <text x="384" y="206">la shadow MBR (mini-SO de PBA)</text>
+    <rect x="370" y="218" width="260" height="66" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <circle cx="390" cy="238" r="11" fill="#3b82f6"/><text x="390" y="242.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="410" y="243" font-size="13.5" font-weight="700" fill="#e8eef5">Credencial</text>
+    <text x="384" y="263">la PBA pide PIN o contraseña</text>
+    <text x="384" y="278">(o la toma de un login unificado)</text>
+    <rect x="370" y="290" width="260" height="66" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <circle cx="390" cy="310" r="11" fill="#3b82f6"/><text x="390" y="314.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="410" y="315" font-size="13.5" font-weight="700" fill="#e8eef5">Desbloqueo</text>
+    <text x="384" y="335">la KEK desenvuelve la DEK y</text>
+    <text x="384" y="350">los rangos quedan accesibles</text>
+    <rect x="370" y="362" width="260" height="66" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <circle cx="390" cy="382" r="11" fill="#3b82f6"/><text x="390" y="386.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <text x="410" y="387" font-size="13.5" font-weight="700" fill="#e8eef5">Arranca el SO real</text>
+    <text x="384" y="407">cifrado transparente, sin</text>
+    <text x="384" y="422">coste de CPU para el host</text>
+  </g>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="370" y="456">Sin corriente, vuelve a bloquearse.</text>
+    <text x="370" y="472">Ojo con la suspensión (sleep): el disco</text>
+    <text x="370" y="488">sigue desbloqueado; usa hibernación</text>
+    <text x="370" y="504">o exige la PBA al reanudar.</text>
+  </g>
+
+  <!-- Columna 3: crypto erase -->
+  <rect x="680" y="86" width="290" height="450" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="700" y="114" font-size="16" font-weight="700" fill="#e8eef5">Crypto erase</text>
+  <text x="700" y="134" font-size="12" fill="#8b9bb4" font-style="italic">borrar destruyendo la clave</text>
+  <rect x="700" y="148" width="250" height="70" rx="8" fill="#243044" stroke="#f59e0b"/>
+  <text x="714" y="170" font-size="13.5" font-weight="700" fill="#e8eef5">Sanitize / PSID revert</text>
+  <text x="714" y="190" font-size="12.5" fill="#cbd5e1">el disco destruye la DEK y</text>
+  <text x="714" y="206" font-size="12.5" fill="#cbd5e1">genera una nueva</text>
+  <line x1="825" y1="220" x2="825" y2="244" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="700" y="248" width="250" height="70" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="714" y="270" font-size="13.5" font-weight="700" fill="#e8eef5">Los datos siguen ahí…</text>
+  <text x="714" y="290" font-size="12.5" fill="#fecaca">cifrados con una clave que</text>
+  <text x="714" y="306" font-size="12.5" fill="#fecaca">ya no existe: solo ruido</text>
+  <line x1="825" y1="320" x2="825" y2="344" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="700" y="348" width="250" height="56" rx="10" fill="#14532d" stroke="#22c55e"/>
+  <text x="825" y="371" font-size="13.5" font-weight="700" fill="#e8eef5" text-anchor="middle">✓ Segundos, no horas</text>
+  <text x="825" y="390" font-size="11.5" fill="#bbf7d0" text-anchor="middle">frente a sobrescribir TB enteros</text>
+  <text x="700" y="432" font-size="12.5" font-weight="700" fill="#e8eef5">Después del borrado:</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="700" y="454">1 · verificar (lectura y registro)</text>
+    <text x="700" y="474">2 · certificado de sanitización</text>
+    <text x="714" y="490" font-size="11.5" fill="#8b9bb4" font-style="italic">(NIST SP 800-88)</text>
+    <text x="700" y="510">3 · actualizar inventario y custodia</text>
+  </g>
+</svg>

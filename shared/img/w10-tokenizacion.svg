@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Tokenization vs encryption vs masking</title>
+  <desc id="d">Comparación de tres técnicas aplicadas a un número de tarjeta (PAN): la tokenización sustituye el valor por un token sin relación matemática y guarda el mapeo en un vault; el cifrado transforma el valor con una clave y es reversible para quien la tenga; el enmascaramiento oculta dígitos al mostrar o copiar los datos. Incluye reversibilidad, impacto si hay robo, alcance PCI DSS y uso típico.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Tokenization vs encryption vs masking</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Tres formas de proteger un PAN (número de tarjeta) con propiedades muy distintas</text>
+
+  <rect x="370" y="80" width="260" height="34" rx="10" fill="#0e2a33" stroke="#22d3ee" stroke-width="2"/>
+  <text x="500" y="102" font-size="14" font-weight="700" fill="#a5f3fc" text-anchor="middle">PAN: 4111 1111 1111 1111</text>
+  <g stroke="#8b9bb4" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M410,116 C330,128 230,132 180,148"/>
+    <line x1="500" y1="116" x2="500" y2="148"/>
+    <path d="M590,116 C670,128 770,132 820,148"/>
+  </g>
+
+  <!-- columns -->
+  <rect x="30" y="152" width="300" height="440" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <rect x="350" y="152" width="300" height="440" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="670" y="152" width="300" height="440" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+
+  <g font-size="16" font-weight="700" fill="#e8eef5">
+    <text x="50" y="180">Tokenization</text>
+    <text x="370" y="180">Encryption</text>
+    <text x="690" y="180">Masking</text>
+  </g>
+  <g font-size="12" font-style="italic" fill="#8b9bb4">
+    <text x="50" y="198">vault-based (la variante más común)</text>
+    <text x="370" y="198">AES-GCM · FPE FF1 (conserva el formato)</text>
+    <text x="690" y="198">estático (copias) o dinámico (al mostrar)</text>
+  </g>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="50" y="210" width="260" height="32" rx="8" fill="#14532d" stroke="#22c55e"/><text x="180" y="231" fill="#bbf7d0">token: 7302 5519 0863 1111</text>
+    <rect x="370" y="210" width="260" height="32" rx="8" fill="#2a2414" stroke="#f59e0b"/><text x="500" y="231" fill="#fde68a">9f3a51…c71e (ciphertext)</text>
+    <rect x="690" y="210" width="260" height="32" rx="8" fill="#172554" stroke="#3b82f6"/><text x="820" y="231" fill="#bfdbfe">**** **** **** 1111</text>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="11.5" font-weight="700" fill="#8b9bb4">
+    <text x="50" y="270">CÓMO FUNCIONA</text><text x="370" y="270">CÓMO FUNCIONA</text><text x="690" y="270">CÓMO FUNCIONA</text>
+    <text x="50" y="334">¿REVERSIBLE?</text><text x="370" y="334">¿REVERSIBLE?</text><text x="690" y="334">¿REVERSIBLE?</text>
+    <text x="50" y="398">SI LO ROBAN</text><text x="370" y="398">SI LO ROBAN</text><text x="690" y="398">SI LO ROBAN</text>
+    <text x="50" y="462">PCI DSS</text><text x="370" y="462">PCI DSS</text><text x="690" y="462">PCI DSS</text>
+    <text x="50" y="526">USO TÍPICO</text><text x="370" y="526">USO TÍPICO</text><text x="690" y="526">USO TÍPICO</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="288">Valor sustituto aleatorio; la tabla</text>
+    <text x="50" y="306">token ↔ PAN vive solo en el vault</text>
+    <text x="50" y="352">Solo el vault (detokenize), con</text>
+    <text x="50" y="370">autenticación y registro</text>
+    <text x="50" y="416">Los tokens no sirven: no tienen</text>
+    <text x="50" y="434">relación matemática con el PAN</text>
+    <text x="50" y="480">Reduce el alcance: lo que solo ve</text>
+    <text x="50" y="498">tokens puede quedar fuera del CDE</text>
+    <text x="50" y="544">Cobros recurrentes, analítica,</text>
+    <text x="50" y="562">devoluciones sin ver el PAN</text>
+
+    <text x="370" y="288">Algoritmo público + clave secreta;</text>
+    <text x="370" y="306">el resultado deriva del PAN</text>
+    <text x="370" y="352">Sí, para quien tenga la clave</text>
+    <text x="370" y="370">(y permiso para usarla)</text>
+    <text x="370" y="416">A salvo mientras la clave no caiga;</text>
+    <text x="370" y="434">si cae, caen todos a la vez</text>
+    <text x="370" y="480">Sigue en alcance y exige gestión</text>
+    <text x="370" y="498">de claves (requisitos 3.6 y 3.7)</text>
+    <text x="370" y="544">La app necesita el valor original</text>
+    <text x="370" y="562">(liquidación, envío al adquirente)</text>
+
+    <text x="690" y="288">Oculta o sustituye parte del valor</text>
+    <text x="690" y="306">en pantalla o en la copia</text>
+    <text x="690" y="352">No desde la vista; el original</text>
+    <text x="690" y="370">sigue existiendo en la fuente</text>
+    <text x="690" y="416">Solo se ven los dígitos permitidos;</text>
+    <text x="690" y="434">la base de datos sigue expuesta</text>
+    <text x="690" y="480">Requisito 3.4.1: mostrar como</text>
+    <text x="690" y="498">máximo el BIN + últimos 4 dígitos</text>
+    <text x="690" y="544">Call center, recibos, datos de</text>
+    <text x="690" y="562">prueba en entornos no productivos</text>
+  </g>
+
+  <text x="30" y="614" font-size="11.5" font-style="italic" fill="#8b9bb4">Hashing (mejor con clave, p. ej. HMAC) sirve para comparar o indexar, nunca para recuperar el PAN. Tokenizar no elimina PCI DSS:</text>
+  <text x="30" y="631" font-size="11.5" font-style="italic" fill="#8b9bb4">el vault y lo que puede detokenizar siguen en alcance. Requisitos citados de PCI DSS v4.0.1.</text>
+</svg>

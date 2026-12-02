@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Compliance landscape by industry and region</title>
+  <desc id="d">Matriz de seis sectores (salud, finanzas, gobierno, utilities, privacidad y transversal) por tres jurisdicciones (Estados Unidos, Unión Europea, Brasil y estándares globales), distinguiendo leyes, estándares exigidos por contrato y marcos voluntarios.</desc>
+  <rect x="0" y="0" width="1000" height="690" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Compliance landscape by industry and region</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Mapa de regulaciones: qué norma aplica según el sector y la jurisdicción (el color del punto indica el tipo de obligación)</text>
+
+  <!-- Leyenda -->
+  <circle cx="38" cy="86" r="6" fill="#a78bfa"/><text x="50" y="90" font-size="12.5" fill="#cbd5e1">Ley o regulación (obligatoria)</text>
+  <circle cx="268" cy="86" r="6" fill="#22d3ee"/><text x="280" y="90" font-size="12.5" fill="#cbd5e1">Estándar de industria exigido por contrato</text>
+  <circle cx="568" cy="86" r="6" fill="#22c55e"/><text x="580" y="90" font-size="12.5" fill="#cbd5e1">Marco voluntario / certificable</text>
+
+  <!-- Cabeceras -->
+  <rect x="210" y="104" width="250" height="36" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="335" y="127" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Estados Unidos (US)</text>
+  <rect x="470" y="104" width="250" height="36" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="595" y="127" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Unión Europea (EU)</text>
+  <rect x="730" y="104" width="240" height="36" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="850" y="127" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Brasil · global · industria</text>
+
+  <!-- Etiquetas de fila -->
+  <g font-size="14" font-weight="700" fill="#e8eef5">
+    <rect x="30" y="146" width="170" height="80" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+    <text x="46" y="180">Healthcare</text><text x="46" y="200" font-size="12" font-weight="400" fill="#8b9bb4">salud</text>
+    <rect x="30" y="232" width="170" height="80" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+    <text x="46" y="266">Financial</text><text x="46" y="286" font-size="12" font-weight="400" fill="#8b9bb4">finanzas</text>
+    <rect x="30" y="318" width="170" height="80" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+    <text x="46" y="352">Government</text><text x="46" y="372" font-size="12" font-weight="400" fill="#8b9bb4">gobierno y defensa</text>
+    <rect x="30" y="404" width="170" height="80" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+    <text x="46" y="438">Utilities</text><text x="46" y="458" font-size="12" font-weight="400" fill="#8b9bb4">energía y agua</text>
+    <rect x="30" y="490" width="170" height="80" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+    <text x="46" y="524">Privacy</text><text x="46" y="544" font-size="12" font-weight="400" fill="#8b9bb4">todos los sectores</text>
+    <rect x="30" y="576" width="170" height="80" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+    <text x="46" y="610">Cross-industry</text><text x="46" y="630" font-size="12" font-weight="400" fill="#8b9bb4">transversal · plataformas</text>
+  </g>
+
+  <!-- Celdas -->
+  <g fill="#1a2332" stroke="#2d3a4f">
+    <rect x="210" y="146" width="250" height="80" rx="10"/><rect x="470" y="146" width="250" height="80" rx="10"/><rect x="730" y="146" width="240" height="80" rx="10"/>
+    <rect x="210" y="232" width="250" height="80" rx="10"/><rect x="470" y="232" width="250" height="80" rx="10"/><rect x="730" y="232" width="240" height="80" rx="10"/>
+    <rect x="210" y="318" width="250" height="80" rx="10"/><rect x="470" y="318" width="250" height="80" rx="10"/><rect x="730" y="318" width="240" height="80" rx="10"/>
+    <rect x="210" y="404" width="250" height="80" rx="10"/><rect x="470" y="404" width="250" height="80" rx="10"/><rect x="730" y="404" width="240" height="80" rx="10"/>
+    <rect x="210" y="490" width="250" height="80" rx="10"/><rect x="470" y="490" width="250" height="80" rx="10"/><rect x="730" y="490" width="240" height="80" rx="10"/>
+    <rect x="210" y="576" width="250" height="80" rx="10"/><rect x="470" y="576" width="250" height="80" rx="10"/><rect x="730" y="576" width="240" height="80" rx="10"/>
+  </g>
+
+  <g font-size="13.5" font-weight="700" fill="#e8eef5">
+    <!-- Healthcare -->
+    <circle cx="228" cy="172" r="6" fill="#a78bfa"/><text x="242" y="177">HIPAA / HITECH</text>
+    <circle cx="488" cy="172" r="6" fill="#a78bfa"/><text x="502" y="177">GDPR art. 9</text>
+    <circle cx="748" cy="172" r="6" fill="#22c55e"/><text x="762" y="177">HITRUST CSF</text>
+    <!-- Financial -->
+    <circle cx="228" cy="258" r="6" fill="#a78bfa"/><text x="242" y="263">GLBA · SOX</text>
+    <circle cx="488" cy="258" r="6" fill="#a78bfa"/><text x="502" y="263">DORA</text>
+    <circle cx="748" cy="258" r="6" fill="#22d3ee"/><text x="762" y="263">PCI DSS v4.0</text>
+    <!-- Government -->
+    <circle cx="228" cy="344" r="6" fill="#a78bfa"/><text x="242" y="349">FISMA · FedRAMP · CMMC</text>
+    <circle cx="488" cy="344" r="6" fill="#a78bfa"/><text x="502" y="349">NIS2</text>
+    <circle cx="748" cy="344" r="6" fill="#22c55e"/><text x="762" y="349">ISO/IEC 27001</text>
+    <!-- Utilities -->
+    <circle cx="228" cy="430" r="6" fill="#a78bfa"/><text x="242" y="435">NERC CIP</text>
+    <circle cx="488" cy="430" r="6" fill="#a78bfa"/><text x="502" y="435">NIS2 (energía, agua)</text>
+    <circle cx="748" cy="430" r="6" fill="#22c55e"/><text x="762" y="435">IEC 62443</text>
+    <!-- Privacy -->
+    <circle cx="228" cy="516" r="6" fill="#a78bfa"/><text x="242" y="521">CCPA/CPRA · COPPA</text>
+    <circle cx="488" cy="516" r="6" fill="#a78bfa"/><text x="502" y="521">GDPR</text>
+    <circle cx="748" cy="516" r="6" fill="#a78bfa"/><text x="762" y="521">LGPD (Brasil)</text>
+    <!-- Cross-industry -->
+    <circle cx="228" cy="602" r="6" fill="#a78bfa"/><text x="242" y="607">SEC 8-K Item 1.05</text>
+    <circle cx="488" cy="602" r="6" fill="#a78bfa"/><text x="502" y="607">DMA · DSA</text>
+    <circle cx="748" cy="602" r="6" fill="#22c55e"/><text x="762" y="607">NIST CSF · CIS · SOC 2</text>
+  </g>
+
+  <g font-size="12" fill="#cbd5e1">
+    <text x="228" y="200">PHI · BAA · aviso ≤ 60 días</text>
+    <text x="488" y="200">salud = categoría especial</text>
+    <text x="748" y="200">marco certificable del sector</text>
+    <text x="228" y="286">datos de clientes (NPI) · ITGC</text>
+    <text x="488" y="286">resiliencia digital financiera</text>
+    <text x="748" y="286">tarjetas · lo imponen las marcas</text>
+    <text x="228" y="372">RMF · cloud federal · CUI</text>
+    <text x="488" y="372">entidades esenciales/importantes</text>
+    <text x="748" y="372">ISMS certificable (voluntario)</text>
+    <text x="228" y="458">red eléctrica (BES) · FERC</text>
+    <text x="488" y="458">aviso 24 h · 72 h · 1 mes</text>
+    <text x="748" y="458">seguridad de OT / ICS</text>
+    <text x="228" y="544">California · menores de 13</text>
+    <text x="488" y="544">72 h · hasta 4 % · DSR</text>
+    <text x="748" y="544">ANPD · aviso en 3 días hábiles</text>
+    <text x="228" y="630">incidente material: 4 días hábiles</text>
+    <text x="488" y="630">gatekeepers · contenido ilegal</text>
+    <text x="748" y="630">voluntarios / attestation</text>
+  </g>
+
+  <text x="500" y="678" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">PCI DSS no es una ley: lo imponen las marcas de tarjeta por contrato. GDPR, LGPD y CCPA tienen alcance extraterritorial.</text>
+</svg>

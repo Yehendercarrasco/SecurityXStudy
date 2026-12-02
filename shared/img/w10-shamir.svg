@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Key splitting: Shamir's Secret Sharing (M-of-N), split knowledge and dual control</title>
+  <desc id="d">Ejemplo de juguete de Shamir 2 de 3: el secreto 42 es el corte con el eje de una recta; cada custodio recibe un punto. Dos puntos fijan la recta y revelan el secreto; con un solo punto pasan infinitas rectas y no se aprende nada. A la derecha, la regla general M de N, el reparto por componentes XOR (split knowledge) y el control dual.</desc>
+  <rect x="0" y="0" width="1000" height="570" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Key splitting: Shamir's Secret Sharing (M-of-N) and split knowledge</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Repartir una clave para que nadie la tenga entera y, aun así, poder recuperarla si faltan custodios</text>
+
+  <!-- chart panel -->
+  <rect x="30" y="86" width="470" height="456" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="50" y="114" font-size="15" font-weight="700" fill="#e8eef5">Shamir 2-of-3 (toy example, mod 97)</text>
+  <text x="50" y="134" font-size="12.5" fill="#cbd5e1">f(x) = 42 + 7x · el secreto es S = f(0) = 42</text>
+
+  <line x1="90" y1="470" x2="480" y2="470" stroke="#8b9bb4" stroke-width="1.5"/>
+  <line x1="90" y1="470" x2="90" y2="155" stroke="#8b9bb4" stroke-width="1.5"/>
+  <g font-size="12" fill="#8b9bb4" text-anchor="middle">
+    <line x1="190" y1="466" x2="190" y2="474" stroke="#8b9bb4"/><text x="190" y="488">1</text>
+    <line x1="290" y1="466" x2="290" y2="474" stroke="#8b9bb4"/><text x="290" y="488">2</text>
+    <line x1="390" y1="466" x2="390" y2="474" stroke="#8b9bb4"/><text x="390" y="488">3</text>
+    <text x="285" y="506" font-style="italic">x = número de custodio (cada uno guarda su punto)</text>
+  </g>
+  <text x="100" y="156" font-size="11.5" font-style="italic" fill="#8b9bb4">f(x)</text>
+
+  <!-- alternative lines through share 1 only -->
+  <line x1="190" y1="274" x2="90" y2="430" stroke="#8b9bb4" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="190" y1="274" x2="90" y2="170" stroke="#8b9bb4" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <!-- real line -->
+  <line x1="90" y1="302" x2="450" y2="201.2" stroke="#22c55e" stroke-width="2.5"/>
+
+  <circle cx="190" cy="274" r="7" fill="#22c55e"/>
+  <circle cx="290" cy="246" r="7" fill="#22c55e"/>
+  <circle cx="390" cy="218" r="7" fill="#22c55e"/>
+  <g font-size="12.5" font-weight="700" fill="#bbf7d0">
+    <text x="202" y="294">(1, 49)</text>
+    <text x="302" y="266">(2, 56)</text>
+    <text x="402" y="238">(3, 63)</text>
+  </g>
+  <circle cx="90" cy="302" r="8" fill="#f59e0b"/>
+  <text x="36" y="307" font-size="12.5" font-weight="700" fill="#fde68a">S=42</text>
+  <circle cx="90" cy="430" r="5" fill="none" stroke="#8b9bb4" stroke-width="1.5"/>
+  <circle cx="90" cy="170" r="5" fill="none" stroke="#8b9bb4" stroke-width="1.5"/>
+  <text x="48" y="435" font-size="12" fill="#8b9bb4">¿10?</text>
+  <text x="48" y="175" font-size="12" fill="#8b9bb4">¿75?</text>
+
+  <text x="215" y="396" font-size="12" font-style="italic" fill="#8b9bb4">Con 1 solo punto pasan infinitas rectas:</text>
+  <text x="215" y="413" font-size="12" font-style="italic" fill="#8b9bb4">¿10? ¿42? ¿75?  →  cero información</text>
+  <text x="50" y="530" font-size="12.5" fill="#cbd5e1">2 puntos cualesquiera fijan la recta → S. Basta con 2 de los 3 custodios.</text>
+
+  <!-- right column -->
+  <rect x="530" y="86" width="440" height="214" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="550" y="114" font-size="15" font-weight="700" fill="#e8eef5">M-of-N, en general</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="550" y="140">• Polinomio aleatorio de grado M−1 con f(0) = S</text>
+    <text x="550" y="160">• Cada custodio recibe un punto (x, f(x)) distinto</text>
+    <text x="550" y="180">• M puntos → interpolación de Lagrange → S</text>
+    <text x="550" y="200">• M−1 puntos → nada (seguridad incondicional:</text>
+    <text x="562" y="218">no depende de la potencia de cálculo)</text>
+    <text x="550" y="238">• 3-of-5: tolera perder 2 partes y exige reunir</text>
+    <text x="562" y="256">a 3 personas para usar la clave</text>
+  </g>
+  <text x="550" y="284" font-size="11.5" font-style="italic" fill="#8b9bb4">Ojo: al reconstruir, la clave vuelve a existir entera en un sitio.</text>
+
+  <rect x="530" y="314" width="440" height="108" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="550" y="341" font-size="15" font-weight="700" fill="#e8eef5">Split knowledge (componentes XOR)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="550" y="366">K = C₁ ⊕ C₂ ⊕ C₃ → N-of-N: si falta uno, no hay clave</text>
+    <text x="550" y="386">Cada custodio solo ve su componente; el KCV (key</text>
+    <text x="550" y="404">check value) verifica que se tecleó bien</text>
+  </g>
+
+  <rect x="530" y="436" width="440" height="106" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="550" y="463" font-size="15" font-weight="700" fill="#e8eef5">Dual control</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="550" y="488">Dos o más personas deben actuar a la vez (p. ej.,</text>
+    <text x="550" y="506">dos smart cards para activar el HSM o abrir la caja</text>
+    <text x="550" y="524">fuerte); ninguna puede completar la acción sola.</text>
+  </g>
+</svg>

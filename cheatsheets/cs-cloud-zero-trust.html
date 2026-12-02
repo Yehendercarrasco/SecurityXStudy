@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheatsheet -- Cloud y Zero Trust (CAS-005) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../index.html">Hub</a> <span>›</span> <span>cheatsheets</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="cheatsheet-cloud-y-zero-trust-cas-005">Cheatsheet -- Cloud y Zero Trust (CAS-005)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#shared-responsibility">Shared responsibility</a></li><li><a href="#servicios-cloud-seguridad">Servicios cloud seguridad</a></li><li><a href="#contenedores-k8s-alto-nivel">Contenedores / K8s (alto nivel)</a></li><li><a href="#zero-trust-principios">Zero Trust principios</a></li><li><a href="#sase-ztna">SASE / ZTNA</a></li><li><a href="#heuristicas-examen">Heuristicas examen</a></li><li><a href="#distractores-comunes">Distractores comunes</a></li></ol></details>
+<p>Dominios 2.5, 2.6.</p>
+<h2 id="shared-responsibility">Shared responsibility<a class="anchor" href="#shared-responsibility" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Modelo</th><th>Proveedor</th><th>Cliente</th></tr></thead><tbody><tr><td>IaaS</td><td>HW, hipervisor, red fisica</td><td>SO, apps, datos, IAM</td></tr><tr><td>PaaS</td><td>Runtime, plataforma</td><td>Apps, datos, identidad</td></tr><tr><td>SaaS</td><td>App, plataforma</td><td>Datos, usuarios, config</td></tr></tbody></table></div>
+<p><strong>Trampa:</strong> "El cloud cifra todo" -&gt; cliente sigue dueno de <strong>IAM y datos</strong> en IaaS/SaaS.</p>
+<h2 id="servicios-cloud-seguridad">Servicios cloud seguridad<a class="anchor" href="#servicios-cloud-seguridad" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Sigla</th><th>Rol</th></tr></thead><tbody><tr><td>CASB</td><td>Politicas y visibilidad SaaS</td></tr><tr><td>CSPM</td><td>Misconfig cloud (S3 publico, SG abierto)</td></tr><tr><td>CWPP</td><td>Workloads, VMs, containers</td></tr><tr><td>CNAPP</td><td>Convergencia CSPM + CWPP + parte K8s</td></tr></tbody></table></div>
+<h2 id="contenedores-k8s-alto-nivel">Contenedores / K8s (alto nivel)<a class="anchor" href="#contenedores-k8s-alto-nivel" aria-hidden="true">#</a></h2>
+<ul><li>Image scanning en registry; no confiar en :latest.</li><li>RBAC K8s; network policies; secrets en vault, no en YAML claro.</li><li>Metadata IMDS: no roles IAM amplios en instancia.</li></ul>
+<h2 id="zero-trust-principios">Zero Trust principios<a class="anchor" href="#zero-trust-principios" aria-hidden="true">#</a></h2>
+<ol><li><strong>Verificar explicitamente</strong> (identidad, dispositivo, contexto).</li><li><strong>Minimo privilegio</strong> (micro-segmentacion, app-level).</li><li><strong>Asumir breach</strong> (monitor continuo, no confiar en red interna).</li></ol>
+<div class="table-wrap"><table class="table"><thead><tr><th>Legacy</th><th>Zero Trust</th></tr></thead><tbody><tr><td>VPN = confianza interior</td><td>ZTNA por app</td></tr><tr><td>Perimetro red</td><td>Perimetro identidad</td></tr><tr><td>VLAN "confiable"</td><td>Policy dinamica</td></tr></tbody></table></div>
+<h2 id="sase-ztna">SASE / ZTNA<a class="anchor" href="#sase-ztna" aria-hidden="true">#</a></h2>
+<ul><li><strong>SASE:</strong> SD-WAN + seguridad edge (FW, SWG, CASB, ZTNA).</li><li><strong>ZTNA:</strong> Tunel usuario-app; no red plana post-VPN.</li></ul>
+<h2 id="heuristicas-examen">Heuristicas examen<a class="anchor" href="#heuristicas-examen" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Pregunta</th><th>Senal</th><th>Respuesta</th></tr></thead><tbody><tr><td>Bucket S3 expuesto</td><td>CSPM + bucket policy</td><td>Bloquear public access</td></tr><tr><td>BYOD sin postura</td><td>NAC / MDM + ZTNA</td><td>No solo VPN</td></tr><tr><td>Microservicios este-oeste</td><td>mTLS + mesh policy</td><td>No solo perimeter FW</td></tr><tr><td>"Confiar VLAN empleados"</td><td>Anti-patron ZT</td><td>Segmentar y verificar cada flujo</td></tr></tbody></table></div>
+<h2 id="distractores-comunes">Distractores comunes<a class="anchor" href="#distractores-comunes" aria-hidden="true">#</a></h2>
+<ul><li>"Zero Trust producto unico" -&gt; es <strong>estrategia + arquitectura</strong>.</li><li>Mover a SaaS sin CASB -&gt; pierde visibilidad shadow IT.</li></ul>
+    </article>
+  </div>
+  <script src="../shared/doc.js"></script>
+  <script src="../shared/sx-core.js"></script>
+</body>
+</html>

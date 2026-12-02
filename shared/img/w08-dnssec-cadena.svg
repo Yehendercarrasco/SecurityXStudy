@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">DNSSEC chain of trust — cadena de confianza</title>
+  <desc id="d">Tres zonas apiladas: raíz, .com y example.com. Cada una publica claves DNSKEY (KSK con flags 257 y ZSK con flags 256) y firmas RRSIG. La zona padre publica un registro DS con el hash de la KSK del hijo. El resolver valida de abajo arriba hasta la KSK de la raíz, que es su trust anchor: si todo cuadra marca AD; si algo falla devuelve SERVFAIL.</desc>
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">DNSSEC chain of trust — cadena de confianza</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada zona firma sus datos (RRSIG) con su clave (DNSKEY); el padre publica el hash de esa clave (DS). El resolver sube hasta la raíz.</text>
+
+  <!-- Raíz -->
+  <rect x="60" y="88" width="530" height="140" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="80" y="114" font-size="16" font-weight="700" fill="#e8eef5">Root zone ( . )</text>
+  <rect x="300" y="96" width="274" height="28" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="312" y="115" font-size="11.5" font-weight="700" fill="#86efac">trust anchor = esta KSK (en el resolver)</text>
+  <line x1="300" y1="118" x2="232" y2="136" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="80" y="134" width="150" height="32" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="92" y="155" font-size="12.5" fill="#e8eef5">DNSKEY 257 · KSK</text>
+  <rect x="245" y="134" width="150" height="32" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="257" y="155" font-size="12.5" fill="#e8eef5">DNSKEY 256 · ZSK</text>
+  <rect x="410" y="134" width="160" height="32" rx="8" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="422" y="155" font-size="12.5" fill="#e8eef5">RRSIG (firmas)</text>
+  <rect x="80" y="178" width="250" height="32" rx="8" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="92" y="199" font-size="12" fill="#67e8f9">DS de .com = hash(KSK de .com)</text>
+  <text x="345" y="199" font-size="11.5" fill="#8b9bb4" font-style="italic">firmado con la ZSK de la raíz</text>
+
+  <!-- .com -->
+  <rect x="60" y="254" width="530" height="140" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="80" y="280" font-size="16" font-weight="700" fill="#e8eef5">.com (TLD)</text>
+  <rect x="80" y="300" width="150" height="32" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="92" y="321" font-size="12.5" fill="#e8eef5">DNSKEY 257 · KSK</text>
+  <rect x="245" y="300" width="150" height="32" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="257" y="321" font-size="12.5" fill="#e8eef5">DNSKEY 256 · ZSK</text>
+  <rect x="410" y="300" width="160" height="32" rx="8" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="422" y="321" font-size="12.5" fill="#e8eef5">RRSIG (firmas)</text>
+  <rect x="80" y="344" width="250" height="32" rx="8" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="92" y="365" font-size="12" fill="#67e8f9">DS de example.com = hash(KSK)</text>
+  <text x="345" y="365" font-size="11.5" fill="#8b9bb4" font-style="italic">firmado con la ZSK de .com</text>
+
+  <!-- example.com -->
+  <rect x="60" y="420" width="530" height="160" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="80" y="446" font-size="16" font-weight="700" fill="#e8eef5">example.com (tu zona)</text>
+  <rect x="80" y="466" width="150" height="32" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="92" y="487" font-size="12.5" fill="#e8eef5">DNSKEY 257 · KSK</text>
+  <rect x="245" y="466" width="150" height="32" rx="8" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="257" y="487" font-size="12.5" fill="#e8eef5">DNSKEY 256 · ZSK</text>
+  <rect x="410" y="466" width="160" height="32" rx="8" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="422" y="487" font-size="12.5" fill="#e8eef5">www A 203.0.113.80</text>
+  <rect x="80" y="510" width="250" height="32" rx="8" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="92" y="531" font-size="12" fill="#67e8f9">RRSIG A · expira 2026-11-25</text>
+  <text x="345" y="523" font-size="11.5" fill="#8b9bb4" font-style="italic">firmada con la ZSK; si caduca</text>
+  <text x="345" y="539" font-size="11.5" fill="#fca5a5" font-style="italic">→ bogus → SERVFAIL</text>
+  <text x="80" y="566" font-size="12" fill="#8b9bb4">KSK firma el conjunto DNSKEY · ZSK firma el resto de registros</text>
+
+  <!-- eslabones DS → KSK del hijo -->
+  <path d="M80,194 H44 V316 H77" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="37" y="292" font-size="11" fill="#86efac" transform="rotate(-90 37 292)">hash = DS</text>
+  <path d="M80,360 H44 V482 H77" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="37" y="458" font-size="11" fill="#86efac" transform="rotate(-90 37 458)">hash = DS</text>
+
+  <!-- Validación -->
+  <rect x="620" y="88" width="350" height="492" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="640" y="114" font-size="16" font-weight="700" fill="#e8eef5">Validation path</text>
+  <text x="640" y="134" font-size="12" fill="#8b9bb4" font-style="italic">lo que hace el resolver, de abajo arriba</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="652" cy="170" r="11" fill="#3b82f6"/><text x="652" y="174.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="672" y="168">Recibe www A + RRSIG y la</text>
+    <text x="672" y="186">verifica con la ZSK de la zona</text>
+    <circle cx="652" cy="224" r="11" fill="#3b82f6"/><text x="652" y="228.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="672" y="222">Verifica el conjunto DNSKEY</text>
+    <text x="672" y="240">con la KSK (su propia RRSIG)</text>
+    <circle cx="652" cy="278" r="11" fill="#3b82f6"/><text x="652" y="282.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="672" y="276">hash(KSK) = DS publicado en</text>
+    <text x="672" y="294">.com, y ese DS va firmado</text>
+    <circle cx="652" cy="332" r="11" fill="#3b82f6"/><text x="652" y="336.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <text x="672" y="330">Repite en .com y en la raíz:</text>
+    <text x="672" y="348">KSK raíz = trust anchor</text>
+    <circle cx="652" cy="386" r="11" fill="#3b82f6"/><text x="652" y="390.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+    <text x="672" y="384">Comprueba fechas de RRSIG y,</text>
+    <text x="672" y="402">si el nombre no existe, NSEC/NSEC3</text>
+  </g>
+  <rect x="640" y="428" width="310" height="56" rx="10" fill="#14532d" stroke="#22c55e"/>
+  <text x="795" y="453" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">✓ Secure → flag AD</text>
+  <text x="795" y="473" font-size="11.5" fill="#bbf7d0" text-anchor="middle">toda la cadena cuadra</text>
+  <rect x="640" y="496" width="310" height="56" rx="10" fill="#450a0a" stroke="#ef4444"/>
+  <text x="795" y="521" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">✗ Bogus → SERVFAIL</text>
+  <text x="795" y="541" font-size="11.5" fill="#fecaca" text-anchor="middle">firma caducada, DS distinto o reloj desfasado</text>
+
+  <text x="30" y="614" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Protege</tspan> integridad y origen · <tspan font-weight="700" fill="#e8eef5">no</tspan> cifra (eso es DoT/DoH) · <tspan font-weight="700" fill="#e8eef5">no</tspan> frena un DDoS · solo sirve si el resolver valida</text>
+</svg>

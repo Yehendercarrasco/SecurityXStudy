@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Access control models: DAC, MAC, RBAC, ABAC, rule-based</title>
+  <desc id="d">Comparativa de los cinco modelos de control de acceso: quién decide, un ejemplo funcional, cuándo usarlo y su riesgo principal, más las pistas del enunciado que delatan cada modelo.</desc>
+  <rect x="0" y="0" width="1000" height="620" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Access control models: ¿quién decide y con qué?</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cinco formas de responder "¿puede este sujeto hacer esta acción sobre este objeto?". En el examen, la pista está en quién fija la regla.</text>
+
+  <!-- DAC -->
+  <rect x="30" y="84" width="300" height="214" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="112" font-size="16" font-weight="700" fill="#e8eef5">DAC — Discretionary</text>
+  <text x="46" y="131" font-size="12" font-style="italic" fill="#8b9bb4">decide el propietario del recurso</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="46" y="156">El dueño de la carpeta añade a Ana</text>
+    <text x="46" y="174">a la ACL con permiso Modify.</text>
+    <text x="46" y="196" font-family="Consolas, monospace" font-size="12" fill="#93c5fd">ACL: Ana=Modify, Luis=Read</text>
+    <text x="46" y="220"><tspan font-weight="700" fill="#22c55e">Úsalo:</tspan> equipos pequeños, archivos</text>
+    <text x="46" y="238">propios, colaboración ad hoc.</text>
+    <text x="46" y="262"><tspan font-weight="700" fill="#ef4444">Ojo:</tspan> permisos dispersos; el malware</text>
+    <text x="46" y="280">actúa con los derechos del usuario.</text>
+  </g>
+
+  <!-- MAC -->
+  <rect x="350" y="84" width="300" height="214" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="366" y="112" font-size="16" font-weight="700" fill="#e8eef5">MAC — Mandatory</text>
+  <text x="366" y="131" font-size="12" font-style="italic" fill="#8b9bb4">decide la política del sistema (labels)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="366" y="156">Un sujeto con clearance SECRET lee</text>
+    <text x="366" y="174">objetos SECRET o de nivel inferior.</text>
+    <text x="366" y="196" font-family="Consolas, monospace" font-size="12" fill="#c4b5fd">TOP SECRET &gt; SECRET &gt; CONF.</text>
+    <text x="366" y="220"><tspan font-weight="700" fill="#22c55e">Úsalo:</tspan> gobierno, defensa, datos</text>
+    <text x="366" y="238">clasificados; SELinux/MLS.</text>
+    <text x="366" y="262"><tspan font-weight="700" fill="#ef4444">Ojo:</tspan> rígido y caro de administrar;</text>
+    <text x="366" y="280">el usuario no puede compartir.</text>
+  </g>
+
+  <!-- RBAC -->
+  <rect x="670" y="84" width="300" height="214" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="686" y="112" font-size="16" font-weight="700" fill="#e8eef5">RBAC — Role-based</text>
+  <text x="686" y="131" font-size="12" font-style="italic" fill="#8b9bb4">permisos → rol → usuarios</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="686" y="156">El rol AP-Clerk puede crear facturas;</text>
+    <text x="686" y="174">Lucía recibe el rol AP-Clerk.</text>
+    <text x="686" y="196" font-family="Consolas, monospace" font-size="12" fill="#86efac">user → role → permission</text>
+    <text x="686" y="220"><tspan font-weight="700" fill="#22c55e">Úsalo:</tspan> funciones estables del</text>
+    <text x="686" y="238">organigrama; auditoría sencilla.</text>
+    <text x="686" y="262"><tspan font-weight="700" fill="#ef4444">Ojo:</tspan> role explosion si cada</text>
+    <text x="686" y="280">excepción crea un rol nuevo.</text>
+  </g>
+
+  <!-- ABAC -->
+  <rect x="30" y="314" width="300" height="214" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="46" y="342" font-size="16" font-weight="700" fill="#e8eef5">ABAC — Attribute-based</text>
+  <text x="46" y="361" font-size="12" font-style="italic" fill="#8b9bb4">política sobre atributos</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="46" y="386">sujeto + objeto + acción + entorno:</text>
+    <text x="46" y="406" font-family="Consolas, monospace" font-size="12" fill="#67e8f9">dept=Finance AND device=compliant</text>
+    <text x="46" y="424" font-family="Consolas, monospace" font-size="12" fill="#67e8f9">AND amount ≤ approval_limit</text>
+    <text x="46" y="450"><tspan font-weight="700" fill="#22c55e">Úsalo:</tspan> decisiones finas y con</text>
+    <text x="46" y="468">contexto (hora, ubicación, riesgo).</text>
+    <text x="46" y="492"><tspan font-weight="700" fill="#ef4444">Ojo:</tspan> más difícil de probar y auditar;</text>
+    <text x="46" y="510">depende de atributos fiables.</text>
+  </g>
+
+  <!-- Rule-based -->
+  <rect x="350" y="314" width="300" height="214" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="366" y="342" font-size="16" font-weight="700" fill="#e8eef5">Rule-based</text>
+  <text x="366" y="361" font-size="12" font-style="italic" fill="#8b9bb4">reglas globales, iguales para todos</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="366" y="386">La regla mira la petición, no el puesto:</text>
+    <text x="366" y="406" font-family="Consolas, monospace" font-size="12" fill="#fcd34d">deny tcp/3389 from Internet</text>
+    <text x="366" y="424" font-family="Consolas, monospace" font-size="12" fill="#fcd34d">allow login 07:00-19:00 only</text>
+    <text x="366" y="450"><tspan font-weight="700" fill="#22c55e">Úsalo:</tspan> firewalls, ACL de router,</text>
+    <text x="366" y="468">NAC, restricciones horarias.</text>
+    <text x="366" y="492"><tspan font-weight="700" fill="#ef4444">Ojo:</tspan> "RBAC" a veces abrevia rule-</text>
+    <text x="366" y="510">based: lee el contexto del enunciado.</text>
+  </g>
+
+  <!-- Pistas -->
+  <rect x="670" y="314" width="300" height="214" rx="12" fill="#243044" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="686" y="342" font-size="16" font-weight="700" fill="#e8eef5">Pistas del enunciado</text>
+  <text x="686" y="361" font-size="12" font-style="italic" fill="#8b9bb4">stem clue → modelo</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="686" y="388">"owner can grant access" → <tspan font-weight="700" fill="#93c5fd">DAC</tspan></text>
+    <text x="686" y="414">"labels, clearance, classified" → <tspan font-weight="700" fill="#c4b5fd">MAC</tspan></text>
+    <text x="686" y="440">"job function, department" → <tspan font-weight="700" fill="#86efac">RBAC</tspan></text>
+    <text x="686" y="466">"device, location, time, risk" → <tspan font-weight="700" fill="#67e8f9">ABAC</tspan></text>
+    <text x="686" y="492">"applies to all users, ACL" → <tspan font-weight="700" fill="#fcd34d">rule-based</tspan></text>
+  </g>
+
+  <rect x="30" y="546" width="940" height="56" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="46" y="569" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">En la práctica se combinan:</tspan> RBAC para el acceso grueso (birthright) + ABAC para las condiciones finas + rule-based</text>
+  <text x="46" y="589" font-size="12.5" fill="#cbd5e1">en la red. DAC y MAC suelen venir dados por el sistema operativo o la plataforma (NTFS, SELinux).</text>
+</svg>

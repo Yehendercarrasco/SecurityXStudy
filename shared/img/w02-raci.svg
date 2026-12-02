@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">RACI matrix — quarterly user access review</title>
+  <desc id="d">Matriz RACI de ejemplo para la revisión trimestral de accesos de un ERP: cinco actividades, seis roles y exactamente una A (Accountable) por fila.</desc>
+  <rect x="0" y="0" width="1000" height="580" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">RACI matrix — quarterly user access review (ERP)</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Matriz RACI de ejemplo: cada actividad tiene exactamente una A (Accountable); las columnas son roles, no personas</text>
+
+  <!-- Cabecera -->
+  <rect x="30" y="84" width="940" height="60" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <g font-size="12.5" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <text x="180" y="119" text-anchor="middle">Activity / actividad</text>
+    <text x="377" y="112">CISO</text>
+    <text x="377" y="129" font-weight="400" font-size="11" fill="#8b9bb4">2.ª línea</text>
+    <text x="472" y="112">App owner</text>
+    <text x="472" y="129" font-weight="400" font-size="11" fill="#8b9bb4">(Finance dir.)</text>
+    <text x="567" y="112">Line</text>
+    <text x="567" y="129">managers</text>
+    <text x="662" y="112">IAM lead</text>
+    <text x="662" y="129" font-weight="400" font-size="11" fill="#8b9bb4">identity team</text>
+    <text x="757" y="112">IAM</text>
+    <text x="757" y="129">analysts</text>
+    <text x="852" y="112">Internal</text>
+    <text x="852" y="129">audit</text>
+    <text x="935" y="112" fill="#a78bfa">¿Una A?</text>
+  </g>
+
+  <!-- Filas -->
+  <rect x="30" y="148" width="940" height="56" rx="8" fill="#1a2332" stroke="#2d3a4f"/>
+  <rect x="30" y="208" width="940" height="56" rx="8" fill="#16202e" stroke="#2d3a4f"/>
+  <rect x="30" y="268" width="940" height="56" rx="8" fill="#1a2332" stroke="#2d3a4f"/>
+  <rect x="30" y="328" width="940" height="56" rx="8" fill="#16202e" stroke="#2d3a4f"/>
+  <rect x="30" y="388" width="940" height="56" rx="8" fill="#1a2332" stroke="#2d3a4f"/>
+
+  <g font-size="13" fill="#e8eef5">
+    <text x="46" y="172" font-weight="700">1. Define scope and schedule</text>
+    <text x="46" y="191" font-size="12" fill="#8b9bb4">Definir alcance y calendario</text>
+    <text x="46" y="232" font-weight="700">2. Extract entitlement report</text>
+    <text x="46" y="251" font-size="12" fill="#8b9bb4">Extraer el informe de permisos</text>
+    <text x="46" y="292" font-weight="700">3. Review and certify access</text>
+    <text x="46" y="311" font-size="12" fill="#8b9bb4">Revisar y certificar cada acceso</text>
+    <text x="46" y="352" font-weight="700">4. Revoke unapproved access</text>
+    <text x="46" y="371" font-size="12" fill="#8b9bb4">Revocar los accesos no aprobados</text>
+    <text x="46" y="412" font-weight="700">5. Retain evidence, report results</text>
+    <text x="46" y="431" font-size="12" fill="#8b9bb4">Guardar evidencia e informar</text>
+  </g>
+
+  <!-- Celdas: R azul, A violeta, C cian, I gris -->
+  <g font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <!-- Fila 1: CISO A, App C, Line I, IAM lead R, Audit I -->
+    <rect x="357" y="159" width="40" height="34" rx="7" fill="#2e1f4d" stroke="#a78bfa" stroke-width="2"/><text x="377" y="182">A</text>
+    <rect x="452" y="159" width="40" height="34" rx="7" fill="#123a45" stroke="#22d3ee" stroke-width="2"/><text x="472" y="182">C</text>
+    <rect x="547" y="159" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="567" y="182">I</text>
+    <rect x="642" y="159" width="40" height="34" rx="7" fill="#172a4a" stroke="#3b82f6" stroke-width="2"/><text x="662" y="182">R</text>
+    <text x="757" y="182" fill="#4b5a70">—</text>
+    <rect x="832" y="159" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="852" y="182">I</text>
+    <!-- Fila 2: App I, IAM lead A, analysts R -->
+    <text x="377" y="242" fill="#4b5a70">—</text>
+    <rect x="452" y="219" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="472" y="242">I</text>
+    <text x="567" y="242" fill="#4b5a70">—</text>
+    <rect x="642" y="219" width="40" height="34" rx="7" fill="#2e1f4d" stroke="#a78bfa" stroke-width="2"/><text x="662" y="242">A</text>
+    <rect x="737" y="219" width="40" height="34" rx="7" fill="#172a4a" stroke="#3b82f6" stroke-width="2"/><text x="757" y="242">R</text>
+    <text x="852" y="242" fill="#4b5a70">—</text>
+    <!-- Fila 3: CISO I, App A, Line R, IAM lead C -->
+    <rect x="357" y="279" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="377" y="302">I</text>
+    <rect x="452" y="279" width="40" height="34" rx="7" fill="#2e1f4d" stroke="#a78bfa" stroke-width="2"/><text x="472" y="302">A</text>
+    <rect x="547" y="279" width="40" height="34" rx="7" fill="#172a4a" stroke="#3b82f6" stroke-width="2"/><text x="567" y="302">R</text>
+    <rect x="642" y="279" width="40" height="34" rx="7" fill="#123a45" stroke="#22d3ee" stroke-width="2"/><text x="662" y="302">C</text>
+    <text x="757" y="302" fill="#4b5a70">—</text>
+    <text x="852" y="302" fill="#4b5a70">—</text>
+    <!-- Fila 4: App I, Line I, IAM lead A, analysts R -->
+    <text x="377" y="362" fill="#4b5a70">—</text>
+    <rect x="452" y="339" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="472" y="362">I</text>
+    <rect x="547" y="339" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="567" y="362">I</text>
+    <rect x="642" y="339" width="40" height="34" rx="7" fill="#2e1f4d" stroke="#a78bfa" stroke-width="2"/><text x="662" y="362">A</text>
+    <rect x="737" y="339" width="40" height="34" rx="7" fill="#172a4a" stroke="#3b82f6" stroke-width="2"/><text x="757" y="362">R</text>
+    <text x="852" y="362" fill="#4b5a70">—</text>
+    <!-- Fila 5: CISO A, App I, IAM lead R, Audit I -->
+    <rect x="357" y="399" width="40" height="34" rx="7" fill="#2e1f4d" stroke="#a78bfa" stroke-width="2"/><text x="377" y="422">A</text>
+    <rect x="452" y="399" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="472" y="422">I</text>
+    <text x="567" y="422" fill="#4b5a70">—</text>
+    <rect x="642" y="399" width="40" height="34" rx="7" fill="#172a4a" stroke="#3b82f6" stroke-width="2"/><text x="662" y="422">R</text>
+    <text x="757" y="422" fill="#4b5a70">—</text>
+    <rect x="832" y="399" width="40" height="34" rx="7" fill="#243044" stroke="#8b9bb4" stroke-width="2"/><text x="852" y="422">I</text>
+  </g>
+
+  <!-- Columna de comprobación -->
+  <g stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M926,176 l6,6 l12,-12"/>
+    <path d="M926,236 l6,6 l12,-12"/>
+    <path d="M926,296 l6,6 l12,-12"/>
+    <path d="M926,356 l6,6 l12,-12"/>
+    <path d="M926,416 l6,6 l12,-12"/>
+  </g>
+
+  <!-- Leyenda -->
+  <g font-size="12.5" fill="#cbd5e1">
+    <rect x="30" y="462" width="28" height="24" rx="6" fill="#172a4a" stroke="#3b82f6" stroke-width="2"/>
+    <text x="44" y="479" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">R</text>
+    <text x="68" y="479"><tspan font-weight="700" fill="#e8eef5">Responsible</tspan> — ejecuta el trabajo (puede haber varios)</text>
+    <rect x="500" y="462" width="28" height="24" rx="6" fill="#2e1f4d" stroke="#a78bfa" stroke-width="2"/>
+    <text x="514" y="479" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">A</text>
+    <text x="538" y="479"><tspan font-weight="700" fill="#e8eef5">Accountable</tspan> — rinde cuentas y aprueba: exactamente UNO</text>
+    <rect x="30" y="496" width="28" height="24" rx="6" fill="#123a45" stroke="#22d3ee" stroke-width="2"/>
+    <text x="44" y="513" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">C</text>
+    <text x="68" y="513"><tspan font-weight="700" fill="#e8eef5">Consulted</tspan> — opina ANTES de decidir (ida y vuelta)</text>
+    <rect x="500" y="496" width="28" height="24" rx="6" fill="#243044" stroke="#8b9bb4" stroke-width="2"/>
+    <text x="514" y="513" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">I</text>
+    <text x="538" y="513"><tspan font-weight="700" fill="#e8eef5">Informed</tspan> — se le avisa DESPUÉS (una sola vía)</text>
+  </g>
+  <text x="30" y="552" font-size="12" font-style="italic" fill="#8b9bb4">Internal audit solo aparece como I: si fuera R o A de un control operativo perdería su independencia (3.ª línea). El A puede delegar la ejecución, no la rendición de cuentas.</text>
+</svg>

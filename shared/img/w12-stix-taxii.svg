@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">STIX 2.1 (formato) frente a TAXII 2.1 (transporte)</title>
+  <desc id="d">A la izquierda, un grafo STIX: un threat-actor usa un malware, un indicator indica ese malware, el malware usa un attack-pattern y un sighting dice que el indicator se vio en una organización. A la derecha, el recorrido TAXII: discovery, API root, collections y objects sobre HTTPS entre el servidor del ISAC y la TIP cliente.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="620" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">STIX 2.1 vs TAXII 2.1</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">STIX es el idioma (qué se dice y cómo se relaciona); TAXII es la mensajería (cómo viaja, por HTTPS).</text>
+
+  <!-- Panel STIX -->
+  <rect x="30" y="90" width="540" height="500" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="50" y="118" font-size="16" font-weight="700" fill="#e8eef5">STIX 2.1 = formato (JSON)</text>
+  <text x="50" y="137" font-size="12" font-style="italic" fill="#8b9bb4">Un grafo de objetos unidos por relaciones</text>
+
+  <!-- Nodos -->
+  <rect x="60" y="156" width="160" height="56" rx="10" fill="#243044" stroke="#ef4444" stroke-width="2"/>
+  <text x="76" y="180" font-size="15" font-weight="700" fill="#e8eef5">threat-actor</text>
+  <text x="76" y="200" font-size="12" fill="#cbd5e1">SDO · quién</text>
+
+  <rect x="350" y="156" width="160" height="56" rx="10" fill="#243044" stroke="#ef4444" stroke-width="2"/>
+  <text x="366" y="180" font-size="15" font-weight="700" fill="#e8eef5">malware</text>
+  <text x="366" y="200" font-size="12" fill="#cbd5e1">SDO · INVOICEKIT</text>
+
+  <rect x="60" y="320" width="160" height="56" rx="10" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="76" y="344" font-size="15" font-weight="700" fill="#e8eef5">indicator</text>
+  <text x="76" y="364" font-size="12" fill="#cbd5e1">SDO · pattern</text>
+
+  <rect x="350" y="320" width="160" height="56" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="366" y="344" font-size="15" font-weight="700" fill="#e8eef5">attack-pattern</text>
+  <text x="366" y="364" font-size="12" fill="#cbd5e1">SDO · T1059.001</text>
+
+  <rect x="60" y="476" width="160" height="56" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <text x="76" y="500" font-size="15" font-weight="700" fill="#e8eef5">sighting</text>
+  <text x="76" y="520" font-size="12" fill="#cbd5e1">SRO · visto aquí ×3</text>
+
+  <rect x="350" y="476" width="160" height="56" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="366" y="500" font-size="15" font-weight="700" fill="#e8eef5">identity</text>
+  <text x="366" y="520" font-size="12" fill="#cbd5e1">SDO · tu organización</text>
+
+  <!-- Relaciones -->
+  <line x1="222" y1="184" x2="346" y2="184" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="266" y="176" font-size="12.5" font-weight="700" fill="#22d3ee">uses</text>
+
+  <line x1="200" y1="318" x2="362" y2="216" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="232" y="262" font-size="12.5" font-weight="700" fill="#22d3ee">indicates</text>
+
+  <line x1="430" y1="214" x2="430" y2="316" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="440" y="270" font-size="12.5" font-weight="700" fill="#22d3ee">uses</text>
+
+  <line x1="140" y1="474" x2="140" y2="380" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="150" y="432" font-size="12.5" font-weight="700" fill="#22d3ee">sighting_of_ref</text>
+
+  <line x1="222" y1="504" x2="346" y2="504" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="224" y="548" font-size="12.5" font-weight="700" fill="#22d3ee">where_sighted_refs</text>
+
+  <text x="50" y="574" font-size="11.5" font-style="italic" fill="#8b9bb4">SDO = concepto · SCO = observable (file, domain-name) · SRO = relationship / sighting</text>
+
+  <!-- Panel TAXII -->
+  <rect x="600" y="90" width="370" height="500" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="620" y="118" font-size="16" font-weight="700" fill="#e8eef5">TAXII 2.1 = transporte</text>
+  <text x="620" y="137" font-size="12" font-style="italic" fill="#8b9bb4">API REST sobre HTTPS (request-response)</text>
+
+  <rect x="616" y="150" width="338" height="262" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="632" y="172" font-size="13" font-weight="700" fill="#e8eef5">TAXII server del ISAC</text>
+
+  <rect x="630" y="184" width="310" height="46" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="650" cy="207" r="11" fill="#3b82f6"/><text x="650" y="211.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="670" y="203" font-size="13" font-weight="700" fill="#e8eef5">Discovery</text>
+  <text x="670" y="221" font-size="12.5" fill="#cbd5e1">GET /taxii2/ → lista de API roots</text>
+
+  <rect x="630" y="238" width="310" height="46" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="650" cy="261" r="11" fill="#3b82f6"/><text x="650" y="265.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="670" y="257" font-size="13" font-weight="700" fill="#e8eef5">API Root</text>
+  <text x="670" y="275" font-size="12.5" fill="#cbd5e1">/health/ = un grupo de confianza</text>
+
+  <rect x="630" y="292" width="310" height="46" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="650" cy="315" r="11" fill="#3b82f6"/><text x="650" y="319.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="670" y="311" font-size="13" font-weight="700" fill="#e8eef5">Collections</text>
+  <text x="670" y="329" font-size="12.5" fill="#cbd5e1">GET /health/collections/</text>
+
+  <rect x="630" y="346" width="310" height="54" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="650" cy="369" r="11" fill="#3b82f6"/><text x="650" y="373.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="670" y="365" font-size="13" font-weight="700" fill="#e8eef5">Objects</text>
+  <text x="670" y="383" font-size="12.5" fill="#cbd5e1">…/collections/{id}/objects/</text>
+  <text x="670" y="396" font-size="11" font-style="italic" fill="#8b9bb4">GET descarga · POST publica</text>
+
+  <!-- Flechas cliente-servidor -->
+  <line x1="720" y1="466" x2="720" y2="418" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="730" y="446" font-size="12" fill="#cbd5e1">GET (poll)</text>
+  <line x1="860" y1="416" x2="860" y2="464" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+  <text x="870" y="446" font-size="12" fill="#22d3ee">STIX</text>
+
+  <rect x="616" y="472" width="338" height="66" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="632" y="496" font-size="14" font-weight="700" fill="#e8eef5">Tu TIP (cliente TAXII)</text>
+  <text x="632" y="518" font-size="12" fill="#cbd5e1">Accept: application/taxii+json;version=2.1</text>
+
+  <text x="620" y="574" font-size="11.5" font-style="italic" fill="#8b9bb4">Channels (publish-subscribe): reservados, sin definir en 2.1</text>
+</svg>

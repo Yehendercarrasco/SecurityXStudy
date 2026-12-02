@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 04 — SOC shift: correlate or drown | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-04-soc-shift-correlate-or-drown">Lab 04 — SOC shift: correlate or drown</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#como-sacarle-partido">Cómo sacarle partido</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">De qué va</span></div><div class="callout-body"><p>Un turno completo de SOC en formato PBQ: antes de investigar alertas compruebas que la telemetría es fiable, después construyes y pruebas una regla de correlación, ajustas una regla ruidosa sin crear puntos ciegos, priorizas la cola con los factores oficiales, evalúas una desviación de comportamiento y eliges las métricas del CISO. Escenario y preguntas en inglés; retroalimentación en español.<br> <strong>Objetivo CAS-005:</strong> 4.1 (Given a scenario, analyze data to enable monitoring and response activities) · <strong>Duración:</strong> ~55 min · <strong>13 pasos</strong></p></div></aside>
+<ul><li><a href="index.html">Abrir el lab</a></li></ul>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Paso</th><th>Tarea</th><th>Tipo</th><th>Concepto</th></tr></thead><tbody><tr><td>1</td><td>Leer el panel de salud de fuentes</td><td>multi</td><td>Non-reporting devices, parsing, duplication</td></tr><tr><td>2</td><td>El firewall "demasiado tranquilo"</td><td>single</td><td>Event parsing y false negatives</td></tr><tr><td>3</td><td>Contar eventos únicos en una exportación</td><td>input</td><td>Event duplication y deduplicación</td></tr><tr><td>4</td><td>El controlador de dominio que se calló</td><td>single</td><td>Non-reporting device y log tampering (1102, 4719)</td></tr><tr><td>5</td><td>Ordenar la lógica de una regla</td><td>order</td><td>Correlación: join key, ventana, secuencia</td></tr><tr><td>6</td><td>Ejecutar la regla sobre los datos</td><td>single</td><td>Secuencia frente a recuentos</td></tr><tr><td>7</td><td>Password spraying</td><td>single</td><td>Elegir la clave de unión correcta</td></tr><tr><td>8</td><td>Ajustar una regla ruidosa</td><td>multi</td><td>Tuning sin crear false negatives</td></tr><tr><td>9</td><td>Priorizar la cola</td><td>match</td><td>Criticality, impact, asset type, residual risk, data classification</td></tr><tr><td>10</td><td>Alerta de malware 1116 + 1118</td><td>single</td><td>Alertas de malware: detectado no es remediado</td></tr><tr><td>11</td><td>Calcular un z-score</td><td>input</td><td>Behavior baselines y UEBA</td></tr><tr><td>12</td><td>Widgets para el CISO</td><td>multi</td><td>Reporting, métricas y dashboards</td></tr><tr><td>13</td><td>Validar antes del traspaso</td><td>single</td><td>Alert failures y validación de detecciones</td></tr></tbody></table></div>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-11-ops-siem/teoria.html#pipeline">El SIEM de punta a punta</a>: parsing, duplicados, dispositivos que no reportan y retención.</li><li><a href="../../semana-11-ops-siem/teoria.html#correlacion">Correlación</a> y <a href="../../semana-11-ops-siem/teoria.html#baselines">líneas base</a>.</li><li><a href="../../semana-11-ops-siem/teoria.html#fp-fn">Tuning sin quedarte ciego</a> y <a href="../../semana-11-ops-siem/teoria.html#priorizacion">factores de priorización</a>.</li><li><a href="../../semana-11-ops-siem/teoria.html#reporting">Reporting y métricas</a>.</li></ul>
+<h2 id="como-sacarle-partido">Cómo sacarle partido<a class="anchor" href="#como-sacarle-partido" aria-hidden="true">#</a></h2>
+<ul><li>Lee los artefactos como en el examen: la respuesta casi siempre está en un detalle (una columna, una hora, un Event ID).</li><li>Antes de mirar la pista, di en voz alta qué eslabón del pipeline está fallando.</li><li>Objetivo: <strong>≥ 85 %</strong>. Repite el lab una semana después sin pistas.</li></ul>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

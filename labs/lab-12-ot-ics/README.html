@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 12 — Securing a water treatment plant | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-12-securing-a-water-treatment-plant">Lab 12 — Securing a water treatment plant</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Revisas la seguridad de una planta potabilizadora ficticia: ubicas activos en el modelo Purdue, encuentras un flujo que rompe la IDMZ, proteges una HMI que no se puede actualizar, eliges monitoreo pasivo, rediseñas el acceso remoto del proveedor, defiendes la independencia del SIS, eliges un unidirectional gateway, revisas un registro de cambios de setpoints y decides la primera respuesta. <strong>Duración:</strong> ~50 min · <strong>Objetivo CAS-005:</strong> 3.5.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Ubicar sensores, PLC, HMI, historian, mirror y jump host en los niveles del <strong>modelo Purdue</strong> y en la <strong>industrial DMZ</strong>.</li><li>Detectar en un resumen de sesiones de firewall el flujo que atraviesa de IT a OT sin pasar por la DMZ.</li><li>Elegir <strong>controles compensatorios</strong> para <em>unsupported software</em> que el fabricante exige (zona propia, allowlisting, hardening).</li><li>Decidir entre escaneo activo y <strong>monitoreo pasivo</strong> cuando la disponibilidad manda.</li><li>Ordenar un <strong>acceso remoto de proveedor</strong> con ticket, MFA en la IDMZ, acceso JIT, supervisión y cierre verificado.</li><li>Equilibrar <strong>safety</strong> y security: independencia del SIS y monitoreo en solo lectura.</li><li>Elegir un <strong>unidirectional gateway</strong> para datos que solo deben salir de OT.</li><li>Leer un registro de cambios de setpoints, identificar el cambio sospechoso y priorizar la <strong>respuesta en OT</strong> (primero, el estado seguro del proceso).</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>10 pasos con artefactos (inventario de activos, sesiones de firewall, información de una HMI, registro de auditoría de setpoints) y cinco tipos de tarea: emparejar, selección única, selección múltiple, ordenar y respuesta corta. Enunciados en inglés, como en el examen; pistas y explicaciones en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#ot">Operational technology y sus componentes</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#purdue">Modelo Purdue y DMZ industrial</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#iec-62443">ISA/IEC 62443: zones and conduits</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#ot-safety">Safety, monitoreo pasivo y unidirectional gateways</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#ot-remote-access">Acceso remoto seguro para proveedores</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#ot-protocols">Protocolos industriales y controles compensatorios</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#legacy">Sistemas legacy</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 12 — Securing a water treatment plant</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

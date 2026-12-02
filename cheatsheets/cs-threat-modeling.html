@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheatsheet -- Threat modeling (CAS-005) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../index.html">Hub</a> <span>›</span> <span>cheatsheets</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="cheatsheet-threat-modeling-cas-005">Cheatsheet -- Threat modeling (CAS-005)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#metodologias">Metodologias</a></li><li><a href="#stride-control">STRIDE -&gt; control</a></li><li><a href="#modelos-de-ataque">Modelos de ataque</a></li><li><a href="#dfd-y-trust-boundaries">DFD y trust boundaries</a></li><li><a href="#shift-left">Shift-left</a></li><li><a href="#escenarios">Escenarios</a></li></ol></details>
+<p>Dominio 1.4 + SDLC. Pair con lab-01.</p>
+<h2 id="metodologias">Metodologias<a class="anchor" href="#metodologias" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Metodo</th><th>Entrada</th><th>Salida</th><th>Cuando elegir</th></tr></thead><tbody><tr><td>STRIDE</td><td>DFD, componentes</td><td>Amenaza por tipo</td><td>Design review rapido</td></tr><tr><td>PASTA</td><td>Activos, negocio</td><td>Riesgo priorizado</td><td>Enfoque business risk</td></tr><tr><td>Attack trees</td><td>Objetivo raiz</td><td>Ramas de ataque</td><td>Analisis de objetivos</td></tr><tr><td>ATT&amp;CK</td><td>TTPs conocidos</td><td>Gaps deteccion</td><td>Purple team / SOC</td></tr><tr><td>CAPEC</td><td>Patrones abstractos</td><td>Vinculo CWE</td><td>Complemento STRIDE</td></tr></tbody></table></div>
+<h2 id="stride-control">STRIDE -&gt; control<a class="anchor" href="#stride-control" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Amenaza</th><th>Control arquetipo</th></tr></thead><tbody><tr><td>Spoofing</td><td>MFA, certificados, mutual TLS</td></tr><tr><td>Tampering</td><td>Firma, HMAC, integridad log</td></tr><tr><td>Repudiation</td><td>Auditoria inmutable, timestamp NTP</td></tr><tr><td>Information disclosure</td><td>Cifrado, minimizacion, RBAC</td></tr><tr><td>Denial of service</td><td>Rate limit, HA, anti-DDoS</td></tr><tr><td>Elevation</td><td>Least privilege, SoD, PAM</td></tr></tbody></table></div>
+<h2 id="modelos-de-ataque">Modelos de ataque<a class="anchor" href="#modelos-de-ataque" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Modelo</th><th>Idea</th><th>Pregunta examen</th></tr></thead><tbody><tr><td>Kill Chain</td><td>Fases lineales ataque</td><td>Donde cortar: delivery vs C2</td></tr><tr><td>Diamond</td><td>4 vertices campana</td><td>Victima-adversario-capacidad-infra</td></tr><tr><td>ATT&amp;CK</td><td>Matriz tacticas/tecnicas</td><td>"Que tecnica es credential dumping?"</td></tr></tbody></table></div>
+<h2 id="dfd-y-trust-boundaries">DFD y trust boundaries<a class="anchor" href="#dfd-y-trust-boundaries" aria-hidden="true">#</a></h2>
+<ul><li>Dato cruza <strong>trust boundary</strong> -&gt; STRIDE en ese flujo.</li><li><strong>Distractor:</strong> Amenaza en componente sin entrada externa -&gt; revisar si hay boundary omitida.</li><li>Mantener threat model <strong>vivo</strong>: cambio de arquitectura = revision.</li></ul>
+<h2 id="shift-left">Shift-left<a class="anchor" href="#shift-left" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Fase SDLC</th><th>Actividad seguridad</th></tr></thead><tbody><tr><td>Requisitos</td><td>Abus cases, privacidad</td></tr><tr><td>Design</td><td>Threat model, arquitectura segura</td></tr><tr><td>Build</td><td>SAST, SCA, code review</td></tr><tr><td>Test</td><td>DAST, pentest limitado</td></tr><tr><td>Deploy</td><td>Hardening, secrets, firmas</td></tr><tr><td>Operate</td><td>Monitor, vuln mgmt, re-threat model</td></tr></tbody></table></div>
+<h2 id="escenarios">Escenarios<a class="anchor" href="#escenarios" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Vignette</th><th>Respuesta</th></tr></thead><tbody><tr><td>API nueva expuesta a internet</td><td>Threat model + authZ + rate limit</td></tr><tr><td>Solo pentest anual</td><td>Insuficiente; anadir TM en design</td></tr><tr><td>"Spoofing" en email saliente</td><td>SPF/DKIM/DMARC + awareness BEC</td></tr></tbody></table></div>
+    </article>
+  </div>
+  <script src="../shared/doc.js"></script>
+  <script src="../shared/sx-core.js"></script>
+</body>
+</html>

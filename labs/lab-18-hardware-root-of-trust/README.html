@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 18 — Trust the platform | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-18-trust-the-platform">Lab 18 — Trust the platform</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Tras una actualización de BIOS en una empresa ficticia, diagnosticas fallos de attestation leyendo PCR esperados y medidos, explicas por qué BitLocker pide la recovery key, separas Secure Boot de Measured Boot, eliges entre TPM, HSM, vTPM y TEE, ordenas un crypto erase de discos SED y defines controles para portátiles de directivos, la política USB y los requisitos de compra. <strong>Duración:</strong> ~45 min · <strong>Objetivo CAS-005:</strong> 3.4.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Leer un <strong>informe de attestation</strong> (quote, nonce, PCR, event log) y distinguir un cambio legítimo de firmware de uno sospechoso.</li><li>Reconocer qué mide cada PCR (<strong>PCR0</strong> firmware, <strong>PCR4</strong> boot manager, <strong>PCR7</strong> política de Secure Boot).</li><li>Explicar el <strong>sealing</strong> de BitLocker y por qué hay que suspenderlo antes de actualizar el firmware.</li><li>Diferenciar <strong>Secure Boot</strong> (impide) de <strong>Measured Boot</strong> y <strong>remote attestation</strong> (registran y demuestran).</li><li>Elegir <strong>TPM, HSM, vTPM o confidential computing</strong> según el ámbito y el requisito.</li><li>Ordenar un <strong>crypto erase</strong> con verificación y certificado de sanitización (NIST SP 800-88).</li><li>Proteger portátiles frente a ataques físicos (<strong>TPM + PIN</strong>, <strong>Kernel DMA Protection</strong>, BIOS protegida) y definir una política de <strong>device control</strong> USB.</li><li>Fijar requisitos de compra: <strong>self-healing firmware</strong>, TPM 2.0 + Secure Boot y firmware firmado con <strong>anti-rollback</strong>.</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>10 pasos con artefactos (informes de attestation, ticket del service desk, salida de <code>manage-bde</code>) y cinco tipos de tarea: selección única, respuesta corta, emparejar, ordenar y selección múltiple. Enunciados en inglés, como en el examen; pistas y explicaciones en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#tpm">Roots of trust y TPM 2.0</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#hsm">HSM y FIPS 140-3</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#vtpm">vTPM y confidential computing</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#disk-encryption">Host-based encryption y SED</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#boot-integrity">Secure Boot y Measured Boot</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#self-healing">Self-healing hardware</a></li><li><a href="../../semana-08-eng-network-hw/teoria-hardware-ot.html#hw-ttps">Amenazas de hardware y sus controles</a></li><li>Base: <a href="../../semana-01-fundamentos/teoria-cripto-pki.html#donde-viven-las-claves">Dónde viven las claves (Semana 01)</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 18 — Trust the platform</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

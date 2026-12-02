@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Passwordless with FIDO2/WebAuthn: why passkeys resist phishing</title>
+  <desc id="d">Ceremonia de autenticación WebAuthn: el sitio envía un desafío aleatorio; el navegador construye clientDataJSON con el origin real; el autenticador verifica al usuario localmente y firma con la clave privada de ese sitio; el servidor verifica la firma con la clave pública registrada. En un sitio de phishing el origin y el rpId no coinciden, así que no hay firma válida que robar ni reenviar.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="690" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Passwordless with FIDO2/WebAuthn: why passkeys resist phishing</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Desafío-respuesta con una clave distinta por sitio: el navegador escribe el origin real y la firma solo vale para ese sitio</text>
+
+  <rect x="40" y="84" width="200" height="52" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="140" y="106" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Authenticator</text>
+  <text x="140" y="125" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">TPM, Secure Enclave, llave FIDO</text>
+  <rect x="400" y="84" width="200" height="52" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="500" y="106" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Browser (client)</text>
+  <text x="500" y="125" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">WebAuthn API</text>
+  <rect x="760" y="84" width="200" height="52" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="860" y="106" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Relying party (RP)</text>
+  <text x="860" y="125" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">https://bank.example</text>
+
+  <g stroke="#2d3a4f" stroke-width="2" stroke-dasharray="6 5">
+    <line x1="140" y1="138" x2="140" y2="452"/>
+    <line x1="500" y1="138" x2="500" y2="552"/>
+    <line x1="860" y1="138" x2="860" y2="552"/>
+  </g>
+
+  <!-- 1 -->
+  <line x1="856" y1="172" x2="504" y2="172" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="834" cy="172" r="11" fill="#3b82f6"/><text x="834" y="176.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="672" y="163" font-size="12.5" fill="#e8eef5" text-anchor="middle">challenge aleatorio + rpId "bank.example"</text>
+
+  <!-- 2 -->
+  <rect x="366" y="190" width="268" height="84" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="384" cy="208" r="11" fill="#3b82f6"/><text x="384" y="212.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="402" y="213" font-size="12.5" font-weight="700" fill="#e8eef5">clientDataJSON</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="382" y="234">{ type: "webauthn.get", challenge,</text>
+    <text x="382" y="251">  origin: "https://bank.example" }</text>
+    <text x="382" y="267" font-size="11" font-style="italic" fill="#a5f3fc">el origin lo escribe el navegador, no la página</text>
+  </g>
+
+  <!-- 3 -->
+  <line x1="496" y1="300" x2="144" y2="300" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="474" cy="300" r="11" fill="#3b82f6"/><text x="474" y="304.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="315" y="291" font-size="12.5" fill="#e8eef5" text-anchor="middle">rpId + SHA-256(clientDataJSON)</text>
+
+  <!-- 4 -->
+  <rect x="26" y="318" width="284" height="102" rx="10" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="44" cy="336" r="11" fill="#3b82f6"/><text x="44" y="340.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="62" y="341">Busca la credencial de bank.example</text>
+    <text x="42" y="361">User verification local (PIN o biometría:</text>
+    <text x="42" y="378">no sale del dispositivo). Firma</text>
+    <text x="42" y="395">authenticatorData ‖ hash con la clave</text>
+    <text x="42" y="412">privada de ese sitio (no exportable)</text>
+  </g>
+
+  <!-- 5 -->
+  <line x1="144" y1="448" x2="856" y2="448" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="166" cy="448" r="11" fill="#3b82f6"/><text x="166" y="452.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="500" y="439" font-size="12.5" fill="#e8eef5" text-anchor="middle">authenticatorData (rpIdHash, flags UP/UV, signCount) + clientDataJSON + signature</text>
+
+  <!-- 6 -->
+  <rect x="716" y="464" width="258" height="86" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="734" cy="482" r="11" fill="#3b82f6"/><text x="734" y="486.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="752" y="487">Verifica con la clave pública</text>
+    <text x="732" y="506">registrada: firma, challenge, origin,</text>
+    <text x="732" y="523">rpIdHash y flags (UP, UV)</text>
+    <text x="732" y="541" font-weight="700" fill="#bbf7d0">✓ sesión iniciada</text>
+  </g>
+
+  <text x="30" y="482" font-size="11.5" font-style="italic" fill="#8b9bb4">Registro (una sola vez): el autenticador</text>
+  <text x="30" y="499" font-size="11.5" font-style="italic" fill="#8b9bb4">crea un par de claves para ESE sitio; el</text>
+  <text x="30" y="516" font-size="11.5" font-style="italic" fill="#8b9bb4">RP guarda solo la clave pública y el</text>
+  <text x="30" y="533" font-size="11.5" font-style="italic" fill="#8b9bb4">credential ID (nada útil si lo roban).</text>
+
+  <!-- phishing -->
+  <rect x="30" y="568" width="940" height="106" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="50" y="594" font-size="14" font-weight="700" fill="#fecaca">Si es phishing (https://bank-examp1e.com, proxy AitM incluido)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="618">• El navegador escribe origin = https://bank-examp1e.com y el rpId es el del sitio falso: el autenticador no tiene</text>
+    <text x="62" y="636">ninguna credencial para ese rpId, así que no hay nada que firmar.</text>
+    <text x="50" y="658">• Aunque el atacante retransmita el challenge real, la firma cubre el origin falso → el RP real la rechaza. Sin secreto reutilizable.</text>
+  </g>
+</svg>

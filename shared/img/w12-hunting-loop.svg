@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Threat hunting loop — ciclo de threat hunting</title>
+  <desc id="d">Las fuentes de inteligencia internas y externas alimentan una hipótesis. El ciclo hipótesis, investigación, descubrimiento de TTPs y enriquecimiento de analíticas produce incidentes, detecciones nuevas, mejoras de visibilidad e informes de hunt.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Threat hunting loop</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Búsqueda proactiva guiada por hipótesis: cada vuelta deja un hallazgo, una detección nueva o visibilidad mejorada.</text>
+
+  <!-- Columna izquierda: inputs -->
+  <rect x="30" y="90" width="220" height="480" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="48" y="118" font-size="16" font-weight="700" fill="#e8eef5">Intelligence inputs</text>
+  <text x="48" y="137" font-size="12" font-style="italic" fill="#8b9bb4">De dónde nacen las hipótesis</text>
+  <text x="48" y="168" font-size="13" font-weight="700" fill="#22c55e">Internal</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="48" y="190">• Adversary emulation</text>
+    <text x="48" y="211">• Internal reconnaissance</text>
+    <text x="48" y="232">• Honeypots · honeytokens</text>
+    <text x="48" y="253">• UEBA (baselines)</text>
+    <text x="48" y="274">• Hunts anteriores</text>
+  </g>
+  <text x="48" y="308" font-size="13" font-weight="700" fill="#22d3ee">External</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="48" y="330">• OSINT · dark web</text>
+    <text x="48" y="351">• ISACs (sector)</text>
+    <text x="48" y="372">• TIP + vendor feeds</text>
+    <text x="48" y="393">• ATT&amp;CK · informes</text>
+  </g>
+  <rect x="46" y="418" width="188" height="134" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <text x="58" y="441" font-size="12.5" font-weight="700" fill="#e8eef5">Antes de creer un dato</text>
+  <text x="58" y="463" font-size="12.5" fill="#cbd5e1">Admiralty code (B2)</text>
+  <text x="58" y="484" font-size="12.5" fill="#cbd5e1">timeliness · relevance</text>
+  <text x="58" y="505" font-size="12.5" fill="#cbd5e1">TLP 2.0 al compartir</text>
+  <text x="58" y="532" font-size="11" font-style="italic" fill="#8b9bb4">fuente y dato, por separado</text>
+
+  <!-- Flecha inputs -> hipótesis -->
+  <path d="M252,180 C325,180 340,112 404,112" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <!-- Paso 1 (arriba) -->
+  <rect x="410" y="92" width="200" height="80" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="432" cy="118" r="11" fill="#3b82f6"/><text x="432" y="122.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="450" y="123" font-size="15" font-weight="700" fill="#e8eef5">Hypothesis</text>
+  <text x="450" y="144" font-size="12.5" fill="#cbd5e1">Create a hypothesis</text>
+  <text x="450" y="162" font-size="12.5" fill="#cbd5e1">comprobable, concreta</text>
+
+  <!-- Paso 2 (derecha) -->
+  <rect x="560" y="262" width="190" height="80" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="582" cy="288" r="11" fill="#3b82f6"/><text x="582" y="292.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="600" y="293" font-size="15" font-weight="700" fill="#e8eef5">Investigate</text>
+  <text x="600" y="314" font-size="12.5" fill="#cbd5e1">tools &amp; techniques</text>
+  <text x="600" y="332" font-size="12.5" fill="#cbd5e1">queries · stacking</text>
+
+  <!-- Paso 3 (abajo) -->
+  <rect x="410" y="432" width="200" height="80" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="432" cy="458" r="11" fill="#3b82f6"/><text x="432" y="462.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="450" y="463" font-size="15" font-weight="700" fill="#e8eef5">Uncover TTPs</text>
+  <text x="450" y="484" font-size="12.5" fill="#cbd5e1">new patterns &amp; TTPs</text>
+  <text x="450" y="502" font-size="12.5" fill="#cbd5e1">¿malicioso? → IR</text>
+
+  <!-- Paso 4 (izquierda) -->
+  <rect x="270" y="262" width="190" height="80" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="292" cy="288" r="11" fill="#3b82f6"/><text x="292" y="292.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="310" y="293" font-size="15" font-weight="700" fill="#e8eef5">Enrich analytics</text>
+  <text x="310" y="314" font-size="12.5" fill="#cbd5e1">inform &amp; enrich</text>
+  <text x="310" y="332" font-size="12.5" fill="#cbd5e1">→ regla Sigma / YARA</text>
+
+  <!-- Centro -->
+  <circle cx="510" cy="302" r="42" fill="#243044" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="510" y="298" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">assume</text>
+  <text x="510" y="316" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">breach</text>
+
+  <!-- Flechas del ciclo (sentido horario) -->
+  <path d="M612,132 Q655,132 655,256" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M655,344 Q655,472 616,472" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M408,472 Q365,472 365,348" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M365,260 Q365,152 404,152" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Salida hacia outputs -->
+  <path d="M612,498 L780,498" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="640" y="490" font-size="12" font-style="italic" fill="#8b9bb4">resultados</text>
+
+  <!-- Notas centrales -->
+  <text x="510" y="548" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Un hunt sin hallazgos también es un resultado: documenta el alcance.</text>
+  <text x="510" y="568" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">PEAK (Splunk): hypothesis-driven · baseline · model-assisted</text>
+
+  <!-- Columna derecha: outputs -->
+  <rect x="770" y="90" width="200" height="480" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="788" y="118" font-size="16" font-weight="700" fill="#e8eef5">Outputs</text>
+  <text x="788" y="137" font-size="12" font-style="italic" fill="#8b9bb4">Lo que deja cada hunt</text>
+
+  <rect x="786" y="156" width="168" height="84" rx="10" fill="#243044" stroke="#ef4444" stroke-width="2"/>
+  <text x="800" y="182" font-size="14" font-weight="700" fill="#e8eef5">Incident</text>
+  <text x="800" y="203" font-size="12.5" fill="#cbd5e1">handoff a respuesta</text>
+  <text x="800" y="222" font-size="12.5" fill="#cbd5e1">a incidentes (IR)</text>
+
+  <rect x="786" y="254" width="168" height="84" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <text x="800" y="280" font-size="14" font-weight="700" fill="#e8eef5">New detection</text>
+  <text x="800" y="301" font-size="12.5" fill="#cbd5e1">Sigma · YARA · Snort</text>
+  <text x="800" y="320" font-size="12.5" fill="#cbd5e1">regla programada</text>
+
+  <rect x="786" y="352" width="168" height="84" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+  <text x="800" y="378" font-size="14" font-weight="700" fill="#e8eef5">Visibility fix</text>
+  <text x="800" y="399" font-size="12.5" fill="#cbd5e1">logs que faltaban,</text>
+  <text x="800" y="418" font-size="12.5" fill="#cbd5e1">retención, sensores</text>
+
+  <rect x="786" y="450" width="168" height="100" rx="10" fill="#243044" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="800" y="476" font-size="14" font-weight="700" fill="#e8eef5">Hunt report</text>
+  <text x="800" y="497" font-size="12.5" fill="#cbd5e1">alcance, datos,</text>
+  <text x="800" y="516" font-size="12.5" fill="#cbd5e1">resultado y huecos</text>
+  <text x="800" y="537" font-size="11" font-style="italic" fill="#8b9bb4">aunque no haya nada</text>
+</svg>

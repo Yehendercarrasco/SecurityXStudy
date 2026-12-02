@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SOAR phishing playbook — flujo de respuesta orquestado</title>
+  <desc id="d">Seis etapas: trigger, enrich, decide, contain, notify y close. Una rama cierra los falsos positivos sin contener, las acciones de alto impacto piden aprobación humana y todo queda registrado en el caso.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="570" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">SOAR phishing playbook</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Del reporte del usuario al cierre del caso: SOAR orquesta las herramientas vía API y pide aprobación humana si el impacto es alto.</text>
+
+  <!-- 1 Trigger -->
+  <rect x="25" y="90" width="142" height="230" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="45" cy="116" r="11" fill="#3b82f6"/><text x="45" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="63" y="121" font-size="15" font-weight="700" fill="#e8eef5">Trigger</text>
+  <text x="41" y="142" font-size="11.5" fill="#8b9bb4" font-style="italic">Disparo + ingesta</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="41" y="168">Reported email</text>
+    <text x="41" y="186.5">o alerta del SIEM</text>
+    <text x="41" y="205">/ email gateway</text>
+    <text x="41" y="223.5">→ SOAR abre caso</text>
+    <text x="41" y="248">Parse: URLs,</text>
+    <text x="41" y="266.5">adjuntos (hash),</text>
+    <text x="41" y="285">cabeceras</text>
+  </g>
+
+  <!-- 2 Enrich -->
+  <rect x="187" y="90" width="142" height="230" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="207" cy="116" r="11" fill="#3b82f6"/><text x="207" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="225" y="121" font-size="15" font-weight="700" fill="#e8eef5">Enrich</text>
+  <text x="203" y="142" font-size="11.5" fill="#8b9bb4" font-style="italic">Enriquecer</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="203" y="168">Reputación de</text>
+    <text x="203" y="186.5">URL / IP / hash</text>
+    <text x="203" y="205">(threat intel)</text>
+    <text x="203" y="229.5">Sandbox: detona</text>
+    <text x="203" y="248">el adjunto</text>
+    <text x="203" y="272.5">SPF/DKIM/DMARC</text>
+    <text x="203" y="291">Usuario y activo</text>
+    <text x="203" y="309.5">(IdP, CMDB)</text>
+  </g>
+
+  <!-- 3 Decide -->
+  <rect x="349" y="90" width="142" height="230" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="369" cy="116" r="11" fill="#3b82f6"/><text x="369" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="387" y="121" font-size="15" font-weight="700" fill="#e8eef5">Decide</text>
+  <text x="365" y="142" font-size="11.5" fill="#8b9bb4" font-style="italic">Veredicto + riesgo</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="365" y="168">malicious /</text>
+    <text x="365" y="186.5">suspicious /</text>
+    <text x="365" y="205">benign (score)</text>
+    <text x="365" y="229.5">¿Alto impacto?</text>
+    <text x="365" y="248">→ aprobación</text>
+    <text x="365" y="266.5">humana</text>
+    <text x="365" y="285">(human-in-the-</text>
+    <text x="365" y="303.5">loop)</text>
+  </g>
+
+  <!-- 4 Contain -->
+  <rect x="511" y="90" width="142" height="230" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="531" cy="116" r="11" fill="#3b82f6"/><text x="531" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="549" y="121" font-size="15" font-weight="700" fill="#e8eef5">Contain</text>
+  <text x="527" y="142" font-size="11.5" fill="#8b9bb4" font-style="italic">Contener</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="527" y="168">Purge: borrar la</text>
+    <text x="527" y="186.5">copia en todos</text>
+    <text x="527" y="205">los buzones</text>
+    <text x="527" y="229.5">Block sender/URL</text>
+    <text x="527" y="248">(gateway, proxy)</text>
+    <text x="527" y="272.5">¿Hubo clic? →</text>
+    <text x="527" y="291">revoke sessions,</text>
+    <text x="527" y="309.5">isolate host</text>
+  </g>
+
+  <!-- 5 Notify -->
+  <rect x="673" y="90" width="142" height="230" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="693" cy="116" r="11" fill="#3b82f6"/><text x="693" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="711" y="121" font-size="15" font-weight="700" fill="#e8eef5">Notify</text>
+  <text x="689" y="142" font-size="11.5" fill="#8b9bb4" font-style="italic">Notificar</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="689" y="168">Feedback al</text>
+    <text x="689" y="186.5">usuario que</text>
+    <text x="689" y="205">reportó</text>
+    <text x="689" y="229.5">Aviso al SOC,</text>
+    <text x="689" y="248">dueño del activo</text>
+    <text x="689" y="266.5">y, si hay datos</text>
+    <text x="689" y="285">personales, a</text>
+    <text x="689" y="303.5">legal / DPO</text>
+  </g>
+
+  <!-- 6 Close -->
+  <rect x="835" y="90" width="142" height="230" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="855" cy="116" r="11" fill="#3b82f6"/><text x="855" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <text x="873" y="121" font-size="15" font-weight="700" fill="#e8eef5">Close</text>
+  <text x="851" y="142" font-size="11.5" fill="#8b9bb4" font-style="italic">Cerrar y aprender</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="851" y="168">Documentar:</text>
+    <text x="851" y="186.5">timeline,</text>
+    <text x="851" y="205">evidencias,</text>
+    <text x="851" y="223.5">causa raíz</text>
+    <text x="851" y="248">Lessons learned</text>
+    <text x="851" y="266.5">→ ajustar reglas</text>
+    <text x="851" y="291">Métricas:</text>
+    <text x="851" y="309.5">MTTD / MTTR</text>
+  </g>
+
+  <!-- flechas entre etapas -->
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="168" y1="205" x2="185" y2="205"/>
+    <line x1="330" y1="205" x2="347" y2="205"/>
+    <line x1="492" y1="205" x2="509" y2="205"/>
+    <line x1="654" y1="205" x2="671" y2="205"/>
+    <line x1="816" y1="205" x2="833" y2="205"/>
+  </g>
+
+  <!-- rama benign / FP -->
+  <path d="M440,321 L440,348 L906,348 L906,324" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+  <text x="452" y="367" font-size="12" fill="#22c55e">benign / false positive → cerrar sin contener (y dar feedback al usuario)</text>
+
+  <!-- human-in-the-loop -->
+  <line x1="380" y1="321" x2="380" y2="383" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrA)"/>
+  <rect x="187" y="386" width="470" height="86" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="205" y="410" font-size="15" font-weight="700" fill="#e8eef5">Human-in-the-loop</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="205" y="430">Antes de acciones de alto impacto (aislar un servidor, purgar el</text>
+    <text x="205" y="447">buzón del CEO, deshabilitar una cuenta VIP) el playbook pausa y</text>
+    <text x="205" y="464">pide aprobación (chat / ticket); sin respuesta a tiempo → escala.</text>
+  </g>
+
+  <!-- nota runbook -->
+  <rect x="25" y="386" width="145" height="86" rx="12" fill="#243044" stroke="#2d3a4f"/>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="37" y="407">Cada acción puede</text>
+    <text x="37" y="423">seguir su runbook:</text>
+    <text x="37" y="439">el "cómo" exacto,</text>
+    <text x="37" y="455">paso a paso</text>
+  </g>
+
+  <!-- integraciones -->
+  <rect x="680" y="386" width="295" height="86" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="698" y="410" font-size="15" font-weight="700" fill="#e8eef5">Integraciones (API)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="698" y="430">email gateway · EDR · IdP</text>
+    <text x="698" y="447">proxy / firewall · ticketing</text>
+    <text x="698" y="464">chat (ChatOps) · threat intel</text>
+  </g>
+
+  <!-- case management -->
+  <rect x="25" y="490" width="950" height="60" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="45" y="515" font-size="15" font-weight="700" fill="#e8eef5">Case management</text>
+  <text x="195" y="515" font-size="12.5" fill="#cbd5e1">cada etapa escribe en el caso: artefactos (IoCs), decisiones y quién aprobó, acciones ejecutadas y tiempos (SLA)</text>
+  <text x="45" y="537" font-size="12" fill="#8b9bb4" font-style="italic">Resultado: audit trail completo, métricas del SOC y evidencia para auditorías y lessons learned.</text>
+</svg>

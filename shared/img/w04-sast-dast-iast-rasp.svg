@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SAST vs DAST vs IAST vs RASP — dónde miran, cuándo y qué encuentran</title>
+  <desc id="d">Cuatro tarjetas sobre una línea de tiempo del ciclo de vida. SAST lee el código sin ejecutarlo en el IDE y el CI; DAST ataca la aplicación en ejecución desde fuera en staging; IAST observa desde dentro con un agente durante las pruebas; RASP vive dentro de la aplicación en producción y bloquea. Abajo, la aclaración de que SCA analiza dependencias de terceros, no el código propio.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="580" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">Software assurance: SAST, DAST, IAST and RASP</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Cuatro ángulos sobre la misma aplicación: leer el código, atacarla desde fuera, observarla desde dentro y protegerla en producción.</text>
+
+  <!-- Línea de tiempo -->
+  <line x1="30" y1="100" x2="968" y2="100" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="250" y1="93" x2="250" y2="107" stroke="#8b9bb4" stroke-width="2"/>
+  <line x1="730" y1="93" x2="730" y2="107" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="140" y="90" font-size="12.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">código y CI</text>
+  <text x="490" y="90" font-size="12.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">pruebas / staging</text>
+  <text x="850" y="90" font-size="12.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">producción</text>
+
+  <!-- ===== SAST ===== -->
+  <rect x="30" y="118" width="220" height="384" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="148" font-size="20" font-weight="700" fill="#e8eef5">SAST</text>
+  <text x="46" y="166" font-size="11" fill="#8b9bb4">Static Application</text>
+  <text x="46" y="180" font-size="11" fill="#8b9bb4">Security Testing</text>
+  <rect x="46" y="190" width="66" height="20" rx="10" fill="#243044" stroke="#8b9bb4"/>
+  <text x="79" y="204" font-size="11" fill="#e8eef5" text-anchor="middle">white-box</text>
+  <g font-size="12" font-weight="700" fill="#e8eef5">
+    <text x="46" y="234">Qué mira</text><text x="46" y="295">Cuándo</text><text x="46" y="339">Encuentra</text><text x="46" y="400">No ve</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="46" y="252">código fuente o bytecode,</text><text x="46" y="269">sin ejecutar la app</text>
+    <text x="46" y="313">IDE, pull request, CI</text>
+    <text x="46" y="357">inyecciones (source → sink),</text><text x="46" y="374">secretos, funciones inseguras</text>
+    <text x="46" y="418">configuración, runtime,</text><text x="46" y="435">lógica de autorización</text>
+  </g>
+  <text x="46" y="462" font-size="12" fill="#cbd5e1">Falsos positivos: <tspan font-weight="700" fill="#ef4444">altos</tspan></text>
+  <rect x="46" y="474" width="188" height="20" rx="6" fill="#243044" stroke="#3b82f6"/>
+  <text x="140" y="488" font-size="11.5" fill="#e8eef5" text-anchor="middle">informa, con la línea</text>
+
+  <!-- ===== DAST ===== -->
+  <rect x="270" y="118" width="220" height="384" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="286" y="148" font-size="20" font-weight="700" fill="#e8eef5">DAST</text>
+  <text x="286" y="166" font-size="11" fill="#8b9bb4">Dynamic Application</text>
+  <text x="286" y="180" font-size="11" fill="#8b9bb4">Security Testing</text>
+  <rect x="286" y="190" width="66" height="20" rx="10" fill="#243044" stroke="#8b9bb4"/>
+  <text x="319" y="204" font-size="11" fill="#e8eef5" text-anchor="middle">black-box</text>
+  <g font-size="12" font-weight="700" fill="#e8eef5">
+    <text x="286" y="234">Qué mira</text><text x="286" y="295">Cuándo</text><text x="286" y="339">Encuentra</text><text x="286" y="400">No ve</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="286" y="252">la app en ejecución,</text><text x="286" y="269">desde fuera, por HTTP</text>
+    <text x="286" y="313">staging (nunca activo en prod)</text>
+    <text x="286" y="357">fallos de runtime y config.:</text><text x="286" y="374">cabeceras, TLS, inyecciones</text>
+    <text x="286" y="418">la línea de código ni lo</text><text x="286" y="435">que el crawler no alcanza</text>
+  </g>
+  <text x="286" y="462" font-size="12" fill="#cbd5e1">Falsos positivos: <tspan font-weight="700" fill="#f59e0b">medios</tspan></text>
+  <rect x="286" y="474" width="188" height="20" rx="6" fill="#243044" stroke="#3b82f6"/>
+  <text x="380" y="488" font-size="11.5" fill="#e8eef5" text-anchor="middle">informa, sin la línea</text>
+
+  <!-- ===== IAST ===== -->
+  <rect x="510" y="118" width="220" height="384" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="526" y="148" font-size="20" font-weight="700" fill="#e8eef5">IAST</text>
+  <text x="526" y="166" font-size="11" fill="#8b9bb4">Interactive Application</text>
+  <text x="526" y="180" font-size="11" fill="#8b9bb4">Security Testing</text>
+  <rect x="526" y="190" width="108" height="20" rx="10" fill="#243044" stroke="#8b9bb4"/>
+  <text x="580" y="204" font-size="11" fill="#e8eef5" text-anchor="middle">gray-box · agente</text>
+  <g font-size="12" font-weight="700" fill="#e8eef5">
+    <text x="526" y="234">Qué mira</text><text x="526" y="295">Cuándo</text><text x="526" y="339">Encuentra</text><text x="526" y="400">No ve</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="526" y="252">desde dentro del runtime,</text><text x="526" y="269">mientras corren las pruebas</text>
+    <text x="526" y="313">QA / pruebas automatizadas</text>
+    <text x="526" y="357">flujos reales source → sink,</text><text x="526" y="374">con petición HTTP y línea</text>
+    <text x="526" y="418">el código que las pruebas</text><text x="526" y="435">no llegan a ejecutar</text>
+  </g>
+  <text x="526" y="462" font-size="12" fill="#cbd5e1">Falsos positivos: <tspan font-weight="700" fill="#22c55e">bajos</tspan></text>
+  <rect x="526" y="474" width="188" height="20" rx="6" fill="#243044" stroke="#a78bfa"/>
+  <text x="620" y="488" font-size="11.5" fill="#e8eef5" text-anchor="middle">informa, confirmado</text>
+
+  <!-- ===== RASP ===== -->
+  <rect x="750" y="118" width="220" height="384" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="766" y="148" font-size="20" font-weight="700" fill="#e8eef5">RASP</text>
+  <text x="766" y="166" font-size="11" fill="#8b9bb4">Runtime Application</text>
+  <text x="766" y="180" font-size="11" fill="#8b9bb4">Self-Protection</text>
+  <rect x="766" y="190" width="128" height="20" rx="10" fill="#243044" stroke="#8b9bb4"/>
+  <text x="830" y="204" font-size="11" fill="#e8eef5" text-anchor="middle">agente en producción</text>
+  <g font-size="12" font-weight="700" fill="#e8eef5">
+    <text x="766" y="234">Qué mira</text><text x="766" y="295">Cuándo</text><text x="766" y="339">Hace</text><text x="766" y="400">Límites</text>
+  </g>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="766" y="252">cada operación sensible,</text><text x="766" y="269">dentro de la aplicación</text>
+    <text x="766" y="313">producción, siempre activo</text>
+    <text x="766" y="357">detecta y bloquea (p. ej., un</text><text x="766" y="374">SQL cuya estructura cambió)</text>
+    <text x="766" y="418">sobrecarga; no corrige el</text><text x="766" y="435">código: es compensatorio</text>
+  </g>
+  <text x="766" y="462" font-size="12" fill="#cbd5e1">Falsos positivos: <tspan font-weight="700" fill="#22c55e">bajos</tspan></text>
+  <rect x="766" y="474" width="188" height="20" rx="6" fill="#14532d" stroke="#22c55e"/>
+  <text x="860" y="488" font-size="11.5" font-weight="700" fill="#bbf7d0" text-anchor="middle">BLOQUEA</text>
+
+  <!-- Nota inferior -->
+  <rect x="30" y="516" width="940" height="48" rx="10" fill="#151d2a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="46" y="537" font-size="13" fill="#cbd5e1"><tspan font-weight="700" fill="#f59e0b">SCA ≠ SAST:</tspan> SCA analiza las dependencias de terceros (SBOM, CVE, licencias), no tu código.</text>
+  <text x="46" y="555" font-size="12" fill="#8b9bb4" font-style="italic">IAST encuentra en pruebas; RASP bloquea en producción. Se complementan: ninguno sustituye a corregir el código.</text>
+</svg>

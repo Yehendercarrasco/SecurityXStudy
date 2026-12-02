@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Hybrid key exchange X25519MLKEM768 and PQC migration roadmap</title>
+  <desc id="d">En TLS 1.3 el cliente envía una clave de encapsulación ML-KEM-768 y una clave pública X25519; el servidor responde con el ciphertext de ML-KEM y su clave X25519. Ambos secretos se concatenan y pasan por el key schedule de TLS. Debajo, los seis pasos de una migración post-cuántica: inventario, priorización, pruebas, intercambio híbrido, firmas y PKI, y agilidad criptográfica.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Hybrid key exchange (X25519MLKEM768) and migration roadmap</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">TLS 1.3 mezcla un secreto clásico y uno post-cuántico: para leer el tráfico habría que romper los dos</text>
+
+  <!-- Client -->
+  <rect x="30" y="88" width="200" height="236" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="50" y="116" font-size="16" font-weight="700" fill="#e8eef5">Client</text>
+  <text x="50" y="135" font-size="12" font-style="italic" fill="#8b9bb4">navegador, app, agente</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="50" y="162">Genera por sesión:</text>
+    <text x="50" y="180">• par X25519 efímero</text>
+    <text x="50" y="198">• par ML-KEM-768 efímero</text>
+    <text x="50" y="244">Al recibir la respuesta:</text>
+    <text x="50" y="262">• Decaps(dk, ct) → ss₁</text>
+    <text x="50" y="280">• X25519(priv, pubS) → ss₂</text>
+  </g>
+
+  <!-- Server -->
+  <rect x="770" y="88" width="200" height="236" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="790" y="116" font-size="16" font-weight="700" fill="#e8eef5">Server</text>
+  <text x="790" y="135" font-size="12" font-style="italic" fill="#8b9bb4">web, API, VPN gateway</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="790" y="162">Con la key_share recibida:</text>
+    <text x="790" y="180">• Encaps(ek) → ss₁ + ct</text>
+    <text x="790" y="198">• X25519(priv, pubC) → ss₂</text>
+    <text x="790" y="244">Firma el handshake con</text>
+    <text x="790" y="262">su certificado (hoy ECDSA</text>
+    <text x="790" y="280">o RSA; mañana ML-DSA)</text>
+  </g>
+
+  <!-- messages -->
+  <text x="500" y="112" font-size="13.5" font-weight="700" fill="#e8eef5" text-anchor="middle">ClientHello · key_share X25519MLKEM768 (1216 B)</text>
+  <line x1="234" y1="126" x2="764" y2="126" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="262" cy="126" r="11" fill="#3b82f6"/><text x="262" y="130.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="500" y="148" font-size="12.5" fill="#cbd5e1" text-anchor="middle">= encapsulation key ML-KEM-768 (1184 B) + clave pública X25519 (32 B)</text>
+
+  <text x="500" y="186" font-size="13.5" font-weight="700" fill="#e8eef5" text-anchor="middle">ServerHello · key_share (1120 B)</text>
+  <line x1="764" y1="200" x2="234" y2="200" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="736" cy="200" r="11" fill="#3b82f6"/><text x="736" y="204.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="500" y="222" font-size="12.5" fill="#cbd5e1" text-anchor="middle">= ciphertext ML-KEM (1088 B) + clave pública X25519 (32 B)</text>
+
+  <rect x="290" y="244" width="420" height="78" rx="10" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="312" cy="268" r="11" fill="#3b82f6"/><text x="312" y="272.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="510" y="273" font-size="14" font-weight="700" fill="#fde68a" text-anchor="middle">ss = ss₁ (ML-KEM, 32 B) ‖ ss₂ (X25519, 32 B)</text>
+  <text x="500" y="295" font-size="12.5" fill="#cbd5e1" text-anchor="middle">→ HKDF (key schedule de TLS 1.3) → claves de tráfico</text>
+  <text x="500" y="313" font-size="12.5" fill="#cbd5e1" text-anchor="middle">AES-GCM / ChaCha20-Poly1305 (simétrica: ya resistente)</text>
+  <path d="M290,283 C262,283 250,300 236,300" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrA)"/>
+  <path d="M710,283 C738,283 750,300 764,300" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrA)"/>
+
+  <text x="500" y="348" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Sigue siendo seguro si UNO de los dos resiste: X25519 si apareciera un fallo en ML-KEM; ML-KEM frente a Shor.</text>
+
+  <!-- roadmap -->
+  <text x="30" y="386" font-size="16" font-weight="700" fill="#e8eef5">PQC migration roadmap</text>
+  <text x="235" y="386" font-size="12" font-style="italic" fill="#8b9bb4">la hoja de ruta que se espera de un arquitecto (y en el examen)</text>
+
+  <g id="roadmap-boxes">
+    <rect x="30" y="402" width="148" height="176" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="190" y="402" width="148" height="176" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="350" y="402" width="148" height="176" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="510" y="402" width="148" height="176" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="670" y="402" width="148" height="176" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="830" y="402" width="140" height="176" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="52" cy="426" r="11" fill="#3b82f6"/><text x="52" y="430.5">1</text>
+    <circle cx="212" cy="426" r="11" fill="#3b82f6"/><text x="212" y="430.5">2</text>
+    <circle cx="372" cy="426" r="11" fill="#3b82f6"/><text x="372" y="430.5">3</text>
+    <circle cx="532" cy="426" r="11" fill="#3b82f6"/><text x="532" y="430.5">4</text>
+    <circle cx="692" cy="426" r="11" fill="#3b82f6"/><text x="692" y="430.5">5</text>
+    <circle cx="852" cy="426" r="11" fill="#3b82f6"/><text x="852" y="430.5">6</text>
+  </g>
+  <g font-size="13.5" font-weight="700" fill="#e8eef5">
+    <text x="70" y="431">Inventory</text>
+    <text x="230" y="431">Prioritize</text>
+    <text x="390" y="431">Test &amp; vendors</text>
+    <text x="550" y="431">Hybrid KEX</text>
+    <text x="710" y="431">Signatures</text>
+    <text x="870" y="431">Agility</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="42" y="460">Descubre dónde hay</text>
+    <text x="42" y="478">cripto: código, TLS,</text>
+    <text x="42" y="496">VPN, PKI, HSM, SaaS</text>
+    <text x="42" y="514">y proveedores</text>
+    <text x="42" y="540" font-weight="700" fill="#22d3ee">→ CBOM</text>
+
+    <text x="202" y="460">Mosca + exposición:</text>
+    <text x="202" y="478">primero lo que viaja</text>
+    <text x="202" y="496">por redes externas y</text>
+    <text x="202" y="514">debe durar años</text>
+    <text x="202" y="540" font-weight="700" fill="#22d3ee">→ riesgo HNDL</text>
+
+    <text x="362" y="460">Laboratorio híbrido:</text>
+    <text x="362" y="478">MTU, middleboxes,</text>
+    <text x="362" y="496">HSM, librerías y</text>
+    <text x="362" y="514">roadmap del fabricante</text>
+    <text x="362" y="540" font-weight="700" fill="#22d3ee">→ no-prod primero</text>
+
+    <text x="522" y="460">TLS 1.3, VPN y SSH</text>
+    <text x="522" y="478">con X25519MLKEM768</text>
+    <text x="522" y="496">o mlkem768x25519;</text>
+    <text x="522" y="514">fallback clásico</text>
+    <text x="522" y="540" font-weight="700" fill="#22d3ee">→ frena HNDL</text>
+
+    <text x="682" y="460">ML-DSA / SLH-DSA en</text>
+    <text x="682" y="478">PKI, code signing y</text>
+    <text x="682" y="496">firmware (LMS/XMSS);</text>
+    <text x="682" y="514">raíces de larga vida</text>
+    <text x="682" y="540" font-weight="700" fill="#22d3ee">→ más bytes</text>
+
+    <text x="842" y="460">Algoritmos por</text>
+    <text x="842" y="478">configuración, no</text>
+    <text x="842" y="496">soldados al código;</text>
+    <text x="842" y="514">medir y repetir</text>
+    <text x="842" y="540" font-weight="700" fill="#22d3ee">→ crypto agility</text>
+  </g>
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="178" y1="490" x2="188" y2="490"/>
+    <line x1="338" y1="490" x2="348" y2="490"/>
+    <line x1="498" y1="490" x2="508" y2="490"/>
+    <line x1="658" y1="490" x2="668" y2="490"/>
+    <line x1="818" y1="490" x2="828" y2="490"/>
+  </g>
+  <text x="30" y="604" font-size="12" font-style="italic" fill="#8b9bb4">NIST IR 8547 (final, octubre 2026): RSA, ECDSA, EdDSA, DH y ECDH quedan deprecated after 2030 y disallowed after 2035.</text>
+  <text x="30" y="622" font-size="12" font-style="italic" fill="#8b9bb4">Tamaños según FIPS 203 y RFC 10024 (X25519MLKEM768, codepoint 0x11EC).</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Lógica de evaluación de políticas IAM en la nube</title>
+  <desc id="d">Una petición se deniega por defecto; se busca primero un explicit deny en cualquier política; después se exigen los guardrails de organización y los límites; por último hace falta un allow. A la derecha, la trust policy decide quién puede asumir un rol.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+  </defs>
+  <rect width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Cloud IAM: cómo se decide una petición</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Lógica tipo AWS: deny por defecto, un explicit deny siempre gana, y un allow solo cuenta si ningún guardrail lo recorta.</text>
+
+  <rect x="30" y="86" width="560" height="50" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="310" y="108" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Request: principal + action + resource + context</text>
+  <text x="310" y="126" font-size="12" fill="#8b9bb4" text-anchor="middle">p. ej. rol app-role · s3:GetObject · arn:aws:s3:::payroll/* · desde VPC</text>
+  <line x1="310" y1="136" x2="310" y2="162" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="30" y="164" width="560" height="82" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="54" cy="188" r="11" fill="#3b82f6"/><text x="54" y="193" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="76" y="193" font-size="15" font-weight="700" fill="#e8eef5">¿Hay un explicit deny en alguna política aplicable?</text>
+  <text x="76" y="214" font-size="12.5" fill="#cbd5e1">Identity-based, resource-based, SCP, permissions boundary, session policy.</text>
+  <text x="76" y="234" font-size="12.5" fill="#ef4444" font-weight="700">SÍ → DENY final. Ningún allow lo anula.</text>
+  <line x1="310" y1="246" x2="310" y2="272" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="30" y="274" width="560" height="82" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="54" cy="298" r="11" fill="#3b82f6"/><text x="54" y="303" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="76" y="303" font-size="15" font-weight="700" fill="#e8eef5">¿Los guardrails permiten la acción?</text>
+  <text x="76" y="324" font-size="12.5" fill="#cbd5e1">SCP de la organización, permissions boundary y session policy actúan como techo:</text>
+  <text x="76" y="344" font-size="12.5" fill="#f59e0b" font-weight="700">no conceden nada, solo limitan. Sin allow dentro del techo → implicit deny.</text>
+  <line x1="310" y1="356" x2="310" y2="382" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="30" y="384" width="560" height="96" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="54" cy="408" r="11" fill="#3b82f6"/><text x="54" y="413" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="76" y="413" font-size="15" font-weight="700" fill="#e8eef5">¿Existe un allow que cubra la petición?</text>
+  <text x="76" y="434" font-size="12.5" fill="#cbd5e1">Misma cuenta: basta un allow en la identity-based o en la resource-based policy.</text>
+  <text x="76" y="454" font-size="12.5" fill="#cbd5e1">Otra cuenta (cross-account): hacen falta los dos, el permiso en la cuenta origen</text>
+  <text x="76" y="472" font-size="12.5" fill="#cbd5e1">y el de la resource policy del recurso.</text>
+  <line x1="310" y1="480" x2="310" y2="506" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="30" y="508" width="270" height="96" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="165" y="536" font-size="16" font-weight="700" fill="#22c55e" text-anchor="middle">ALLOW</text>
+  <text x="165" y="558" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Allow explícito + sin deny +</text>
+  <text x="165" y="576" font-size="12.5" fill="#cbd5e1" text-anchor="middle">dentro de todos los techos</text>
+  <rect x="320" y="508" width="270" height="96" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="455" y="536" font-size="16" font-weight="700" fill="#ef4444" text-anchor="middle">DENY</text>
+  <text x="455" y="558" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Implicit deny (nada lo permite)</text>
+  <text x="455" y="576" font-size="12.5" fill="#cbd5e1" text-anchor="middle">o explicit deny (algo lo prohíbe)</text>
+
+  <!-- Trust policy -->
+  <rect x="620" y="86" width="350" height="518" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="640" y="114" font-size="16" font-weight="700" fill="#e8eef5">Trust policy vs permissions policy</text>
+  <text x="640" y="134" font-size="12" fill="#8b9bb4" font-style="italic">Dos preguntas distintas sobre un mismo rol</text>
+  <rect x="640" y="150" width="310" height="120" rx="8" fill="#243044" stroke="#a78bfa"/>
+  <text x="652" y="172" font-size="14" font-weight="700" fill="#a78bfa">Trust policy (resource-based del rol)</text>
+  <text x="652" y="194" font-size="12.5" fill="#cbd5e1">¿Quién puede ASUMIR el rol?</text>
+  <text x="652" y="214" font-size="12.5" fill="#cbd5e1">Principal + Action sts:AssumeRole</text>
+  <text x="652" y="234" font-size="12.5" fill="#cbd5e1">+ Condition (ExternalId, MFA, ...)</text>
+  <text x="652" y="256" font-size="12" fill="#8b9bb4" font-style="italic">Error: AccessDenied en AssumeRole</text>
+  <rect x="640" y="286" width="310" height="120" rx="8" fill="#243044" stroke="#3b82f6"/>
+  <text x="652" y="308" font-size="14" font-weight="700" fill="#3b82f6">Permissions policy (identity-based)</text>
+  <text x="652" y="330" font-size="12.5" fill="#cbd5e1">¿Qué puede HACER quien ya lo asumió?</text>
+  <text x="652" y="350" font-size="12.5" fill="#cbd5e1">Action + Resource + Condition</text>
+  <text x="652" y="370" font-size="12.5" fill="#cbd5e1">sobre servicios (s3, kms, ...)</text>
+  <text x="652" y="392" font-size="12" fill="#8b9bb4" font-style="italic">Error: not authorized to perform ...</text>
+  <rect x="640" y="422" width="310" height="164" rx="8" fill="#243044" stroke="#f59e0b"/>
+  <text x="652" y="444" font-size="14" font-weight="700" fill="#f59e0b">Diagnóstico rápido</text>
+  <text x="652" y="466" font-size="12.5" fill="#cbd5e1">1. ¿Falla al asumir el rol o después?</text>
+  <text x="652" y="486" font-size="12.5" fill="#cbd5e1">2. Al asumir: Principal (ARN y cuenta),</text>
+  <text x="652" y="502" font-size="12.5" fill="#cbd5e1">   Condition y MFA de la trust policy.</text>
+  <text x="652" y="522" font-size="12.5" fill="#cbd5e1">3. Después: busca deny (SCP, boundary).</text>
+  <text x="652" y="542" font-size="12.5" fill="#cbd5e1">4. Prueba con el policy simulator y</text>
+  <text x="652" y="558" font-size="12.5" fill="#cbd5e1">   revisa el evento en CloudTrail.</text>
+</svg>

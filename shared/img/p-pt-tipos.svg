@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Tipos de prueba según conocimiento y alcance</title>
+<desc id="d">Tres cajas de conocimiento del tester (black, gray, white box) y tres niveles de actividad: vulnerability assessment, penetration test y red team, con su objetivo y amplitud.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker></defs>
+<rect width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+<text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Tipos de prueba: conocimiento y alcance</text>
+<text x="30" y="62" font-size="13" fill="#8b9bb4">Arriba: cuánto sabe el tester de antemano. Abajo: qué tan lejos se pretende llegar.</text>
+<text x="30" y="96" font-size="15" font-weight="700" fill="#3b82f6">Knowledge of the target</text>
+<g fill="#1a2332" stroke-width="2">
+<rect x="30" y="108" width="296" height="170" rx="11" stroke="#8b9bb4"/>
+<rect x="352" y="108" width="296" height="170" rx="11" stroke="#f59e0b"/>
+<rect x="674" y="108" width="296" height="170" rx="11" stroke="#22c55e"/>
+</g>
+<g font-size="16" font-weight="700" fill="#e8eef5"><text x="46" y="136">Black box</text><text x="368" y="136">Gray box</text><text x="690" y="136">White box</text></g>
+<g font-size="12.5" fill="#cbd5e1">
+<text x="46" y="160">Sin información previa.</text><text x="46" y="180">Simula a un atacante externo.</text><text x="46" y="200">Más realista, más lento y caro</text><text x="46" y="220">por hora de cobertura.</text>
+<text x="368" y="160">Información parcial: una cuenta</text><text x="368" y="180">de usuario, diagramas de red.</text><text x="368" y="200">Simula a un insider o a un</text><text x="368" y="220">atacante que ya tiene un pie dentro.</text>
+<text x="690" y="160">Acceso total: código, configs,</text><text x="690" y="180">arquitectura, credenciales.</text><text x="690" y="200">Máxima cobertura y eficiencia;</text><text x="690" y="220">menos parecido a un atacante real.</text>
+</g>
+<text x="46" y="262" font-size="12" font-style="italic" fill="#8b9bb4">Alias: unknown environment</text>
+<text x="368" y="262" font-size="12" font-style="italic" fill="#8b9bb4">Alias: partially known</text>
+<text x="690" y="262" font-size="12" font-style="italic" fill="#8b9bb4">Alias: known environment</text>
+<text x="30" y="318" font-size="15" font-weight="700" fill="#3b82f6">Depth and objective</text>
+<g fill="#1a2332" stroke-width="2">
+<rect x="30" y="330" width="296" height="170" rx="11" stroke="#22d3ee"/>
+<rect x="352" y="330" width="296" height="170" rx="11" stroke="#f59e0b"/>
+<rect x="674" y="330" width="296" height="170" rx="11" stroke="#ef4444"/>
+</g>
+<g font-size="16" font-weight="700" fill="#e8eef5"><text x="46" y="358">Vulnerability assessment</text><text x="368" y="358">Penetration test</text><text x="690" y="358">Red team exercise</text></g>
+<g font-size="12.5" fill="#cbd5e1">
+<text x="46" y="382">Amplitud: lista TODO lo débil.</text><text x="46" y="402">No explota; prioriza por severidad.</text><text x="46" y="422">Periódico y automatizable.</text><text x="46" y="442">Pregunta: ¿qué falla tengo?</text>
+<text x="368" y="382">Profundidad: demuestra el impacto</text><text x="368" y="402">explotando con alcance pactado.</text><text x="368" y="422">Ventana y reglas definidas.</text><text x="368" y="442">Pregunta: ¿qué puede hacer alguien?</text>
+<text x="690" y="382">Objetivo de negocio (crown jewels),</text><text x="690" y="402">sigilo, semanas de duración.</text><text x="690" y="422">Pone a prueba a la gente y al SOC.</text><text x="690" y="442">Pregunta: ¿nos detectan?</text>
+</g>
+<text x="46" y="480" font-size="12" font-style="italic" fill="#8b9bb4">Más amplitud, menos profundidad</text>
+<text x="690" y="480" font-size="12" font-style="italic" fill="#8b9bb4">Más profundidad, menos amplitud</text>
+<path d="M330 415 L348 415" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M652 415 L670 415" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+<text x="30" y="530" font-size="12" fill="#8b9bb4">Alcance (scope): red, aplicación, cloud, física, social engineering; interna o externa.</text>
+</svg>

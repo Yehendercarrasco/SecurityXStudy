@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Semana 13 — Simulacro 1 y análisis de errores (Full practice exam #1) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../index.html">Hub</a> <span>›</span> <a href="../semana-13-simulacro/README.html">Semana 13</a></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="semana-13-simulacro-1-y-analisis-de-errores-full-practice-ex">Semana 13 — Simulacro 1 y análisis de errores (Full practice exam #1)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#objetivos-cas-005">Objetivos CAS-005</a></li><li><a href="#plan-de-estudio">Plan de estudio</a></li><li><a href="#estrategia-de-examen-practicala-en-el-simulacro">Estrategia de examen (practícala en el simulacro)</a></li><li><a href="#como-interpretar-la-nota">Cómo interpretar la nota</a></li><li><a href="#checklist">Checklist</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">Esta semana</span></div><div class="callout-body"><p>Primer ensayo general: 90 preguntas en 165 minutos, en condiciones de examen. Lo importante no es la nota sino <strong>lo que haces después</strong>: cada error es un mapa de lo que aún no dominas. Tiempo estimado: ~9 h.</p></div></aside>
+<h2 id="objetivos-cas-005">Objetivos CAS-005<a class="anchor" href="#objetivos-cas-005" aria-hidden="true">#</a></h2>
+<p>Todos (1.1 – 4.4), en la proporción oficial: GRC 20 % · Arquitectura 27 % · Ingeniería 31 % · Operaciones 22 %.</p>
+<h2 id="plan-de-estudio">Plan de estudio<a class="anchor" href="#plan-de-estudio" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Día</th><th>Qué hacer</th><th>Duración</th></tr></thead><tbody><tr><td>1</td><td><a href="../evaluaciones/simulacro-final-1.html">Simulacro final 1</a> <strong>de un tirón</strong>: móvil fuera, sin apuntes, con el cronómetro</td><td>165 min</td></tr><tr><td>2</td><td>Revisa <strong>todas</strong> las falladas (botón "Revisar solo las falladas"). Para cada una, anota en tu cuaderno: <em>Ask / Constraint / Clue word / Por qué fallé</em></td><td>2 h</td></tr><tr><td>2</td><td>Abre <a href="../progreso.html">Mi progreso</a> y localiza tus <strong>3 objetivos más débiles</strong></td><td>15 min</td></tr><tr><td>3</td><td>Para esos 3 objetivos: relee su sección de teoría (enlace "Teoría" en Mi progreso), repite su lab <strong>sin pistas</strong> y haz su práctica en modo examen</td><td>3 h</td></tr><tr><td>3</td><td><a href="../evaluaciones/repaso.html">Repasar mis errores</a> hasta vaciar la cola</td><td>45 min</td></tr></tbody></table></div>
+<h2 id="estrategia-de-examen-practicala-en-el-simulacro">Estrategia de examen (practícala en el simulacro)<a class="anchor" href="#estrategia-de-examen-practicala-en-el-simulacro" aria-hidden="true">#</a></h2>
+<aside class="callout callout-tip"><div class="callout-title"><span class="callout-icon">💡</span><span class="callout-label">Tip</span><span class="callout-sub">Gestión del tiempo</span></div><div class="callout-body"><ul><li><strong>165 min / 90 preguntas ≈ 1 min 50 s por pregunta.</strong> Las de opción múltiple rápidas compensan el tiempo extra de las PBQ.</li><li>Las <strong>PBQ</strong> suelen aparecer al principio. Si una te lleva más de <strong>8-10 minutos</strong>, déjala lo más completa que puedas, <strong>márcala</strong> (⚑) y sigue: vuelve al final. Una PBQ atascada no puede comerse el tiempo de diez preguntas fáciles.</li><li>Controles de tiempo: hacia el minuto 55 deberías ir por la pregunta ~30; hacia el minuto 110, por la ~60.</li><li>Reserva <strong>10-15 minutos</strong> al final para la pantalla de revisión.</li></ul></div></aside>
+<aside class="callout callout-exam"><div class="callout-title"><span class="callout-icon"><span class="en-badge">EN</span></span><span class="callout-label">Exam English</span><span class="callout-sub">El método de lectura, bajo presión</span></div><div class="callout-body"><ol><li>Lee <strong>primero la última frase</strong> (el <em>ask</em>): <em>BEST</em>, <em>MOST likely</em>, <em>FIRST</em>, <em>NEXT</em>, <em>LEAST</em>.</li><li>Vuelve al escenario y busca el <strong>constraint</strong>: <em>legacy</em>, <em>cost-effective</em>, <em>minimal downtime</em>, <em>without additional hardware</em>, <em>regulatory</em>, <em>OT safety</em>, <em>cloud-native</em>…</li><li>Elimina las opciones que violan el constraint (suelen ser dos).</li><li>Entre las dos que quedan, elige la que <strong>resuelve el ask a nivel arquitecto</strong>: la de causa raíz frente al parche y la preventiva frente a la reactiva, salvo que la pregunta pida explícitamente la acción <em>FIRST</em> en un incidente.</li><li><strong>No cambies una respuesta</strong> salvo que encuentres un dato concreto del enunciado que la contradiga.</li></ol></div></aside>
+<aside class="callout callout-trap"><div class="callout-title"><span class="callout-icon">⚠️</span><span class="callout-label">Trampa de examen</span><span class="callout-sub">Errores típicos en un simulacro</span></div><div class="callout-body"><ul><li>Contestar la pregunta que esperabas, no la que te hicieron (leer <em>MOST</em> donde dice <em>LEAST</em>).</li><li>Elegir la solución "técnicamente perfecta" que el escenario hace imposible: hay presupuesto limitado, no se puede parar la planta, el sistema es legacy…</li><li>En respuesta a incidentes: saltarse la <strong>contención</strong> o la <strong>preservación de evidencia</strong> por ir directo a erradicar.</li><li>Quedarse sin tiempo por una sola PBQ.</li></ul></div></aside>
+<h2 id="como-interpretar-la-nota">Cómo interpretar la nota<a class="anchor" href="#como-interpretar-la-nota" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Resultado</th><th>Lectura</th><th>Siguiente paso</th></tr></thead><tbody><tr><td>≥ 80 %</td><td>Vas bien</td><td>Repasa errores y pasa a la semana 14</td></tr><tr><td>70-79 %</td><td>Cerca</td><td>Refuerza los 3-5 objetivos más débiles antes del simulacro 2</td></tr><tr><td>&lt; 70 %</td><td>Aún no</td><td>Plantéate 1-2 semanas extra de refuerzo por dominio antes del simulacro 2</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-icon">📝</span><span class="callout-label">Nota</span><span class="callout-sub">Sobre la nota real</span></div><div class="callout-body"><p>CompTIA publica el CAS-005 como <strong>pass/fail, sin puntuación escalada</strong>. El 80 % de este kit es un margen de seguridad, no el corte oficial.</p></div></aside>
+<h2 id="checklist">Checklist<a class="anchor" href="#checklist" aria-hidden="true">#</a></h2>
+<ul><li class="task"><input type="checkbox" class="task-check"> Simulacro 1 hecho en condiciones reales (165 min, sin interrupciones)</li><li class="task"><input type="checkbox" class="task-check"> Todas las falladas revisadas y anotadas en el cuaderno de errores</li><li class="task"><input type="checkbox" class="task-check"> 3 objetivos más débiles identificados y reforzados (teoría + lab + práctica)</li><li class="task"><input type="checkbox" class="task-check"> Cola de <a href="../evaluaciones/repaso.html">errores</a> vaciada</li></ul>
+    </article>
+  </div>
+  <script src="../shared/doc.js"></script>
+  <script src="../shared/sx-core.js"></script>
+</body>
+</html>

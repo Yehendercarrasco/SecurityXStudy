@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">LLM application: reference architecture and control layers</title>
+  <desc id="d">Arquitectura de referencia de una aplicación con LLM: el usuario pasa por controles de entrada, el orquestador y el modelo, y controles de salida antes de llegar a los consumidores. El orquestador usa herramientas y plug-ins y una capa de datos con RAG y pipeline de entrenamiento. Gobierno y monitorización son transversales. Cada capa indica en rojo claro los riesgos que controla.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="670" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">LLM application: reference architecture and control layers</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Todo lo que entra al modelo y todo lo que sale de él es no confiable; los permisos los pone la arquitectura, no el prompt.</text>
+
+  <!-- usuario -->
+  <rect x="30" y="150" width="120" height="90" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="90" y="178" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Users</text>
+  <text x="90" y="198" font-size="12" fill="#cbd5e1" text-anchor="middle">empleados y</text>
+  <text x="90" y="214" font-size="12" fill="#cbd5e1" text-anchor="middle">clientes</text>
+  <text x="90" y="230" font-size="11" fill="#8b9bb4" font-style="italic" text-anchor="middle">web, chat, email</text>
+
+  <!-- capa 1: entrada -->
+  <rect x="170" y="92" width="180" height="208" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <!-- capa 2: orquestador + modelo -->
+  <rect x="370" y="92" width="260" height="208" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="386" y="130" width="228" height="62" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <rect x="386" y="200" width="228" height="50" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <!-- capa 4: salida -->
+  <rect x="650" y="92" width="180" height="208" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <!-- consumidores -->
+  <rect x="850" y="150" width="120" height="90" rx="10" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <text x="910" y="178" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Consumers</text>
+  <text x="910" y="198" font-size="12" fill="#cbd5e1" text-anchor="middle">agent console,</text>
+  <text x="910" y="214" font-size="12" fill="#cbd5e1" text-anchor="middle">email, APIs</text>
+  <text x="910" y="230" font-size="11" fill="#8b9bb4" font-style="italic" text-anchor="middle">downstream systems</text>
+
+  <!-- números de capa -->
+  <g fill="#3b82f6">
+    <circle cx="190" cy="116" r="11"/><circle cx="390" cy="116" r="11"/><circle cx="670" cy="116" r="11"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="190" y="120.5">1</text><text x="390" y="120.5">2</text><text x="670" y="120.5">4</text>
+  </g>
+
+  <g font-size="14" font-weight="700" fill="#e8eef5">
+    <text x="208" y="121">Input controls</text>
+    <text x="408" y="121">Orchestrator + model</text>
+    <text x="688" y="121">Output controls</text>
+  </g>
+
+  <!-- contenido capa 1 -->
+  <g font-size="12" fill="#cbd5e1">
+    <text x="186" y="146">• AuthN + rate limits</text>
+    <text x="186" y="165">• token quotas</text>
+    <text x="186" y="184">• DLP / redaction</text>
+    <text x="186" y="203">• injection classifier</text>
+    <text x="186" y="222">• input size limits</text>
+  </g>
+  <g font-size="11" fill="#fca5a5" font-style="italic">
+    <text x="186" y="254">prompt injection (direct),</text>
+    <text x="186" y="269">data to the model,</text>
+    <text x="186" y="284">model DoS</text>
+  </g>
+
+  <!-- contenido capa 2 -->
+  <text x="402" y="150" font-size="13" font-weight="700" fill="#e8eef5">Orchestrator / app</text>
+  <text x="402" y="168" font-size="12" fill="#cbd5e1">system prompt + policy</text>
+  <text x="402" y="184" font-size="12" fill="#cbd5e1">privilege separation</text>
+  <text x="402" y="220" font-size="13" font-weight="700" fill="#e8eef5">LLM (third-party or own)</text>
+  <text x="402" y="238" font-size="12" fill="#cbd5e1">vetted, versioned · rate limits</text>
+  <g font-size="11" fill="#fca5a5" font-style="italic">
+    <text x="386" y="272">model theft, model inversion,</text>
+    <text x="386" y="287">supply chain, model DoS</text>
+  </g>
+
+  <!-- contenido capa 4 -->
+  <g font-size="12" fill="#cbd5e1">
+    <text x="666" y="146">• schema validation</text>
+    <text x="666" y="165">• output encoding</text>
+    <text x="666" y="184">• DLP on responses</text>
+    <text x="666" y="203">• cited sources</text>
+    <text x="666" y="222">• AI-usage label</text>
+  </g>
+  <g font-size="11" fill="#fca5a5" font-style="italic">
+    <text x="666" y="254">insecure output handling,</text>
+    <text x="666" y="269">overreliance,</text>
+    <text x="666" y="284">data from the model</text>
+  </g>
+
+  <!-- flechas fila superior -->
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="152" y1="195" x2="167" y2="195"/>
+    <line x1="352" y1="195" x2="367" y2="195"/>
+    <line x1="632" y1="195" x2="647" y2="195"/>
+    <line x1="832" y1="195" x2="847" y2="195"/>
+  </g>
+  <g stroke="#8b9bb4" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)">
+    <line x1="410" y1="303" x2="410" y2="327"/>
+    <line x1="590" y1="303" x2="590" y2="327"/>
+  </g>
+
+  <!-- capa 5: datos -->
+  <rect x="30" y="330" width="450" height="148" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <g font-size="13" font-weight="700" fill="#e8eef5">
+    <text x="46" y="380">Knowledge base (RAG)</text>
+    <text x="266" y="380">Training / fine-tuning</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="46" y="399">• permission-aware retrieval</text>
+    <text x="46" y="416">• curated sources + owners</text>
+    <text x="46" y="433">• content treated as untrusted</text>
+    <text x="266" y="399">• provenance + lineage</text>
+    <text x="266" y="416">• signed, versioned datasets</text>
+    <text x="266" y="433">• access control on MLOps</text>
+  </g>
+  <g font-size="11" fill="#fca5a5" font-style="italic">
+    <text x="46" y="454">training data poisoning · AI pipeline injection ·</text>
+    <text x="46" y="469">indirect prompt injection · disclosure from the model</text>
+  </g>
+
+  <!-- capa 3: herramientas -->
+  <rect x="500" y="330" width="470" height="148" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="516" y="382">• allowlisted tools only · strict parameter schemas</text>
+    <text x="516" y="401">• delegated, least-privilege scopes (per user)</text>
+    <text x="516" y="420">• human approval for high-impact actions</text>
+    <text x="516" y="439">• sandboxed code execution · per-tool rate limits</text>
+  </g>
+  <text x="516" y="464" font-size="11" fill="#fca5a5" font-style="italic">excessive agency · unsecured plug-in design</text>
+
+  <circle cx="50" cy="354" r="11" fill="#22d3ee"/>
+  <text x="50" y="358.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">5</text>
+  <circle cx="520" cy="354" r="11" fill="#3b82f6"/>
+  <text x="520" y="358.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="68" y="359" font-size="14" font-weight="700" fill="#e8eef5">Data layer: RAG + training pipeline</text>
+  <text x="538" y="359" font-size="14" font-weight="700" fill="#e8eef5">Tools, plug-ins and agents</text>
+
+  <!-- transversales -->
+  <rect x="30" y="498" width="450" height="110" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="46" y="522" font-size="14" font-weight="700" fill="#e8eef5">Governance</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="46" y="546">AI acceptable use policy · AI inventory · owners</text>
+    <text x="46" y="566">NIST AI RMF: Govern · Map · Measure · Manage</text>
+    <text x="46" y="586">ISO/IEC 42001 (AIMS) · ethics review · disclosure</text>
+  </g>
+  <rect x="500" y="498" width="470" height="110" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="516" y="522" font-size="14" font-weight="700" fill="#e8eef5">Monitoring &amp; response</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="516" y="546">log prompts, tool calls and outputs with the user ID</text>
+    <text x="516" y="566">abuse and anomaly detection · cost and token alerts</text>
+    <text x="516" y="586">AI red teaming · periodic permission reviews</text>
+  </g>
+
+  <text x="30" y="634" font-size="12.5" fill="#cbd5e1">Principio: el modelo nunca tiene más permisos que el usuario al que sirve; los controles fuertes son de arquitectura, no del prompt.</text>
+  <text x="30" y="656" font-size="11" fill="#8b9bb4" font-style="italic">En rojo claro, los riesgos de 1.5 que se controlan en cada capa (casi todos figuran en el OWASP Top 10 for LLM Applications).</text>
+</svg>

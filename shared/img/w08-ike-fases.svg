@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">IKEv2 + IPsec: fases y dónde falla cada una</title>
+  <desc id="d">Diagrama de secuencia entre un initiator y un responder: IKE_SA_INIT por UDP 500, IKE_AUTH cifrado (UDP 4500 si hay NAT) con la primera Child SA, tráfico ESP y CREATE_CHILD_SA. A la derecha, el error típico de cada fase: NO_PROPOSAL_CHOSEN, INVALID_KE_PAYLOAD, AUTHENTICATION_FAILED, TS_UNACCEPTABLE, ESP filtrado y problemas de MTU/MSS.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">IKEv2 + IPsec: fases y dónde falla cada una</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada intercambio negocia algo distinto; el error del log te dice en qué etapa se quedó el túnel.</text>
+
+  <!-- bandas de fase -->
+  <rect x="30" y="162" width="540" height="100" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <rect x="30" y="274" width="540" height="130" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <rect x="30" y="416" width="540" height="84" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <rect x="30" y="512" width="540" height="44" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+
+  <!-- cabeceras de los peers -->
+  <rect x="30" y="86" width="150" height="64" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="105" y="108" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Initiator</text>
+  <text x="105" y="126" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Branch FW</text>
+  <text x="105" y="142" font-size="11" fill="#8b9bb4" text-anchor="middle">203.0.113.10</text>
+  <rect x="420" y="86" width="150" height="64" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="495" y="108" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Responder</text>
+  <text x="495" y="126" font-size="12.5" fill="#cbd5e1" text-anchor="middle">HQ VPN gateway</text>
+  <text x="495" y="142" font-size="11" fill="#8b9bb4" text-anchor="middle">198.51.100.20</text>
+
+  <!-- líneas de vida -->
+  <line x1="105" y1="150" x2="105" y2="560" stroke="#8b9bb4" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <line x1="495" y1="150" x2="495" y2="560" stroke="#8b9bb4" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+  <!-- Fase 1 -->
+  <circle cx="137" cy="181" r="11" fill="#3b82f6"/><text x="137" y="185.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="155" y="186" font-size="13" font-weight="700" fill="#e8eef5">IKE_SA_INIT · UDP 500 · en claro</text>
+  <line x1="107" y1="206" x2="491" y2="206" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="222" font-size="12" fill="#cbd5e1" text-anchor="middle">SA (propuestas) · KE (DH) · Ni · NAT_DETECTION</text>
+  <line x1="493" y1="238" x2="109" y2="238" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="254" font-size="12" fill="#cbd5e1" text-anchor="middle">SA elegida · KE · Nr</text>
+
+  <!-- Fase 2 -->
+  <circle cx="137" cy="293" r="11" fill="#3b82f6"/><text x="137" y="297.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="155" y="298" font-size="13" font-weight="700" fill="#e8eef5">IKE_AUTH · cifrado · UDP 4500 si hay NAT</text>
+  <line x1="107" y1="318" x2="491" y2="318" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="334" font-size="12" fill="#cbd5e1" text-anchor="middle">IDi · AUTH (PSK o firma) · SA · TSi · TSr</text>
+  <line x1="493" y1="356" x2="109" y2="356" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="372" font-size="12" fill="#cbd5e1" text-anchor="middle">IDr · AUTH · SA · TSi · TSr</text>
+  <text x="300" y="393" font-size="11" fill="#8b9bb4" font-style="italic" text-anchor="middle">aquí nace la primera Child SA (traffic selectors = qué subredes viajan)</text>
+
+  <!-- Fase 3 -->
+  <circle cx="137" cy="435" r="11" fill="#3b82f6"/><text x="137" y="439.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="155" y="440" font-size="13" font-weight="700" fill="#e8eef5">Child SA → ESP (IP 50) o UDP 4500 (NAT-T)</text>
+  <line x1="113" y1="466" x2="487" y2="466" stroke="#22d3ee" stroke-width="3" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+  <text x="300" y="488" font-size="12" fill="#cbd5e1" text-anchor="middle">datos cifrados en ambos sentidos</text>
+
+  <!-- Fase 4 -->
+  <circle cx="137" cy="534" r="11" fill="#3b82f6"/><text x="137" y="538.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="155" y="539" font-size="13" font-weight="700" fill="#e8eef5">CREATE_CHILD_SA (rekey) · DPD</text>
+
+  <!-- Panel de fallos -->
+  <text x="590" y="108" font-size="15" font-weight="700" fill="#e8eef5">Si falla aquí… lo verás en el log</text>
+  <text x="590" y="128" font-size="12" fill="#8b9bb4" font-style="italic">error típico → causa → arreglo</text>
+
+  <line x1="572" y1="212" x2="586" y2="212" stroke="#ef4444" stroke-width="2" marker-end="url(#arrR)"/>
+  <rect x="590" y="162" width="380" height="100" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="606" y="182" font-size="13" font-weight="700" fill="#fca5a5">NO_PROPOSAL_CHOSEN</text>
+  <text x="606" y="199" font-size="12.5" fill="#cbd5e1">cifrado, PRF o grupo DH distintos → iguala el peer</text>
+  <text x="606" y="219" font-size="13" font-weight="700" fill="#fca5a5">INVALID_KE_PAYLOAD</text>
+  <text x="606" y="236" font-size="12.5" fill="#cbd5e1">el peer quiere otro grupo DH → reintento</text>
+  <text x="606" y="254" font-size="11.5" fill="#8b9bb4" font-style="italic">Sin respuesta → UDP 500 filtrado o IP del peer errónea</text>
+
+  <line x1="572" y1="339" x2="586" y2="339" stroke="#ef4444" stroke-width="2" marker-end="url(#arrR)"/>
+  <rect x="590" y="274" width="380" height="130" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="606" y="294" font-size="13" font-weight="700" fill="#fca5a5">AUTHENTICATION_FAILED</text>
+  <text x="606" y="311" font-size="12.5" fill="#cbd5e1">PSK distinta · certificado caducado o de una CA</text>
+  <text x="606" y="327" font-size="12.5" fill="#cbd5e1">no confiable · identidad ≠ certificado</text>
+  <text x="606" y="348" font-size="13" font-weight="700" fill="#fca5a5">TS_UNACCEPTABLE</text>
+  <text x="606" y="365" font-size="12.5" fill="#cbd5e1">subredes no espejo → IKE SA arriba, sin Child SA</text>
+  <text x="606" y="386" font-size="12.5" fill="#cbd5e1">Timeout al pasar a UDP 4500 → NAT-T filtrado</text>
+
+  <line x1="572" y1="458" x2="586" y2="458" stroke="#ef4444" stroke-width="2" marker-end="url(#arrR)"/>
+  <rect x="590" y="416" width="380" height="84" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="606" y="436" font-size="13" font-weight="700" fill="#fca5a5">Túnel «up» pero sin tráfico</text>
+  <text x="606" y="452" font-size="12.5" fill="#cbd5e1">ESP o UDP 4500 filtrado: encaps sube, decaps = 0</text>
+  <text x="606" y="472" font-size="13" font-weight="700" fill="#fca5a5">Ping sí, transferencias grandes no</text>
+  <text x="606" y="488" font-size="12.5" fill="#cbd5e1">MTU/MSS + ICMP «fragmentation needed» filtrado</text>
+
+  <line x1="572" y1="534" x2="586" y2="534" stroke="#ef4444" stroke-width="2" marker-end="url(#arrR)"/>
+  <rect x="590" y="512" width="380" height="44" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="606" y="531" font-size="13" font-weight="700" fill="#fca5a5">Caídas periódicas</text>
+  <text x="606" y="548" font-size="12.5" fill="#cbd5e1">rekey / lifetimes, o DPD detecta el peer caído</text>
+
+  <!-- nota IKEv1 -->
+  <rect x="30" y="572" width="940" height="52" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="50" y="594" font-size="13" fill="#e8eef5"><tspan font-weight="700">IKEv1:</tspan> Phase 1 (Main / Aggressive Mode) ≈ IKE_SA_INIT + IKE_AUTH  ·  Phase 2 (Quick Mode) ≈ Child SA</text>
+  <text x="50" y="613" font-size="11.5" fill="#8b9bb4" font-style="italic">Lee el log del extremo que responde: muestra lo que recibió y lo que tenía configurado.</text>
+</svg>

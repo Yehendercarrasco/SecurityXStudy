@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="Segoe UI, system-ui, sans-serif">
+<title>Block, file y object storage</title>
+<desc>Comparación de los tres tipos de almacenamiento cloud: block, file y object, con ejemplos y uso típico.</desc>
+<rect width="1000" height="480" rx="14" fill="#111823" stroke="#2d3a4f"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#e8eef5">Block vs file vs object storage</text>
+<text x="24" y="56" font-size="13" fill="#8b9bb4">Tres formas de guardar datos: elegir es decidir el acceso, el rendimiento y la superficie de ataque</text>
+<rect x="24" y="80" width="300" height="370" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+<text x="42" y="110" font-size="17" font-weight="bold" fill="#3b82f6">Block</text>
+<text x="42" y="130" font-size="12" font-style="italic" fill="#8b9bb4">volumen como disco crudo</text>
+<rect x="42" y="148" width="50" height="40" rx="6" fill="#243044" stroke="#3b82f6"/><rect x="100" y="148" width="50" height="40" rx="6" fill="#243044" stroke="#3b82f6"/><rect x="158" y="148" width="50" height="40" rx="6" fill="#243044" stroke="#3b82f6"/><rect x="216" y="148" width="50" height="40" rx="6" fill="#243044" stroke="#3b82f6"/>
+<text x="42" y="216" font-size="13" fill="#cbd5e1">Se acopla a UNA VM, que le pone</text>
+<text x="42" y="234" font-size="13" fill="#cbd5e1">su propio sistema de archivos.</text>
+<text x="42" y="264" font-size="13" fill="#cbd5e1">Baja latencia, IOPS altos.</text>
+<text x="42" y="294" font-size="13" font-weight="bold" fill="#e8eef5">Usos</text>
+<text x="42" y="314" font-size="13" fill="#cbd5e1">Discos de VM, bases de datos.</text>
+<text x="42" y="344" font-size="13" font-weight="bold" fill="#e8eef5">Ejemplos</text>
+<text x="42" y="364" font-size="13" fill="#cbd5e1">EBS, Azure Disk, Persistent Disk</text>
+<text x="42" y="404" font-size="12" font-style="italic" fill="#8b9bb4">Riesgo: snapshots sin cifrar o</text>
+<text x="42" y="421" font-size="12" font-style="italic" fill="#8b9bb4">compartidos por error.</text>
+<rect x="350" y="80" width="300" height="370" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+<text x="368" y="110" font-size="17" font-weight="bold" fill="#22d3ee">File</text>
+<text x="368" y="130" font-size="12" font-style="italic" fill="#8b9bb4">carpetas compartidas</text>
+<rect x="368" y="148" width="100" height="40" rx="6" fill="#243044" stroke="#22d3ee"/><text x="418" y="173" text-anchor="middle" font-size="12.5" fill="#cbd5e1">/proyectos</text>
+<rect x="480" y="148" width="100" height="40" rx="6" fill="#243044" stroke="#22d3ee"/><text x="530" y="173" text-anchor="middle" font-size="12.5" fill="#cbd5e1">/home</text>
+<text x="368" y="216" font-size="13" fill="#cbd5e1">Jerarquía de directorios, montada</text>
+<text x="368" y="234" font-size="13" fill="#cbd5e1">por muchas VMs a la vez (NFS, SMB).</text>
+<text x="368" y="264" font-size="13" fill="#cbd5e1">Permisos y locks de archivo.</text>
+<text x="368" y="294" font-size="13" font-weight="bold" fill="#e8eef5">Usos</text>
+<text x="368" y="314" font-size="13" fill="#cbd5e1">Shares corporativos, lift-and-shift.</text>
+<text x="368" y="344" font-size="13" font-weight="bold" fill="#e8eef5">Ejemplos</text>
+<text x="368" y="364" font-size="13" fill="#cbd5e1">EFS, FSx, Azure Files</text>
+<text x="368" y="404" font-size="12" font-style="italic" fill="#8b9bb4">Riesgo: shares abiertos a toda</text>
+<text x="368" y="421" font-size="12" font-style="italic" fill="#8b9bb4">la subnet o a toda la VPC.</text>
+<rect x="676" y="80" width="300" height="370" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+<text x="694" y="110" font-size="17" font-weight="bold" fill="#f59e0b">Object</text>
+<text x="694" y="130" font-size="12" font-style="italic" fill="#8b9bb4">bucket + clave + metadatos</text>
+<rect x="694" y="148" width="120" height="40" rx="6" fill="#243044" stroke="#f59e0b"/><text x="754" y="173" text-anchor="middle" font-size="12.5" fill="#cbd5e1">key + data + meta</text>
+<rect x="826" y="148" width="130" height="40" rx="6" fill="#243044" stroke="#f59e0b"/><text x="891" y="173" text-anchor="middle" font-size="12.5" fill="#cbd5e1">acceso por HTTP API</text>
+<text x="694" y="216" font-size="13" fill="#cbd5e1">Espacio plano, escala casi infinita,</text>
+<text x="694" y="234" font-size="13" fill="#cbd5e1">se accede por API REST.</text>
+<text x="694" y="264" font-size="13" fill="#cbd5e1">Versionado, tiers y lifecycle.</text>
+<text x="694" y="294" font-size="13" font-weight="bold" fill="#e8eef5">Usos</text>
+<text x="694" y="314" font-size="13" fill="#cbd5e1">Backups, logs, data lakes, web estática.</text>
+<text x="694" y="344" font-size="13" font-weight="bold" fill="#e8eef5">Ejemplos</text>
+<text x="694" y="364" font-size="13" fill="#cbd5e1">S3, Azure Blob, Cloud Storage</text>
+<text x="694" y="404" font-size="12" font-style="italic" fill="#8b9bb4">Riesgo: bucket público por error,</text>
+<text x="694" y="421" font-size="12" font-style="italic" fill="#8b9bb4">causa típica de filtraciones.</text>
+<text x="24" y="472" font-size="12" font-style="italic" fill="#8b9bb4">Regla rápida: disco de una VM = block; carpeta compartida = file; archivos a escala por API = object.</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Matriz de confusión y efecto del tuning</title>
+  <desc id="d">A la izquierda, la matriz TP, FP, FN y TN con las fórmulas de precision y recall. A la derecha, dos distribuciones de puntuación de sospecha, benigna y maliciosa: mover solo el umbral cambia falsos positivos por falsos negativos; añadir contexto separa las curvas y reduce ambos errores.</desc>
+  <rect x="0" y="0" width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">False positives, false negatives and tuning</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Mover el umbral solo cambia un error por otro; el contexto es lo que separa lo benigno de lo malicioso.</text>
+
+  <rect x="30" y="86" width="390" height="450" rx="12" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="48" y="112" font-size="15" font-weight="700" fill="#e8eef5">Confusion matrix</text>
+  <text x="272" y="142" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">realidad</text>
+  <text x="205" y="164" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">Malicious</text>
+  <text x="339" y="164" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">Benign</text>
+  <text x="44" y="298" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle" transform="rotate(-90 44 298)">la regla</text>
+  <text x="132" y="240" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="end">Alert</text>
+  <text x="132" y="364" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="end">No alert</text>
+
+  <rect x="140" y="176" width="130" height="120" rx="10" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="205" y="222" font-size="24" font-weight="700" fill="#e8eef5" text-anchor="middle">TP</text>
+  <text x="205" y="246" font-size="12" fill="#e8eef5" text-anchor="middle">alerta real</text>
+  <text x="205" y="266" font-size="11.5" font-style="italic" fill="#bbf7d0" text-anchor="middle">investigar y responder</text>
+
+  <rect x="274" y="176" width="130" height="120" rx="10" fill="#3a2a0a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="339" y="222" font-size="24" font-weight="700" fill="#e8eef5" text-anchor="middle">FP</text>
+  <text x="339" y="246" font-size="12" fill="#e8eef5" text-anchor="middle">ruido</text>
+  <text x="339" y="266" font-size="11.5" font-style="italic" fill="#fde68a" text-anchor="middle">fatiga y coste</text>
+
+  <rect x="140" y="300" width="130" height="120" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="205" y="346" font-size="24" font-weight="700" fill="#e8eef5" text-anchor="middle">FN</text>
+  <text x="205" y="370" font-size="12" fill="#e8eef5" text-anchor="middle">ataque no visto</text>
+  <text x="205" y="390" font-size="11.5" font-style="italic" fill="#fecaca" text-anchor="middle">el peor error</text>
+
+  <rect x="274" y="300" width="130" height="120" rx="10" fill="#1f2937" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="339" y="346" font-size="24" font-weight="700" fill="#e8eef5" text-anchor="middle">TN</text>
+  <text x="339" y="370" font-size="12" fill="#e8eef5" text-anchor="middle">silencio correcto</text>
+  <text x="339" y="390" font-size="11.5" font-style="italic" fill="#cbd5e1" text-anchor="middle">la gran mayoría</text>
+
+  <text x="48" y="452" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Precision</tspan> = TP / (TP + FP): ¿cuántas alertas eran reales?</text>
+  <text x="48" y="474" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Recall</tspan> = TP / (TP + FN): ¿cuántos ataques vimos?</text>
+  <text x="48" y="502" font-size="11.5" font-style="italic" fill="#8b9bb4">Tasa base: 10 maliciosos en 1 000 000 de eventos y un 0,1 % de</text>
+  <text x="48" y="519" font-size="11.5" font-style="italic" fill="#8b9bb4">error sobre lo benigno ≈ 1 000 FP por cada ~10 TP.</text>
+
+  <rect x="440" y="86" width="530" height="450" rx="12" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="458" y="112" font-size="15" font-weight="700" fill="#e8eef5">Tuning: umbral frente a contexto</text>
+  <line x1="460" y1="133" x2="482" y2="133" stroke="#3b82f6" stroke-width="2"/><text x="488" y="137" font-size="11.5" fill="#cbd5e1">benigno</text>
+  <line x1="548" y1="133" x2="570" y2="133" stroke="#ef4444" stroke-width="2"/><text x="576" y="137" font-size="11.5" fill="#cbd5e1">malicioso</text>
+  <rect x="646" y="127" width="20" height="12" rx="2" fill="#f59e0b" fill-opacity="0.55"/><text x="672" y="137" font-size="11.5" fill="#cbd5e1">FP</text>
+  <rect x="702" y="127" width="20" height="12" rx="2" fill="#ef4444" fill-opacity="0.55"/><text x="728" y="137" font-size="11.5" fill="#cbd5e1">FN</text>
+  <text x="764" y="137" font-size="11.5" font-style="italic" fill="#8b9bb4">eje X: puntuación de sospecha</text>
+  <text x="458" y="172" font-size="13" font-weight="700" fill="#e8eef5">1 · Solo mover el umbral</text>
+  <line x1="470" y1="260" x2="940" y2="260" stroke="#2d3a4f" stroke-width="2"/>
+  <path d="M728.5,260 L728.5,238.9 L733.2,241.5 L737.9,244 L742.6,246.2 L747.3,248.2 L752,250 L756.7,251.6 L761.4,252.9 L766.1,254.1 L770.8,255.1 L775.5,256 L780.2,256.7 L784.9,257.4 L789.6,257.9 L794.3,258.3 L799,258.7 L803.7,258.9 L808.4,259.2 L813.1,259.4 L817.8,259.5 L822.5,259.6 L827.2,259.7 L831.9,259.8 L836.6,259.8 L841.3,259.9 L846,259.9 L850.7,259.9 L855.4,260 L860.1,260 L864.8,260 L869.5,260 L874.2,260 L878.9,260 L883.6,260 L888.3,260 L893,260 L897.7,260 L902.4,260 L907.1,260 L911.8,260 L916.5,260 L921.2,260 L925.9,260 L930.6,260 L935.3,260 L940,260 L940,260 Z" fill="#f59e0b" fill-opacity="0.55"/>
+  <path d="M470,260 L470,260 L474.7,260 L479.4,260 L484.1,260 L488.8,260 L493.5,260 L498.2,260 L502.9,260 L507.6,260 L512.3,260 L517,260 L521.7,260 L526.4,260 L531.1,260 L535.8,260 L540.5,260 L545.2,260 L549.9,260 L554.6,260 L559.3,260 L564,260 L568.7,260 L573.4,260 L578.1,260 L582.8,260 L587.5,260 L592.2,260 L596.9,260 L601.6,260 L606.3,260 L611,260 L615.7,260 L620.4,260 L625.1,260 L629.8,259.9 L634.5,259.9 L639.2,259.9 L643.9,259.8 L648.6,259.7 L653.3,259.6 L658,259.4 L662.7,259.2 L667.4,258.9 L672.1,258.6 L676.8,258.1 L681.5,257.6 L686.2,256.9 L690.9,256 L695.6,255 L700.3,253.8 L705,252.4 L709.7,250.8 L714.4,249 L719.1,247 L723.8,244.8 L728.5,242.5 L728.5,260 Z" fill="#ef4444" fill-opacity="0.55"/>
+  <path d="M470,259.2 L474.7,258.9 L479.4,258.7 L484.1,258.3 L488.8,257.9 L493.5,257.4 L498.2,256.7 L502.9,256 L507.6,255.1 L512.3,254.1 L517,252.9 L521.7,251.6 L526.4,250 L531.1,248.2 L535.8,246.2 L540.5,244 L545.2,241.5 L549.9,238.9 L554.6,236 L559.3,232.9 L564,229.6 L568.7,226.1 L573.4,222.5 L578.1,218.8 L582.8,215.1 L587.5,211.4 L592.2,207.7 L596.9,204.1 L601.6,200.7 L606.3,197.6 L611,194.7 L615.7,192.2 L620.4,190 L625.1,188.3 L629.8,187 L634.5,186.3 L639.2,186 L643.9,186.3 L648.6,187 L653.3,188.3 L658,190 L662.7,192.2 L667.4,194.7 L672.1,197.6 L676.8,200.7 L681.5,204.1 L686.2,207.7 L690.9,211.4 L695.6,215.1 L700.3,218.8 L705,222.5 L709.7,226.1 L714.4,229.6 L719.1,232.9 L723.8,236 L728.5,238.9 L733.2,241.5 L737.9,244 L742.6,246.2 L747.3,248.2 L752,250 L756.7,251.6 L761.4,252.9 L766.1,254.1 L770.8,255.1 L775.5,256 L780.2,256.7 L784.9,257.4 L789.6,257.9 L794.3,258.3 L799,258.7 L803.7,258.9 L808.4,259.2 L813.1,259.4 L817.8,259.5 L822.5,259.6 L827.2,259.7 L831.9,259.8 L836.6,259.8 L841.3,259.9 L846,259.9 L850.7,259.9 L855.4,260 L860.1,260 L864.8,260 L869.5,260 L874.2,260 L878.9,260 L883.6,260 L888.3,260 L893,260 L897.7,260 L902.4,260 L907.1,260 L911.8,260 L916.5,260 L921.2,260 L925.9,260 L930.6,260 L935.3,260 L940,260" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M470,260 L474.7,260 L479.4,260 L484.1,260 L488.8,260 L493.5,260 L498.2,260 L502.9,260 L507.6,260 L512.3,260 L517,260 L521.7,260 L526.4,260 L531.1,260 L535.8,260 L540.5,260 L545.2,260 L549.9,260 L554.6,260 L559.3,260 L564,260 L568.7,260 L573.4,260 L578.1,260 L582.8,260 L587.5,260 L592.2,260 L596.9,260 L601.6,260 L606.3,260 L611,260 L615.7,260 L620.4,260 L625.1,260 L629.8,259.9 L634.5,259.9 L639.2,259.9 L643.9,259.8 L648.6,259.7 L653.3,259.6 L658,259.4 L662.7,259.2 L667.4,258.9 L672.1,258.6 L676.8,258.1 L681.5,257.6 L686.2,256.9 L690.9,256 L695.6,255 L700.3,253.8 L705,252.4 L709.7,250.8 L714.4,249 L719.1,247 L723.8,244.8 L728.5,242.5 L733.2,240 L737.9,237.6 L742.6,235.1 L747.3,232.7 L752,230.4 L756.7,228.3 L761.4,226.5 L766.1,225 L770.8,223.9 L775.5,223.2 L780.2,223 L784.9,223.2 L789.6,223.9 L794.3,225 L799,226.5 L803.7,228.3 L808.4,230.4 L813.1,232.7 L817.8,235.1 L822.5,237.6 L827.2,240 L831.9,242.5 L836.6,244.8 L841.3,247 L846,249 L850.7,250.8 L855.4,252.4 L860.1,253.8 L864.8,255 L869.5,256 L874.2,256.9 L878.9,257.6 L883.6,258.1 L888.3,258.6 L893,258.9 L897.7,259.2 L902.4,259.4 L907.1,259.6 L911.8,259.7 L916.5,259.8 L921.2,259.9 L925.9,259.9 L930.6,259.9 L935.3,260 L940,260" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <line x1="728.5" y1="182" x2="728.5" y2="264" stroke="#e8eef5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="734.5" y="194" font-size="11.5" fill="#e8eef5">umbral</text>
+  <text x="639.2" y="212" font-size="11.5" fill="#cbd5e1" text-anchor="middle">benigno</text>
+  <text x="780.2" y="215" font-size="11.5" fill="#cbd5e1" text-anchor="middle">malicioso</text>
+  <text x="470" y="282" font-size="12" fill="#cbd5e1">Subir el umbral → menos FP, pero más FN (y al revés). Solo cambias un error por otro.</text>
+  <text x="458" y="348" font-size="13" font-weight="700" fill="#e8eef5">2 · Añadir contexto (enrichment, excepciones estrechas)</text>
+  <line x1="470" y1="436" x2="940" y2="436" stroke="#2d3a4f" stroke-width="2"/>
+  <path d="M728.5,436 L728.5,435.4 L733.2,435.6 L737.9,435.7 L742.6,435.8 L747.3,435.9 L752,435.9 L756.7,435.9 L761.4,436 L766.1,436 L770.8,436 L775.5,436 L780.2,436 L784.9,436 L789.6,436 L794.3,436 L799,436 L803.7,436 L808.4,436 L813.1,436 L817.8,436 L822.5,436 L827.2,436 L831.9,436 L836.6,436 L841.3,436 L846,436 L850.7,436 L855.4,436 L860.1,436 L864.8,436 L869.5,436 L874.2,436 L878.9,436 L883.6,436 L888.3,436 L893,436 L897.7,436 L902.4,436 L907.1,436 L911.8,436 L916.5,436 L921.2,436 L925.9,436 L930.6,436 L935.3,436 L940,436 L940,436 Z" fill="#f59e0b" fill-opacity="0.55"/>
+  <path d="M470,436 L470,436 L474.7,436 L479.4,436 L484.1,436 L488.8,436 L493.5,436 L498.2,436 L502.9,436 L507.6,436 L512.3,436 L517,436 L521.7,436 L526.4,436 L531.1,436 L535.8,436 L540.5,436 L545.2,436 L549.9,436 L554.6,436 L559.3,436 L564,436 L568.7,436 L573.4,436 L578.1,436 L582.8,436 L587.5,436 L592.2,436 L596.9,436 L601.6,436 L606.3,436 L611,436 L615.7,436 L620.4,436 L625.1,436 L629.8,436 L634.5,436 L639.2,436 L643.9,436 L648.6,436 L653.3,436 L658,436 L662.7,436 L667.4,436 L672.1,436 L676.8,436 L681.5,436 L686.2,436 L690.9,436 L695.6,436 L700.3,436 L705,436 L709.7,436 L714.4,436 L719.1,436 L723.8,436 L728.5,435.9 L728.5,436 Z" fill="#ef4444" fill-opacity="0.55"/>
+  <path d="M470,435.2 L474.7,434.9 L479.4,434.4 L484.1,433.9 L488.8,433.2 L493.5,432.3 L498.2,431.1 L502.9,429.7 L507.6,428 L512.3,426 L517,423.6 L521.7,420.8 L526.4,417.5 L531.1,413.9 L535.8,409.9 L540.5,405.6 L545.2,400.9 L549.9,396.1 L554.6,391.1 L559.3,386.2 L564,381.3 L568.7,376.7 L573.4,372.6 L578.1,369 L582.8,366 L587.5,363.8 L592.2,362.5 L596.9,362 L601.6,362.5 L606.3,363.8 L611,366 L615.7,369 L620.4,372.6 L625.1,376.7 L629.8,381.3 L634.5,386.2 L639.2,391.1 L643.9,396.1 L648.6,400.9 L653.3,405.6 L658,409.9 L662.7,413.9 L667.4,417.5 L672.1,420.8 L676.8,423.6 L681.5,426 L686.2,428 L690.9,429.7 L695.6,431.1 L700.3,432.3 L705,433.2 L709.7,433.9 L714.4,434.4 L719.1,434.9 L723.8,435.2 L728.5,435.4 L733.2,435.6 L737.9,435.7 L742.6,435.8 L747.3,435.9 L752,435.9 L756.7,435.9 L761.4,436 L766.1,436 L770.8,436 L775.5,436 L780.2,436 L784.9,436 L789.6,436 L794.3,436 L799,436 L803.7,436 L808.4,436 L813.1,436 L817.8,436 L822.5,436 L827.2,436 L831.9,436 L836.6,436 L841.3,436 L846,436 L850.7,436 L855.4,436 L860.1,436 L864.8,436 L869.5,436 L874.2,436 L878.9,436 L883.6,436 L888.3,436 L893,436 L897.7,436 L902.4,436 L907.1,436 L911.8,436 L916.5,436 L921.2,436 L925.9,436 L930.6,436 L935.3,436 L940,436" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M470,436 L474.7,436 L479.4,436 L484.1,436 L488.8,436 L493.5,436 L498.2,436 L502.9,436 L507.6,436 L512.3,436 L517,436 L521.7,436 L526.4,436 L531.1,436 L535.8,436 L540.5,436 L545.2,436 L549.9,436 L554.6,436 L559.3,436 L564,436 L568.7,436 L573.4,436 L578.1,436 L582.8,436 L587.5,436 L592.2,436 L596.9,436 L601.6,436 L606.3,436 L611,436 L615.7,436 L620.4,436 L625.1,436 L629.8,436 L634.5,436 L639.2,436 L643.9,436 L648.6,436 L653.3,436 L658,436 L662.7,436 L667.4,436 L672.1,436 L676.8,436 L681.5,436 L686.2,436 L690.9,436 L695.6,436 L700.3,436 L705,436 L709.7,436 L714.4,436 L719.1,436 L723.8,436 L728.5,435.9 L733.2,435.9 L737.9,435.8 L742.6,435.7 L747.3,435.6 L752,435.4 L756.7,435.1 L761.4,434.6 L766.1,434.1 L770.8,433.3 L775.5,432.3 L780.2,431 L784.9,429.4 L789.6,427.5 L794.3,425.2 L799,422.7 L803.7,419.8 L808.4,416.7 L813.1,413.6 L817.8,410.4 L822.5,407.3 L827.2,404.6 L831.9,402.2 L836.6,400.5 L841.3,399.4 L846,399 L850.7,399.4 L855.4,400.5 L860.1,402.2 L864.8,404.6 L869.5,407.3 L874.2,410.4 L878.9,413.6 L883.6,416.7 L888.3,419.8 L893,422.7 L897.7,425.2 L902.4,427.5 L907.1,429.4 L911.8,431 L916.5,432.3 L921.2,433.3 L925.9,434.1 L930.6,434.6 L935.3,435.1 L940,435.4" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <line x1="728.5" y1="358" x2="728.5" y2="440" stroke="#e8eef5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="734.5" y="370" font-size="11.5" fill="#e8eef5">umbral</text>
+  <text x="596.9" y="388" font-size="11.5" fill="#cbd5e1" text-anchor="middle">benigno</text>
+  <text x="846" y="391" font-size="11.5" fill="#cbd5e1" text-anchor="middle">malicioso</text>
+  <text x="470" y="458" font-size="12" fill="#cbd5e1">Las curvas se separan: bajan FP y FN a la vez.</text>
+  <text x="470" y="508" font-size="11.5" font-style="italic" fill="#8b9bb4">Tras cualquier ajuste, valida con ataques simulados que la regla sigue detectando.</text>
+</svg>

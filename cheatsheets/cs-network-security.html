@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheatsheet -- Seguridad de red (CAS-005) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../index.html">Hub</a> <span>›</span> <span>cheatsheets</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="cheatsheet-seguridad-de-red-cas-005">Cheatsheet -- Seguridad de red (CAS-005)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#segmentacion">Segmentacion</a></li><li><a href="#dispositivos">Dispositivos</a></li><li><a href="#dns-y-email">DNS y email</a></li><li><a href="#wireless">Wireless</a></li><li><a href="#tls-troubleshooting">TLS troubleshooting</a></li><li><a href="#protocolos-ot-solo-concepto">Protocolos OT (solo concepto)</a></li><li><a href="#ddos-capas">DDoS capas</a></li><li><a href="#heuristicas">Heuristicas</a></li><li><a href="#distractores">Distractores</a></li></ol></details>
+<p>Dominios 2.3, 3.3, 4.x ops.</p>
+<h2 id="segmentacion">Segmentacion<a class="anchor" href="#segmentacion" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Control</th><th>Funcion</th></tr></thead><tbody><tr><td>VLAN</td><td>Aislamiento L2 logico</td></tr><tr><td>DMZ</td><td>Servicios publicos aislados</td></tr><tr><td>Micro-segmentation</td><td>Politicas este-oeste granulares</td></tr><tr><td>NAC</td><td>Postura antes de conectar</td></tr></tbody></table></div>
+<h2 id="dispositivos">Dispositivos<a class="anchor" href="#dispositivos" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Dispositivo</th><th>Modo</th><th>Examen</th></tr></thead><tbody><tr><td>NGFW</td><td>L3-L7, app-ID</td><td>Politica app-aware</td></tr><tr><td>IDS</td><td>Detecta, copia trafico</td><td>No bloquea inline por defecto</td></tr><tr><td>IPS</td><td>Inline bloquea</td><td>Riesgo falso positivo corte</td></tr><tr><td>WAF</td><td>HTTP app layer</td><td>OWASP, no reemplaza patch</td></tr><tr><td>Proxy/SWG</td><td>Salida web filtrada</td><td>SSL inspection politica</td></tr></tbody></table></div>
+<h2 id="dns-y-email">DNS y email<a class="anchor" href="#dns-y-email" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Control</th><th>Mitiga</th></tr></thead><tbody><tr><td>SPF</td><td>Spoof origen SMTP</td></tr><tr><td>DKIM</td><td>Integridad mensaje</td></tr><tr><td>DMARC</td><td>Politica alineacion + reportes</td></tr><tr><td>DNSSEC</td><td>Integridad respuestas DNS</td></tr><tr><td>DoH/DoT</td><td>Privacidad consultas (no sustituye DNSSEC)</td></tr></tbody></table></div>
+<h2 id="wireless">Wireless<a class="anchor" href="#wireless" aria-hidden="true">#</a></h2>
+<ul><li>WPA3 &gt; WPA2; deshabilitar WEP.</li><li>Rogue AP / evil twin: surveys, 802.1X, cliente cert.</li></ul>
+<h2 id="tls-troubleshooting">TLS troubleshooting<a class="anchor" href="#tls-troubleshooting" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Problema</th><th>Causa</th></tr></thead><tbody><tr><td>Cert name mismatch</td><td>CN/SAN incorrecto</td></tr><tr><td>Expired</td><td>Renovacion fallida</td></tr><tr><td>Weak cipher</td><td>Politica servidor antigua</td></tr></tbody></table></div>
+<h2 id="protocolos-ot-solo-concepto">Protocolos OT (solo concepto)<a class="anchor" href="#protocolos-ot-solo-concepto" aria-hidden="true">#</a></h2>
+<ul><li>Purdue: niveles IT/OT separados.</li><li><strong>Disponibilidad</strong> OT &gt; parche agresivo; compensating controls.</li></ul>
+<h2 id="ddos-capas">DDoS capas<a class="anchor" href="#ddos-capas" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Capa</th><th>Tipo</th><th>Mitigacion</th></tr></thead><tbody><tr><td>L3/L4</td><td>Volumetric / SYN</td><td>ISP scrub, CDN</td></tr><tr><td>L7</td><td>HTTP flood</td><td>WAF, challenge</td></tr></tbody></table></div>
+<h2 id="heuristicas">Heuristicas<a class="anchor" href="#heuristicas" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Escenario</th><th>Respuesta</th></tr></thead><tbody><tr><td>ARP spoof LAN</td><td>DAI, priv VLAN, segmentar</td></tr><tr><td>MITM Wi-Fi publico</td><td>VPN corporativo o ZTNA, no login bancario</td></tr><tr><td>Puertos admin expuestos</td><td>Bastion, jump host, no SSH internet raw</td></tr><tr><td>Email dominio falsificado</td><td>SPF+DKIM+DMARC p=reject gradual</td></tr></tbody></table></div>
+<h2 id="distractores">Distractores<a class="anchor" href="#distractores" aria-hidden="true">#</a></h2>
+<ul><li>Confundir <strong>port scan</strong> con <strong>lateral movement</strong> (este requiere acceso previo).</li><li>Firewall solo perimetro sin este-oeste en data center moderno.</li></ul>
+    </article>
+  </div>
+  <script src="../shared/doc.js"></script>
+  <script src="../shared/sx-core.js"></script>
+</body>
+</html>

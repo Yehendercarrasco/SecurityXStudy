@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">TPM 2.0: claves, PCR extend y sealing</title>
+  <desc id="d">Por dentro, el TPM tiene la Endorsement Key, la Storage Root Key, la Attestation Key, bancos de PCR y protección anti-hammering. Un PCR no se escribe: se extiende con la operación PCR = H(PCR anterior || medida). El sealing ata una clave, como la VMK de BitLocker, a los valores de los PCR: si coinciden se entrega la clave; si no, se pide la recovery key.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">TPM 2.0: claves, PCR extend y sealing</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El TPM guarda claves que no salen en claro y acumula medidas de arranque que nadie puede borrar ni reescribir.</text>
+
+  <!-- Columna 1: TPM por dentro -->
+  <rect x="30" y="86" width="290" height="490" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="114" font-size="16" font-weight="700" fill="#e8eef5">TPM 2.0 por dentro</text>
+  <text x="50" y="134" font-size="12" fill="#8b9bb4" font-style="italic">dTPM (chip), fTPM (firmware) o vTPM</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <rect x="50" y="148" width="250" height="70" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="64" y="170" font-size="13.5" font-weight="700" fill="#f59e0b">Endorsement Key (EK)</text>
+    <text x="64" y="190">única por TPM y certificada por</text>
+    <text x="64" y="207">el fabricante: TPM genuino</text>
+    <rect x="50" y="226" width="250" height="70" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="64" y="248" font-size="13.5" font-weight="700" fill="#f59e0b">Storage Root Key (SRK)</text>
+    <text x="64" y="268">cifra (envuelve) las claves hijas</text>
+    <text x="64" y="285">que se guardan fuera del chip</text>
+    <rect x="50" y="304" width="250" height="70" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="64" y="326" font-size="13.5" font-weight="700" fill="#f59e0b">Attestation Key (AK)</text>
+    <text x="64" y="346">firma los quotes; es restricted:</text>
+    <text x="64" y="363">solo firma datos creados por el TPM</text>
+    <rect x="50" y="382" width="250" height="70" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="64" y="404" font-size="13.5" font-weight="700" fill="#22d3ee">PCR banks (SHA-1 / SHA-256)</text>
+    <text x="64" y="424">24 registros por banco en un PC</text>
+    <text x="64" y="441">solo admiten extend o reset</text>
+    <rect x="50" y="460" width="250" height="62" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="64" y="482" font-size="13.5" font-weight="700" fill="#e8eef5">Anti-hammering + RNG</text>
+    <text x="64" y="502">bloquea intentos de PIN repetidos</text>
+  </g>
+  <text x="50" y="546" font-size="11.5" fill="#8b9bb4" font-style="italic">Las claves privadas nunca salen</text>
+  <text x="50" y="562" font-size="11.5" fill="#8b9bb4" font-style="italic">del chip en claro</text>
+
+  <!-- Columna 2: PCR extend -->
+  <rect x="350" y="86" width="300" height="490" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="370" y="114" font-size="16" font-weight="700" fill="#e8eef5">PCR extend</text>
+  <text x="370" y="134" font-size="12" fill="#8b9bb4" font-style="italic">Un PCR no se escribe: se extiende</text>
+  <rect x="370" y="148" width="260" height="50" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <text x="500" y="169" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">PCR7 al encender</text>
+  <text x="500" y="188" font-size="12.5" fill="#cbd5e1" text-anchor="middle" font-family="Consolas, monospace">0000…0000 (reset)</text>
+  <line x1="500" y1="200" x2="500" y2="228" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="512" y="219" font-size="11.5" font-weight="600" fill="#22d3ee">extend</text>
+  <rect x="370" y="232" width="260" height="50" rx="8" fill="#243044" stroke="#22d3ee"/>
+  <text x="500" y="253" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">m1 = H(variable SecureBoot)</text>
+  <text x="500" y="272" font-size="12.5" fill="#cbd5e1" text-anchor="middle" font-family="Consolas, monospace">PCR7 = 9f2c…41ab</text>
+  <line x1="500" y1="284" x2="500" y2="312" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="512" y="303" font-size="11.5" font-weight="600" fill="#22d3ee">extend</text>
+  <rect x="370" y="316" width="260" height="50" rx="8" fill="#243044" stroke="#22d3ee"/>
+  <text x="500" y="337" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">m2 = H(PK)</text>
+  <text x="500" y="356" font-size="12.5" fill="#cbd5e1" text-anchor="middle" font-family="Consolas, monospace">PCR7 = 3b7e…c0d9</text>
+  <line x1="500" y1="368" x2="500" y2="396" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="512" y="387" font-size="11.5" font-weight="600" fill="#22d3ee">extend</text>
+  <rect x="370" y="400" width="260" height="50" rx="8" fill="#243044" stroke="#22d3ee"/>
+  <text x="500" y="421" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">m3 = H(KEK) · siguen db, dbx…</text>
+  <text x="500" y="440" font-size="12.5" fill="#cbd5e1" text-anchor="middle" font-family="Consolas, monospace">PCR7 = e45b…7a10</text>
+  <rect x="370" y="464" width="260" height="40" rx="8" fill="#0e2a33" stroke="#22d3ee"/>
+  <text x="500" y="489" font-size="13" font-weight="700" fill="#22d3ee" text-anchor="middle">PCR = H(PCR anterior || medida)</text>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="370" y="528">Mismas medidas y mismo orden → mismo valor.</text>
+    <text x="370" y="545">Cambia una medida → valor distinto.</text>
+    <text x="370" y="562">No hay «des-extender»: solo un reinicio resetea.</text>
+  </g>
+
+  <!-- Columna 3: sealing -->
+  <rect x="680" y="86" width="290" height="490" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="700" y="114" font-size="16" font-weight="700" fill="#e8eef5">Sealing (BitLocker, LUKS)</text>
+  <text x="700" y="134" font-size="12" fill="#8b9bb4" font-style="italic">La clave se ata al estado de arranque</text>
+  <rect x="700" y="148" width="250" height="84" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="722" cy="170" r="11" fill="#3b82f6"/><text x="722" y="174.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="742" y="175" font-size="14" font-weight="700" fill="#e8eef5">Seal (al configurar)</text>
+  <text x="714" y="200" font-size="12.5" fill="#cbd5e1">el TPM cifra la VMK con una</text>
+  <text x="714" y="218" font-size="12.5" fill="#cbd5e1">política: PCR7 y PCR11 actuales</text>
+  <line x1="825" y1="234" x2="825" y2="260" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="700" y="264" width="250" height="84" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="722" cy="286" r="11" fill="#3b82f6"/><text x="722" y="290.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="742" y="291" font-size="14" font-weight="700" fill="#e8eef5">Unseal (cada arranque)</text>
+  <text x="714" y="316" font-size="12.5" fill="#cbd5e1">el TPM compara los PCR</text>
+  <text x="714" y="334" font-size="12.5" fill="#cbd5e1">actuales con la política</text>
+  <line x1="770" y1="350" x2="770" y2="368" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="880" y1="350" x2="880" y2="428" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="700" y="372" width="150" height="52" rx="10" fill="#14532d" stroke="#22c55e"/>
+  <text x="775" y="394" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">✓ Coinciden</text>
+  <text x="775" y="413" font-size="11.5" fill="#bbf7d0" text-anchor="middle">clave → arranque normal</text>
+  <rect x="740" y="432" width="210" height="52" rx="10" fill="#450a0a" stroke="#ef4444"/>
+  <text x="845" y="454" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">✗ No coinciden</text>
+  <text x="845" y="473" font-size="11.5" fill="#fecaca" text-anchor="middle">no hay clave → recovery key</text>
+  <g font-size="11.5" fill="#8b9bb4" font-style="italic">
+    <text x="700" y="512">Causa típica del ✗: actualizar el</text>
+    <text x="700" y="529">firmware o tocar Secure Boot sin</text>
+    <text x="700" y="546">suspender BitLocker antes</text>
+    <text x="700" y="563">(Suspend-BitLocker -RebootCount 1)</text>
+  </g>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">OAuth 2.0 Authorization Code grant with PKCE</title>
+  <desc id="d">El cliente genera un code_verifier secreto y envía su hash (code_challenge) al pedir autorización; al canjear el código debe presentar el verifier original, así un código interceptado no sirve a un atacante.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="760" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">OAuth 2.0: Authorization Code + PKCE</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El cliente demuestra al canjear el código que es el mismo que lo pidió: solo él conoce el code_verifier.</text>
+
+  <!-- lifelines -->
+  <g stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="115" y1="138" x2="115" y2="700"/>
+    <line x1="368" y1="138" x2="368" y2="700"/>
+    <line x1="628" y1="138" x2="628" y2="700"/>
+    <line x1="880" y1="138" x2="880" y2="700"/>
+  </g>
+
+  <!-- participantes -->
+  <rect x="20" y="82" width="190" height="54" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="115" y="105" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">User + browser</text>
+  <text x="115" y="124" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">resource owner</text>
+  <rect x="273" y="82" width="190" height="54" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="368" y="105" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Client app</text>
+  <text x="368" y="124" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">SPA / móvil = public client</text>
+  <rect x="533" y="82" width="190" height="54" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="628" y="105" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Authorization server</text>
+  <text x="628" y="124" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">emite los tokens (AS)</text>
+  <rect x="785" y="82" width="190" height="54" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="880" y="105" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Resource server</text>
+  <text x="880" y="124" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">la API protegida</text>
+
+  <!-- 1 -->
+  <rect x="246" y="150" width="244" height="66" rx="10" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="232" cy="183" r="11" fill="#3b82f6"/><text x="232" y="187.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="260" y="171" font-size="12" fill="#fde68a" font-family="Consolas, monospace">code_verifier = aleatorio</text>
+  <text x="260" y="189" font-size="12" fill="#cbd5e1" font-family="Consolas, monospace">code_challenge =</text>
+  <text x="260" y="207" font-size="12" fill="#cbd5e1" font-family="Consolas, monospace">  BASE64URL(SHA256(verifier))</text>
+
+  <!-- 2 -->
+  <line x1="370" y1="256" x2="624" y2="256" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrC)"/>
+  <circle cx="390" cy="240" r="11" fill="#3b82f6"/><text x="390" y="244.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="408" y="245" font-size="12.5" font-weight="700" fill="#e8eef5">GET /authorize?response_type=code</text>
+  <rect x="384" y="263" width="420" height="16" fill="#111823"/>
+  <text x="388" y="275" font-size="11" fill="#8b9bb4">client_id · redirect_uri · scope · state · code_challenge (S256)</text>
+
+  <!-- 3 -->
+  <line x1="626" y1="322" x2="119" y2="322" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrC)"/>
+  <circle cx="140" cy="306" r="11" fill="#3b82f6"/><text x="140" y="310.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <rect x="155" y="296" width="380" height="18" fill="#111823"/>
+  <text x="158" y="311" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Login + MFA</tspan> y consentimiento de los scopes pedidos</text>
+
+  <!-- 4 -->
+  <line x1="626" y1="378" x2="372" y2="378" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrC)"/>
+  <circle cx="390" cy="362" r="11" fill="#3b82f6"/><text x="390" y="366.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="408" y="367" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">302</tspan> redirect_uri?code=…&amp;state=…</text>
+
+  <!-- atacante -->
+  <rect x="20" y="398" width="226" height="88" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="34" y="420" font-size="13" font-weight="700" fill="#ef4444">Code interception</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="34" y="440">Una app maliciosa que robe el</text>
+    <text x="34" y="458">code del paso 4 no puede canjearlo:</text>
+    <text x="34" y="476">no tiene el code_verifier.</text>
+  </g>
+
+  <!-- 5 -->
+  <line x1="370" y1="434" x2="624" y2="434" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="390" cy="418" r="11" fill="#3b82f6"/><text x="390" y="422.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="408" y="423" font-size="12.5" font-weight="700" fill="#e8eef5">POST /token</text>
+  <rect x="384" y="441" width="330" height="16" fill="#111823"/>
+  <text x="388" y="453" font-size="11" fill="#8b9bb4">grant_type=authorization_code · code · code_verifier</text>
+
+  <!-- 6 -->
+  <rect x="516" y="474" width="224" height="70" rx="10" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="502" cy="509" r="11" fill="#3b82f6"/><text x="502" y="513.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <text x="628" y="495" font-size="12" fill="#cbd5e1" text-anchor="middle">¿SHA-256(code_verifier) ==</text>
+  <text x="628" y="513" font-size="12" fill="#cbd5e1" text-anchor="middle">code_challenge del paso 2?</text>
+  <text x="628" y="533" font-size="12.5" font-weight="700" fill="#22c55e" text-anchor="middle">Sí → emite los tokens</text>
+
+  <!-- 7 -->
+  <line x1="626" y1="580" x2="372" y2="580" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="390" cy="564" r="11" fill="#3b82f6"/><text x="390" y="568.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <text x="408" y="569" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">200 OK</tspan>: access_token, refresh_token</text>
+  <text x="408" y="597" font-size="11" fill="#8b9bb4">(+ id_token si el scope incluye openid)</text>
+
+  <!-- 8 -->
+  <line x1="370" y1="636" x2="876" y2="636" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="390" cy="620" r="11" fill="#3b82f6"/><text x="390" y="624.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+  <rect x="404" y="610" width="320" height="18" fill="#111823"/>
+  <text x="408" y="625" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">GET /invoices</tspan> · Authorization: Bearer eyJ…</text>
+
+  <!-- 9 -->
+  <rect x="785" y="650" width="190" height="52" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="771" cy="676" r="11" fill="#3b82f6"/><text x="771" y="680.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+  <text x="880" y="671" font-size="12" fill="#cbd5e1" text-anchor="middle">Valida firma, iss, aud,</text>
+  <text x="880" y="689" font-size="12" fill="#cbd5e1" text-anchor="middle">scope y exp → 200 OK</text>
+
+  <!-- leyenda -->
+  <line x1="30" y1="722" x2="66" y2="722" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="74" y="726" font-size="12" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Front channel:</tspan> viaja por el navegador (URL, historial, logs del proxy).</text>
+  <line x1="530" y1="722" x2="566" y2="722" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="574" y="726" font-size="12" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Back channel:</tspan> directo por TLS, sin navegador.</text>
+  <text x="30" y="748" font-size="11" font-style="italic" fill="#8b9bb4">PKCE = RFC 7636. El BCP de seguridad (RFC 9700) lo exige a los public clients y lo recomienda a los confidential; el state protege contra CSRF.</text>
+</svg>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 11 — Email authentication troubleshooting | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-11-email-authentication-troubleshooting">Lab 11 — Email authentication troubleshooting</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Eres el ingeniero de seguridad de correo de un comercio online (ficticio) cuyos boletines acaban en spam desde que DMARC pasó a <code>p=quarantine</code>: lees cabeceras, registros DNS e informes, corriges SPF, alineas DKIM y el return-path del proveedor, llevas el dominio a <code>p=reject</code> sin perder correo legítimo y eliges los controles para dominios parecidos y contratos confidenciales. <strong>Duración:</strong> ~50 min · <strong>Objetivo CAS-005:</strong> 3.3.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Leer <strong>Authentication-Results</strong> y las cabeceras <strong>Received</strong> de abajo arriba.</li><li>Entender por qué <strong>DMARC falla aunque SPF y DKIM pasen</strong>: la <strong>alineación</strong> con el From visible.</li><li>Diagnosticar un <strong>SPF con permerror</strong>: dos registros y más de <strong>10 consultas DNS</strong>, contando las anidadas.</li><li>Alinear un proveedor de envío con <strong>custom DKIM</strong> y <strong>custom return-path</strong>.</li><li>Verificar un <strong>selector DKIM</strong> con <code>dig</code> y detectar un error típico de consola DNS.</li><li>Leer un <strong>informe agregado (rua)</strong> y desplegar DMARC por etapas (<code>none</code> → <code>quarantine</code> → <code>reject</code>).</li><li>Responder a un <strong>dominio parecido (lookalike)</strong> y al BEC con controles humanos y de proceso.</li><li>Elegir entre <strong>S/MIME</strong> y <strong>TLS/MTA-STS</strong>, y reconocer qué valida cada registro DNS de correo.</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>12 pasos con artefactos realistas: cabeceras completas de un mensaje, consultas <code>dig</code> de TXT y CNAME, registros SPF anidados y un informe agregado DMARC en XML. Cinco tipos de tarea: selección única, selección múltiple, respuesta corta, ordenar y emparejar. Enunciados en inglés, como en el examen; pistas, explicaciones y debriefs en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-08-eng-network-hw/teoria.html#email-sobres">Dos remitentes en cada correo (envelope vs From)</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#spf">SPF</a> · <a href="../../semana-08-eng-network-hw/teoria.html#dkim">DKIM</a> · <a href="../../semana-08-eng-network-hw/teoria.html#dmarc">DMARC</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#email-headers">Leer las cabeceras</a></li><li><a href="../../semana-08-eng-network-hw/teoria.html#smime">S/MIME vs TLS</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 11 — Email authentication troubleshooting</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

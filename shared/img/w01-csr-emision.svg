@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How a certificate is issued (CSR) — cómo se emite un certificado</title>
+  <desc id="d">El servidor genera su par de claves, envía una CSR con su clave pública a la CA, la CA valida el control del dominio y firma el certificado, y el servidor lo instala junto con la cadena.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker></defs>
+  <rect width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Certificate issuance with a CSR</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">La clave privada nace en el servidor y NUNCA sale de él. La CA solo ve (y firma) la clave pública.</text>
+
+  <rect x="30" y="86" width="280" height="400" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="50" y="114" font-size="16" font-weight="700" fill="#e8eef5">Web server (tú)</text>
+  <rect x="360" y="86" width="280" height="400" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="380" y="114" font-size="16" font-weight="700" fill="#e8eef5">CA (con su RA)</text>
+  <rect x="690" y="86" width="280" height="400" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="710" y="114" font-size="16" font-weight="700" fill="#e8eef5">Browser (cliente)</text>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="62" cy="146" r="11" fill="#3b82f6"/><text x="62" y="150.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="82" y="142">Genera el <tspan font-weight="700" fill="#e8eef5">key pair</tspan></text>
+    <text x="82" y="160" font-size="11.5" fill="#fbbf24">private key → se queda aquí</text>
+    <circle cx="62" cy="196" r="11" fill="#3b82f6"/><text x="62" y="200.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="82" y="192">Crea la <tspan font-weight="700" fill="#e8eef5">CSR</tspan>: public key +</text>
+    <text x="82" y="210">nombre (CN/SAN), firmada con</text>
+    <text x="82" y="228">su private key = "prueba de</text>
+    <text x="82" y="246">que la posee"</text>
+  </g>
+  <path d="M290,212 C330,212 330,170 376,170" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="300" y="196" font-size="11" fill="#8b9bb4">3 · CSR</text>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="392" cy="146" r="11" fill="#a78bfa"/><text x="392" y="150.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">4</text>
+    <text x="412" y="142">La <tspan font-weight="700" fill="#e8eef5">RA valida</tspan> quién eres:</text>
+    <text x="412" y="164" font-size="11.5">• DV: controlas el dominio</text>
+    <text x="412" y="182" font-size="11.5">  (ACME HTTP-01 / DNS-01)</text>
+    <text x="412" y="200" font-size="11.5">• OV/EV: además, la organización</text>
+    <circle cx="392" cy="236" r="11" fill="#a78bfa"/><text x="392" y="240.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">5</text>
+    <text x="412" y="232">La CA <tspan font-weight="700" fill="#e8eef5">firma el certificado</tspan></text>
+    <text x="412" y="250">con SU private key (en HSM)</text>
+  </g>
+  <rect x="380" y="270" width="240" height="120" rx="8" fill="#243044" stroke="#a78bfa"/>
+  <text x="396" y="292" font-size="12.5" font-weight="700" fill="#e8eef5">Certificate (X.509)</text>
+  <g font-size="11.5" fill="#cbd5e1" font-family="Consolas, monospace">
+    <text x="396" y="312">Subject/SAN: www.example.com</text>
+    <text x="396" y="330">Public key: (la tuya)</text>
+    <text x="396" y="348">Issuer: Example Issuing CA</text>
+    <text x="396" y="366">Validity: ≤ 200 días</text>
+    <text x="396" y="384" fill="#fbbf24">Signature: (de la CA)</text>
+  </g>
+  <path d="M378,410 C330,410 330,330 296,330" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="300" y="400" font-size="11" fill="#8b9bb4">6 · cert</text>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="62" cy="306" r="11" fill="#3b82f6"/><text x="62" y="310.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+    <text x="82" y="302">Instala: certificado +</text>
+    <text x="82" y="320"><tspan font-weight="700" fill="#e8eef5">intermediate(s)</tspan> = full chain</text>
+    <text x="82" y="338" font-size="11.5" fill="#8b9bb4">(la raíz NO se envía:</text>
+    <text x="82" y="354" font-size="11.5" fill="#8b9bb4">el cliente ya la tiene)</text>
+  </g>
+  <path d="M296,442 L706,442" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="500" y="434" font-size="11.5" fill="#86efac" text-anchor="middle">8 · TLS handshake: envía la chain y demuestra que tiene la private key</text>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="722" cy="146" r="11" fill="#22c55e"/><text x="722" y="150.5" font-size="12" font-weight="700" fill="#111823" text-anchor="middle">9</text>
+    <text x="742" y="142">Valida la cadena hasta una</text>
+    <text x="742" y="160">raíz de su <tspan font-weight="700" fill="#e8eef5">trust store</tspan></text>
+    <text x="742" y="186" font-size="11.5">• firmas de cada eslabón</text>
+    <text x="742" y="204" font-size="11.5">• fechas de validez</text>
+    <text x="742" y="222" font-size="11.5">• hostname ∈ SAN</text>
+    <text x="742" y="240" font-size="11.5">• no revocado (CRL/OCSP)</text>
+    <text x="742" y="258" font-size="11.5">• EKU = serverAuth</text>
+    <text x="742" y="276" font-size="11.5">• CT: aparece en logs públicos</text>
+  </g>
+  <rect x="710" y="300" width="240" height="56" rx="10" fill="#14532d" stroke="#22c55e"/>
+  <text x="830" y="325" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">🔒 Conexión confiable</text>
+  <text x="830" y="344" font-size="11.5" fill="#bbf7d0" text-anchor="middle">identidad del dominio verificada</text>
+
+  <rect x="30" y="500" width="940" height="44" rx="8" fill="#1a2332" stroke="#f59e0b"/>
+  <text x="50" y="519" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">ACME</tspan> (Let's Encrypt, etc.) automatiza los pasos 1-7. Imprescindible porque la validez máxima baja: 200 días desde</text>
+  <text x="50" y="536" font-size="12.5" fill="#cbd5e1">el 15-mar-2026, 100 días en marzo de 2027 y 47 días en marzo de 2029 (CA/Browser Forum, ballot SC-081).</text>
+</svg>

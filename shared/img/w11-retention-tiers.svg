@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Log retention tiers — niveles de retención</title>
+  <desc id="d">Cuatro niveles de almacenamiento de logs, de hot a frozen y borrado: cuanto más antiguo el dato, más barato y más lento de consultar. Debajo, requisitos legales de ejemplo (PCI DSS y OMB M-21-31), el legal hold que suspende el borrado y los controles de integridad del archivo.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="540" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Log retention tiers</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cuanto más antiguo es el dato, más barato y más lento de consultar. La ley fija mínimos y el legal hold detiene el borrado.</text>
+
+  <!-- Niveles -->
+  <g id="retention-tiers-g1">
+    <rect x="30" y="90" width="220" height="214" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="48" y="118" font-size="16" font-weight="700" fill="#e8eef5">Hot</text>
+    <text x="48" y="137" font-size="11.5" font-style="italic" fill="#8b9bb4">ejemplo: 0-90 días</text>
+    <text x="48" y="162" font-size="12.5" fill="#cbd5e1">SSD, índice completo</text>
+    <text x="48" y="181" font-size="12.5" fill="#cbd5e1">búsqueda: segundos</text>
+    <text x="48" y="200" font-size="12.5" fill="#cbd5e1">reglas, triage, hunting</text>
+
+    <rect x="270" y="90" width="220" height="214" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="288" y="118" font-size="16" font-weight="700" fill="#e8eef5">Warm</text>
+    <text x="288" y="137" font-size="11.5" font-style="italic" fill="#8b9bb4">ejemplo: 90-180 días</text>
+    <text x="288" y="162" font-size="12.5" fill="#cbd5e1">disco estándar</text>
+    <text x="288" y="181" font-size="12.5" fill="#cbd5e1">búsqueda: segundos-minutos</text>
+    <text x="288" y="200" font-size="12.5" fill="#cbd5e1">investigaciones recientes</text>
+
+    <rect x="510" y="90" width="220" height="214" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="528" y="118" font-size="16" font-weight="700" fill="#e8eef5">Cold / archive</text>
+    <text x="528" y="137" font-size="11.5" font-style="italic" fill="#8b9bb4">ejemplo: 6-12 meses o más</text>
+    <text x="528" y="162" font-size="12.5" fill="#cbd5e1">almacenamiento de objetos</text>
+    <text x="528" y="181" font-size="12.5" fill="#cbd5e1">búsqueda lenta o rehidratar</text>
+    <text x="528" y="200" font-size="12.5" fill="#cbd5e1">forense, auditoría</text>
+
+    <rect x="750" y="90" width="220" height="214" rx="12" fill="#1a2332" stroke="#8b9bb4" stroke-width="2"/>
+    <text x="768" y="118" font-size="16" font-weight="700" fill="#e8eef5">Frozen → delete</text>
+    <text x="768" y="137" font-size="11.5" font-style="italic" fill="#8b9bb4">fin del plazo de retención</text>
+    <text x="768" y="162" font-size="12.5" fill="#cbd5e1">archivo muy barato</text>
+    <text x="768" y="181" font-size="12.5" fill="#cbd5e1">restaurar antes de buscar</text>
+    <text x="768" y="200" font-size="12.5" fill="#cbd5e1">borrado (disposal) según</text>
+    <text x="768" y="219" font-size="12.5" fill="#cbd5e1">la política</text>
+  </g>
+
+  <!-- Medidores: coste y velocidad -->
+  <g font-size="11.5" fill="#8b9bb4">
+    <text x="48" y="248">coste</text>
+    <text x="48" y="276">velocidad</text>
+    <text x="288" y="248">coste</text>
+    <text x="288" y="276">velocidad</text>
+    <text x="528" y="248">coste</text>
+    <text x="528" y="276">velocidad</text>
+    <text x="768" y="248">coste</text>
+    <text x="768" y="276">velocidad</text>
+  </g>
+  <g id="retention-tiers-g2">
+    <!-- Hot: coste 4, velocidad 4 -->
+    <rect x="112" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="138" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="164" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="190" y="238" width="22" height="12" rx="3" fill="#3b82f6"/>
+    <rect x="112" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="138" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="164" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="190" y="266" width="22" height="12" rx="3" fill="#22c55e"/>
+    <!-- Warm: 3 / 3 -->
+    <rect x="352" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="378" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="404" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="430" y="238" width="22" height="12" rx="3" fill="#243044"/>
+    <rect x="352" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="378" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="404" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="430" y="266" width="22" height="12" rx="3" fill="#243044"/>
+    <!-- Cold: 2 / 2 -->
+    <rect x="592" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="618" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="644" y="238" width="22" height="12" rx="3" fill="#243044"/><rect x="670" y="238" width="22" height="12" rx="3" fill="#243044"/>
+    <rect x="592" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="618" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="644" y="266" width="22" height="12" rx="3" fill="#243044"/><rect x="670" y="266" width="22" height="12" rx="3" fill="#243044"/>
+    <!-- Frozen: 1 / 1 -->
+    <rect x="832" y="238" width="22" height="12" rx="3" fill="#3b82f6"/><rect x="858" y="238" width="22" height="12" rx="3" fill="#243044"/><rect x="884" y="238" width="22" height="12" rx="3" fill="#243044"/><rect x="910" y="238" width="22" height="12" rx="3" fill="#243044"/>
+    <rect x="832" y="266" width="22" height="12" rx="3" fill="#22c55e"/><rect x="858" y="266" width="22" height="12" rx="3" fill="#243044"/><rect x="884" y="266" width="22" height="12" rx="3" fill="#243044"/><rect x="910" y="266" width="22" height="12" rx="3" fill="#243044"/>
+  </g>
+  <line x1="252" y1="197" x2="268" y2="197" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="492" y1="197" x2="508" y2="197" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="732" y1="197" x2="748" y2="197" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <line x1="40" y1="326" x2="960" y2="326" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="500" y="346" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">edad del dato (age) → el lifecycle policy lo mueve de nivel automáticamente</text>
+
+  <!-- Requisitos, legal hold, integridad -->
+  <rect x="30" y="366" width="300" height="152" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="48" y="393" font-size="15" font-weight="700" fill="#e8eef5">Requisitos (ejemplos reales)</text>
+  <text x="48" y="418" font-size="12.5" font-weight="700" fill="#e8eef5">PCI DSS v4.0, req. 10.5.1</text>
+  <text x="48" y="436" font-size="12.5" fill="#cbd5e1">≥ 12 meses; los 3 últimos,</text>
+  <text x="48" y="454" font-size="12.5" fill="#cbd5e1">disponibles de inmediato</text>
+  <text x="48" y="480" font-size="12.5" font-weight="700" fill="#e8eef5">OMB M-21-31 (federal EE. UU.)</text>
+  <text x="48" y="498" font-size="12.5" fill="#cbd5e1">12 meses activo + 18 meses en frío</text>
+
+  <rect x="350" y="366" width="300" height="152" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="368" y="393" font-size="15" font-weight="700" fill="#e8eef5">Legal hold · preservation</text>
+  <text x="368" y="418" font-size="12.5" fill="#cbd5e1">Suspende el borrado de los datos</text>
+  <text x="368" y="436" font-size="12.5" fill="#cbd5e1">afectados mientras dure el caso.</text>
+  <text x="368" y="460" font-size="12.5" fill="#cbd5e1">Prevalece sobre la política de</text>
+  <text x="368" y="478" font-size="12.5" fill="#cbd5e1">retención (NIST SP 800-92 la</text>
+  <text x="368" y="496" font-size="12.5" fill="#cbd5e1">llama log preservation).</text>
+
+  <rect x="670" y="366" width="300" height="152" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="688" y="393" font-size="15" font-weight="700" fill="#e8eef5">Integridad del archivo</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="694" cy="414" r="4" fill="#22c55e"/><text x="706" y="418">hash de cada archivo o bloque</text>
+    <circle cx="694" cy="438" r="4" fill="#22c55e"/><text x="706" y="442">almacenamiento WORM / inmutable</text>
+    <circle cx="694" cy="462" r="4" fill="#22c55e"/><text x="706" y="466">fuera del host que genera el log</text>
+    <circle cx="694" cy="486" r="4" fill="#22c55e"/><text x="706" y="490">acceso de solo lectura, auditado</text>
+  </g>
+</svg>

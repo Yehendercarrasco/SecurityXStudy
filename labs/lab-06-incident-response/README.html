@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 06 — Ransomware incident tabletop | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-06-ransomware-incident-tabletop">Lab 06 — Ransomware incident tabletop</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#como-sacarle-partido">Cómo sacarle partido</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">De qué va</span></div><div class="callout-body"><p>Un ejercicio de mesa (<strong>tabletop</strong>) jugado como un incidente real de ransomware en un proveedor sanitario ficticio: cada paso es un <em>inject</em>. Haces el triage de una ráfaga de alertas, delimitas el alcance, ordenas contención, preservación de evidencia, erradicación y recuperación, eliges la evidencia volátil a capturar, gestionas legal y comunicaciones, recuperas desde backups inmutables verificados, redactas la causa raíz y propones mejoras. Escenario y preguntas en inglés; retroalimentación en español.<br> <strong>Objetivo CAS-005:</strong> 4.4 (Given a scenario, analyze data and artifacts in support of incident response activities) · <strong>Duración:</strong> ~45 min · <strong>8 pasos</strong></p></div></aside>
+<ul><li><a href="index.html">Abrir el lab</a></li></ul>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Paso</th><th>Tarea</th><th>Tipo</th><th>Concepto</th></tr></thead><tbody><tr><td>1</td><td>Triage de una ráfaga de alertas</td><td>single</td><td>Detection &amp; analysis: declarar el incidente</td></tr><tr><td>2</td><td>Contar hosts únicos</td><td>input</td><td>Scoping y IoC sweep</td></tr><tr><td>3</td><td>Ordenar las fases de respuesta</td><td>order</td><td>Contener, preservar, erradicar, recuperar</td></tr><tr><td>4</td><td>Evidencia volátil antes de apagar</td><td>multi</td><td>Order of volatility y RAM</td></tr><tr><td>5</td><td>Legal y comunicaciones</td><td>single</td><td>Plazos de notificación, portavoz único</td></tr><tr><td>6</td><td>Fuente de recuperación</td><td>single</td><td>Backups inmutables y verificados</td></tr><tr><td>7</td><td>Causa raíz</td><td>single</td><td>RCA, 5 Whys, gobernanza de excepciones</td></tr><tr><td>8</td><td>Lecciones aprendidas</td><td>multi</td><td>Acciones correctivas medibles</td></tr></tbody></table></div>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-12-ops-hunting-ir/teoria.html#ciclo-ir">El ciclo de respuesta NIST SP 800-61</a>.</li><li><a href="../../semana-12-ops-hunting-ir/teoria.html#evidencia">Evidencia: order of volatility y chain of custody</a> y <a href="../../semana-12-ops-hunting-ir/teoria.html#almacenamiento">almacenamiento volátil</a>.</li><li><a href="../../semana-12-ops-hunting-ir/teoria.html#threat-response">Threat response</a>.</li><li><a href="../../semana-12-ops-hunting-ir/teoria.html#rca">Root cause analysis</a> y <a href="../../semana-12-ops-hunting-ir/teoria.html#ejercicios">ejercicios de preparación</a>.</li></ul>
+<h2 id="como-sacarle-partido">Cómo sacarle partido<a class="anchor" href="#como-sacarle-partido" aria-hidden="true">#</a></h2>
+<ul><li>Antes de elegir, di en voz alta en qué fase del ciclo estás y qué evidencia podrías destruir.</li><li>Todos los datos son sintéticos (IPs de documentación, hashes de ejemplo).</li><li>Objetivo: <strong>≥ 85 %</strong>. Repite el lab una semana después sin pistas.</li></ul>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

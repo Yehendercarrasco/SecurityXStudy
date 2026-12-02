@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheatsheet -- SIEM y threat hunting (CAS-005) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../index.html">Hub</a> <span>›</span> <span>cheatsheets</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="cheatsheet-siem-y-threat-hunting-cas-005">Cheatsheet -- SIEM y threat hunting (CAS-005)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#pipeline-siem">Pipeline SIEM</a></li><li><a href="#soc-metricas">SOC metricas</a></li><li><a href="#deteccion">Deteccion</a></li><li><a href="#hunting-vs-monitoring">Hunting vs monitoring</a></li><li><a href="#attck-en-soc">ATT&amp;CK en SOC</a></li><li><a href="#stix-taxii">STIX / TAXII</a></li><li><a href="#heuristicas-examen">Heuristicas examen</a></li><li><a href="#distractores">Distractores</a></li></ol></details>
+<p>Dominios 4.1 y 4.3.</p>
+<h2 id="pipeline-siem">Pipeline SIEM<a class="anchor" href="#pipeline-siem" aria-hidden="true">#</a></h2>
+<p>Sources -&gt; Collection -&gt; Parsing -&gt; Normalization -&gt; Correlation -&gt; Alert -&gt; SOAR</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Etapa</th><th>Fallo tipico</th></tr></thead><tbody><tr><td>Time sync</td><td>Correlacion imposible sin NTP</td></tr><tr><td>Parsing</td><td>Campos mal = reglas muertas</td></tr><tr><td>Tuning</td><td>Ruido o ciego</td></tr></tbody></table></div>
+<h2 id="soc-metricas">SOC metricas<a class="anchor" href="#soc-metricas" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>KPI</th><th>Significado</th></tr></thead><tbody><tr><td>MTTD</td><td>Tiempo a detectar</td></tr><tr><td>MTTR</td><td>Tiempo a recuperar/contener</td></tr><tr><td>FP rate</td><td>Costo analista</td></tr></tbody></table></div>
+<h2 id="deteccion">Deteccion<a class="anchor" href="#deteccion" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Tipo</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Signature</td><td>YARA, Snort SID</td></tr><tr><td>Anomaly / UEBA</td><td>Spike login imposible travel</td></tr><tr><td>Threat intel</td><td>STIX IOC match</td></tr></tbody></table></div>
+<h2 id="hunting-vs-monitoring">Hunting vs monitoring<a class="anchor" href="#hunting-vs-monitoring" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th></th><th>Monitoring</th><th>Hunting</th></tr></thead><tbody><tr><td>Trigger</td><td>Alerta</td><td>Hipotesis</td></tr><tr><td>Proactivo</td><td>Reaccion</td><td>Busqueda activa</td></tr><tr><td>Data</td><td>Reglas SIEM</td><td>Raw + ATT&amp;CK gap</td></tr></tbody></table></div>
+<p><strong>Sigma:</strong> reglas portables YAML -&gt; convertir a Splunk/QRadar/Elastic.</p>
+<h2 id="attck-en-soc">ATT&amp;CK en SOC<a class="anchor" href="#attck-en-soc" aria-hidden="true">#</a></h2>
+<ul><li>Mapear reglas a <strong>tacticas/tecnicas</strong> para ver huecos.</li><li>Purple team valida deteccion y respuesta.</li></ul>
+<h2 id="stix-taxii">STIX / TAXII<a class="anchor" href="#stix-taxii" aria-hidden="true">#</a></h2>
+<ul><li>STIX: objetos (indicator, malware, campaign).</li><li>TAXII: canales para compartir colecciones.</li></ul>
+<h2 id="heuristicas-examen">Heuristicas examen<a class="anchor" href="#heuristicas-examen" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Escenario</th><th>Accion</th></tr></thead><tbody><tr><td>Alert fatigue</td><td>Tune + UEBA + priorizacion por activo</td></tr><tr><td>Nueva familia malware</td><td>YARA + hunt memoria + IOC feed</td></tr><tr><td>Falta visibilidad lateral</td><td>East-west logs, EDR + NDR</td></tr><tr><td>"Solo comprar SIEM"</td><td>Sin use cases y personal -&gt; falla</td></tr></tbody></table></div>
+<h2 id="distractores">Distractores<a class="anchor" href="#distractores" aria-hidden="true">#</a></h2>
+<ul><li>Confundir <strong>vulnerability scan</strong> con hunting.</li><li><strong>Pen test</strong> no sustituye monitoreo continuo.</li><li>IDS sin IPS: solo detecta en modo passive (segun diseno).</li></ul>
+    </article>
+  </div>
+  <script src="../shared/doc.js"></script>
+  <script src="../shared/sx-core.js"></script>
+</body>
+</html>

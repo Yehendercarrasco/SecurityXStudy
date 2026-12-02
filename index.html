@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecurityX CAS-005 — Prep Kit</title>
+  <link rel="stylesheet" href="shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+  <div class="wrap wrap-wide">
+    <div class="topnav">
+      <div class="crumbs"><strong>SecurityX Prep Kit</strong></div>
+      <div class="topnav-actions"><button class="btn btn-sm" id="themeToggle" title="Tema claro/oscuro">◐ Tema</button></div>
+    </div>
+
+    <div class="hero">
+      <div class="card">
+        <h1 style="margin:0 0 6px;font-size:1.7rem">CompTIA SecurityX (CAS-005)</h1>
+        <p class="meta" style="margin-top:0">Nivelación exprés + plan de 14 semanas · teoría profunda en español con el inglés del examen · labs tipo PBQ · banco de preguntas en inglés con explicación de cada opción.</p>
+        <div class="kpi" style="margin:14px 0">
+          <div><b>≤ 90</b><span>preguntas (MCQ + PBQ)</span></div>
+          <div><b>165 min</b><span>duración</span></div>
+          <div><b>Pass/Fail</b><span>sin nota publicada</span></div>
+          <div><b>EN</b><span>idioma del examen</span></div>
+        </div>
+        <div class="sx-resume" id="resume" aria-live="polite"></div>
+        <div class="btn-row">
+          <a class="btn" href="progreso.html">📊 Mi progreso</a>
+          <a class="btn" href="exam-objectives.html">🗺️ Mapa de objetivos</a>
+        </div>
+      </div>
+      <div class="card" id="statusCard">
+        <h2 style="margin-top:0;font-size:1.1rem">Tu estado</h2>
+        <div id="planBox" class="sx-plan"></div>
+        <div id="statusBody" class="meta">Cargando…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Ruta de estudio (nivelación + 14 semanas)</h2>
+      <p class="meta"><strong>Semana 00:</strong> si el diagnóstico de nivelación te da menos de 70 % en una certificación previa, haz su módulo exprés. Cada semana después: teoría con analogías y mecánica paso a paso → diagramas → labs PBQ → práctica en inglés del objetivo → repaso de errores.</p>
+      <div class="tile-grid" id="weeks"></div>
+    </div>
+
+    <div class="card" id="labs">
+      <h2 style="margin-top:0">Labs tipo PBQ</h2>
+      <p class="meta">Escenarios en inglés con artefactos reales (logs, configs, cabeceras, salidas de comandos) y tareas de elegir, ordenar, emparejar y calcular, como las <em>performance-based questions</em> del examen.</p>
+      <div class="tile-grid" id="labGrid"></div>
+    </div>
+
+    <div class="card" id="evaluaciones">
+      <h2 style="margin-top:0">Evaluaciones</h2>
+      <p class="meta" id="bankInfo">Banco de preguntas únicas en inglés: ninguna se repite entre el diagnóstico, las evaluaciones y los simulacros.</p>
+      <div class="tile-grid" id="evalGrid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 style="margin-top:0"><span class="en-badge">EN</span> Exam English</h2>
+        <p class="meta">Para no estudiar en español y bloquearte en inglés el día del examen.</p>
+        <div class="tile-grid" id="englishGrid"></div>
+      </div>
+      <div class="card" id="flashcards">
+        <h2 style="margin-top:0">Flashcards (repetición espaciada)</h2>
+        <p class="meta">Sistema Leitner: lo que fallas vuelve pronto; lo que dominas, cada vez menos.</p>
+        <div class="tile-grid" id="flashGrid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Referencia rápida</h2>
+      <div class="tile-grid" id="refGrid"></div>
+    </div>
+    <p class="meta" style="text-align:center">Tu progreso se guarda en este navegador. Usa <a href="progreso.html">Mi progreso</a> → Exportar para llevarlo a otro equipo.</p>
+  </div>
+
+  <script src="shared/sx-core.js"></script>
+  <script src="shared/course-data.js"></script>
+  <script src="shared/course.js"></script>
+  <script src="shared/kit-manifest.js"></script>
+  <script src="shared/doc.js"></script>
+  <script>
+  (function () {
+    var M = window.SX_MANIFEST || { labs: [], byObj: {}, questions: 0 };
+    var visited = SX.store.get("visited", null) || (function () { try { return JSON.parse(localStorage.getItem("sx-visited") || "{}"); } catch (e) { return {}; } })();
+    var labsDone = SX.store.get("labs", {});
+    var hist = SX.store.get("qhist", {});
+    var mistakes = SX.store.get("mistakes", {});
+    var results = SX.store.get("results", []);
+
+    var WEEKS = [
+      ["00", "semana-00-nivelacion", "Nivelación: certificaciones previas", "Network+, Security+, Cloud+, CySA+ y PenTest+ exprés", ["niv"]],
+      ["01", "semana-01-fundamentos", "Fundamentos y diagnóstico", "Cripto y PKI desde cero · método", ["base"]],
+      ["02", "semana-02-grc", "Governance, risk & compliance", "Políticas, riesgo, BIA, regulaciones", ["1.1", "1.2", "1.3"]],
+      ["03", "semana-03-grc-threat", "Threat modeling + IA", "STRIDE, ATT&CK, amenazas a LLMs", ["1.4", "1.5"]],
+      ["04", "semana-04-arch-resilient", "Arquitectura resiliente", "Ubicación de componentes, SDLC, controles", ["2.1", "2.2", "2.3"]],
+      ["05", "semana-05-arch-access", "Identidad, acceso y PKI", "SAML, OAuth/OIDC, modelos de acceso, PKI", ["2.4"]],
+      ["06", "semana-06-arch-cloud-zt", "Cloud + Zero Trust", "CASB, contenedores, NIST 800-207, SASE", ["2.5", "2.6"]],
+      ["07", "semana-07-eng-iam", "IAM troubleshooting + endpoints", "Kerberos, federación, EDR, hardening", ["3.1", "3.2"]],
+      ["08", "semana-08-eng-network-hw", "Red, hardware y OT", "DNS, email, TLS, TPM, Purdue", ["3.3", "3.4", "3.5"]],
+      ["09", "semana-09-eng-automation", "Automatización", "Scripting, IaC, SOAR, SCAP", ["3.6"]],
+      ["10", "semana-10-eng-crypto", "Criptografía avanzada", "PQC, AEAD, envelope, casos de uso", ["3.7", "3.8"]],
+      ["11", "semana-11-ops-siem", "SIEM + vulnerabilidades", "Correlación, baselines, secure code", ["4.1", "4.2"]],
+      ["12", "semana-12-ops-hunting-ir", "Hunting + respuesta a incidentes", "Sigma/YARA, STIX/TAXII, forense", ["4.3", "4.4"]],
+      ["13", "semana-13-simulacro", "Simulacro 1", "90 preguntas, 165 min", ["sim"]],
+      ["14", "semana-14-calibracion", "Simulacro 2 + go/no-go", "Calibración y decisión", ["sim"]],
+    ];
+    var LABS = [
+      ["lab-01-threat-model", "Threat modeling (STRIDE)", ["1.4"]],
+      ["lab-02-iam-policy", "Access design & IAM policy", ["2.4"]],
+      ["lab-03-pki-chain", "PKI chain of trust", ["2.4", "3.3"]],
+      ["lab-04-siem-correlation", "SIEM correlation", ["4.1"]],
+      ["lab-05-sigma-rules", "Detection rules: Sigma, YARA, Snort", ["4.3"]],
+      ["lab-06-incident-response", "Ransomware incident response", ["4.4"]],
+      ["lab-07-crypto-analysis", "Crypto architecture review", ["3.7", "3.8"]],
+      ["lab-08-network-troubleshoot", "Network troubleshooting", ["3.3"]],
+      ["lab-09-cloud-security", "Cloud security audit", ["2.5"]],
+      ["lab-10-automation-scripts", "Security automation", ["3.6"]],
+      ["lab-11-email-security", "Email authentication troubleshooting", ["3.3"]],
+      ["lab-12-ot-ics", "OT/ICS water plant", ["3.5"]],
+      ["lab-13-ai-security", "Securing an AI assistant", ["1.5"]],
+      ["lab-14-secure-code", "Secure code review", ["4.2"]],
+      ["lab-15-forensics", "Forensics & timeline", ["4.4"]],
+      ["lab-16-risk-bia", "Risk & BIA workshop", ["1.2", "1.3"]],
+      ["lab-17-iam-troubleshooting", "IAM troubleshooting", ["3.1"]],
+      ["lab-18-hardware-root-of-trust", "Hardware root of trust", ["3.4"]],
+      ["lab-19-architecture-placement", "Secure architecture placement", ["2.1", "2.3"]],
+      ["lab-20-zero-trust", "Zero Trust migration", ["2.6"]],
+    ];
+    var EVALS = [
+      ["evaluaciones/nivelacion-diagnostico.html", "Diagnóstico de nivelación", "Semana 00 · 25 preguntas · 5 certificaciones previas", "diag-nivelacion"],
+      ["evaluaciones/diagnostico-inicial.html", "Diagnóstico inicial", "Día 1 · 40 preguntas · 4 dominios", "diagnostico"],
+      ["evaluaciones/eval-dominio-1.html", "Evaluación Dominio 1", "GRC · tras la semana 03", "eval-d1"],
+      ["evaluaciones/eval-dominio-2.html", "Evaluación Dominio 2", "Arquitectura · tras la semana 06", "eval-d2"],
+      ["evaluaciones/eval-dominio-3.html", "Evaluación Dominio 3", "Ingeniería · tras la semana 10", "eval-d3"],
+      ["evaluaciones/eval-dominio-4.html", "Evaluación Dominio 4", "Operaciones · tras la semana 12", "eval-d4"],
+      ["evaluaciones/simulacro-final-1.html", "Simulacro final 1", "90 preguntas · 165 min · modo examen", "simulacro-1"],
+      ["evaluaciones/simulacro-final-2.html", "Simulacro final 2", "90 preguntas distintas · 165 min", "simulacro-2"],
+      ["evaluaciones/practica.html", "Práctica a medida", "Elige objetivos, cantidad y modo", "practica"],
+      ["evaluaciones/repaso.html", "Repasar mis errores", "Tus fallos, hasta acertarlos 2 veces", "repaso"],
+    ];
+    var ENGLISH = [
+      ["cheatsheets/cs-exam-english.html", "Cheatsheet de stems", "BEST, FIRST, LEAST y frases trampa"],
+      ["evaluaciones/drill-exam-english.html", "Drill de lectura", "¿Qué te está pidiendo el enunciado?"],
+      ["flashcards/flashcards-exam-english.html", "Flashcards de stems", "Frases típicas de CompTIA"],
+      ["flashcards/flashcards-vocabulario.html", "Vocabulario EN↔ES", "Todos los glosarios semanales"],
+      ["glosario.html", "Glosario buscable", "Término, traducción y frase de examen"],
+    ];
+    var FLASH = [["acronimos", "Acrónimos"], ["vocabulario", "Vocabulario EN↔ES"], ["frameworks", "Frameworks"], ["crypto", "Criptografía"], ["attacks", "Ataques"], ["tools", "Herramientas"], ["exam-english", "Exam English"]];
+    var REF = [
+      ["exam-objectives.html", "Mapa oficial de objetivos", "23 objetivos con todos sus sub-temas"],
+      ["semana-00-nivelacion/README.html", "Nivelación exprés", "Network+, Security+, Cloud+, CySA+, PenTest+"],
+      ["semana-01-fundamentos/teoria-cripto-pki.html", "Cripto y PKI desde cero", "El módulo base: buzón, sello, TLS"],
+      ["acronyms.html", "Acrónimos", "Referencia alfabética"],
+      ["cheatsheets/cs-grc-frameworks.html", "Cheatsheet GRC", "Frameworks y documentos"],
+      ["cheatsheets/cs-threat-modeling.html", "Cheatsheet threat modeling", "STRIDE, ATT&CK, Kill Chain"],
+      ["cheatsheets/cs-iam-access-control.html", "Cheatsheet IAM", "Modelos de acceso y federación"],
+      ["cheatsheets/cs-cloud-zero-trust.html", "Cheatsheet cloud / ZT", "Responsabilidad compartida, ZT"],
+      ["cheatsheets/cs-network-security.html", "Cheatsheet red", "DNS, email, TLS"],
+      ["cheatsheets/cs-crypto-algorithms.html", "Cheatsheet cripto", "Algoritmos y modos"],
+      ["cheatsheets/cs-siem-hunting.html", "Cheatsheet SIEM / hunting", "Correlación y reglas"],
+      ["cheatsheets/cs-incident-response.html", "Cheatsheet IR", "Fases y evidencia"],
+    ];
+
+    function tile(href, top, title, desc, done, extra) {
+      return '<a class="tile' + (done ? " done" : "") + '" href="' + href + '"' + (extra || "") + '><div class="t-top">' + top + '</div><div class="t-title">' + SX.esc(title) + '</div><div class="t-desc">' + desc + "</div></a>";
+    }
+    function seen(prefix) { return Object.keys(visited).some(function (k) { return k.indexOf(prefix) === 0; }); }
+
+    document.getElementById("weeks").innerHTML = WEEKS.map(function (w) {
+      var tags = w[4].map(function (o) { return /^\d\.\d$/.test(o) ? o : o === "base" ? "base" : o === "niv" ? "nivelación" : "simulacro"; }).join(" · ");
+      var wp = window.SXCourse && SXCourse.weekProgress(w[0]);
+      var bar = wp ? '<div class="sx-tile-bar">' + SXCourse.meter(wp.doneMin, wp.minutes) + '<span class="sx-tb-t">' + SXCourse.fmtH(wp.doneMin) + " h de " + SXCourse.fmtH(wp.minutes) + " h · " + wp.doneCount + "/" + wp.total + "</span></div>" : "";
+      return tile(w[1] + "/README.html", "Semana " + w[0] + " · " + tags, w[2], SX.esc(w[3]) + bar, wp ? wp.doneCount === wp.total : seen(w[1] + "/teoria"));
+    }).join("");
+
+    var LI = M.labInfo || {};
+    document.getElementById("labGrid").innerHTML = LABS.map(function (l, i) {
+      var exists = !M.labs.length || M.labs.indexOf(l[0]) >= 0;
+      var info = LI[l[0]] || {};
+      var title = info.title || l[1], objs = (info.objectives && info.objectives.length) ? info.objectives : l[2];
+      var best = labsDone["lab-" + String(i + 1).padStart(2, "0")] || labsDone[l[0]];
+      var desc = "Obj " + objs.join(", ") + (info.steps ? " · " + info.steps + " pasos" : "") + (info.minutes ? " · ~" + info.minutes + " min" : "") +
+        (best ? ' · <span class="' + (best.best >= 85 ? "pct-ok" : best.best >= 70 ? "pct-warn" : "pct-low") + '">mejor: ' + best.best + "%</span>" : "") +
+        (exists ? (info.v2 === false ? " · <em>versión básica</em>" : "") : " · <em>en preparación</em>");
+      return tile(exists ? "labs/" + l[0] + "/index.html" : "#labs", "Lab " + String(i + 1).padStart(2, "0"), title, desc, best && best.best >= 85, exists ? "" : ' style="opacity:.55"');
+    }).join("");
+
+    var last = {};
+    results.forEach(function (r) { last[r.quiz] = r; });
+    document.getElementById("evalGrid").innerHTML = EVALS.map(function (e) {
+      var r = last[e[3]];
+      var desc = SX.esc(e[2]) + (r ? ' · último: <span class="' + (r.pct >= 80 ? "pct-ok" : r.pct >= 65 ? "pct-warn" : "pct-low") + '">' + r.pct + "%</span>" : "");
+      if (e[3] === "repaso") desc = Object.keys(mistakes).length + " preguntas pendientes";
+      return tile(e[0], e[3] === "repaso" ? "Refuerzo" : e[3] === "practica" ? "Entrenamiento" : "Evaluación", e[1], desc, r && r.pct >= 80);
+    }).join("");
+    if (M.questions) document.getElementById("bankInfo").textContent = M.questions + " preguntas únicas en inglés (con la explicación de cada opción en español). Ninguna se repite entre el diagnóstico, las evaluaciones y los simulacros.";
+
+    document.getElementById("englishGrid").innerHTML = ENGLISH.map(function (e) { return tile(e[0], "Exam English", e[1], SX.esc(e[2])); }).join("");
+    document.getElementById("flashGrid").innerHTML = FLASH.map(function (f) {
+      var st = SX.store.get("fc-" + f[0], {}), n = Object.keys(st).length, mastered = Object.keys(st).filter(function (k) { return st[k] >= 5; }).length;
+      return tile("flashcards/flashcards-" + f[0] + ".html", "Mazo", f[1], n ? mastered + " dominadas · " + n + " vistas" : "Sin empezar");
+    }).join("");
+    document.getElementById("refGrid").innerHTML = REF.map(function (r) { return tile(r[0], "Referencia", r[1], SX.esc(r[2])); }).join("");
+
+    // estado
+    var byObj = {};
+    Object.keys(hist).forEach(function (id) { var o = id.split("-")[0]; if (!SX.OBJ[o]) return; (byObj[o] = byObj[o] || [0, 0]); byObj[o][0] += hist[id].l; byObj[o][1]++; });
+    var dom = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+    Object.keys(byObj).forEach(function (o) { var d = SX.domainOf(o); dom[d][0] += byObj[o][0]; dom[d][1] += byObj[o][1]; });
+    var seenAll = Object.keys(hist).length;
+    var answered = Object.keys(hist).filter(function (id) { return /^\d\.\d-/.test(id); }).length; // solo el banco CAS-005
+    var h = "";
+    if (!seenAll) {
+      h = "<p>Aún no has respondido preguntas. Empieza por el <a href='evaluaciones/nivelacion-diagnostico.html'>diagnóstico de nivelación</a> (qué módulos previos necesitas) y sigue con el <a href='evaluaciones/diagnostico-inicial.html'>diagnóstico inicial</a> de SecurityX (qué dominios atacar primero).</p>";
+    } else {
+      var readiness = 0, wsum = 0;
+      ["1", "2", "3", "4"].forEach(function (d) { if (dom[d][1]) { readiness += SX.WEIGHTS[d] * (dom[d][0] / dom[d][1]); wsum += SX.WEIGHTS[d]; } });
+      var cover = Math.round(100 * answered / (M.questions || answered));
+      var rd = wsum ? Math.round(100 * readiness / wsum) : 0;
+      h += '<div class="score-big ' + (rd >= 80 ? "pct-ok" : rd >= 65 ? "pct-warn" : "pct-low") + '" style="font-size:2rem">' + rd + '%</div><div class="meta">preparación estimada (último intento de cada pregunta, ponderado por peso de dominio) · cobertura del banco: ' + cover + "%</div>";
+      ["1", "2", "3", "4"].forEach(function (d) {
+        var p = dom[d][1] ? Math.round(100 * dom[d][0] / dom[d][1]) : 0;
+        h += '<div class="bar-row" style="grid-template-columns:120px 1fr 48px"><span>' + d + ". " + SX.DOMAIN_ES[d] + '</span><div class="bar-track"><div class="bar-fill ' + SX.pctClass(p) + '" style="width:' + p + '%"></div></div><span>' + (dom[d][1] ? p + "%" : "—") + "</span></div>";
+      });
+    }
+    var nm = Object.keys(mistakes).length, nl = Object.keys(labsDone).length;
+    h += '<div class="btn-row"><a class="btn btn-sm" href="evaluaciones/repaso.html">🔁 ' + nm + ' errores pendientes</a><span class="badge">🧪 ' + nl + ' labs hechos</span><span class="badge">📝 ' + seenAll + ' preguntas vistas</span></div>';
+    document.getElementById("statusBody").innerHTML = h;
+
+    // fecha de examen y ritmo: cuántas h/semana necesitas y a qué ritmo vas
+    function renderPlan() {
+      var el = document.getElementById("planBox"), C = window.SXCourse;
+      if (!el || !C) { if (el) el.style.display = "none"; return; }
+      var plan = SX.store.get("plan", {}), p = C.progress(), DAY = 864e5;
+      var fdate = function (t) { return new Date(t).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }); };
+      var h = '<label for="examDate">📅 Fecha de tu examen <input type="date" id="examDate" value="' + SX.esc(plan.exam || "") + '"></label>';
+      if (!plan.exam) {
+        h += '<div class="sx-pl-out meta">Ponla y te digo cuántas horas por semana necesitas y si tu ritmo real llega a tiempo.</div>';
+      } else {
+        var exam = new Date(plan.exam + "T09:00:00").getTime(), days = Math.ceil((exam - Date.now()) / DAY);
+        var leftMin = Math.max(0, p.totalMin - p.doneMin), recent = 0, since = Date.now() - 14 * DAY;
+        C.doneLog().forEach(function (x) { if (x.t >= since) recent += x.minutes; });
+        if (days < 0) h += '<div class="sx-pl-out meta">Esa fecha ya pasó. Si vas a repetir el examen, pon la nueva.</div>';
+        else if (!leftMin) h += '<div class="sx-pl-out">Curso completado y quedan <strong>' + days + " días</strong>: dedícalos a simulacros, a tu cola de errores y al repaso espaciado.</div>";
+        else {
+          // el curso debería acabar una semana antes del examen, para repasar con calma
+          var needWeek = leftMin / (Math.max(1, days - 7) / 7);
+          var cls = needWeek <= 9 * 60 ? "ok" : needWeek <= 14 * 60 ? "warn" : "bad";
+          h += '<div class="sx-pl-out">Faltan <strong>' + days + " días</strong> y " + C.fmtH(leftMin) + " h de curso. Para terminar una semana antes del examen necesitas <strong class=\"" + cls + '">' + C.fmtH(needWeek) + " h/semana</strong>.";
+          if (recent > 0) {
+            var finish = Date.now() + (leftMin / (recent / 14)) * DAY, onTime = finish <= exam - 7 * DAY;
+            h += " Tu ritmo de las últimas 2 semanas: <strong>" + C.fmtH(recent / 2) + ' h/semana</strong> → terminarías hacia el <strong class="' + (onTime ? "ok" : "warn") + '">' + fdate(finish) + "</strong>" + (onTime ? " ✓" : ": sube el ritmo o mueve la fecha") + ".";
+          } else h += " Cuando completes actividades verás aquí tu ritmo real y la fecha a la que terminarías.";
+          if (cls === "bad") h += " <em>Es un ritmo muy exigente; valora mover la fecha.</em>";
+          h += "</div>";
+        }
+      }
+      el.innerHTML = h;
+      el.querySelector("#examDate").addEventListener("change", function (e) {
+        var pl = SX.store.get("plan", {});
+        if (e.target.value) pl.exam = e.target.value; else delete pl.exam;
+        SX.store.set("plan", pl);
+        renderPlan();
+      });
+    }
+    renderPlan();
+
+    // continuar donde lo dejaste + repaso espaciado
+    function renderResume() {
+      var el = document.getElementById("resume"), C = window.SXCourse;
+      if (!el || !C) { if (el) el.style.display = "none"; return; }
+      var p = C.progress(), l = C.last(), pend = C.firstPending();
+      var wk = function (a) { return "Semana " + a.week + " · " + a.title; };
+      var hh = '<div class="btn-row" style="margin-top:0">';
+      if (l && C.resumeUrl()) {
+        hh += '<a class="btn btn-primary btn-lg" id="btnResume" data-sx-go="' + l.a.id + '" href="' + C.resumeUrl() + '">▶ Continuar donde lo dejaste: ' + SX.esc(wk(l.a)) + "</a>";
+      } else if (pend) {
+        hh += '<a class="btn btn-primary btn-lg" id="btnResume" data-sx-go="' + pend.id + '" href="' + SX.root + pend.url + '">▶ Empezar el curso</a>';
+      }
+      if (pend && (!l || pend.id !== l.a.id)) {
+        hh += ' <a class="btn" id="btnPending" data-sx-go="' + pend.id + '" href="' + SX.root + pend.url + '">Siguiente pendiente: ' + SX.esc(pend.title) + "</a>";
+      }
+      if (!pend) hh += '<strong>¡Has completado todo el curso!</strong>';
+      hh += "</div>";
+      hh += C.meter(p.doneMin, p.totalMin) + '<div class="meta">' + C.fmtH(p.doneMin) + " h de " + C.fmtH(p.totalMin) + " h cubiertas · " + p.doneCount + "/" + p.total + " actividades · " + p.pct + " %</div>";
+      var ss = C.spacedStats ? C.spacedStats() : null;
+      if (ss && ss.due) {
+        hh += '<div class="sx-spaced is-due"><span class="sx-sp-t">🧠 <strong>Repaso espaciado:</strong> ' + ss.due + (ss.due === 1 ? " lección toca" : " lecciones tocan") + " hoy (3 preguntas cada una, unos " + Math.max(2, ss.due * 2) + " min). Volver a lo ya estudiado en el momento justo es lo que lo fija.</span>" +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnSpaced">Repasar ahora</button></div>';
+      } else if (ss && (ss.next || ss.consolidated)) {
+        hh += '<div class="sx-spaced"><span class="sx-sp-t">🧠 Repaso espaciado al día' + (ss.next ? ". Próximo repaso: " + new Date(ss.next).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" }) : "") + (ss.consolidated ? " · " + ss.consolidated + " lecciones consolidadas" : "") + ".</span></div>";
+      }
+      el.innerHTML = hh;
+      var bs = document.getElementById("btnSpaced");
+      if (bs) bs.addEventListener("click", function () { C.startSpaced(); });
+    }
+    renderResume();
+    // los repasos y las actividades completadas actualizan el hub sin recargar
+    document.addEventListener("sx-course-change", function () { renderResume(); renderPlan(); });
+  })();
+  </script>
+</body>
+</html>

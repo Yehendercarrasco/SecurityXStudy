@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Árbol de decisión: troubleshooting de SSO con SAML y OIDC</title>
+  <desc id="d">Según dónde aparece el error (en el IdP antes del login, en el SP o RP tras el login, en bucle de redirecciones o en el paso de MFA) se muestra la causa más probable en SAML y en OIDC y la comprobación que la confirma.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+  </defs>
+  <rect width="1000" height="700" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">SSO troubleshooting: ¿dónde aparece el error?</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Empieza por ubicar el fallo en el recorrido; la causa casi siempre está en una comparación que no coincide (URL, reloj, clave, nombre).</text>
+
+  <rect x="350" y="80" width="300" height="46" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="500" y="108" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">"El login no funciona" (SSO)</text>
+
+  <g stroke="#8b9bb4" stroke-width="2" fill="none">
+    <path d="M500,126 L500,146 L130,146 L130,166" marker-end="url(#arr)"/>
+    <path d="M500,126 L500,146 L370,146 L370,166" marker-end="url(#arr)"/>
+    <path d="M500,126 L500,146 L630,146 L630,166" marker-end="url(#arr)"/>
+    <path d="M500,126 L500,146 L870,146 L870,166" marker-end="url(#arr)"/>
+  </g>
+
+  <g font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <rect x="20" y="168" width="220" height="62" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="130" y="192">1. Error en el IdP</text><text x="130" y="212" font-size="12" font-weight="400" fill="#8b9bb4">antes de pedir credenciales</text>
+    <rect x="260" y="168" width="220" height="62" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="370" y="192">2. Error en la app</text><text x="370" y="212" font-size="12" font-weight="400" fill="#8b9bb4">tras autenticarse en el IdP</text>
+    <rect x="520" y="168" width="220" height="62" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="630" y="192">3. Bucle de redirecciones</text><text x="630" y="212" font-size="12" font-weight="400" fill="#8b9bb4">IdP ⇄ app sin entrar</text>
+    <rect x="760" y="168" width="220" height="62" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <text x="870" y="192">4. Falla el segundo factor</text><text x="870" y="212" font-size="12" font-weight="400" fill="#8b9bb4">código o push</text>
+  </g>
+
+  <!-- col 1 -->
+  <rect x="20" y="250" width="220" height="420" rx="12" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="32" y="274" font-weight="700" fill="#22d3ee">SAML</text>
+    <text x="32" y="294">Unknown entityID / ACS URL</text>
+    <text x="32" y="310">no registrada.</text>
+    <text x="32" y="330" fill="#22c55e" font-weight="600">Comprueba: entityID y ACS</text>
+    <text x="32" y="346" fill="#22c55e" font-weight="600">idénticos en SP e IdP.</text>
+    <text x="32" y="396" font-weight="700" fill="#22d3ee">OIDC / OAuth</text>
+    <text x="32" y="416">redirect_uri mismatch.</text>
+    <text x="32" y="436">Comparación exacta: esquema,</text>
+    <text x="32" y="452">host, ruta, barra final.</text>
+    <text x="32" y="472" fill="#22c55e" font-weight="600">Comprueba: URI registrada</text>
+    <text x="32" y="488" fill="#22c55e" font-weight="600">vs. la del request.</text>
+    <text x="32" y="540" font-style="italic" fill="#8b9bb4" font-size="12">También: client_id desconocido,</text>
+    <text x="32" y="556" font-style="italic" fill="#8b9bb4" font-size="12">app deshabilitada, usuario sin</text>
+    <text x="32" y="572" font-style="italic" fill="#8b9bb4" font-size="12">asignar a la aplicación.</text>
+  </g>
+
+  <!-- col 2 -->
+  <rect x="260" y="250" width="220" height="420" rx="12" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="272" y="274" font-weight="700" fill="#22d3ee">SAML</text>
+    <text x="272" y="294">Firma inválida → certificado</text>
+    <text x="272" y="310">de firma rotado: refrescar</text>
+    <text x="272" y="326">metadata.</text>
+    <text x="272" y="346">NotBefore / NotOnOrAfter →</text>
+    <text x="272" y="362">desfase de reloj (NTP).</text>
+    <text x="272" y="382">Audience ≠ entityID del SP.</text>
+    <text x="272" y="402">Falta NameID / atributo →</text>
+    <text x="272" y="418">attribute mapping.</text>
+    <text x="272" y="458" font-weight="700" fill="#22d3ee">OIDC / OAuth</text>
+    <text x="272" y="478">invalid_grant: code caducado,</text>
+    <text x="272" y="494">reutilizado, o PKCE distinto.</text>
+    <text x="272" y="514">Firma del JWT / kid no</text>
+    <text x="272" y="530">encontrado → JWKS rotado.</text>
+    <text x="272" y="550">iss o aud no coinciden.</text>
+    <text x="272" y="570">exp / nbf → reloj.</text>
+    <text x="272" y="590">insufficient scope → scopes.</text>
+    <text x="272" y="640" font-style="italic" fill="#8b9bb4" font-size="12">Herramienta: decodificar la</text>
+    <text x="272" y="656" font-style="italic" fill="#8b9bb4" font-size="12">assertion / el JWT y comparar.</text>
+  </g>
+
+  <!-- col 3 -->
+  <rect x="520" y="250" width="220" height="420" rx="12" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="532" y="274" font-weight="700" fill="#f59e0b">Causas comunes</text>
+    <text x="532" y="298">La app no guarda su cookie</text>
+    <text x="532" y="314">de sesión (SameSite, Secure,</text>
+    <text x="532" y="330">dominio, HTTP tras un proxy).</text>
+    <text x="532" y="356">El balanceador no conserva</text>
+    <text x="532" y="372">la sesión entre nodos.</text>
+    <text x="532" y="398">Autenticado pero sin</text>
+    <text x="532" y="414">autorización (claim de rol</text>
+    <text x="532" y="430">ausente): la app reenvía.</text>
+    <text x="532" y="456">RelayState / state perdido</text>
+    <text x="532" y="472">por un proxy o caché.</text>
+    <text x="532" y="498">Reloj: la assertion se</text>
+    <text x="532" y="514">rechaza y se reintenta.</text>
+    <text x="532" y="560" fill="#22c55e" font-weight="600">Comprueba: pestaña Network</text>
+    <text x="532" y="576" fill="#22c55e" font-weight="600">(Set-Cookie) y logs del SP.</text>
+  </g>
+
+  <!-- col 4 -->
+  <rect x="760" y="250" width="220" height="420" rx="12" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="772" y="274" font-weight="700" fill="#f59e0b">TOTP (RFC 6238)</text>
+    <text x="772" y="294">Código siempre inválido →</text>
+    <text x="772" y="310">reloj del móvil o del</text>
+    <text x="772" y="326">servidor desviado.</text>
+    <text x="772" y="346" fill="#22c55e" font-weight="600">Sincroniza la hora del</text>
+    <text x="772" y="362" fill="#22c55e" font-weight="600">dispositivo y resincroniza.</text>
+    <text x="772" y="402" font-weight="700" fill="#f59e0b">Push</text>
+    <text x="772" y="422">Rachas de rechazos o sin</text>
+    <text x="772" y="438">respuesta y un "approve"</text>
+    <text x="772" y="454">final = MFA fatigue.</text>
+    <text x="772" y="474" fill="#22c55e" font-weight="600">Number matching, límite de</text>
+    <text x="772" y="490" fill="#22c55e" font-weight="600">intentos, bloquear cuenta.</text>
+    <text x="772" y="530" font-weight="700" fill="#f59e0b">Fallback SMS</text>
+    <text x="772" y="550">Es el eslabón débil: quítalo</text>
+    <text x="772" y="566">para cuentas privilegiadas;</text>
+    <text x="772" y="582">usa FIDO2 / passkeys.</text>
+  </g>
+</svg>

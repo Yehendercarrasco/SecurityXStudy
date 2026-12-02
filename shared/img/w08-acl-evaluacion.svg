@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">ACL evaluation: top-down, first match, implicit deny</title>
+  <desc id="d">Un paquete SSH del host 10.20.9.50 se compara con una ACL de arriba abajo. La regla 10 (todo 10.20.9.0/24) coincide primero y lo permite, así que la regla 30, que debía denegar a ese host, queda sombreada y nunca coincide. Al final está el implicit deny. A la derecha, el arreglo y el caso de una ACL stateless que necesita una regla para el tráfico de retorno.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">ACL evaluation: top-down, first match, implicit deny</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">El paquete baja regla a regla y la primera coincidencia decide; lo que nada permite muere en el deny implícito.</text>
+
+  <!-- Paquete -->
+  <rect x="30" y="92" width="220" height="150" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="50" y="118" font-size="15" font-weight="700" fill="#e8eef5">Paquete entrante</text>
+  <text x="50" y="142" font-size="12.5" fill="#cbd5e1">TCP 10.20.9.50:51514</text>
+  <text x="50" y="160" font-size="12.5" fill="#cbd5e1">→ 10.50.1.10:22 (SSH)</text>
+  <text x="50" y="178" font-size="12.5" fill="#cbd5e1">Gi0/2 · inbound</text>
+  <text x="50" y="200" font-size="11.5" fill="#8b9bb4" font-style="italic">jump host del contratista</text>
+  <text x="50" y="224" font-size="12.5" font-weight="700" fill="#fca5a5">Requisito: sin SSH</text>
+
+  <!-- Resultado -->
+  <rect x="30" y="258" width="220" height="112" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="50" y="284" font-size="15" font-weight="700" fill="#e8eef5">Resultado real</text>
+  <text x="50" y="308" font-size="13" font-weight="700" fill="#fca5a5">PERMIT por la regla 10</text>
+  <text x="50" y="330" font-size="12.5" fill="#cbd5e1">El contratista entra por SSH</text>
+  <text x="50" y="348" font-size="12.5" fill="#cbd5e1">aunque exista la regla 30</text>
+
+  <rect x="30" y="386" width="220" height="116" rx="12" fill="#1a2332" stroke="#2d3a4f" stroke-width="2"/>
+  <text x="50" y="412" font-size="15" font-weight="700" fill="#e8eef5">Por qué</text>
+  <text x="50" y="436" font-size="12.5" fill="#cbd5e1">Gana la primera coincidencia:</text>
+  <text x="50" y="454" font-size="12.5" fill="#cbd5e1">la 10 (todo 10.20.9.0/24)</text>
+  <text x="50" y="472" font-size="12.5" fill="#cbd5e1">incluye a 10.20.9.50 y la</text>
+  <text x="50" y="490" font-size="12.5" fill="#cbd5e1">búsqueda se detiene ahí</text>
+
+  <!-- ACL -->
+  <rect x="280" y="92" width="440" height="410" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="300" y="118" font-size="15" font-weight="700" fill="#e8eef5">ip access-list extended ADMIN-TO-SERVERS</text>
+  <text x="300" y="137" font-size="11.5" fill="#8b9bb4" font-style="italic">se evalúa por número de secuencia, de arriba abajo</text>
+
+  <rect x="300" y="150" width="390" height="58" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="314" y="173" font-size="12.5" fill="#e8eef5">10 permit tcp 10.20.9.0/24 → 10.50.0.0/16 eq 22</text>
+  <text x="314" y="195" font-size="12" font-weight="700" fill="#86efac">✓ MATCH → permit y STOP (4182 matches)</text>
+
+  <rect x="300" y="218" width="390" height="58" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <text x="314" y="241" font-size="12.5" fill="#cbd5e1">20 permit tcp 10.20.9.0/24 → 10.50.0.0/16 eq 3389</text>
+  <text x="314" y="263" font-size="12" fill="#8b9bb4" font-style="italic">no se evalúa: la búsqueda ya terminó</text>
+
+  <rect x="300" y="286" width="390" height="58" rx="8" fill="#1a2332" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="314" y="309" font-size="12.5" fill="#cbd5e1">30 deny tcp host 10.20.9.50 → 10.50.0.0/16 eq 22 log</text>
+  <text x="314" y="331" font-size="12" font-weight="700" fill="#fca5a5">✗ SHADOWED: nunca coincide (sin contador)</text>
+
+  <rect x="300" y="354" width="390" height="58" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <text x="314" y="377" font-size="12.5" fill="#cbd5e1">40 permit icmp 10.20.9.0/24 → 10.50.0.0/16 echo</text>
+  <text x="314" y="399" font-size="12" fill="#8b9bb4" font-style="italic">no se evalúa</text>
+
+  <rect x="300" y="422" width="390" height="66" rx="8" fill="#1a2332" stroke="#ef4444" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="314" y="447" font-size="13" font-weight="700" fill="#e8eef5">(implícito) deny ip any any</text>
+  <text x="314" y="470" font-size="11.5" fill="#8b9bb4" font-style="italic">invisible, sin contador ni log → añade «deny ip any any log»</text>
+
+  <line x1="700" y1="156" x2="700" y2="484" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="717" y="420" font-size="11" fill="#8b9bb4" transform="rotate(-90 717 420)">orden de evaluación</text>
+  <line x1="252" y1="179" x2="297" y2="179" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <!-- Arreglo -->
+  <rect x="750" y="92" width="220" height="222" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="770" y="118" font-size="15" font-weight="700" fill="#e8eef5">El arreglo</text>
+  <text x="770" y="144" font-size="12.5" fill="#cbd5e1">1. Lo específico, arriba:</text>
+  <text x="782" y="163" font-size="12" fill="#86efac">5 deny tcp host 10.20.9.50</text>
+  <text x="782" y="180" font-size="12" fill="#86efac">10.50.0.0 0.0.255.255 eq 22 log</text>
+  <text x="770" y="204" font-size="12.5" fill="#cbd5e1">2. Quita la regla muerta:</text>
+  <text x="782" y="222" font-size="12" fill="#86efac">no 30</text>
+  <text x="770" y="246" font-size="12.5" fill="#cbd5e1">3. Verifica contadores:</text>
+  <text x="782" y="264" font-size="12" fill="#86efac">show access-lists</text>
+  <text x="770" y="288" font-size="12.5" fill="#cbd5e1">4. ¿Interfaz y sentido</text>
+  <text x="782" y="305" font-size="12.5" fill="#cbd5e1">correctos? (in / out)</text>
+
+  <!-- Stateless -->
+  <rect x="750" y="328" width="220" height="174" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="770" y="354" font-size="15" font-weight="700" fill="#e8eef5">ACL stateless (NACL)</text>
+  <text x="770" y="377" font-size="12.5" fill="#cbd5e1">No recuerda la ida:</text>
+  <text x="770" y="398" font-size="12" fill="#67e8f9">→ cliente:51514 → srv:443</text>
+  <text x="770" y="417" font-size="12" fill="#67e8f9">← srv:443 → cliente:51514</text>
+  <text x="770" y="440" font-size="12.5" fill="#cbd5e1">la vuelta necesita su regla:</text>
+  <text x="770" y="459" font-size="12.5" font-weight="700" fill="#fcd34d">salida TCP 1024-65535</text>
+  <text x="770" y="484" font-size="11" fill="#8b9bb4" font-style="italic">Stateful (SG, firewall): automático</text>
+
+  <!-- Exam -->
+  <rect x="30" y="518" width="940" height="60" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <text x="50" y="542" font-size="13" fill="#e8eef5"><tspan font-weight="700">Exam:</tspan> rule shadowing · first match · implicit deny · zero hits · return traffic / ephemeral ports · resequence the ACL</text>
+  <text x="50" y="563" font-size="11.5" fill="#8b9bb4" font-style="italic">Pista: «la regla de deny tiene 0 coincidencias» → una regla más amplia por encima la sombrea.</text>
+</svg>

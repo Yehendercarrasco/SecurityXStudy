@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">ISA/IEC 62443: zones and conduits con unidirectional gateway</title>
+  <desc id="d">Zonas de una planta: enterprise, IDMZ, supervisory, control y safety, cada una con su security level objetivo (SL-T). Entre zonas solo hay conduits con controles: un firewall entre IT y la DMZ, un unidirectional gateway que solo deja salir datos de OT hacia la DMZ, un firewall OT con inspección profunda hacia los PLC y un conduit de solo lectura hacia el sistema de seguridad (SIS). A la derecha, cómo funciona un data diode y qué significa cada security level.</desc>
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="660" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">ISA/IEC 62443: zones and conduits</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Agrupa los activos con los mismos requisitos (zone) y controla cada canal entre zonas (conduit). Cada uno lleva su security level objetivo.</text>
+
+  <!-- Zona A: Enterprise -->
+  <rect x="30" y="88" width="610" height="62" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="112" font-size="14" font-weight="700" fill="#e8eef5">Enterprise zone (IT)</text>
+  <text x="46" y="136" font-size="12.5" fill="#cbd5e1">ERP, usuarios, analítica de negocio</text>
+  <rect x="548" y="98" width="80" height="20" rx="10" fill="#243044" stroke="#3b82f6"/>
+  <text x="588" y="112" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">SL-T 1-2</text>
+
+  <!-- Conduit C1 -->
+  <rect x="222" y="150" width="36" height="40" fill="#0e2a33" stroke="#22d3ee" stroke-width="2"/>
+  <text x="270" y="167" font-size="12.5" font-weight="700" fill="#22d3ee">C1 · firewall IT/DMZ</text>
+  <text x="270" y="184" font-size="11.5" fill="#8b9bb4" font-style="italic">solo flujos aprobados; nada llega a OT</text>
+
+  <!-- Zona B: IDMZ -->
+  <rect x="30" y="190" width="610" height="62" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="46" y="214" font-size="14" font-weight="700" fill="#e8eef5">IDMZ zone</text>
+  <text x="46" y="238" font-size="12.5" fill="#cbd5e1">Historian mirror · jump host · relays de parches y antivirus</text>
+  <rect x="548" y="200" width="80" height="20" rx="10" fill="#243044" stroke="#f59e0b"/>
+  <text x="588" y="214" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">SL-T 2</text>
+
+  <!-- Conduit C2: unidirectional gateway -->
+  <rect x="222" y="252" width="36" height="70" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <line x1="240" y1="314" x2="240" y2="262" stroke="#22c55e" stroke-width="3" marker-end="url(#arrG)"/>
+  <text x="270" y="280" font-size="12.5" font-weight="700" fill="#22c55e">C2 · unidirectional gateway</text>
+  <text x="270" y="298" font-size="12" fill="#cbd5e1">un solo sentido físico: OT → DMZ</text>
+  <text x="270" y="315" font-size="11.5" fill="#8b9bb4" font-style="italic">replica la historian; nada puede entrar</text>
+
+  <!-- Zona C: Supervisory -->
+  <rect x="30" y="322" width="610" height="62" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="46" y="346" font-size="14" font-weight="700" fill="#e8eef5">Supervisory zone</text>
+  <text x="46" y="370" font-size="12.5" fill="#cbd5e1">Servidor SCADA, HMI, engineering workstation (EWS), historian de planta</text>
+  <rect x="548" y="332" width="80" height="20" rx="10" fill="#243044" stroke="#22c55e"/>
+  <text x="588" y="346" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">SL-T 2</text>
+
+  <!-- Conduits C3 y C4 -->
+  <rect x="120" y="384" width="36" height="40" fill="#0e2a33" stroke="#22d3ee" stroke-width="2"/>
+  <text x="168" y="401" font-size="12.5" font-weight="700" fill="#22d3ee">C3 · OT firewall con DPI</text>
+  <text x="168" y="417" font-size="11.5" fill="#8b9bb4" font-style="italic">todos leen; solo la EWS escribe</text>
+  <rect x="430" y="384" width="36" height="40" fill="#0e2a33" stroke="#22d3ee" stroke-width="2"/>
+  <text x="478" y="401" font-size="12.5" font-weight="700" fill="#22d3ee">C4 · solo lectura</text>
+  <text x="478" y="417" font-size="11.5" fill="#8b9bb4" font-style="italic">sin escrituras remotas</text>
+
+  <!-- Zonas D y E -->
+  <rect x="30" y="424" width="350" height="62" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="46" y="448" font-size="14" font-weight="700" fill="#e8eef5">Control zone (cell)</text>
+  <text x="46" y="472" font-size="12.5" fill="#cbd5e1">PLC, RTU, E/S remotas</text>
+  <rect x="292" y="434" width="76" height="20" rx="10" fill="#243044" stroke="#22c55e"/>
+  <text x="330" y="448" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">SL-T 3</text>
+  <rect x="400" y="424" width="240" height="62" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="416" y="448" font-size="14" font-weight="700" fill="#e8eef5">Safety zone (SIS)</text>
+  <text x="416" y="472" font-size="12.5" fill="#cbd5e1">independiente del control</text>
+  <rect x="556" y="434" width="76" height="20" rx="10" fill="#243044" stroke="#ef4444"/>
+  <text x="594" y="448" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">SL-T 3</text>
+
+  <!-- Definiciones -->
+  <rect x="30" y="502" width="610" height="62" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <text x="46" y="527" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Zone:</tspan> activos con los mismos requisitos de seguridad (agrupación lógica o física).</text>
+  <text x="46" y="549" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e8eef5">Conduit:</tspan> canal de comunicación entre zonas + los controles que lo protegen.</text>
+
+  <!-- Derecha: data diode -->
+  <rect x="670" y="88" width="300" height="242" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="690" y="112" font-size="14" font-weight="700" fill="#22c55e">Unidirectional gateway</text>
+  <text x="690" y="130" font-size="12" fill="#8b9bb4" font-style="italic">data diode: un solo sentido físico</text>
+  <rect x="690" y="146" width="104" height="56" rx="8" fill="#243044" stroke="#22c55e"/>
+  <text x="742" y="169" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">TX óptico</text>
+  <text x="742" y="188" font-size="11.5" fill="#cbd5e1" text-anchor="middle">lado OT</text>
+  <rect x="846" y="146" width="104" height="56" rx="8" fill="#243044" stroke="#f59e0b"/>
+  <text x="898" y="169" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">RX óptico</text>
+  <text x="898" y="188" font-size="11.5" fill="#cbd5e1" text-anchor="middle">lado DMZ</text>
+  <line x1="796" y1="174" x2="842" y2="174" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrC)"/>
+  <text x="819" y="166" font-size="11" fill="#22d3ee" text-anchor="middle">fibra</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="690" y="228">No existe camino de vuelta: el lado</text>
+    <text x="690" y="246">OT no tiene receptor óptico.</text>
+    <text x="690" y="270">Un software en cada extremo replica</text>
+    <text x="690" y="288">la historian, syslog u OPC.</text>
+  </g>
+  <text x="690" y="314" font-size="11.5" fill="#8b9bb4" font-style="italic">Precio: por ahí no entra nada a OT.</text>
+
+  <!-- Derecha: security levels -->
+  <rect x="670" y="346" width="300" height="218" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="690" y="370" font-size="14" font-weight="700" fill="#a78bfa">Security levels (SL)</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="690" y="394"><tspan font-weight="700" fill="#e8eef5">SL1</tspan> · violación casual o accidental</text>
+    <text x="690" y="418"><tspan font-weight="700" fill="#e8eef5">SL2</tspan> · intencional, medios simples</text>
+    <text x="690" y="442"><tspan font-weight="700" fill="#e8eef5">SL3</tspan> · sofisticada, recursos moderados</text>
+    <text x="720" y="458">y conocimientos de ICS</text>
+    <text x="690" y="482"><tspan font-weight="700" fill="#e8eef5">SL4</tspan> · sofisticada, recursos amplios</text>
+    <text x="720" y="498">(nivel estado-nación)</text>
+  </g>
+  <text x="690" y="524" font-size="11.5" fill="#8b9bb4" font-style="italic">SL-T target · SL-C capability · SL-A achieved</text>
+  <text x="690" y="542" font-size="11.5" fill="#8b9bb4" font-style="italic">Se fija un SL-T por zona y por conduit</text>
+
+  <!-- Banda inferior -->
+  <rect x="30" y="578" width="940" height="66" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="604" font-size="13" font-weight="700" fill="#f59e0b">Regla de diseño</text>
+  <text x="178" y="604" font-size="12.5" fill="#cbd5e1">Todo tráfico entre zonas pasa por un conduit: firewall, gateway unidireccional, VPN o enlace serie dedicado.</text>
+  <text x="50" y="628" font-size="12.5" fill="#cbd5e1">Si un activo legacy no alcanza el SL-T de su zona, el conduit compensa con más filtrado, monitoreo y aislamiento.</text>
+</svg>

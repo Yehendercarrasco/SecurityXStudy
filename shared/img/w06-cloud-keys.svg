@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Cloud vs customer-managed encryption keys — provider-managed, CMK, BYOK, HYOK</title>
+  <desc id="d">Comparativa de cuatro modelos de gestión de claves en la nube: dónde vive la clave, quién la controla, si permite crypto-shredding y cuál es su principal compromiso.</desc>
+  <defs>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="580" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Cloud vs customer-managed encryption keys</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">De izquierda a derecha ganas control sobre la clave… y heredas más responsabilidad operativa.</text>
+
+  <!-- cabeceras -->
+  <rect x="212" y="84" width="182" height="72" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="404" y="84" width="182" height="72" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="596" y="84" width="182" height="72" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="788" y="84" width="182" height="72" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <g font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <text x="303" y="108">Provider-managed</text>
+    <text x="495" y="106">Customer-managed</text>
+    <text x="495" y="123">key (CMK)</text>
+    <text x="687" y="108">BYOK</text>
+    <text x="879" y="108">HYOK / external KMS</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1" text-anchor="middle">
+    <text x="303" y="127">cifrado por defecto</text>
+    <text x="687" y="127">Bring Your Own Key</text>
+    <text x="879" y="127">Hold Your Own Key</text>
+  </g>
+  <g font-size="11" fill="#8b9bb4" font-style="italic" text-anchor="middle">
+    <text x="303" y="146">AWS owned/managed · PMK</text>
+    <text x="495" y="146">en el KMS del proveedor</text>
+    <text x="687" y="146">la generas tú → la importas</text>
+    <text x="879" y="146">la clave no sale de tu HSM</text>
+  </g>
+
+  <!-- etiquetas de fila -->
+  <g fill="#1a2332" stroke="#2d3a4f">
+    <rect x="30" y="168" width="170" height="68" rx="10"/>
+    <rect x="30" y="244" width="170" height="68" rx="10"/>
+    <rect x="30" y="320" width="170" height="68" rx="10"/>
+    <rect x="30" y="396" width="170" height="68" rx="10"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5">
+    <text x="44" y="197">Where the key lives</text>
+    <text x="44" y="273">Who controls it</text>
+    <text x="44" y="349">Crypto-shredding</text>
+    <text x="44" y="425">Main trade-off</text>
+  </g>
+  <g font-size="11" fill="#8b9bb4">
+    <text x="44" y="215">dónde vive la clave</text>
+    <text x="44" y="291">política, rotación, borrado</text>
+    <text x="44" y="367">¿puedes «matar» los datos?</text>
+    <text x="44" y="443">el precio de esa opción</text>
+  </g>
+
+  <!-- celdas -->
+  <g fill="#1a2332" stroke="#2d3a4f">
+    <rect x="212" y="168" width="182" height="68" rx="10"/><rect x="404" y="168" width="182" height="68" rx="10"/><rect x="596" y="168" width="182" height="68" rx="10"/><rect x="788" y="168" width="182" height="68" rx="10"/>
+    <rect x="212" y="244" width="182" height="68" rx="10"/><rect x="404" y="244" width="182" height="68" rx="10"/><rect x="596" y="244" width="182" height="68" rx="10"/><rect x="788" y="244" width="182" height="68" rx="10"/>
+    <rect x="212" y="320" width="182" height="68" rx="10"/><rect x="404" y="320" width="182" height="68" rx="10"/><rect x="596" y="320" width="182" height="68" rx="10"/><rect x="788" y="320" width="182" height="68" rx="10"/>
+    <rect x="212" y="396" width="182" height="68" rx="10"/><rect x="404" y="396" width="182" height="68" rx="10"/><rect x="596" y="396" width="182" height="68" rx="10"/><rect x="788" y="396" width="182" height="68" rx="10"/>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="224" y="190">HSM del proveedor,</text>
+    <text x="224" y="207">gestionada por él</text>
+    <text x="416" y="190">HSM del proveedor,</text>
+    <text x="416" y="207">pero en tu cuenta</text>
+    <text x="416" y="224">(tú la administras)</text>
+    <text x="608" y="190">la creas en tu HSM;</text>
+    <text x="608" y="207">importas una copia</text>
+    <text x="608" y="224">al KMS del proveedor</text>
+    <text x="800" y="190">en tu HSM o key manager</text>
+    <text x="800" y="207">externo (on-prem o</text>
+    <text x="800" y="224">tercero), fuera del CSP</text>
+
+    <text x="224" y="266">el proveedor; no editas</text>
+    <text x="224" y="283">key policy ni rotación</text>
+    <text x="416" y="266">tú: key policy, grants,</text>
+    <text x="416" y="283">rotación, disable y</text>
+    <text x="416" y="300">borrado programado</text>
+    <text x="608" y="266">tú, y además custodias</text>
+    <text x="608" y="283">el original y su backup</text>
+    <text x="800" y="266">tú, por completo: el CSP</text>
+    <text x="800" y="283">pide permiso en cada</text>
+    <text x="800" y="300">operación wrap/unwrap</text>
+
+    <text x="224" y="342"><tspan fill="#ef4444" font-weight="700">no:</tspan> solo puedes borrar</text>
+    <text x="224" y="359">los datos</text>
+    <text x="416" y="342"><tspan fill="#22c55e" font-weight="700">sí:</tspan> disable o delete</text>
+    <text x="416" y="359">de la CMK</text>
+    <text x="608" y="342"><tspan fill="#22c55e" font-weight="700">sí:</tspan> borras el material</text>
+    <text x="608" y="359">importado (y tu copia)</text>
+    <text x="800" y="342"><tspan fill="#22c55e" font-weight="700">sí, al instante:</tspan> cortas</text>
+    <text x="800" y="359">el acceso del CSP a tu KMS</text>
+
+    <text x="224" y="418">cero esfuerzo, mínimo</text>
+    <text x="224" y="435">control y mínima</text>
+    <text x="224" y="452">auditoría</text>
+    <text x="416" y="418">el equilibrio habitual:</text>
+    <text x="416" y="435">control y auditoría sin</text>
+    <text x="416" y="452">operar hardware</text>
+    <text x="608" y="418">más trabajo: generar,</text>
+    <text x="608" y="435">importar, rotar y no</text>
+    <text x="608" y="452">perder el original</text>
+    <text x="800" y="418">si tu KMS cae, nadie lee</text>
+    <text x="800" y="435">los datos; latencia y</text>
+    <text x="800" y="452">servicios compatibles</text>
+  </g>
+
+  <!-- eje -->
+  <text x="590" y="488" font-size="13" font-weight="700" fill="#f59e0b" text-anchor="middle">más control · más responsabilidad · más riesgo de disponibilidad</text>
+  <line x1="212" y1="502" x2="964" y2="502" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrA)"/>
+
+  <g font-size="12" fill="#8b9bb4" font-style="italic">
+    <text x="30" y="536">Todas usan envelope encryption: la clave maestra (KEK) del KMS cifra las data keys (DEK), y las DEK cifran los datos.</text>
+    <text x="30" y="556">Ejemplos: AWS KMS (customer managed keys, key material importado, external key store), Azure Key Vault / Managed HSM, Google Cloud KMS (CMEK) y Cloud EKM.</text>
+  </g>
+</svg>

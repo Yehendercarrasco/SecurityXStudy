@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Correlación con ventana de tiempo — fuerza bruta frente a password spraying</title>
+  <desc id="d">Carril A: doce fallos de logon de un mismo usuario seguidos de un éxito desde un país nuevo dentro de una ventana deslizante de 15 minutos; la regla por usuario dispara. Carril B: una sola IP prueba una contraseña contra muchas cuentas; agrupando por usuario no se detecta, agrupando por IP de origen sí. Abajo, el efecto de la latencia de ingesta.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Correlation with a time window</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Los mismos eventos se detectan o se pierden según la clave de unión (join key) y la ventana que elijas.</text>
+  <text x="30" y="100" font-size="15" font-weight="700" fill="#e8eef5">A · Fuerza bruta contra una cuenta</text>
+  <text x="30" y="118" font-size="12" font-style="italic" fill="#8b9bb4">join key = user.name (lgarcia)</text>
+  <rect x="170.3" y="150" width="305.0" height="42" rx="6" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-dasharray="5 4"/>
+  <text x="172.3" y="143" font-size="12" fill="#cbd5e1">sliding window = 15 min</text>
+  <circle cx="190.7" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="204.9" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="219.1" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="233.4" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="247.6" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="261.8" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="276.1" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="290.3" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="304.5" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="318.8" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="333" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="347.2" cy="171" r="5.5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="373.7" cy="171" r="8" fill="#22c55e" stroke="#111823" stroke-width="2"/>
+  <path d="M369.7,171 l3,3 l5,-6" stroke="#0b1a10" stroke-width="2" fill="none"/>
+  <text x="367.7" y="143" font-size="12" fill="#cbd5e1">éxito: 4624 tipo 10 · geo-IP NL (habitual: ES)</text>
+  <line x1="150" y1="212" x2="760" y2="212" stroke="#2d3a4f" stroke-width="2"/>
+  <line x1="150" y1="208" x2="150" y2="216" stroke="#8b9bb4"/>
+  <text x="150" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:00</text>
+  <line x1="251.7" y1="208" x2="251.7" y2="216" stroke="#8b9bb4"/>
+  <text x="251.7" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:05</text>
+  <line x1="353.3" y1="208" x2="353.3" y2="216" stroke="#8b9bb4"/>
+  <text x="353.3" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:10</text>
+  <line x1="455" y1="208" x2="455" y2="216" stroke="#8b9bb4"/>
+  <text x="455" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:15</text>
+  <line x1="556.7" y1="208" x2="556.7" y2="216" stroke="#8b9bb4"/>
+  <text x="556.7" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:20</text>
+  <line x1="658.3" y1="208" x2="658.3" y2="216" stroke="#8b9bb4"/>
+  <text x="658.3" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:25</text>
+  <line x1="760" y1="208" x2="760" y2="216" stroke="#8b9bb4"/>
+  <text x="760" y="230" font-size="11" fill="#8b9bb4" text-anchor="middle">05:30</text>
+  <circle cx="190.7" cy="244" r="5" fill="#ef4444"/>
+  <text x="202.7" y="248" font-size="12" fill="#cbd5e1">12 × 4625 entre 05:02 y 05:10 (Sub Status 0xC000006A: contraseña incorrecta)</text>
+  <rect x="780" y="88" width="190" height="172" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="796" y="114" font-size="15" font-weight="700" fill="#e8eef5">Resultado A</text>
+  <text x="796" y="138" font-size="12.5" fill="#cbd5e1">≥ 10 fallos y después</text>
+  <text x="796" y="156" font-size="12.5" fill="#cbd5e1">un éxito, en 9 minutos</text>
+  <text x="796" y="174" font-size="12.5" fill="#cbd5e1">+ país nuevo (enrich)</text>
+  <text x="796" y="204" font-size="14" font-weight="700" fill="#bbf7d0">✓ ALERTA (TP)</text>
+  <text x="796" y="228" font-size="11.5" font-style="italic" fill="#8b9bb4">la secuencia importa: un éxito</text>
+  <text x="796" y="244" font-size="11.5" font-style="italic" fill="#8b9bb4">previo a los fallos no cuenta</text>
+  <text x="30" y="300" font-size="15" font-weight="700" fill="#e8eef5">B · Password spraying</text>
+  <text x="30" y="318" font-size="12" font-style="italic" fill="#8b9bb4">1 intento por cuenta, muchas cuentas, la misma IP (203.0.113.88)</text>
+  <rect x="150" y="338" width="610" height="134" rx="6" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-dasharray="5 4"/>
+  <text x="154" y="334" font-size="12" fill="#cbd5e1">ventana de 30 min agrupando por source.ip</text>
+  <text x="40" y="362" font-size="12" fill="#cbd5e1">ahernandez</text>
+  <line x1="150" y1="358" x2="760" y2="358" stroke="#243044"/>
+  <circle cx="180.5" cy="358" r="5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <text x="40" y="384" font-size="12" fill="#cbd5e1">bsoto</text>
+  <line x1="150" y1="380" x2="760" y2="380" stroke="#243044"/>
+  <circle cx="272" cy="380" r="5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <text x="40" y="406" font-size="12" fill="#cbd5e1">cdiaz</text>
+  <line x1="150" y1="402" x2="760" y2="402" stroke="#243044"/>
+  <circle cx="377.7" cy="402" r="5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <text x="40" y="428" font-size="12" fill="#cbd5e1">dmolina</text>
+  <line x1="150" y1="424" x2="760" y2="424" stroke="#243044"/>
+  <circle cx="483.5" cy="424" r="5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <text x="40" y="450" font-size="12" fill="#cbd5e1">eruiz</text>
+  <line x1="150" y1="446" x2="760" y2="446" stroke="#243044"/>
+  <circle cx="577" cy="446" r="5" fill="#ef4444" stroke="#111823" stroke-width="2"/>
+  <circle cx="638" cy="380" r="8" fill="#22c55e" stroke="#111823" stroke-width="2"/>
+  <path d="M634,380 l3,3 l5,-6" stroke="#0b1a10" stroke-width="2" fill="none"/>
+  <text x="652" y="384" font-size="12" fill="#cbd5e1">éxito: bsoto</text>
+  <text x="40" y="472" font-size="11.5" font-style="italic" fill="#8b9bb4">+135 cuentas</text>
+  <circle cx="162.2" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="198.8" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="217.1" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="243.5" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="255.7" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="300.5" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="314.7" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="343.2" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="359.4" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="406.2" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="422.5" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="450.9" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="465.2" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="509.9" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="528.2" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="554.6" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="603.4" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="619.7" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="662.4" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="686.8" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="715.3" cy="468" r="3.5" fill="#8b9bb4"/>
+  <circle cx="741.7" cy="468" r="3.5" fill="#8b9bb4"/>
+  <line x1="150" y1="490" x2="760" y2="490" stroke="#2d3a4f" stroke-width="2"/>
+  <line x1="150" y1="486" x2="150" y2="494" stroke="#8b9bb4"/>
+  <text x="150" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:00</text>
+  <line x1="251.7" y1="486" x2="251.7" y2="494" stroke="#8b9bb4"/>
+  <text x="251.7" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:05</text>
+  <line x1="353.3" y1="486" x2="353.3" y2="494" stroke="#8b9bb4"/>
+  <text x="353.3" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:10</text>
+  <line x1="455" y1="486" x2="455" y2="494" stroke="#8b9bb4"/>
+  <text x="455" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:15</text>
+  <line x1="556.7" y1="486" x2="556.7" y2="494" stroke="#8b9bb4"/>
+  <text x="556.7" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:20</text>
+  <line x1="658.3" y1="486" x2="658.3" y2="494" stroke="#8b9bb4"/>
+  <text x="658.3" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:25</text>
+  <line x1="760" y1="486" x2="760" y2="494" stroke="#8b9bb4"/>
+  <text x="760" y="508" font-size="11" fill="#8b9bb4" text-anchor="middle">05:30</text>
+  <rect x="780" y="286" width="190" height="200" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="796" y="312" font-size="15" font-weight="700" fill="#e8eef5">Resultado B</text>
+  <text x="796" y="336" font-size="12.5" fill="#cbd5e1">join key = user:</text>
+  <text x="796" y="354" font-size="12.5" fill="#cbd5e1">1 fallo por cuenta</text>
+  <text x="796" y="376" font-size="13" font-weight="700" fill="#fecaca">✗ no dispara (FN)</text>
+  <text x="796" y="404" font-size="12.5" fill="#cbd5e1">join key = source.ip:</text>
+  <text x="796" y="422" font-size="12.5" fill="#cbd5e1">140 usuarios distintos</text>
+  <text x="796" y="440" font-size="12.5" fill="#cbd5e1">+ 1 éxito posterior</text>
+  <text x="796" y="466" font-size="13" font-weight="700" fill="#bbf7d0">✓ ALERTA (TP)</text>
+  <rect x="30" y="516" width="940" height="70" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="48" y="540" font-size="14" font-weight="700" fill="#e8eef5">Ingestion delay (latencia de ingesta)</text>
+  <text x="48" y="559" font-size="12.5" fill="#cbd5e1">La regla corre cada 5 min y mira los últimos 5 min por hora del evento. Un evento de 05:20 que llega a las 05:38</text>
+  <text x="48" y="576" font-size="12.5" fill="#cbd5e1">no cae en ninguna ejecución → false negative. Solución: lookback mayor que la latencia y deduplicar las alertas.</text>
+</svg>

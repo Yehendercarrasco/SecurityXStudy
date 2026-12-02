@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Auto-containment event-driven con guardarraíles</title>
+  <desc id="d">Una detección genera un evento que llega al SOAR. Antes de actuar se evalúan guardarraíles: confianza, criticidad del activo, límite de volumen, allowlist y kill switch. Según el resultado se contiene automáticamente, se pide aprobación humana o solo se alerta. Tras contener se verifica, se notifica y se libera con un TTL.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="620" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Auto-containment con guardarraíles</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Contener a velocidad de máquina, pero con frenos: confianza, criticidad del activo, límites de volumen y vuelta atrás.</text>
+
+  <!-- 1 Detection -->
+  <rect x="25" y="90" width="210" height="130" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="45" cy="116" r="11" fill="#3b82f6"/><text x="45" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="63" y="121" font-size="15" font-weight="700" fill="#e8eef5">Detection</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="41" y="146">EDR: comportamiento</text>
+    <text x="41" y="164">de ransomware (high)</text>
+    <text x="41" y="186">SIEM: correlación</text>
+    <text x="41" y="206">IdP: impossible travel</text>
+  </g>
+  <line x1="130" y1="222" x2="130" y2="246" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 2 Event -> SOAR -->
+  <rect x="25" y="250" width="210" height="110" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="45" cy="276" r="11" fill="#3b82f6"/><text x="45" y="280.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="63" y="281" font-size="15" font-weight="700" fill="#e8eef5">Event → SOAR</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="41" y="306">Webhook / event bus</text>
+    <text x="41" y="324">abre caso y enriquece</text>
+    <text x="41" y="342">(activo, usuario, IoC)</text>
+  </g>
+  <line x1="237" y1="305" x2="262" y2="305" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="41" y="392" font-size="11.5" fill="#8b9bb4" font-style="italic">El evento puede repetirse</text>
+  <text x="41" y="408" font-size="11.5" fill="#8b9bb4" font-style="italic">(entrega at-least-once):</text>
+  <text x="41" y="424" font-size="11.5" fill="#8b9bb4" font-style="italic">la acción debe ser idempotente</text>
+
+  <!-- 3 Guardrails -->
+  <rect x="265" y="90" width="330" height="380" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="285" cy="116" r="11" fill="#3b82f6"/><text x="285" y="120.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="303" y="121" font-size="15" font-weight="700" fill="#e8eef5">Guardrail checks</text>
+  <text x="285" y="141" font-size="11.5" fill="#8b9bb4" font-style="italic">Frenos que se evalúan antes de actuar</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="293" cy="166" r="9" fill="none" stroke="#a78bfa" stroke-width="2"/><text x="293" y="170" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">a</text>
+    <text x="310" y="170" font-weight="600" fill="#e8eef5">Confidence ≥ umbral</text>
+    <text x="310" y="188">(p. ej. EDR high + una segunda señal)</text>
+    <circle cx="293" cy="224" r="9" fill="none" stroke="#a78bfa" stroke-width="2"/><text x="293" y="228" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">b</text>
+    <text x="310" y="228" font-weight="600" fill="#e8eef5">Asset tier: DC, OT, prod crítico</text>
+    <text x="310" y="246">→ siempre aprobación humana</text>
+    <circle cx="293" cy="282" r="9" fill="none" stroke="#a78bfa" stroke-width="2"/><text x="293" y="286" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">c</text>
+    <text x="310" y="286" font-weight="600" fill="#e8eef5">Rate limit / circuit breaker</text>
+    <text x="310" y="304">(máx. N aislamientos por hora)</text>
+    <circle cx="293" cy="340" r="9" fill="none" stroke="#a78bfa" stroke-width="2"/><text x="293" y="344" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">d</text>
+    <text x="310" y="344" font-weight="600" fill="#e8eef5">Allowlist: escáneres, honeypots,</text>
+    <text x="310" y="362">cuentas break-glass</text>
+    <circle cx="293" cy="398" r="9" fill="none" stroke="#a78bfa" stroke-width="2"/><text x="293" y="402" font-size="11" font-weight="700" fill="#e8eef5" text-anchor="middle">e</text>
+    <text x="310" y="402" font-weight="600" fill="#e8eef5">Kill switch + audit log</text>
+    <text x="310" y="420">de cada decisión automática</text>
+  </g>
+  <text x="285" y="454" font-size="11.5" fill="#a78bfa" font-style="italic">Si un check no se cumple, no hay acción automática</text>
+
+  <!-- 4a Auto-contain -->
+  <rect x="635" y="90" width="340" height="118" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="653" y="115" font-size="15" font-weight="700" fill="#e8eef5">4a · Auto-contain</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="653" y="137">Isolate host (el EDR mantiene su canal)</text>
+    <text x="653" y="155">Disable account / revoke sessions</text>
+    <text x="653" y="173">Block IoC en proxy, firewall y email</text>
+    <text x="653" y="191">Cuarentena cloud: SG sin tráfico + snapshot</text>
+  </g>
+  <line x1="805" y1="209" x2="805" y2="224" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 5 After action -->
+  <rect x="635" y="226" width="340" height="92" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="653" y="250" font-size="15" font-weight="700" fill="#e8eef5">5 · After action</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="653" y="271">Verify: ¿quedó aislado de verdad? · notify</text>
+    <text x="653" y="289">TTL: auto-release o revisión humana</text>
+    <text x="653" y="307">Contain ≠ eradicate: preserva la evidencia</text>
+  </g>
+
+  <!-- 4b Human approval -->
+  <rect x="635" y="336" width="340" height="66" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="653" y="359" font-size="15" font-weight="700" fill="#e8eef5">4b · Human approval</text>
+  <text x="653" y="381" font-size="12.5" fill="#cbd5e1">Crown jewels, baja confianza o evento masivo</text>
+  <text x="653" y="397" font-size="12" fill="#8b9bb4" font-style="italic">→ aprobar por chat / ticket, con timeout y escalado</text>
+
+  <!-- 4c Alert only -->
+  <rect x="635" y="412" width="340" height="58" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="653" y="435" font-size="15" font-weight="700" fill="#e8eef5">4c · Alert + enrich only</text>
+  <text x="653" y="456" font-size="12.5" fill="#cbd5e1">Señal débil: más contexto; decide el analista</text>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="597" y1="150" x2="632" y2="150"/>
+    <line x1="597" y1="369" x2="632" y2="369"/>
+    <line x1="597" y1="441" x2="632" y2="441"/>
+  </g>
+
+  <!-- franja inferior -->
+  <rect x="25" y="490" width="465" height="108" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="43" y="515" font-size="15" font-weight="700" fill="#e8eef5">Riesgos</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="43" y="537">Falso positivo = DoS autoinfligido: una firma defectuosa</text>
+    <text x="43" y="556">puede aislar cientos de equipos en segundos. Y un atacante</text>
+    <text x="43" y="575">puede provocar la contención a propósito (weaponization).</text>
+  </g>
+
+  <rect x="510" y="490" width="465" height="108" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="528" y="515" font-size="15" font-weight="700" fill="#e8eef5">Por qué compensa</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="528" y="537">El ransomware cifra en minutos; un humano tarda más en</text>
+    <text x="528" y="556">conectarse. Automatiza lo reversible y de bajo riesgo;</text>
+    <text x="528" y="575">pide aprobación para lo crítico o irreversible.</text>
+  </g>
+</svg>

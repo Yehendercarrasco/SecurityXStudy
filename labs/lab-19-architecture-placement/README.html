@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 19 — Design the secure architecture (PBQ) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-19-design-the-secure-architecture-pbq">Lab 19 — Design the secure architecture (PBQ)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#escenario">Escenario</a></li><li><a href="#que-vas-a-hacer">Qué vas a hacer</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#como-sacarle-partido">Cómo sacarle partido</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">Qué practicas</span></div><div class="callout-body"><p>Una PBQ completa de diseño en inglés, como las del examen: ubicar cada componente de seguridad, elegir IDS o IPS y su <em>fail mode</em>, diseñar la alta disponibilidad para un RTO/RPO dado, diagnosticar un load balancer, ordenar los gates de un pipeline, elegir la técnica de <em>software assurance</em>, colocar la DLP, proteger un sistema legacy, responder a una CVE con el SBOM y colocar sensores para detectar <em>lateral movement</em>.<br> <strong>Objetivos CAS-005:</strong> 2.1, 2.3 y 2.2 · <strong>Duración:</strong> unos 50 minutos · <strong>Pasos:</strong> 13</p></div></aside>
+<h2 id="escenario">Escenario<a class="anchor" href="#escenario" aria-hidden="true">#</a></h2>
+<p>Eres el arquitecto de seguridad de <strong>MedAndes Health</strong>, un grupo hospitalario con un portal de pacientes en la nube (web + API FHIR), pagos con tarjeta (CDE de PCI DSS), una red clínica on-premises con un equipo de resonancia que no se puede parchear, personal presencial y remoto, y un pipeline DevSecOps.</p>
+<h2 id="que-vas-a-hacer">Qué vas a hacer<a class="anchor" href="#que-vas-a-hacer" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Paso</th><th>Decisión</th><th>Tipo de tarea</th><th>Objetivo</th></tr></thead><tbody><tr><td>1</td><td>Ubicar CDN, WAF, API gateway, forward proxy, NAC, tap + IDS y collectors</td><td>match</td><td>2.1</td></tr><tr><td>2</td><td>Monitorizar las VLAN clínicas sin latencia ni punto de fallo</td><td>single</td><td>2.1</td></tr><tr><td>3</td><td>Diagnosticar un IPS en fail-open (iptables NFQUEUE) delante de la CDE</td><td>single</td><td>2.1</td></tr><tr><td>4</td><td>Diseñar la HA del portal para RTO 30 min / RPO 5 min</td><td>single</td><td>2.1</td></tr><tr><td>5</td><td>Convertir un SLA del 99,95% en minutos de caída</td><td>input</td><td>2.1</td></tr><tr><td>6</td><td>Corregir los health checks de HAProxy</td><td>single</td><td>2.1</td></tr><tr><td>7</td><td>Ordenar los security gates del pipeline</td><td>order</td><td>2.2</td></tr><tr><td>8</td><td>Elegir IAST frente a SAST, DAST y RASP</td><td>single</td><td>2.2</td></tr><tr><td>9</td><td>Colocar la DLP para correo, web cifrada y datos en reposo</td><td>multi</td><td>2.3</td></tr><tr><td>10</td><td>Encapsular la estación de resonancia legacy</td><td>single</td><td>2.3</td></tr><tr><td>11</td><td>Responder a CVE-2024-3094 (XZ Utils) con SBOM y VEX</td><td>multi</td><td>2.2</td></tr><tr><td>12</td><td>Encontrar los puntos ciegos ante el lateral movement</td><td>single</td><td>2.3</td></tr><tr><td>13</td><td>Elegir el KPI que demuestra la efectividad</td><td>single</td><td>2.3</td></tr></tbody></table></div>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-04-arch-resilient/teoria.html#colocacion">Cómo razonar la colocación de componentes</a></li><li><a href="../../semana-04-arch-resilient/teoria.html#ids-ips">IDS, IPS, taps y SPAN</a> y <a href="../../semana-04-arch-resilient/teoria.html#proxy">forward vs reverse proxy</a></li><li><a href="../../semana-04-arch-resilient/teoria.html#load-balancing">Load balancing</a> y <a href="../../semana-04-arch-resilient/teoria.html#recoverability">recoverability</a></li><li><a href="../../semana-04-arch-resilient/teoria.html#sast-dast-iast-rasp">SAST, DAST, IAST y RASP</a>, <a href="../../semana-04-arch-resilient/teoria.html#sca-sbom">SCA, SBOM y VEX</a> y <a href="../../semana-04-arch-resilient/teoria.html#cicd">CI/CD seguro</a></li><li><a href="../../semana-04-arch-resilient/teoria.html#legacy">Legacy components</a>, <a href="../../semana-04-arch-resilient/teoria.html#sensor-placement">sensor placement</a>, <a href="../../semana-04-arch-resilient/teoria.html#dlp">DLP</a> y <a href="../../semana-04-arch-resilient/teoria.html#efectividad">efectividad de los controles</a></li></ul>
+<h2 id="como-sacarle-partido">Cómo sacarle partido<a class="anchor" href="#como-sacarle-partido" aria-hidden="true">#</a></h2>
+<ul><li class="task"><input type="checkbox" class="task-check"> Lee cada artefacto antes de mirar las opciones: en las PBQ la pista está en el log o en la configuración.</li><li class="task"><input type="checkbox" class="task-check"> Justifica en voz alta (en inglés) por qué descartas cada distractor.</li><li class="task"><input type="checkbox" class="task-check"> Repite el lab hasta superar el 85% y anota en tu error log las decisiones que fallaste.</li></ul>
+<p><a href="index.html">Abrir el lab</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

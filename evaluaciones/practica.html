@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica a medida | SecurityX CAS-005</title>
+<link rel="stylesheet" href="../shared/styles.css">
+<script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs" style="margin-bottom:12px"><a href="../index.html">Hub</a> <span>›</span> <a href="../index.html#evaluaciones">Evaluaciones</a> <span>›</span> <span>Práctica a medida</span></div>
+  <div id="quizApp"></div>
+</div>
+<script src="../shared/sx-core.js"></script>
+<script src="../shared/glossary-data.js"></script>
+<script src="../shared/course-data.js"></script>
+<script src="../shared/banks/bank-d1.js"></script>
+<script src="../shared/banks/bank-d2.js"></script>
+<script src="../shared/banks/bank-d3.js"></script>
+<script src="../shared/banks/bank-d4.js"></script>
+<script src="../shared/quiz-engine.js"></script>
+<script>
+
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var objs = (qs.get("obj") || "").split(",").filter(Boolean);
+  var dom = qs.get("d");
+  var app = document.getElementById("quizApp");
+  function launch(o) {
+    QuizEngine.init(Object.assign({ id: "practica", mode: "practice", backHref: "practica.html" }, o));
+  }
+  if (objs.length || dom) {
+    var sel = objs.length ? { objs: objs, excludeSims: true } : { domains: [dom], excludeSims: true };
+    launch({ title: "Práctica: " + (objs.length ? "objetivo " + objs.join(", ") : "Dominio " + dom + " · " + SX.DOMAINS[dom]),
+      subtitle: objs.map(function (o) { return o + " " + SX.objTitle(o); }).join(" · "), select: sel, allowModeSwitch: true,
+      timedMinutes: Math.ceil(QuizEngine.fromBank(sel).length * 1.8) });
+    return;
+  }
+  var bank = window.SX_BANK || [], hist = SX.store.get("qhist", {}), mist = SX.store.get("mistakes", {});
+  var count = {}, done = {}, ok = {};
+  bank.forEach(function (q) { count[q.obj] = (count[q.obj] || 0) + 1; var h = hist[q.id]; if (h) { done[q.obj] = (done[q.obj] || 0) + 1; ok[q.obj] = (ok[q.obj] || 0) + h.l; } });
+  var h = '<div class="card"><h1 style="margin-top:0">Práctica a medida</h1><p class="meta">' + bank.length + ' preguntas únicas en el banco · ' + Object.keys(mist).length + ' en tu cola de errores. Elige objetivos y genera una práctica.</p>';
+  ["1","2","3","4"].forEach(function (d) {
+    h += '<h3>' + d + '. ' + SX.DOMAINS[d] + ' <span class="meta">(' + SX.WEIGHTS[d] + '% del examen)</span> <button type="button" class="btn btn-sm" data-all="' + d + '">todos</button></h3><div class="tile-grid">';
+    Object.keys(SX.OBJ).filter(function (o) { return o[0] === d; }).forEach(function (o) {
+      var m = done[o] ? Math.round(100 * ok[o] / done[o]) : null;
+      h += '<label class="tile" style="cursor:pointer"><div class="t-top"><input type="checkbox" value="' + o + '" class="objchk"> ' + o + ' · ' + (count[o] || 0) + ' preguntas</div><div class="t-title">' + SX.esc(SX.objTitle(o)) + '</div><div class="t-desc">' + (m === null ? 'Sin intentos' : 'Dominio: <span class="' + (m >= 80 ? 'pct-ok' : m >= 65 ? 'pct-warn' : 'pct-low') + '">' + m + '%</span> (' + done[o] + ' vistas)') + '</div></label>';
+    });
+    h += '</div>';
+  });
+  h += '<div class="grid-3" style="margin-top:16px"><label>Cantidad<select id="pqN"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="0">Todas</option></select></label>' +
+    '<label>Filtro<select id="pqF"><option value="">Todas las preguntas</option><option value="unseen">Solo no vistas</option><option value="mistakes">Solo mis errores</option></select></label>' +
+    '<label>Modo<select id="pqM"><option value="practice">Práctica (feedback inmediato)</option><option value="exam">Examen (cronometrado)</option></select></label></div>' +
+    '<label class="toggle" style="margin-top:10px"><input type="checkbox" id="pqSim"> Incluir preguntas de los simulacros (no recomendado antes de las semanas 13-14)</label>' +
+    '<div class="btn-row"><button type="button" class="btn btn-primary" id="pqGo">Generar práctica</button><a class="btn" href="repaso.html">Repasar mis errores</a></div></div>';
+  app.innerHTML = h;
+  app.querySelectorAll("[data-all]").forEach(function (b) { b.addEventListener("click", function () { var d = b.getAttribute("data-all"); app.querySelectorAll(".objchk").forEach(function (c) { if (c.value[0] === d) c.checked = true; }); }); });
+  document.getElementById("pqGo").addEventListener("click", function () {
+    var sel = [].slice.call(app.querySelectorAll(".objchk:checked")).map(function (c) { return c.value; });
+    var n = Number(document.getElementById("pqN").value), f = document.getElementById("pqF").value, mode = document.getElementById("pqM").value;
+    var s = { objs: sel, limit: n || undefined, excludeSims: !document.getElementById("pqSim").checked }; if (f) s[f] = true;
+    var pool = QuizEngine.fromBank(s);
+    if (!pool.length) { alert("No hay preguntas con esa selección."); return; }
+    launch({ title: "Práctica a medida", subtitle: (sel.length ? "Objetivos " + sel.join(", ") : "Todo el temario") + " · " + pool.length + " preguntas", questions: pool, mode: mode, timedMinutes: Math.ceil(pool.length * 1.8) });
+  });
+})();
+</script>
+</body>
+</html>

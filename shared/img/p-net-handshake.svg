@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">TCP three-way handshake y cierre</title>
+  <desc id="d">Diagrama de secuencia entre cliente y servidor: SYN, SYN-ACK y ACK establecen la conexión; luego los datos; el cierre usa FIN y ACK en cada sentido. Una nota explica que un SYN flood deja conexiones a medio abrir.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+  </defs>
+  <rect width="1000" height="520" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">TCP: three-way handshake</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Antes de enviar datos, ambos lados acuerdan números de secuencia.</text>
+  <rect x="60" y="76" width="200" height="40" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="160" y="101" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Client 198.51.100.7</text>
+  <rect x="520" y="76" width="220" height="40" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="630" y="101" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Server 203.0.113.10:443</text>
+  <path d="M160 116 V500" stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M630 116 V500" stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 4"/>
+  <g stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M160 160 L626 190"/><path d="M630 230 L164 260"/><path d="M160 300 L626 320"/>
+    <path d="M160 390 L626 400"/><path d="M630 420 L164 430"/>
+    <path d="M160 450 L626 460"/><path d="M630 480 L164 490"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5">
+    <circle cx="90" cy="165" r="11" fill="#3b82f6"/><text x="90" y="170" font-size="12" fill="#fff" text-anchor="middle">1</text>
+    <text x="280" y="168">SYN  seq=x</text>
+    <circle cx="90" cy="235" r="11" fill="#3b82f6"/><text x="90" y="240" font-size="12" fill="#fff" text-anchor="middle">2</text>
+    <text x="280" y="236">SYN-ACK  seq=y, ack=x+1</text>
+    <circle cx="90" cy="305" r="11" fill="#3b82f6"/><text x="90" y="310" font-size="12" fill="#fff" text-anchor="middle">3</text>
+    <text x="280" y="304">ACK  ack=y+1</text>
+  </g>
+  <g font-size="12" fill="#8b9bb4" font-style="italic">
+    <text x="690" y="170">Servidor: SYN_RCVD (a medio abrir)</text>
+    <text x="690" y="190">Un SYN flood llena esta tabla.</text>
+    <text x="690" y="325">Ambos: ESTABLISHED</text>
+  </g>
+  <rect x="200" y="338" width="390" height="30" rx="6" fill="#1a2332" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="395" y="358" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Datos (TLS ClientHello, HTTP...) con ACK</text>
+  <g font-size="12.5" font-weight="700" fill="#e8eef5">
+    <text x="280" y="388">FIN</text><text x="280" y="420">ACK</text><text x="280" y="448">FIN</text><text x="280" y="480">ACK</text>
+  </g>
+  <g font-size="12" fill="#8b9bb4" font-style="italic">
+    <text x="690" y="425">Cierre ordenado: FIN/ACK en cada sentido.</text>
+    <text x="690" y="445">RST = corte brusco o puerto cerrado.</text>
+    <text x="690" y="465">UDP: sin handshake ni estado.</text>
+  </g>
+</svg>

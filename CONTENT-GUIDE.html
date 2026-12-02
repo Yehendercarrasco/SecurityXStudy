@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía de contenido del kit SecurityX (CAS-005) | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="index.html">Hub</a></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="guia-de-contenido-del-kit-securityx-cas-005">Guía de contenido del kit SecurityX (CAS-005)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#1-el-estudiante-y-la-mision">1. El estudiante y la misión</a></li><li><a href="#2-plantilla-de-un-modulo-de-teoria-semana-xxteoriamd">2. Plantilla de un módulo de teoría (<code>semana-XX/teoria.md</code>)</a></li><li><a href="#3-ejemplo-resuelto-el-nivel-de-calidad-esperado">3. Ejemplo resuelto (el nivel de calidad esperado)</a></li><li><a href="#4-sintaxis-markdown-soportada-por-scriptsmd-to-htmlmjs">4. Sintaxis Markdown soportada por <code>scripts/md-to-html.mjs</code></a></li><li><a href="#5-ingles-de-examen-como-integrarlo">5. Inglés de examen: cómo integrarlo</a></li><li><a href="#6-diagramas-svg-sharedimg">6. Diagramas SVG (<code>shared/img/</code>)</a></li><li><a href="#7-banco-de-preguntas-scriptsbankswxxmjs">7. Banco de preguntas (<code>scripts/banks/wXX.mjs</code>)</a></li><li><a href="#8-labs-labslab-nn-nombre">8. Labs (<code>labs/lab-NN-nombre/</code>)</a></li><li><a href="#9-glosario-scriptsglossarywxxmjs">9. Glosario (<code>scripts/glossary/wXX.mjs</code>)</a></li><li><a href="#10-plan-semanal-semana-xxreadmemd">10. Plan semanal (<code>semana-XX/README.md</code>)</a></li><li><a href="#11-checklist-de-calidad-antes-de-entregar">11. Checklist de calidad antes de entregar</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">Para quién es este documento</span></div><div class="callout-body"><p>Para cualquiera que escriba o edite contenido del kit (personas o agentes). Define <strong>cómo se enseña</strong>, <strong>qué formato</strong> usa cada pieza y <strong>qué calidad mínima</strong> se exige. Si algo de aquí entra en conflicto con tu intuición, gana este documento.</p></div></aside>
+<h2 id="1-el-estudiante-y-la-mision">1. El estudiante y la misión<a class="anchor" href="#1-el-estudiante-y-la-mision" aria-hidden="true">#</a></h2>
+<ul><li><strong>Quién estudia:</strong> profesional de IT hispanohablante que prepara el <strong>CompTIA SecurityX (CAS-005)</strong>, nivel arquitecto/ingeniero senior. El examen es <strong>en inglés</strong>.</li><li><strong>Qué necesita</strong> (en sus propias palabras): <em>"explicación funcional real de cómo trabaja, detalles del proceso de cómo ocurre y por qué, analogías útiles, y toda la mecánica descrita de forma amigable"</em>. Y además <strong>dominar el inglés técnico</strong> con el que se formulan las preguntas.</li><li><strong>La misión del kit:</strong> que entienda los conceptos de verdad (no memorice), que sepa aplicarlos a escenarios y que reconozca al instante cómo se expresan en inglés en el examen.</li></ul>
+<h3 id="principios-pedagogicos-obligatorios">Principios pedagógicos (obligatorios)<a class="anchor" href="#principios-pedagogicos-obligatorios" aria-hidden="true">#</a></h3>
+<ol><li><strong>Idea → analogía → mecánica → porqué → ejemplo real → inglés de examen → trampas → autoevaluación.</strong> Cada concepto importante sigue ese arco.</li><li><strong>Explicación funcional, no definiciones de diccionario.</strong> No basta "OCSP es un protocolo de revocación". Hay que contar <em>quién pregunta a quién, qué viaja por la red, qué se firma, qué pasa si el servidor OCSP no responde y por qué se inventó el stapling</em>.</li><li><strong>Analogías que encajen con la mecánica.</strong> Una buena analogía predice el comportamiento real. Di siempre <strong>dónde se rompe</strong> la analogía ("ojo: la analogía falla en...").</li><li><strong>Andamiaje bilingüe.</strong> Explicas en español, pero todos los términos técnicos aparecen en inglés en <strong>negrita</strong> (con traducción la primera vez), cada sección tiene su recuadro <em>Exam English</em> y el módulo cierra con un resumen en inglés.</li><li><strong>Práctica de recuperación.</strong> Preguntas de autoevaluación (respuesta oculta) después de cada bloque grande, no solo al final.</li><li><strong>Codificación dual.</strong> Los procesos con pasos, flujos o jerarquías llevan diagrama (SVG propio).</li><li><strong>Malentendidos explícitos.</strong> Nombra los errores típicos y corrígelos (por ejemplo: "la clave pública NO es un archivo cifrado con SHA-256").</li><li><strong>Mentalidad de examen CAS-005.</strong> Las preguntas piden la opción <strong>BEST / MOST / FIRST</strong> según las restricciones del escenario (costo, legacy, compliance, disponibilidad, OT safety...). Enseña a decidir, no solo a definir.</li><li><strong>Exactitud ante todo.</strong> Nada inventado. Si no estás seguro de un dato (número, fecha, nombre de campo, comportamiento de un protocolo), verifícalo en una fuente primaria (RFC, NIST CSRC, OWASP, MITRE, CISA, documentación oficial del fabricante) u omítelo. Prefiere conceptos estables a cifras que cambian.</li><li><strong>Tono:</strong> cercano, de tú, como un mentor senior en una pizarra. Claro, nada infantil, sin relleno.</li></ol>
+<h2 id="2-plantilla-de-un-modulo-de-teoria-semana-xxteoriamd">2. Plantilla de un módulo de teoría (<code>semana-XX/teoria.md</code>)<a class="anchor" href="#2-plantilla-de-un-modulo-de-teoria-semana-xxteoriamd" aria-hidden="true">#</a></h2>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">markdown</span></div><pre class="code" data-lang="markdown"><code># Semana XX — Título en español (English title)
+
+&gt; [!KEY] Qué vas a dominar
+&gt; 3-5 líneas: qué aprenderás, por qué importa en el examen y en la vida real.
+&gt; **Objetivos CAS-005:** 2.4 (Given a scenario, apply security concepts to the design of access, authentication, and authorization systems)
+
+:::toc
+
+## 0. Fundamentos previos {#fundamentos}
+(Repaso de nivel Security+/Network+ que necesitas para entender la semana. Corto pero claro.)
+
+## 1. &lt;Concepto grande&gt; {#concepto-1}
+**La idea en una frase:** ...
+&gt; [!ANALOGY] ...
+&gt; [!HOW] ...          (mecánica paso a paso, numerada)
+![Pie de figura en español con términos en inglés](../shared/img/wXX-algo.svg)
+&gt; [!WHY] ...
+&gt; [!REAL] ...         (comandos, configs, logs, ejemplos de producto)
+&gt; [!EXAM] ...         (términos, colocaciones, cómo lo pregunta el examen, pistas del enunciado)
+&gt; [!TRAP] ...         (distractores típicos / confusiones)
+&gt; [!QUIZ] ¿Pregunta? (respuesta oculta)
+
+## N. Comparativas y decisiones {#decisiones}
+Tablas "si el escenario dice X → elige Y".
+
+## Resumen en inglés (Read it like the exam) {#resumen-en}
+150-300 palabras en inglés, con los términos clave en negrita.
+
+## Glosario de la semana {#glosario}
+:::glossary wXX
+
+## Cobertura de objetivos {#cobertura}
+| Sub-tema oficial (EN) | Dónde se explica |
+|---|---|
+| OCSP stapling | [§3](#ocsp-stapling) |
+
+## Practica
+- [Preguntas interactivas de esta semana](../evaluaciones/practica.html?obj=2.4)
+- Labs: ...</code></pre></div>
+<p><strong>Extensión orientativa:</strong> 5.000 a 9.000 palabras por módulo. Profundidad completa (analogía + mecánica + porqué + diagrama + exam English + trampas) para los temas centrales del objetivo. <strong>Todos</strong> los sub-temas oficiales del objetivo (ver <a href="exam-objectives.html">exam-objectives.md</a>) deben aparecer como mínimo con qué es, para qué sirve y cómo aparece en el examen. La tabla "Cobertura de objetivos" es obligatoria.</p>
+<h2 id="3-ejemplo-resuelto-el-nivel-de-calidad-esperado">3. Ejemplo resuelto (el nivel de calidad esperado)<a class="anchor" href="#3-ejemplo-resuelto-el-nivel-de-calidad-esperado" aria-hidden="true">#</a></h2>
+<p>Este bloque muestra todos los elementos aplicados a un concepto. Cópialo en espíritu, no en letra.</p>
+<hr />
+<h3 id="hash">Hash: la huella digital de los datos<a class="anchor" href="#hash" aria-hidden="true">#</a></h3>
+<p><strong>La idea en una frase:</strong> una <strong>hash function</strong> (<em>función hash</em>) convierte cualquier dato, sea una palabra o un disco de 1 TB, en una huella de tamaño fijo. La misma entrada da siempre la misma huella y no hay forma práctica de volver atrás.</p>
+<aside class="callout callout-analogy"><div class="callout-title"><span class="callout-icon">🧩</span><span class="callout-label">Analogía</span><span class="callout-sub">La licuadora</span></div><div class="callout-body"><p>Meter fruta en una licuadora es fácil, y con la misma receta siempre sale el mismo batido. Pero nadie puede "deslicuar" el batido para recuperar la fresa entera. Y si cambias <strong>una sola</strong> semilla, el batido sabe completamente distinto: es el <strong>avalanche effect</strong>.<br> <em>Dónde se rompe la analogía:</em> un batido no tiene tamaño fijo; un hash sí (SHA-256 siempre da 256 bits).</p></div></aside>
+<aside class="callout callout-how"><div class="callout-title"><span class="callout-icon">⚙️</span><span class="callout-label">Cómo funciona por dentro</span><span class="callout-sub">Qué ocurre realmente</span></div><div class="callout-body"><ol><li>El algoritmo (p. ej. <strong>SHA-256</strong>) rellena el mensaje (<em>padding</em>) y lo parte en bloques de 512 bits.</li><li>Cada bloque pasa por 64 rondas de mezcla (rotaciones, XOR y sumas) que actualizan un estado interno de 256 bits.</li><li>El estado final es el hash: 256 bits, que se escriben como 64 caracteres hexadecimales.</li><li>No hay ninguna clave: cualquiera puede calcularlo. Por eso un hash da <strong>integrity</strong> (integridad), pero <strong>no</strong> confidencialidad ni autenticidad por sí solo.</li></ol></div></aside>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">bash</span></div><pre class="code" data-lang="bash"><code>$ echo -n "hola" | sha256sum
+b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79
+$ echo -n "Hola" | sha256sum     # solo cambió una mayúscula
+e633f4fc79badea1dc5db970cf397c8248bac47cc3acf9915ba60b5d76b0e88f</code></pre></div>
+<aside class="callout callout-why"><div class="callout-title"><span class="callout-icon">🤔</span><span class="callout-label">¿Por qué se hace así?</span><span class="callout-sub">¿Por qué no se puede revertir?</span></div><div class="callout-body"><p>Porque se pierde información a propósito: infinitas entradas posibles caen en solo 2^256 salidas. El diseño garantiza que, dada una salida, no exista un atajo mejor que probar entradas a ciegas (<strong>preimage resistance</strong>) y que sea inviable encontrar dos entradas con la misma salida (<strong>collision resistance</strong>). MD5 y SHA-1 se consideran rotos precisamente porque se encontraron colisiones prácticas.</p></div></aside>
+<aside class="callout callout-exam"><div class="callout-title"><span class="callout-icon"><span class="en-badge">EN</span></span><span class="callout-label">Exam English</span><span class="callout-sub">Cómo lo verás en inglés</span></div><div class="callout-body"><ul><li><em>"...ensure the file was not <strong>altered in transit</strong>"</em> → integrity → <strong>hashing</strong> (o mejor, una firma digital si además hay que probar el origen).</li><li><em>"...store passwords so that a database breach does not reveal them"</em> → <strong>salted hash</strong> con un algoritmo lento: <strong>bcrypt / scrypt / Argon2 / PBKDF2</strong> (<em>key stretching</em>).</li><li>Colocaciones típicas: <em>compute / generate a hash</em>, <em>the hashes match / do not match</em>, <em>hash collision</em>, <em>a file's checksum</em>.</li><li><strong>Pista del enunciado:</strong> "<strong>integrity</strong>", "<strong>tampered</strong>", "<strong>verify the download</strong>" → piensa en hash o firma.</li></ul></div></aside>
+<aside class="callout callout-trap"><div class="callout-title"><span class="callout-icon">⚠️</span><span class="callout-label">Trampa de examen</span><span class="callout-sub">Distractores típicos</span></div><div class="callout-body"><ul><li>"Encrypt the passwords with AES": cifrar es reversible; si roban la clave, caen todas. Para contraseñas se usa <strong>hash + salt</strong>.</li><li>"Use Base64": eso es <strong>encoding</strong>, no es seguridad (cualquiera lo revierte: <code>aG9sYQ==</code> → <code>hola</code>).</li><li>"MD5 for integrity of critical software": débil por colisiones; el examen espera SHA-256 o superior, o una firma de código.</li></ul></div></aside>
+<details class="callout callout-quiz"><summary><span class="callout-icon">❓</span> <span class="quiz-q">Si un atacante cambia un archivo y también su hash publicado en la misma web, ¿el hash te protege?</span><span class="quiz-hint">ver respuesta</span></summary><div class="callout-body"><p>No. El hash solo prueba integridad si lo obtienes por un <strong>canal confiable</strong>. Si el atacante controla ambos, usa una <strong>digital signature</strong> (el atacante no tiene la clave privada del publicador) o publica el hash en otro canal.</p></div></details>
+<hr />
+<h2 id="4-sintaxis-markdown-soportada-por-scriptsmd-to-htmlmjs">4. Sintaxis Markdown soportada por <code>scripts/md-to-html.mjs</code><a class="anchor" href="#4-sintaxis-markdown-soportada-por-scriptsmd-to-htmlmjs" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Quieres</th><th>Escribe</th></tr></thead><tbody><tr><td>Recuadro didáctico</td><td><code>&gt; [!TIPO] Título opcional</code> y las líneas siguientes empezando por <code>&gt;</code></td></tr><tr><td>Tipos de recuadro</td><td><code>ANALOGY</code>, <code>HOW</code>, <code>WHY</code>, <code>EXAM</code>, <code>TRAP</code>, <code>MYTH</code>, <code>TIP</code>, <code>REAL</code>, <code>KEY</code>, <code>REMEMBER</code>, <code>NOTE</code>, <code>STEPS</code>, <code>QUIZ</code></td></tr><tr><td>Autoevaluación desplegable</td><td><code>&gt; [!QUIZ] ¿Pregunta?</code> y en las líneas <code>&gt;</code> siguientes la respuesta</td></tr><tr><td>Término bilingüe con tooltip</td><td><code>[[certificate pinning|anclaje de certificado]]</code></td></tr><tr><td>Figura con pie</td><td>una línea que contenga solo <code>![Pie de la figura](../shared/img/w05-saml.svg)</code></td></tr><tr><td>Figura con ancho máximo</td><td><code>![Pie](../shared/img/x.svg){width=700}</code></td></tr><tr><td>Bloque de código</td><td>tres comillas invertidas + lenguaje + título opcional: <code>`</code>bash openssl s_client ``</td></tr><tr><td>Ancla estable</td><td><code>## 3. OCSP stapling {#ocsp-stapling}</code></td></tr><tr><td>Índice automático</td><td><code>:::toc</code> (si no lo pones, se inserta tras el título)</td></tr><tr><td>Tabla de glosario</td><td><code>:::glossary w05</code> (lee <code>scripts/glossary/w05.mjs</code>)</td></tr><tr><td>Tareas con check persistente</td><td><code>- [ ] Hacer el lab 03</code></td></tr><tr><td>Resaltado</td><td><code>==texto==</code></td></tr><tr><td>Teclas</td><td><code>&lt;kbd&gt;Ctrl&lt;/kbd&gt;</code></td></tr><tr><td>Listas anidadas</td><td>indentar 2-4 espacios</td></tr></tbody></table></div>
+<p>Reglas: los enlaces a <code>.md</code> se convierten solos a <code>.html</code>. Dentro de recuadros puedes usar listas, tablas y código (todas las líneas empiezan con <code>&gt;</code>). Si necesitas un <code>&lt;</code> literal en el texto, ponlo dentro de <code>código</code>. Para convertir un archivo: <code>node scripts/md-to-html.mjs semana-05-arch-access/teoria.md</code>.</p>
+<h2 id="5-ingles-de-examen-como-integrarlo">5. Inglés de examen: cómo integrarlo<a class="anchor" href="#5-ingles-de-examen-como-integrarlo" aria-hidden="true">#</a></h2>
+<ul><li><strong>Primera aparición</strong> de un término: <code>**Online Certificate Status Protocol (OCSP)**</code> o <code>[[stapling|grapado]]</code>. Después, usa el término en inglés con naturalidad (como se habla en la profesión).</li><li><strong>Recuadro EXAM</strong> en cada concepto central, con:<ol><li>Términos y <strong>colocaciones</strong> (verbo + sustantivo: <em>revoke a certificate</em>, <em>rotate a key</em>, <em>enforce MFA</em>, <em>harden a baseline</em>).</li><li>Cómo lo formularía un <em>stem</em> de CompTIA, en inglés, con su traducción del sentido.</li><li><strong>Pistas del enunciado → respuesta</strong> ("<em>real-time revocation status</em>" → OCSP; "<em>reduce load on the OCSP responder</em>" → OCSP stapling).</li></ol></li><li><strong>Resumen en inglés</strong> al final del módulo, redactado como lo leerías en el examen.</li><li><strong>Glosario estructurado</strong> (<code>scripts/glossary/wXX.mjs</code>), de 30 a 60 términos por semana, con un ejemplo de uso en inglés por término.</li><li><strong>Preguntas y labs en inglés</strong> (como el examen), con explicaciones en español que repiten los términos en inglés.</li></ul>
+<h2 id="6-diagramas-svg-sharedimg">6. Diagramas SVG (<code>shared/img/</code>)<a class="anchor" href="#6-diagramas-svg-sharedimg" aria-hidden="true">#</a></h2>
+<p>Referencia visual: <a href="shared/img/pki-cadena-confianza.svg">pki-cadena-confianza.svg</a>. Todos los diagramas deben verse como de la misma familia.</p>
+<ul><li><strong>Nombre:</strong> <code>shared/img/wXX-tema.svg</code> (minúsculas, guiones). Se usa así desde <code>teoria.md</code>: <code>![Pie](../shared/img/wXX-tema.svg)</code>.</li><li><strong>Lienzo:</strong> <code>viewBox="0 0 1000 H"</code> (H entre 380 y 760), fondo <code>&lt;rect width="1000" height="H" rx="14" fill="#111823" stroke="#2d3a4f"/&gt;</code>.</li><li><strong>Fuente:</strong> <code>font-family="Segoe UI, system-ui, sans-serif"</code>. Título 20 px bold <code>#e8eef5</code>; subtítulo en español 13 px <code>#8b9bb4</code>; etiquetas 15-16 px bold; texto 12.5-13 px <code>#cbd5e1</code>; notas 11-12 px itálica <code>#8b9bb4</code>. Nunca menos de 11 px.</li><li><strong>Cajas:</strong> <code>rx="10-12"</code>, relleno <code>#1a2332</code> (o <code>#243044</code> para las internas), borde de 2 px con color semántico.</li><li><strong>Colores semánticos:</strong> azul <code>#3b82f6</code> (sistemas y componentes) · verde <code>#22c55e</code> (confiable, válido, OK) · ámbar <code>#f59e0b</code> (claves y secretos) · rojo <code>#ef4444</code> (atacante, fallo, revocado) · violeta <code>#a78bfa</code> (identidad, autoridad, CA, IdP) · cian <code>#22d3ee</code> (datos, mensajes, flujo).</li><li><strong>Flechas:</strong> <code>stroke="#8b9bb4" stroke-width="2"</code> con <code>&lt;marker&gt;</code> en <code>&lt;defs&gt;</code>. Pasos numerados con círculos de <code>r="11"</code> en azul y número blanco.</li><li><strong>Bilingüe:</strong> etiqueta principal con el término en <strong>inglés</strong> (como en el examen) y subtítulo o nota en español.</li><li><strong>Accesible y seguro:</strong> incluye <code>&lt;title&gt;</code> y <code>&lt;desc&gt;</code>; sin scripts, sin imágenes externas, sin fuentes externas; escapa <code>&amp;</code> como <code>&amp;amp;</code>.</li><li><strong>Texto que quepa:</strong> calcula unos 7 px por carácter a 13 px; si no cabe, parte la línea en varios <code>&lt;text&gt;</code>.</li><li><strong>Verifícalo visualmente</strong> (obligatorio): ábrelo en el navegador o haz una captura con Chrome/Edge headless, con un perfil temporal propio y la ventana ajustada al <code>viewBox</code>:</li></ul>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">bash</span></div><pre class="code" data-lang="bash"><code># Windows (Git Bash): cambia la ruta del navegador y de la carpeta del kit por las tuyas
+"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --hide-scrollbars --no-first-run --user-data-dir="$TEMP/sx-prof" --screenshot="$TEMP/NOMBRE.png" --window-size=1000,600 "file:///RUTA/AL/KIT/shared/img/NOMBRE.svg"</code></pre></div>
+<p>Después abre el PNG y corrige solapamientos o texto cortado.</p>
+<p>El navegador puede tardar unos segundos en escribir el PNG; espera antes de abrirlo. Si no se genera, repite el comando con otro <code>--user-data-dir</code>. Al terminar, comprueba que no queden procesos del navegador headless abiertos. Las capturas de una URL con <code>#ancla</code> salen en blanco; captura la página completa con más altura de ventana.</p>
+<h2 id="7-banco-de-preguntas-scriptsbankswxxmjs">7. Banco de preguntas (<code>scripts/banks/wXX.mjs</code>)<a class="anchor" href="#7-banco-de-preguntas-scriptsbankswxxmjs" aria-hidden="true">#</a></h2>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">js</span></div><pre class="code" data-lang="js"><code>// scripts/banks/w05.mjs
+export default [
+  {
+    id: "2.4-01",                 // &lt;objetivo&gt;-&lt;nn&gt;, único en todo el kit
+    obj: "2.4",                   // objetivo oficial
+    type: "single",               // "single" | "multi" | "order" | "match"
+    diff: 2,                      // 1 = base, 2 = nivel examen, 3 = difícil
+    stem: "A financial company must ensure that revoked certificates are rejected within minutes while minimizing latency and the privacy impact of clients contacting the CA. Which of the following BEST meets these requirements?",
+    stem_es: "Una empresa financiera debe asegurar que los certificados revocados se rechacen en minutos, minimizando la latencia y el impacto en privacidad de que los clientes contacten a la CA. ¿Qué opción cumple MEJOR estos requisitos?",
+    choices: [
+      "Publish a CRL every 24 hours",
+      "Enable OCSP stapling on the web servers",
+      "Implement certificate pinning in all browsers",
+      "Increase the certificate validity period"
+    ],
+    answer: 1,                    // índice (0-3). En "multi": [0, 3]
+    rationale: [                  // UNA explicación por opción, en español, sin "Correcta:"/"Incorrecta:"
+      "Una CRL diaria puede dejar hasta 24 h un certificado revocado aceptado: no cumple 'en minutos'.",
+      "Con OCSP stapling el servidor adjunta en el handshake una respuesta OCSP firmada y reciente: estado fresco, sin latencia extra y sin que el cliente revele a la CA qué sitio visita.",
+      "Pinning fija qué clave se acepta, pero no comunica revocaciones.",
+      "Alargar la validez empeora el problema: más tiempo de exposición."
+    ],
+    explanation: "**OCSP stapling** resuelve los dos problemas del OCSP clásico: la latencia y la privacidad. Pistas del enunciado: *within minutes* + *minimizing latency* + *privacy*.",
+    ref: "semana-05-arch-access/teoria.html#ocsp-stapling",   // sección de teoría (desde la raíz del kit)
+    tags: ["pki", "ocsp"]
+  }
+];</code></pre></div>
+<p><strong>Tipos:</strong></p>
+<ul><li><code>single</code>: 4 opciones, 1 correcta.</li><li><code>multi</code>: 5-6 opciones, <code>answer</code> con 2 o 3 índices. El motor añade "(Select TWO.)"; <strong>no lo escribas</strong> en el stem.</li><li><code>order</code>: <code>items: [...]</code> en el <strong>orden correcto</strong>; el motor los baraja. Stem del tipo <em>"Place the following steps in the correct order."</em>. Usa <code>explanation</code>, no <code>rationale</code>.</li><li><code>match</code>: <code>pairs: [["left", "right"], ...]</code>, y opcionalmente <code>extra: ["opción distractora"]</code>. El motor baraja la columna derecha. Usa <code>explanation</code>.</li></ul>
+<p><strong>Cómo escribir preguntas estilo CompTIA CAS-005 (obligatorio):</strong></p>
+<ol><li><strong>Escenario primero:</strong> rol (<em>security architect</em>, <em>SOC analyst</em>, <em>CISO</em>...), contexto y restricción (<em>legacy</em>, <em>budget</em>, <em>compliance</em>, <em>minimal downtime</em>, <em>OT safety</em>...). Luego la pregunta: <em>Which of the following BEST / MOST likely / should FIRST ...?</em></li><li><strong>Distractores plausibles:</strong> controles reales que fallan por una restricción concreta del escenario. Están <strong>prohibidas</strong> las opciones absurdas ("apagar Internet", "el color del informe"), "All of the above" y "None of the above".</li><li><strong>Una sola respuesta claramente defendible</strong> según la mejor práctica (NIST, CIS, OWASP, documentación de CompTIA). Si dos opciones pueden ser correctas, reescribe el escenario.</li><li><strong>Opciones de longitud y estilo parecidos.</strong> La correcta no puede ser siempre la más larga.</li><li><strong>Inglés natural de examen</strong>, sin faltas. El <code>stem_es</code> es una traducción fiel.</li><li><strong>Rationale por opción</strong> que explique el <em>porqué</em>, ligado a la pista del escenario. La <code>explanation</code> resume la idea clave y las <strong>pistas del enunciado</strong>.</li><li><strong>Variedad:</strong> unos 75% <code>single</code>, 15% <code>multi</code>, 10% <code>order</code>/<code>match</code>. Dificultad: unos 20% diff 1, 60% diff 2 y 20% diff 3. Puedes incluir artefactos en el stem (logs, configs, cabeceras) con <code>&lt;pre&gt;...&lt;/pre&gt;</code>, escapando <code>&lt;</code> y <code>&gt;</code> como <code>&amp;lt;</code> y <code>&amp;gt;</code>.</li><li><strong>Cobertura:</strong> reparte las preguntas entre <strong>todos</strong> los sub-temas oficiales del objetivo.</li><li>Campos HTML-capaces: <code>stem</code>, <code>rationale</code>, <code>explanation</code>. Texto plano (el motor lo escapa): <code>choices</code>, <code>items</code>, <code>pairs</code>. En todos funciona <code>`código`</code> y <code>**negrita**</code>.</li></ol>
+<h2 id="8-labs-labslab-nn-nombre">8. Labs (<code>labs/lab-NN-nombre/</code>)<a class="anchor" href="#8-labs-labslab-nn-nombre" aria-hidden="true">#</a></h2>
+<p>Cada lab tiene tres archivos: <code>index.html</code> (plantilla fija, abajo), <code>lab.js</code> (datos) y <code>README.md</code> (qué se practica).</p>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">html</span></div><pre class="code" data-lang="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+  &lt;title&gt;Lab NN — Título | SecurityX CAS-005&lt;/title&gt;
+  &lt;link rel="stylesheet" href="../../shared/styles.css" /&gt;
+  &lt;script&gt;try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="wrap" id="labApp"&gt;&lt;/div&gt;
+  &lt;script src="../../shared/sx-core.js"&gt;&lt;/script&gt;
+  &lt;script src="../../shared/lab-engine.js"&gt;&lt;/script&gt;
+  &lt;script src="lab.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">js</span></div><pre class="code" data-lang="js"><code>// labs/lab-03-pki-chain/lab.js
+LabEngine.init({
+  id: "lab-03",
+  title: "Lab 03 — PKI chain of trust troubleshooting",
+  subtitle_es: "Diagnosticar y reparar una cadena de certificados rota",
+  objectives: ["2.4", "3.3"],
+  minutes: 30,
+  scenario: "&lt;p&gt;You are the security engineer at ... (EN, HTML)&lt;/p&gt;",
+  scenario_es: "&lt;p&gt;Resumen en español del escenario.&lt;/p&gt;",
+  skills: ["Leer la salida de openssl s_client", "Elegir entre CRL, OCSP y stapling"],
+  steps: [
+    {
+      title: "Read the server's certificate chain",
+      body: "&lt;p&gt;Context in English...&lt;/p&gt;",
+      body_es: "&lt;p&gt;Contexto en español (opcional)&lt;/p&gt;",
+      artifact: { title: "openssl s_client -connect api.corp.local:443", lang: "text", content: "CONNECTED(00000003)\ndepth=0 CN = api.corp.local\nverify error:num=20:unable to get local issuer certificate" },
+      task: {
+        type: "single",
+        stem: "What is the MOST likely cause of the error?",
+        stem_es: "¿Cuál es la causa MÁS probable del error?",
+        choices: ["...", "...", "...", "..."],
+        answer: 1,
+        rationale: ["...", "...", "...", "..."],
+        hint: "Fíjate en la profundidad (depth) de la cadena que llega.",
+        explanation: "..."
+      },
+      debrief: "&lt;p&gt;Explicación más profunda que aparece tras responder (ES).&lt;/p&gt;"
+    }
+  ],
+  takeaways: ["La raíz nunca se envía; el servidor envía leaf + intermedias.", "..."],
+  theory: [{ label: "Semana 05 — PKI architecture", href: "../../semana-05-arch-access/teoria.html#pki" }]
+});</code></pre></div>
+<ul><li><code>task.type</code>: <code>single</code>, <code>multi</code>, <code>order</code>, <code>match</code> (igual que en los bancos) e <code>input</code> (respuesta corta, con <code>accept: ["12000","12,000"]</code>, <code>normalize: "number"</code> o <code>"text"</code> y <code>placeholder</code>).</li><li><code>artifact</code> puede ser un objeto o un array de objetos. <code>content</code> es <strong>texto plano</strong>: el motor lo escapa, así que puedes pegar logs, cabeceras de email, YAML, JSON o salidas de comandos tal cual.</li><li><strong>Calidad PBQ:</strong> entre 8 y 14 pasos, con al menos 3 tipos de tarea distintos, artefactos realistas (logs, configs, cabeceras, salidas de herramientas) y una progresión lógica (investigar → diagnosticar → decidir → remediar → validar). Escenario y preguntas en inglés; retroalimentación y debrief en español.</li><li><code>README.md</code> del lab: objetivos, qué practicas, conceptos previos (con enlaces a teoría) y duración.</li></ul>
+<h2 id="9-glosario-scriptsglossarywxxmjs">9. Glosario (<code>scripts/glossary/wXX.mjs</code>)<a class="anchor" href="#9-glosario-scriptsglossarywxxmjs" aria-hidden="true">#</a></h2>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">js</span></div><pre class="code" data-lang="js"><code>export default [
+  {
+    en: "Certificate revocation",
+    es: "Revocación de certificado",
+    def: "Invalidar un certificado antes de que expire (clave comprometida, baja del empleado, error de emisión).",
+    ex: "The CA must **revoke** the certificate immediately after the private key was exposed."
+  }
+];</code></pre></div>
+<p>Entre 30 y 60 términos por semana: términos del objetivo + <strong>verbos y colocaciones</strong> de examen. <code>ex</code> es una frase en inglés como la leerías en una pregunta.</p>
+<h2 id="10-plan-semanal-semana-xxreadmemd">10. Plan semanal (<code>semana-XX/README.md</code>)<a class="anchor" href="#10-plan-semanal-semana-xxreadmemd" aria-hidden="true">#</a></h2>
+<div class="code-block"><div class="code-head"><span></span><span class="code-lang">markdown</span></div><pre class="code" data-lang="markdown"><code># Semana XX — Título (English title)
+
+&gt; [!KEY] Esta semana
+&gt; Qué dominarás y por qué importa. Tiempo estimado: ~9 h.
+
+## Objetivos CAS-005
+- **2.4** *Given a scenario, apply security concepts to the design of access, authentication, and authorization systems.* — Traducción.
+
+## Plan de estudio
+| Sesión | Qué hacer | Duración |
+|---|---|---|
+| 1 | Teoría §0–§2 + diagrama X | 90 min |
+| ... | ... | ... |
+
+## Materiales
+- Teoría: [teoria.md](teoria.md)
+- Labs: [Lab 03 — PKI chain](../labs/lab-03-pki-chain/index.html)
+- Preguntas: [Practica 2.4](../evaluaciones/practica.html?obj=2.4)
+- Repaso: flashcards / cheatsheet relacionados
+
+## Autoevaluación
+&gt; [!QUIZ] Pregunta clave 1
+&gt; Respuesta.
+
+## Checklist
+- [ ] Teoría leída y diagramas entendidos
+- [ ] Lab(s) completados con ≥ 85 %
+- [ ] Práctica del objetivo con ≥ 80 %
+- [ ] 10 términos nuevos del glosario en tu error log</code></pre></div>
+<h2 id="11-checklist-de-calidad-antes-de-entregar">11. Checklist de calidad antes de entregar<a class="anchor" href="#11-checklist-de-calidad-antes-de-entregar" aria-hidden="true">#</a></h2>
+<ul><li class="task"><input type="checkbox" class="task-check"> Todos los sub-temas oficiales del objetivo cubiertos y listados en "Cobertura de objetivos".</li><li class="task"><input type="checkbox" class="task-check"> Cada concepto central tiene analogía, mecánica paso a paso, porqué, recuadro EXAM y trampas.</li><li class="task"><input type="checkbox" class="task-check"> Al menos 3 diagramas SVG propios por módulo, verificados visualmente.</li><li class="task"><input type="checkbox" class="task-check"> Sin datos inventados: los comandos, campos, puertos y nombres son reales.</li><li class="task"><input type="checkbox" class="task-check"> Preguntas: escenario + restricción, distractores plausibles, rationale por opción, <code>stem_es</code>, mezcla de tipos.</li><li class="task"><input type="checkbox" class="task-check"> <code>node scripts/validate-content.mjs wXX</code> sin errores.</li><li class="task"><input type="checkbox" class="task-check"> <code>node scripts/md-to-html.mjs &lt;tus .md&gt;</code> sin avisos, y la página revisada con una captura headless.</li></ul>
+    </article>
+  </div>
+  <script src="shared/doc.js"></script>
+  <script src="shared/sx-core.js"></script>
+</body>
+</html>

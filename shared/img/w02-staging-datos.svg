@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Data governance across environments and the data life cycle</title>
+  <desc id="d">Arriba, las seis fases del ciclo de vida del dato con sus controles. Abajo, producción entrega a desarrollo datos sintéticos, a testing datos enmascarados y a QA datos tokenizados; el antipatrón es copiar producción tal cual.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Data governance across environments and the data life cycle</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Los datos reales se quedan en producción; los entornos inferiores reciben datos sintéticos, enmascarados o tokenizados</text>
+
+  <!-- Ciclo de vida del dato -->
+  <g fill="#1a2332" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round">
+    <polygon points="30,84 162,84 180,129 162,174 30,174"/>
+    <polygon points="186,84 318,84 336,129 318,174 186,174 204,129"/>
+    <polygon points="342,84 474,84 492,129 474,174 342,174 360,129"/>
+    <polygon points="498,84 630,84 648,129 630,174 498,174 516,129"/>
+    <polygon points="654,84 786,84 804,129 786,174 654,174 672,129"/>
+    <polygon points="810,84 942,84 960,129 942,174 810,174 828,129" stroke="#ef4444"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <text x="100" y="112">Create</text>
+    <text x="264" y="112">Store</text>
+    <text x="420" y="112">Use</text>
+    <text x="576" y="112">Share</text>
+    <text x="732" y="112">Archive</text>
+    <text x="888" y="112">Destroy</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1" text-anchor="middle">
+    <text x="100" y="135">clasificar</text><text x="100" y="153">y etiquetar</text>
+    <text x="264" y="135">cifrar en reposo</text><text x="264" y="153">control de acceso</text>
+    <text x="420" y="135">least privilege</text><text x="420" y="153">DLP · masking</text>
+    <text x="576" y="135">TLS · DLP · IRM</text><text x="576" y="153">contrato (DPA)</text>
+    <text x="732" y="135">retention policy</text><text x="732" y="153">WORM · legal hold</text>
+    <text x="888" y="135">NIST SP 800-88</text><text x="888" y="153">crypto-shredding</text>
+  </g>
+
+  <!-- Producción y laterales -->
+  <rect x="380" y="214" width="240" height="104" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="500" y="243" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">PRODUCTION</text>
+  <text x="500" y="266" font-size="12.5" fill="#cbd5e1" text-anchor="middle">datos reales · controles completos</text>
+  <text x="500" y="285" font-size="12.5" fill="#cbd5e1" text-anchor="middle">monitorización · DLP · acceso mínimo</text>
+  <text x="500" y="306" font-size="11.5" font-style="italic" fill="#8b9bb4" text-anchor="middle">el data owner aprueba cada copia</text>
+
+  <rect x="30" y="214" width="320" height="104" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="48" y="240" font-size="14" font-weight="700" fill="#e8eef5">Dynamic data masking</text>
+  <text x="48" y="262" font-size="12.5" fill="#cbd5e1">Enmascara al consultar según el rol</text>
+  <text x="48" y="280" font-size="12.5" fill="#cbd5e1">(p. ej. solo los 4 últimos dígitos). Útil en</text>
+  <text x="48" y="298" font-size="12.5" fill="#cbd5e1">producción; no frena a quien lee la tabla.</text>
+
+  <rect x="650" y="214" width="320" height="104" rx="12" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+  <text x="668" y="240" font-size="14" font-weight="700" fill="#fca5a5">✗ Anti-pattern</text>
+  <text x="668" y="262" font-size="12.5" fill="#cbd5e1">Copiar producción tal cual a dev/test: más</text>
+  <text x="668" y="280" font-size="12.5" fill="#cbd5e1">accesos y menos monitorización, fuera del</text>
+  <text x="668" y="298" font-size="12.5" fill="#cbd5e1">propósito (GDPR) y dentro del alcance PCI.</text>
+
+  <!-- Flechas a entornos -->
+  <g stroke="#8b9bb4" stroke-width="2" fill="none">
+    <path d="M440,320 L190,404" marker-end="url(#arr)"/>
+    <line x1="500" y1="320" x2="500" y2="404" marker-end="url(#arr)"/>
+    <path d="M560,320 L810,404" marker-end="url(#arr)"/>
+  </g>
+  <text x="300" y="352" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">generar</text>
+  <text x="512" y="366" font-size="12" font-style="italic" fill="#8b9bb4">enmascarar</text>
+  <text x="706" y="352" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">tokenizar</text>
+
+  <!-- Entornos -->
+  <rect x="30" y="410" width="300" height="140" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="48" y="438" font-size="15" font-weight="700" fill="#e8eef5">DEVELOPMENT</text>
+  <text x="48" y="462" font-size="14" font-weight="700" fill="#22d3ee">Synthetic data</text>
+  <text x="48" y="485" font-size="12.5" fill="#cbd5e1">Datos generados con la estructura y la</text>
+  <text x="48" y="503" font-size="12.5" fill="#cbd5e1">distribución reales, sin personas reales</text>
+  <text x="48" y="530" font-size="11.5" font-style="italic" fill="#8b9bb4">permisos amplios, depuradores, terceros</text>
+
+  <rect x="350" y="410" width="300" height="140" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="368" y="438" font-size="15" font-weight="700" fill="#e8eef5">TESTING</text>
+  <text x="368" y="462" font-size="14" font-weight="700" fill="#22d3ee">Static masking + subsetting</text>
+  <text x="368" y="485" font-size="12.5" fill="#cbd5e1">Copia mínima con valores sustituidos de</text>
+  <text x="368" y="503" font-size="12.5" fill="#cbd5e1">forma irreversible; formatos y relaciones</text>
+  <text x="368" y="521" font-size="12.5" fill="#cbd5e1">entre tablas intactos</text>
+
+  <rect x="670" y="410" width="300" height="140" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="688" y="438" font-size="15" font-weight="700" fill="#e8eef5">QA / STAGING</text>
+  <text x="688" y="462" font-size="14" font-weight="700" fill="#22d3ee">Tokenization / FPE</text>
+  <text x="688" y="485" font-size="12.5" fill="#cbd5e1">Tokens con el formato original; el token</text>
+  <text x="688" y="503" font-size="12.5" fill="#cbd5e1">vault queda fuera del entorno de QA</text>
+  <text x="688" y="530" font-size="11.5" font-style="italic" fill="#8b9bb4">lo más parecido a producción</text>
+
+  <text x="500" y="580" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Pseudonimizar ≠ anonimizar: con la tabla de correspondencia (o el token vault) se re-identifica; sigue siendo dato personal.</text>
+</svg>

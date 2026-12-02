@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 07 — Crypto architecture review | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-07-crypto-architecture-review">Lab 07 — Crypto architecture review</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#pasos">Pasos</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#como-hacerlo">Cómo hacerlo</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">Qué practicas</span></div><div class="callout-body"><p>Una revisión de arquitectura criptográfica completa, como la pediría un CISO antes de una auditoría: eliges algoritmos según las restricciones, detectas un nonce repetido en datos cifrados reales, priorizas la migración post-cuántica, diseñas envelope encryption con KMS y resuelves tokenización, borrado de discos alquilados, firma de código y phishing AitM. Escenario y preguntas en inglés, como en el examen; explicaciones en español.</p></div></aside>
+<ul><li><strong>Objetivos CAS-005:</strong> 3.7 (<em>Explain the importance of advanced cryptographic concepts</em>) y 3.8 (<em>Given a scenario, apply the appropriate cryptographic use case and/or technique</em>)</li><li><strong>Duración:</strong> unos 50 minutos</li><li><strong>Formato:</strong> 12 pasos tipo PBQ con artefactos (hoja de requisitos, registros cifrados, código, salidas de <code>openssl s_client</code>, CBOM, nota del QSA, acta de ceremonia de claves, pipeline de CI, logs de inicio de sesión y ticket de cambio)</li><li><strong>Tipos de tarea:</strong> single, multi, order (×2), input numérico y match</li></ul>
+<h2 id="pasos">Pasos<a class="anchor" href="#pasos" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>Paso</th><th>Tarea</th><th>Concepto</th></tr></thead><tbody><tr><td>1</td><td>Choose algorithms for three new workloads</td><td>single</td><td>AES-GCM, Ascon-AEAD128, Argon2id</td></tr><tr><td>2</td><td>Inspect the claims-service ciphertexts</td><td>single</td><td>Nonce reuse en AES-GCM</td></tr><tr><td>3</td><td>Remediate the nonce reuse</td><td>multi</td><td>Nonce único, rotación de clave</td></tr><tr><td>4</td><td>Review TLS on the partner API</td><td>single</td><td>Forward secrecy</td></tr><tr><td>5</td><td>Prioritize the post-quantum migration</td><td>order</td><td>CBOM, HNDL, intercambio híbrido</td></tr><tr><td>6</td><td>Design envelope encryption for the invoice archive</td><td>order</td><td>DEK/KEK, encryption context</td></tr><tr><td>7</td><td>Reduce PCI DSS scope for subscription billing</td><td>single</td><td>Tokenización y masking</td></tr><tr><td>8</td><td>Check the root CA key backup</td><td>input</td><td>Shamir M-of-N</td></tr><tr><td>9</td><td>Harden code signing in the release pipeline</td><td>multi</td><td>HSM, timestamping, provenance</td></tr><tr><td>10</td><td>Stop the adversary-in-the-middle phishing campaign</td><td>single</td><td>FIDO2 / passkeys</td></tr><tr><td>11</td><td>Decommission the leased storage array</td><td>single</td><td>Cryptographic erase (Purge)</td></tr><tr><td>12</td><td>Map techniques to the remaining findings</td><td>match</td><td>mTLS, seudonimización, AAD, firma</td></tr></tbody></table></div>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-10-eng-crypto/teoria.html#aead">AEAD y la regla del nonce</a> y <a href="../../semana-10-eng-crypto/teoria.html#forward-secrecy">forward secrecy</a></li><li><a href="../../semana-10-eng-crypto/teoria.html#pqc">Post-quantum cryptography</a> y <a href="../../semana-10-eng-crypto/teoria.html#crypto-agility">crypto agility</a></li><li><a href="../../semana-10-eng-crypto/teoria.html#envelope">Envelope encryption</a> y <a href="../../semana-10-eng-crypto/teoria.html#key-splitting">key splitting</a></li><li><a href="../../semana-10-eng-crypto/teoria.html#tokenizacion">Tokenization</a>, <a href="../../semana-10-eng-crypto/teoria.html#sanitizacion">data sanitization</a>, <a href="../../semana-10-eng-crypto/teoria.html#provenance">software provenance</a> y <a href="../../semana-10-eng-crypto/teoria.html#passwordless">passwordless</a></li><li>Base: <a href="../../semana-01-fundamentos/teoria-cripto-pki.html">Fundamentos de criptografía y PKI desde cero</a></li></ul>
+<h2 id="como-hacerlo">Cómo hacerlo<a class="anchor" href="#como-hacerlo" aria-hidden="true">#</a></h2>
+<ul><li class="task"><input type="checkbox" class="task-check"> Lee el escenario y cada artefacto antes de responder: la pista suele estar en una línea concreta (el <code>iv</code>, la ausencia de <code>Server Temp Key</code>, la cláusula del alquiler).</li><li class="task"><input type="checkbox" class="task-check"> Apunta en tu error log cada pregunta fallada con el término en inglés que la resolvía.</li><li class="task"><input type="checkbox" class="task-check"> Objetivo: 85 % o más. Si no llegas, repasa las secciones enlazadas y repite el lab al día siguiente.</li></ul>
+<p><a href="index.html">Abrir el lab</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

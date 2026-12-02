@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SIEM pipeline — del evento crudo al caso</title>
+  <desc id="d">Las fuentes envían eventos que el SIEM recoge, parsea, normaliza, enriquece, almacena, correlaciona, convierte en alertas y entrega a triage o SOAR. Cada etapa muestra en rojo su fallo típico. Una banda inferior resume la monitorización de salud del propio pipeline.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="610" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">SIEM pipeline: from raw event to case</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada etapa transforma el evento y cada una tiene su forma típica de fallar (en rojo).</text>
+
+  <!-- Fuentes -->
+  <rect x="30" y="96" width="172" height="492" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="46" y="124" font-size="16" font-weight="700" fill="#e8eef5">Log sources</text>
+  <text x="46" y="142" font-size="12" font-style="italic" fill="#8b9bb4">fuentes y cómo envían</text>
+  <g id="siem-pipeline-g1">
+    <rect x="42" y="156" width="148" height="52" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="54" y="177" font-size="13" font-weight="600" fill="#e8eef5">Endpoints / EDR</text>
+    <text x="54" y="196" font-size="11.5" fill="#8b9bb4">agent</text>
+    <rect x="42" y="218" width="148" height="52" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="54" y="239" font-size="13" font-weight="600" fill="#e8eef5">Windows servers</text>
+    <text x="54" y="258" font-size="11.5" fill="#8b9bb4">WEF → WEC</text>
+    <rect x="42" y="280" width="148" height="52" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="54" y="301" font-size="13" font-weight="600" fill="#e8eef5">Firewall / proxy</text>
+    <text x="54" y="320" font-size="11.5" fill="#8b9bb4">syslog (TLS)</text>
+    <rect x="42" y="342" width="148" height="52" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="54" y="363" font-size="13" font-weight="600" fill="#e8eef5">Cloud / SaaS</text>
+    <text x="54" y="382" font-size="11.5" fill="#8b9bb4">API polling</text>
+    <rect x="42" y="404" width="148" height="52" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="54" y="425" font-size="13" font-weight="600" fill="#e8eef5">Apps / databases</text>
+    <text x="54" y="444" font-size="11.5" fill="#8b9bb4">agent o API</text>
+    <rect x="42" y="466" width="148" height="52" rx="8" fill="#243044" stroke="#2d3a4f"/>
+    <text x="54" y="487" font-size="13" font-weight="600" fill="#e8eef5">CSPM · DLP · TI</text>
+    <text x="54" y="506" font-size="11.5" fill="#8b9bb4">API / feeds</text>
+  </g>
+  <text x="46" y="548" font-size="11.5" font-style="italic" fill="#8b9bb4">Inventario (CMDB) =</text>
+  <text x="46" y="566" font-size="11.5" font-style="italic" fill="#8b9bb4">lo que DEBERÍA reportar</text>
+
+  <line x1="204" y1="159" x2="228" y2="159" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Fila 1 -->
+  <g id="siem-pipeline-g2">
+    <rect x="232" y="96" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="254" cy="122" r="11" fill="#3b82f6"/><text x="254" y="126.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="272" y="127" font-size="15" font-weight="700" fill="#e8eef5">Collect</text>
+    <text x="246" y="152" font-size="12.5" fill="#cbd5e1">agentes, syslog, API</text>
+    <text x="246" y="170" font-size="12.5" fill="#cbd5e1">WEF → WEC</text>
+    <line x1="244" y1="182" x2="382" y2="182" stroke="#2d3a4f"/>
+    <text x="246" y="200" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> non-reporting device</text>
+    <text x="246" y="215" font-size="11.5" fill="#fecaca">silencio = punto ciego</text>
+
+    <rect x="422" y="96" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="444" cy="122" r="11" fill="#3b82f6"/><text x="444" y="126.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="462" y="127" font-size="15" font-weight="700" fill="#e8eef5">Parse</text>
+    <text x="436" y="152" font-size="12.5" fill="#cbd5e1">texto crudo → campos</text>
+    <text x="436" y="170" font-size="12.5" fill="#cbd5e1">regex, JSON, XML, CEF</text>
+    <line x1="434" y1="182" x2="572" y2="182" stroke="#2d3a4f"/>
+    <text x="436" y="200" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> parser roto: campos</text>
+    <text x="436" y="215" font-size="11.5" fill="#fecaca">vacíos → false negatives</text>
+
+    <rect x="612" y="96" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="634" cy="122" r="11" fill="#3b82f6"/><text x="634" y="126.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="652" y="127" font-size="15" font-weight="700" fill="#e8eef5">Normalize</text>
+    <text x="626" y="152" font-size="12.5" fill="#cbd5e1">esquema común</text>
+    <text x="626" y="170" font-size="12.5" fill="#cbd5e1">(ECS, CIM, OCSF) + UTC</text>
+    <line x1="624" y1="182" x2="762" y2="182" stroke="#2d3a4f"/>
+    <text x="626" y="200" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> zonas horarias y</text>
+    <text x="626" y="215" font-size="11.5" fill="#fecaca">usuarios sin unificar</text>
+
+    <rect x="802" y="96" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="824" cy="122" r="11" fill="#3b82f6"/><text x="824" y="126.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <text x="842" y="127" font-size="15" font-weight="700" fill="#e8eef5">Enrich</text>
+    <text x="816" y="152" font-size="12.5" fill="#cbd5e1">geo-IP, CMDB,</text>
+    <text x="816" y="170" font-size="12.5" fill="#cbd5e1">identidad, threat intel</text>
+    <line x1="814" y1="182" x2="952" y2="182" stroke="#2d3a4f"/>
+    <text x="816" y="200" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> CMDB o geo-IP</text>
+    <text x="816" y="215" font-size="11.5" fill="#fecaca">desactualizados</text>
+  </g>
+  <line x1="396" y1="159" x2="418" y2="159" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="586" y1="159" x2="608" y2="159" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="776" y1="159" x2="798" y2="159" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="883" y1="224" x2="883" y2="296" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Fila 2 (de derecha a izquierda) -->
+  <g id="siem-pipeline-g3">
+    <rect x="802" y="300" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="824" cy="326" r="11" fill="#3b82f6"/><text x="824" y="330.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+    <text x="842" y="331" font-size="15" font-weight="700" fill="#e8eef5">Store &amp; index</text>
+    <text x="816" y="356" font-size="12.5" fill="#cbd5e1">hot → warm → cold</text>
+    <text x="816" y="374" font-size="12.5" fill="#cbd5e1">integridad: hash, WORM</text>
+    <line x1="814" y1="386" x2="952" y2="386" stroke="#2d3a4f"/>
+    <text x="816" y="404" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> retención corta:</text>
+    <text x="816" y="419" font-size="11.5" fill="#fecaca">no puedes investigar</text>
+
+    <rect x="612" y="300" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="634" cy="326" r="11" fill="#3b82f6"/><text x="634" y="330.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+    <text x="652" y="331" font-size="15" font-weight="700" fill="#e8eef5">Correlate</text>
+    <text x="626" y="356" font-size="12.5" fill="#cbd5e1">reglas, ventanas,</text>
+    <text x="626" y="374" font-size="12.5" fill="#cbd5e1">secuencias, UEBA</text>
+    <line x1="624" y1="386" x2="762" y2="386" stroke="#2d3a4f"/>
+    <text x="626" y="404" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> duplicados → FP;</text>
+    <text x="626" y="419" font-size="11.5" fill="#fecaca">latencia → FN</text>
+
+    <rect x="422" y="300" width="162" height="126" rx="11" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="444" cy="326" r="11" fill="#3b82f6"/><text x="444" y="330.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+    <text x="462" y="331" font-size="15" font-weight="700" fill="#e8eef5">Alert</text>
+    <text x="436" y="356" font-size="12.5" fill="#cbd5e1">severidad + contexto</text>
+    <text x="436" y="374" font-size="12.5" fill="#cbd5e1">→ prioridad (P1-P4)</text>
+    <line x1="434" y1="386" x2="572" y2="386" stroke="#2d3a4f"/>
+    <text x="436" y="404" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> fatiga por FP;</text>
+    <text x="436" y="419" font-size="11.5" fill="#fecaca">alert failures</text>
+
+    <rect x="232" y="300" width="162" height="126" rx="11" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="254" cy="326" r="11" fill="#3b82f6"/><text x="254" y="330.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+    <text x="272" y="331" font-size="15" font-weight="700" fill="#e8eef5">Triage · SOAR</text>
+    <text x="246" y="356" font-size="12.5" fill="#cbd5e1">analista o playbook:</text>
+    <text x="246" y="374" font-size="12.5" fill="#cbd5e1">caso, ticket, contener</text>
+    <line x1="244" y1="386" x2="382" y2="386" stroke="#2d3a4f"/>
+    <text x="246" y="404" font-size="11.5" fill="#fecaca"><tspan fill="#ef4444" font-weight="700">✗</tspan> sin playbook ni</text>
+    <text x="246" y="419" font-size="11.5" fill="#fecaca">dueño: nadie actúa</text>
+  </g>
+  <line x1="800" y1="363" x2="778" y2="363" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="610" y1="363" x2="588" y2="363" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="420" y1="363" x2="398" y2="363" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Salud del pipeline -->
+  <rect x="232" y="452" width="732" height="136" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="250" y="479" font-size="15" font-weight="700" fill="#e8eef5">Health monitoring: vigila el propio pipeline</text>
+  <g font-size="12.5" fill="#cbd5e1">
+    <circle cx="256" cy="502" r="4" fill="#22c55e"/>
+    <text x="268" y="506">Heartbeat y last seen por fuente</text>
+    <circle cx="256" cy="526" r="4" fill="#22c55e"/>
+    <text x="268" y="530">% de eventos parseados y relleno de campos</text>
+    <circle cx="616" cy="502" r="4" fill="#22c55e"/>
+    <text x="628" y="506">EPS esperado frente a real (caídas y picos)</text>
+    <circle cx="616" cy="526" r="4" fill="#22c55e"/>
+    <text x="628" y="530">Latencia: hora del evento vs. de ingesta</text>
+  </g>
+  <text x="250" y="566" font-size="11.5" font-style="italic" fill="#8b9bb4">Un fallo de salud no dispara nada por sí solo: crea alertas sobre la salud y dales dueño (NIST SP 800-53 AU-5).</text>
+</svg>

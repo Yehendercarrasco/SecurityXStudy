@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estrategia de examen CAS-005</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+  <style>
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .calc-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .calc-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .big-num { font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .timeline { border-left: 2px solid var(--accent); padding-left: 16px; margin: 20px 0; }
+    .timeline-item { margin-bottom: 20px; position: relative; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -22px; top: 4px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+    }
+    .timeline-week { color: var(--muted); font-size: 0.85rem; }
+    .timeline-label { font-weight: 600; }
+    input[type=date] {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 8px 12px; font: inherit;
+    }
+    .planner-output { margin-top: 16px; }
+    @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Estrategia de examen CAS-005</h1>
+      <div class="meta">Semana 01 / Dia 2 -- Matematicas del examen, planificador y metodo de estudio</div>
+      <div class="btn-row" style="margin-top:10px">
+        <a class="btn" href="../index.html">Hub</a>
+        <a class="btn" href="README.html">Semana 01</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Matematicas del examen</h2>
+      <p>165 minutos, hasta 90 preguntas. Asi se distribuye tu tiempo:</p>
+      <div class="calc-grid">
+        <div class="calc-box">
+          <h3>Tiempo por pregunta</h3>
+          <div class="big-num">~1:50</div>
+          <p class="meta">165 min / 90 preguntas. Las PBQ toman mas; las MC rapidas compensan.</p>
+        </div>
+        <div class="calc-box">
+          <h3>GRC (20%)</h3>
+          <div class="big-num">~18 items</div>
+          <p class="meta">33 minutos. Frameworks, risk, compliance, threat model, AI.</p>
+        </div>
+        <div class="calc-box">
+          <h3>Arquitectura (27%)</h3>
+          <div class="big-num">~24 items</div>
+          <p class="meta">45 minutos. Diseno, IAM/PKI, cloud, Zero Trust.</p>
+        </div>
+        <div class="calc-box">
+          <h3>Ingenieria (31%)</h3>
+          <div class="big-num">~28 items</div>
+          <p class="meta">51 minutos. El dominio mas pesado: endpoints, red, OT, crypto, automation.</p>
+        </div>
+        <div class="calc-box">
+          <h3>Operaciones (22%)</h3>
+          <div class="big-num">~20 items</div>
+          <p class="meta">36 minutos. SIEM, hunting, IR, vulns.</p>
+        </div>
+        <div class="calc-box">
+          <h3>Pass/Fail</h3>
+          <div class="big-num">???</div>
+          <p class="meta">CompTIA no publica score minimo. Apunta a >80% en simulacros para margen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Planificador de calendario</h2>
+      <p>Pon la fecha en que quieres empezar y te calcula cuando caen las semanas clave.</p>
+      <label>Fecha de inicio:
+        <input type="date" id="startDate" />
+      </label>
+      <button class="btn btn-primary" id="calcBtn" style="margin-left:10px">Calcular</button>
+      <div id="plannerOutput" class="planner-output"></div>
+    </div>
+
+    <div class="card">
+      <h2>Metodo de estudio: active recall</h2>
+      <p>El examen no pide recitar definiciones. Pide que <strong>apliques</strong> en un escenario.
+         Estudiar = leer + hacer labs + responder preguntas + revisar errores.</p>
+      <table class="table">
+        <thead>
+          <tr><th>Tecnica</th><th>Cuando</th><th>Ejemplo en este kit</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lectura dirigida</td>
+            <td>Primera pasada</td>
+            <td>teoria.html de cada semana</td>
+          </tr>
+          <tr>
+            <td>Flashcards con spaced rep</td>
+            <td>Diario, 10 min</td>
+            <td>flashcards/ (marcar conocida/repasar)</td>
+          </tr>
+          <tr>
+            <td>Labs scenario</td>
+            <td>2-3 por semana</td>
+            <td>labs/ (decisiones + feedback)</td>
+          </tr>
+          <tr>
+            <td>Eval de dominio</td>
+            <td>Al cerrar el dominio</td>
+            <td>evaluaciones/eval-dominio-X.html</td>
+          </tr>
+          <tr>
+            <td>Error log</td>
+            <td>Despues de cada eval</td>
+            <td>Apunta: que falle, por que, objetivo CAS-005</td>
+          </tr>
+          <tr>
+            <td>Simulacro timed</td>
+            <td>Semanas 13-14</td>
+            <td>simulacro-final-1/2.html (165 min)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Template de error log</h2>
+      <p>Copia este formato en un .txt o papel. Revisa semanalmente.</p>
+      <pre style="background:var(--bg);padding:12px;border-radius:8px;overflow-x:auto;font-size:0.9rem;color:var(--muted)">
+Fecha | Pregunta/Lab | Dominio | Objetivo | Mi respuesta | Correcta | Por que falle
+------|-------------|---------|----------|-------------|----------|---------------
+      | grc-003     | GRC     | 1.5      | A           | B        | Confundi DPIA con DLP
+      | lab-01 p3   | GRC     | 1.4      | Spoofing    | Elevation| No vi el boundary BFF-Core
+      </pre>
+      <p class="meta">Cuando el mismo objetivo aparece 3+ veces en tu error log, dedica una sesion extra a ese tema.</p>
+    </div>
+
+    <div class="card">
+      <h2>Recorrido por las semanas (preview)</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Semanas 1-3</div>
+          <div class="timeline-label">Fase 1: GRC + fundamentos</div>
+          <p>Diagnostico, objetivos, frameworks, threat modeling, compliance, IA. Eval D1.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Semanas 4-6</div>
+          <div class="timeline-label">Fase 2: Arquitectura</div>
+          <p>Diseno resiliente, SDLC, IAM/PKI, cloud, Zero Trust. Eval D2.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Semanas 7-10</div>
+          <div class="timeline-label">Fase 3: Ingenieria (el mas pesado)</div>
+          <p>IAM troubleshoot, endpoints, red, hardware, OT/IoT, scripts, crypto. Eval D3.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Semanas 11-12</div>
+          <div class="timeline-label">Fase 4: Operaciones</div>
+          <p>SIEM, vulns, hunting, IR, forensics. Eval D4.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Semanas 13-14</div>
+          <div class="timeline-label">Fase 5: Simulacros + go/no-go</div>
+          <p>2 examenes completos de 90 preguntas. >80% = agenda examen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Siguiente paso</h2>
+      <p>Bloquea las horas en tu calendario (usa el planificador de arriba), crea tu error log,
+         y manana empieza el <strong>Dia 3</strong>: Exam English + estrategia PBQ.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="README.html">Volver a Semana 01</a>
+        <a class="btn" href="../cheatsheets/cs-exam-english.html">Exam English cheatsheet</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById('calcBtn').addEventListener('click', function() {
+    var input = document.getElementById('startDate').value;
+    if (!input) { alert('Selecciona una fecha'); return; }
+    var start = new Date(input + 'T00:00:00');
+    var milestones = [
+      {w: 1, label: 'Diagnostico + fundamentos'},
+      {w: 3, label: 'Eval Dominio 1 (GRC)'},
+      {w: 6, label: 'Eval Dominio 2 (Arquitectura)'},
+      {w: 10, label: 'Eval Dominio 3 (Ingenieria)'},
+      {w: 12, label: 'Eval Dominio 4 (Operaciones)'},
+      {w: 13, label: 'Simulacro 1'},
+      {w: 14, label: 'Simulacro 2 + Go/No-go'},
+      {w: 16, label: 'Margen para agendar examen Pearson VUE'}
+    ];
+    var html = '<table class="table"><thead><tr><th>Semana</th><th>Fecha</th><th>Hito</th></tr></thead><tbody>';
+    for (var i = 0; i < milestones.length; i++) {
+      var d = new Date(start.getTime() + (milestones[i].w - 1) * 7 * 86400000);
+      var ds = d.toLocaleDateString('es', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+      html += '<tr><td>' + milestones[i].w + '</td><td>' + ds + '</td><td>' + milestones[i].label + '</td></tr>';
+    }
+    html += '</tbody></table>';
+    document.getElementById('plannerOutput').innerHTML = html;
+  });
+  </script>
+  <script src="../shared/sx-core.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Data perimeter — trusted identities, trusted resources, expected networks</title>
+  <desc id="d">Un data perimeter en la nube responde tres preguntas en cada petición: quién pide (identidades de confianza), a qué recurso (recursos de confianza) y desde dónde (redes esperadas). Cada pregunta bloquea un tipo de exfiltración y se implementa con políticas organizativas y claves de condición.</desc>
+  <rect x="0" y="0" width="1000" height="570" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Data perimeter (cloud)</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Solo identidades de confianza, accediendo a recursos de confianza, desde redes esperadas. Ejemplo con los términos de AWS.</text>
+
+  <rect x="30" y="84" width="300" height="314" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="350" y="84" width="300" height="314" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="670" y="84" width="300" height="314" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+
+  <g font-size="16" font-weight="700" fill="#e8eef5">
+    <text x="48" y="112">Trusted identities</text>
+    <text x="368" y="112">Trusted resources</text>
+    <text x="688" y="112">Expected networks</text>
+  </g>
+  <g font-size="12.5" font-weight="700" fill="#8b9bb4">
+    <text x="48" y="132">¿QUIÉN pide?</text>
+    <text x="368" y="132">¿A QUÉ recurso?</text>
+    <text x="688" y="132">¿DESDE DÓNDE?</text>
+  </g>
+  <g font-size="13" font-style="italic" fill="#e8eef5">
+    <text x="48" y="160">Only my identities can</text>
+    <text x="48" y="178">access my resources</text>
+    <text x="368" y="160">My identities can access</text>
+    <text x="368" y="178">only my resources</text>
+    <text x="688" y="160">Access happens only from</text>
+    <text x="688" y="178">expected networks</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="48" y="202">Solo principals de mi organización</text>
+    <text x="48" y="220">acceden a mis datos.</text>
+    <text x="368" y="202">Mis principals no pueden leer ni escribir</text>
+    <text x="368" y="220">en recursos de otras organizaciones.</text>
+    <text x="688" y="202">Solo desde mis VPC o mis rangos</text>
+    <text x="688" y="220">IP corporativos.</text>
+  </g>
+
+  <g fill="#2a1416" stroke="#ef4444" stroke-width="1.5">
+    <rect x="46" y="238" width="268" height="64" rx="8"/>
+    <rect x="366" y="238" width="268" height="64" rx="8"/>
+    <rect x="686" y="238" width="268" height="64" rx="8"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#ef4444">
+    <text x="58" y="257">✗ bloquea</text>
+    <text x="378" y="257">✗ bloquea</text>
+    <text x="698" y="257">✗ bloquea</text>
+  </g>
+  <g font-size="12" fill="#fecaca">
+    <text x="58" y="275">una cuenta externa que entra por</text>
+    <text x="58" y="292">una bucket policy demasiado abierta</text>
+    <text x="378" y="275">un insider o malware que copia datos</text>
+    <text x="378" y="292">a un bucket de otra cuenta</text>
+    <text x="698" y="275">credenciales robadas usadas</text>
+    <text x="698" y="292">desde Internet, fuera de tu red</text>
+  </g>
+
+  <g font-size="11.5" fill="#8b9bb4">
+    <text x="48" y="326">Cómo (AWS):</text>
+    <text x="368" y="326">Cómo (AWS):</text>
+    <text x="688" y="326">Cómo (AWS):</text>
+  </g>
+  <g font-size="12.5" fill="#e8eef5">
+    <text x="48" y="345">RCP / resource-based policy</text>
+    <text x="48" y="363">VPC endpoint policy</text>
+    <text x="368" y="345">SCP</text>
+    <text x="368" y="363">VPC endpoint policy</text>
+    <text x="688" y="345">SCP / RCP</text>
+    <text x="688" y="363">+ controles de red (SG, NACL)</text>
+  </g>
+  <g font-family="Consolas, monospace" font-size="12" fill="#f59e0b">
+    <text x="48" y="386">aws:PrincipalOrgID</text>
+    <text x="368" y="386">aws:ResourceOrgID</text>
+    <text x="688" y="386">aws:SourceIp · aws:SourceVpc</text>
+  </g>
+
+  <rect x="30" y="414" width="940" height="52" rx="10" fill="#1a2332" stroke="#2d3a4f"/>
+  <text x="500" y="436" font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">Cada petición se evalúa contra las tres preguntas: principal + resource + network.</text>
+  <text x="500" y="455" font-size="12.5" fill="#cbd5e1" text-anchor="middle">SCP y RCP actúan como guardrails preventivos: un Deny explícito gana a cualquier Allow.</text>
+
+  <g font-size="12.5" fill="#cbd5e1">
+    <text x="30" y="494">Data perimeter = guardrails de grano grueso por encima de los permisos finos de IAM; no sustituye a least privilege.</text>
+    <text x="30" y="516">Secure zone es la misma idea a escala de red: un enclave con PEP en la frontera y solo flujos explícitos.</text>
+  </g>
+  <text x="30" y="540" font-size="12" fill="#8b9bb4" font-style="italic">Otros proveedores tienen piezas análogas, p. ej., Google Cloud VPC Service Controls (service perimeters) para frenar la exfiltración.</text>
+</svg>

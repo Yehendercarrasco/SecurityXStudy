@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 13 — Governing an AI assistant rollout | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body class="doc-page">
+  <div class="read-progress"><span id="readProgress"></span></div>
+  <div class="wrap wrap-doc">
+    <div class="topnav">
+      <div class="crumbs"><a href="../../index.html">Hub</a> <span>›</span> <span>labs</span></div>
+      <div class="topnav-actions">
+        <button class="btn btn-sm" id="themeToggle" title="Cambiar tema claro/oscuro">◐ Tema</button>
+      </div>
+    </div>
+    <article class="card doc">
+<h1 id="lab-13-governing-an-ai-assistant-rollout">Lab 13 — Governing an AI assistant rollout</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#que-practicas">Qué practicas</a></li><li><a href="#formato">Formato</a></li><li><a href="#conceptos-previos">Conceptos previos</a></li><li><a href="#abrir-el-lab">Abrir el lab</a></li></ol></details>
+<aside class="callout callout-key"><div class="callout-title"><span class="callout-icon">🔑</span><span class="callout-label">Idea clave</span><span class="callout-sub">En una frase</span></div><div class="callout-body"><p>Revisas el plan de despliegue de Atlas, un asistente de IA (ficticio) con acceso a tickets, correo y base de conocimiento en una aseguradora: recortas permisos excesivos, aplicas DLP a lo que se envía al modelo, proteges el pipeline de RAG, exiges recuperación con permisos y controles de salida, defines política y disclosure, ordenas los guardrails e investigas la primera alerta. <strong>Duración:</strong> ~45 min · <strong>Objetivo CAS-005:</strong> 1.5.</p></div></aside>
+<h2 id="que-practicas">Qué practicas<a class="anchor" href="#que-practicas" aria-hidden="true">#</a></h2>
+<ul><li>Contrastar permisos con casos de uso aprobados y reducir la <strong>excessive agency</strong> (<strong>access/permissions</strong>, least privilege, permisos delegados).</li><li>Aplicar <strong>DLP</strong> a los prompts y al contexto antes de que lleguen al proveedor del modelo, junto con condiciones contractuales.</li><li>Proteger la ingesta de RAG frente a <strong>training data poisoning</strong> y <strong>AI pipeline injections</strong>.</li><li>Corregir la <strong>sensitive information disclosure from the model</strong> con <em>permission-aware retrieval</em>.</li><li>Evitar el <strong>insecure output handling</strong> con validación de esquema, codificación y allowlist de acciones.</li><li>Definir la <strong>AI use policy</strong>, la <strong>disclosure of AI usage</strong> y la aprobación humana; ordenar las capas de <strong>guardrails</strong>.</li><li>Reconocer en los logs un intento de <strong>indirect prompt injection</strong> y decidir la primera respuesta.</li></ul>
+<h2 id="formato">Formato<a class="anchor" href="#formato" aria-hidden="true">#</a></h2>
+<p>10 pasos con artefactos (configuración YAML del asistente, casos de uso aprobados, informe de DLP, job de ingesta, traza de recuperación, contrato de respuesta JSON, alerta de monitorización) y cinco tipos de tarea: selección única, selección múltiple, respuesta corta, emparejar y ordenar. Enunciados en inglés, como en el examen; pistas y explicaciones en español.</p>
+<h2 id="conceptos-previos">Conceptos previos<a class="anchor" href="#conceptos-previos" aria-hidden="true">#</a></h2>
+<ul><li><a href="../../semana-03-grc-threat/teoria.html#ia-gobierno">Gobierno de la IA: legal, privacidad y ética</a></li><li><a href="../../semana-03-grc-threat/teoria.html#amenazas-modelo">Threats to the model</a></li><li><a href="../../semana-03-grc-threat/teoria.html#ataques-ia">AI-enabled attacks</a></li><li><a href="../../semana-03-grc-threat/teoria.html#riesgos-uso">Risks of AI usage</a></li><li><a href="../../semana-03-grc-threat/teoria.html#asistentes">AI-enabled assistants y digital workers</a></li></ul>
+<h2 id="abrir-el-lab">Abrir el lab<a class="anchor" href="#abrir-el-lab" aria-hidden="true">#</a></h2>
+<p><a href="index.html">Lab 13 — Governing an AI assistant rollout</a></p>
+    </article>
+  </div>
+  <script src="../../shared/doc.js"></script>
+  <script src="../../shared/sx-core.js"></script>
+</body>
+</html>

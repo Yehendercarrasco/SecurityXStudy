@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi progreso | SecurityX CAS-005</title>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+  <style>
+    .task-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 6px; cursor: pointer; user-select: none; }
+    .task-row:hover { border-color: var(--accent); }
+    .task-row.done { opacity: 0.6; }
+    .task-row.done .task-label { text-decoration: line-through; }
+    .check-icon { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: transparent; }
+    .task-row.done .check-icon { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .task-label { flex: 1; }
+    .task-link { font-size: 0.85rem; text-decoration: none; }
+    .sec-title { margin: 16px 0 8px; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .obj-cell { white-space: nowrap; }
+    .mini-bar { display: inline-block; width: 80px; height: 8px; border-radius: 999px; background: var(--surface2); vertical-align: middle; overflow: hidden; margin-right: 6px; }
+    .mini-bar span { display: block; height: 100%; }
+  </style>
+</head>
+<body>
+  <div class="wrap wrap-wide">
+    <div class="crumbs" style="margin-bottom:12px"><a href="index.html">Hub</a> <span>›</span> <span>Mi progreso</span></div>
+    <div class="header">
+      <h1>Mi progreso</h1>
+      <div class="meta">Todo se guarda en este navegador. Si cambias de equipo o de forma de abrir el kit (archivo local vs. XAMPP), usa Exportar/Importar.</div>
+    </div>
+
+    <div class="grid-3" id="kpis"></div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Preparación por dominio</h2>
+      <p class="meta">Se calcula con tu <strong>último intento</strong> de cada pregunta. Objetivo del kit: ≥ 80 % en todos los dominios y cobertura alta del banco antes de los simulacros.</p>
+      <div id="domains"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Dominio por objetivo</h2>
+      <p class="meta">Ordena tu repaso de arriba (más débil) a abajo. "Vistas" = preguntas distintas que has respondido de ese objetivo.</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Obj</th><th>Tema</th><th>Vistas</th><th>Acierto</th><th>Acción</th></tr></thead><tbody id="objTable"></tbody></table></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 style="margin-top:0">Historial de evaluaciones</h2>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Evaluación</th><th>Modo</th><th>%</th></tr></thead><tbody id="histTable"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Labs</h2>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Lab</th><th>Mejor</th><th>Último</th><th>Veces</th></tr></thead><tbody id="labTable"></tbody></table></div>
+      </div>
+    </div>
+
+    <div class="card" id="courseCard">
+      <h2 style="margin-top:0">Progreso del curso</h2>
+      <p class="meta">Se marca solo al terminar labs y evaluaciones; en lecciones y páginas usa el botón «Completar» de la barra inferior.</p>
+      <div id="courseTotal"></div>
+      <div id="courseWeeks"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Notas personales / cuaderno de errores</h2>
+      <p class="meta">Formato sugerido: <code>Ask | Constraint | Clue word | Por qué fallé</code></p>
+      <textarea id="userNotes" placeholder="Ej: Ask: BEST control... | Constraint: legacy OT | Clue: compensating | Fallé porque elegí parchear"></textarea>
+      <div class="btn-row"><button class="btn btn-primary" id="saveNotes">Guardar notas</button><span class="meta" id="notesSaved" style="display:none">Guardado ✓</span></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Copia de seguridad</h2>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn" id="btnExport">⬇ Exportar progreso (JSON)</button>
+        <label class="btn" style="cursor:pointer">⬆ Importar<input type="file" id="fileImport" accept="application/json" style="display:none"></label>
+        <button class="btn btn-danger" id="btnReset">Reiniciar todo</button>
+      </div>
+    </div>
+  </div>
+
+<script src="shared/sx-core.js"></script>
+<script src="shared/course-data.js"></script>
+<script src="shared/course.js"></script>
+<script src="shared/kit-manifest.js"></script>
+<script>
+(function () {
+  var M = window.SX_MANIFEST || { byObj: {}, questions: 0 };
+  var hist = SX.store.get("qhist", {}), results = SX.store.get("results", []), labs = SX.store.get("labs", {}), mistakes = SX.store.get("mistakes", {});
+  function pc(p) { return p >= 80 ? "pct-ok" : p >= 65 ? "pct-warn" : "pct-low"; }
+  function color(p) { return p >= 80 ? "var(--ok)" : p >= 65 ? "var(--warn)" : "var(--bad)"; }
+
+  // por objetivo
+  var byObj = {};
+  Object.keys(hist).forEach(function (id) { var o = id.split("-")[0]; if (!SX.OBJ[o]) return; (byObj[o] = byObj[o] || [0, 0]); byObj[o][0] += hist[id].l; byObj[o][1]++; });
+  var dom = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+  Object.keys(byObj).forEach(function (o) { var d = SX.domainOf(o); dom[d][0] += byObj[o][0]; dom[d][1] += byObj[o][1]; });
+
+  var seen = Object.keys(hist).length, readiness = 0, wsum = 0;
+  ["1", "2", "3", "4"].forEach(function (d) { if (dom[d][1]) { readiness += SX.WEIGHTS[d] * dom[d][0] / dom[d][1]; wsum += SX.WEIGHTS[d]; } });
+  var rd = wsum ? Math.round(100 * readiness / wsum) : 0;
+  var sims = results.filter(function (r) { return /^simulacro/.test(r.quiz); });
+  var bestSim = sims.length ? Math.max.apply(null, sims.map(function (r) { return r.pct; })) : null;
+  document.getElementById("kpis").innerHTML =
+    '<div class="card"><div class="score-big ' + (seen ? pc(rd) : "") + '">' + (seen ? rd + "%" : "—") + '</div><div class="meta">Preparación estimada (ponderada por dominio)</div></div>' +
+    '<div class="card"><div class="score-big">' + seen + '<span class="meta" style="font-size:1rem"> / ' + (M.questions || "?") + '</span></div><div class="meta">Preguntas distintas vistas · <a href="evaluaciones/repaso.html">' + Object.keys(mistakes).length + " errores pendientes</a></div></div>" +
+    '<div class="card"><div class="score-big ' + (bestSim !== null ? pc(bestSim) : "") + '">' + (bestSim !== null ? bestSim + "%" : "—") + '</div><div class="meta">Mejor simulacro · go/no-go: ≥ 80 % en ambos</div></div>';
+
+  document.getElementById("domains").innerHTML = ["1", "2", "3", "4"].map(function (d) {
+    var p = dom[d][1] ? Math.round(100 * dom[d][0] / dom[d][1]) : 0;
+    return '<div class="bar-row"><span>' + d + ". " + SX.DOMAINS[d] + " (" + SX.WEIGHTS[d] + '%)</span><div class="bar-track"><div class="bar-fill ' + SX.pctClass(p) + '" style="width:' + p + '%"></div></div><span>' + (dom[d][1] ? p + "%" : "—") + "</span></div>";
+  }).join("");
+
+  var rows = Object.keys(SX.OBJ).map(function (o) {
+    var v = byObj[o], p = v ? Math.round(100 * v[0] / v[1]) : null, total = (M.byObj || {})[o] || 0;
+    return { o: o, p: p, v: v, total: total };
+  }).sort(function (a, b) { return (a.p === null ? -1 : a.p) - (b.p === null ? -1 : b.p); });
+  document.getElementById("objTable").innerHTML = rows.map(function (r) {
+    var bar = r.p === null ? '<span class="meta">sin datos</span>' : '<span class="mini-bar"><span style="width:' + r.p + "%;background:" + color(r.p) + '"></span></span><span class="' + pc(r.p) + '">' + r.p + "%</span>";
+    return '<tr><td class="obj-cell"><strong>' + r.o + "</strong></td><td>" + SX.esc(SX.objTitle(r.o)) + "</td><td>" + (r.v ? r.v[1] : 0) + " / " + r.total + "</td><td>" + bar + '</td><td class="obj-cell"><a href="' + SX.OBJ[r.o][1] + '">Teoría</a> · <a href="evaluaciones/practica.html?obj=' + r.o + '">Practicar</a></td></tr>';
+  }).join("");
+
+  document.getElementById("histTable").innerHTML = results.slice(-25).reverse().map(function (r) {
+    return "<tr><td>" + new Date(r.date).toLocaleDateString() + "</td><td>" + SX.esc(r.title || r.quiz) + "</td><td>" + (r.mode === "exam" ? "Examen" : "Práctica") + '</td><td class="' + pc(r.pct) + '">' + r.pct + "% <span class='meta'>(" + r.correct + "/" + r.total + ")</span></td></tr>";
+  }).join("") || '<tr><td colspan="4" class="meta">Aún no hay evaluaciones.</td></tr>';
+
+  document.getElementById("labTable").innerHTML = Object.keys(labs).sort().map(function (k) {
+    var l = labs[k];
+    return "<tr><td>" + SX.esc(l.title || k) + '</td><td class="' + pc(l.best) + '">' + l.best + "%</td><td>" + l.last + "%</td><td>" + l.runs + "</td></tr>";
+  }).join("") || '<tr><td colspan="4" class="meta">Aún no has hecho labs.</td></tr>';
+
+  // progreso del curso (horas cubiertas y actividades por semana)
+  var NOTES_KEY = "securityx-notes";
+  (function () {
+    var C = window.SXCourse, CD = window.SX_COURSE;
+    if (!C || !CD) { document.getElementById("courseTotal").innerHTML = '<p class="meta">No se pudo cargar la estructura del curso.</p>'; return; }
+    var p = C.progress(), fp = C.firstPending();
+    document.getElementById("courseTotal").innerHTML = '<div class="sxw-head"><strong>' + C.fmtH(p.doneMin) + " h de " + C.fmtH(p.totalMin) + " h cubiertas</strong><span class=\"meta\">" + p.doneCount + "/" + p.total + " actividades · " + p.pct + " %</span></div>" + C.meter(p.doneMin, p.totalMin, "big") +
+      (fp ? '<a class="btn btn-primary" data-sx-go="' + fp.id + '" href="' + SX.root + fp.url + '">▶ Siguiente pendiente: ' + SX.esc(fp.title) + "</a>" : "<strong>¡Curso completado!</strong>");
+    document.getElementById("courseWeeks").innerHTML = CD.weeks.map(function (w) {
+      var wp = C.weekProgress(w.n);
+      var open = fp && fp.week === w.n ? " open" : "";
+      return '<details class="sx-pw"' + open + "><summary><span>Semana " + w.n + " · " + SX.esc(w.title) + "</span>" + C.meter(wp.doneMin, wp.minutes) + '<span class="meta">' + C.fmtH(wp.doneMin) + " / " + C.fmtH(wp.minutes) + " h · " + wp.doneCount + "/" + wp.total + '</span> <a class="btn btn-sm" href="' + w.readme + '">Índice</a></summary>' + C.weekCards(w.n) + "</details>";
+    }).join("");
+  })();
+
+  var notes = document.getElementById("userNotes");
+  notes.value = localStorage.getItem(NOTES_KEY) || "";
+  document.getElementById("saveNotes").addEventListener("click", function () {
+    localStorage.setItem(NOTES_KEY, notes.value);
+    var s = document.getElementById("notesSaved"); s.style.display = "inline"; setTimeout(function () { s.style.display = "none"; }, 1500);
+  });
+
+  function myKeys() { return Object.keys(localStorage).filter(function (k) { return /^(sx-|securityx-)/.test(k); }); }
+  document.getElementById("btnExport").addEventListener("click", function () {
+    var data = {}; myKeys().forEach(function (k) { data[k] = localStorage.getItem(k); });
+    var blob = new Blob([JSON.stringify({ kit: "securityx-cas005", exported: new Date().toISOString(), data: data }, null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "securityx-progreso-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+  });
+  document.getElementById("fileImport").addEventListener("change", function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var j = JSON.parse(rd.result);
+        if (!j.data) throw new Error("formato");
+        if (!confirm("¿Reemplazar el progreso de este navegador con el del archivo?")) return;
+        Object.keys(j.data).forEach(function (k) { if (/^(sx-|securityx-)/.test(k)) localStorage.setItem(k, j.data[k]); });
+        location.reload();
+      } catch (e) { alert("Archivo no válido."); }
+    };
+    rd.readAsText(f);
+  });
+  document.getElementById("btnReset").addEventListener("click", function () {
+    if (!confirm("¿Borrar TODO tu progreso (resultados, errores, labs, flashcards, checklist y notas)? Exporta antes si quieres conservarlo.")) return;
+    myKeys().forEach(function (k) { if (k !== "sx-theme") localStorage.removeItem(k); });
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

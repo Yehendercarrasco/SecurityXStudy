@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Classic OCSP vs OCSP stapling</title>
+  <desc id="d">En OCSP clásico el cliente consulta al responder de la CA durante el handshake; con stapling el servidor obtiene periódicamente una respuesta firmada y la entrega grapada en el handshake TLS. Abajo: dónde viaja la grapa, Must-Staple y la evolución del ecosistema.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="640" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Classic OCSP vs OCSP stapling</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Misma pregunta ("¿este certificado sigue siendo válido?"), distinto quién la hace: el cliente en cada conexión o el servidor una vez cada pocas horas.</text>
+
+  <!-- Panel izquierdo -->
+  <rect x="30" y="80" width="455" height="350" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="46" y="104" font-size="15" font-weight="700" fill="#e8eef5">Classic OCSP <tspan font-size="12.5" font-weight="400" fill="#8b9bb4">— pregunta el cliente</tspan></text>
+  <g stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="95" y1="150" x2="95" y2="318"/><line x1="258" y1="150" x2="258" y2="318"/><line x1="418" y1="150" x2="418" y2="318"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <rect x="45" y="116" width="100" height="32" rx="8" fill="#243044" stroke="#3b82f6"/><text x="95" y="137">Client</text>
+    <rect x="203" y="116" width="110" height="32" rx="8" fill="#243044" stroke="#3b82f6"/><text x="258" y="137">Web server</text>
+    <rect x="363" y="116" width="110" height="32" rx="8" fill="#243044" stroke="#a78bfa"/><text x="418" y="137">OCSP resp.</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <line x1="97" y1="180" x2="254" y2="180" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="104" y="173">1 ClientHello</text>
+    <line x1="256" y1="214" x2="99" y2="214" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="104" y="207">2 Certificate (leaf + intermedia)</text>
+    <line x1="97" y1="258" x2="414" y2="258" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+    <rect x="102" y="239" width="250" height="16" fill="#1a2332"/>
+    <text x="104" y="251">3 ¿Estado del serial 4A1F00? (HTTP)</text>
+    <line x1="416" y1="298" x2="99" y2="298" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+    <rect x="102" y="279" width="250" height="16" fill="#1a2332"/>
+    <text x="104" y="291">4 "good", firmado + thisUpdate/nextUpdate</text>
+  </g>
+  <rect x="46" y="326" width="423" height="92" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <g font-size="12" fill="#fecaca">
+    <text x="58" y="346">− Una consulta extra en el handshake: latencia</text>
+    <text x="58" y="364">− La CA ve qué sitios visita cada cliente (privacidad)</text>
+    <text x="58" y="382">− Responder caído → el navegador suele aceptar (soft-fail)</text>
+    <text x="58" y="400">− Millones de clientes = millones de consultas a la CA</text>
+  </g>
+
+  <!-- Panel derecho -->
+  <rect x="515" y="80" width="455" height="350" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="531" y="104" font-size="15" font-weight="700" fill="#e8eef5">OCSP stapling <tspan font-size="12.5" font-weight="400" fill="#8b9bb4">— la trae el servidor</tspan></text>
+  <g stroke="#2d3a4f" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="580" y1="150" x2="580" y2="318"/><line x1="743" y1="150" x2="743" y2="318"/><line x1="903" y1="150" x2="903" y2="318"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e8eef5" text-anchor="middle">
+    <rect x="530" y="116" width="100" height="32" rx="8" fill="#243044" stroke="#3b82f6"/><text x="580" y="137">Client</text>
+    <rect x="688" y="116" width="110" height="32" rx="8" fill="#243044" stroke="#3b82f6"/><text x="743" y="137">Web server</text>
+    <rect x="848" y="116" width="110" height="32" rx="8" fill="#243044" stroke="#a78bfa"/><text x="903" y="137">OCSP resp.</text>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <line x1="745" y1="180" x2="899" y2="180" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+    <text x="752" y="173">A cada pocas horas</text>
+    <line x1="901" y1="210" x2="747" y2="210" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+    <text x="752" y="203">B respuesta firmada</text>
+    <text x="752" y="228" font-size="11" fill="#8b9bb4">en caché hasta nextUpdate</text>
+    <line x1="582" y1="258" x2="739" y2="258" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="588" y="251">1 ClientHello +</text>
+    <text x="588" y="275" font-size="11" fill="#8b9bb4">status_request</text>
+    <line x1="741" y1="300" x2="584" y2="300" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="588" y="293">2 Certificate + grapa</text>
+  </g>
+  <rect x="531" y="326" width="423" height="92" rx="8" fill="#243044" stroke="#2d3a4f"/>
+  <g font-size="12" fill="#bbf7d0">
+    <text x="543" y="346">+ Sin consulta extra del cliente: el estado llega en el handshake</text>
+    <text x="543" y="364">+ La CA no ve a los clientes (solo al servidor)</text>
+    <text x="543" y="382">+ Sigue firmada por la CA: el servidor no puede falsificarla</text>
+    <text x="543" y="400">+ Una consulta por servidor, no por cliente: menos carga</text>
+  </g>
+
+  <!-- Fila inferior -->
+  <rect x="30" y="448" width="300" height="174" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="46" y="472" font-size="14" font-weight="700" fill="#e8eef5">¿Dónde viaja la grapa?</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="46" y="496">TLS 1.2: mensaje propio</text>
+    <text x="46" y="514">CertificateStatus tras Certificate.</text>
+    <text x="46" y="538">TLS 1.3: dentro de Certificate, como</text>
+    <text x="46" y="556">extensión status_request de la</text>
+    <text x="46" y="574">CertificateEntry del leaf.</text>
+    <text x="46" y="598" font-size="11" font-style="italic" fill="#8b9bb4">RFC 6066 (status_request), RFC 8446</text>
+    <text x="46" y="613" font-size="11" font-style="italic" fill="#8b9bb4">y su sucesor RFC 9846 (TLS 1.3)</text>
+  </g>
+
+  <rect x="350" y="448" width="300" height="174" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="366" y="472" font-size="14" font-weight="700" fill="#e8eef5">OCSP Must-Staple</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="366" y="496">Extensión TLS Feature (RFC 7633)</text>
+    <text x="366" y="514">con status_request en el certificado:</text>
+    <text x="366" y="532">el cliente que la respete exige la</text>
+    <text x="366" y="550">grapa y, si no llega, rechaza la</text>
+    <text x="366" y="568">conexión (hard-fail).</text>
+    <text x="366" y="592">Cierra el hueco del soft-fail, pero</text>
+    <text x="366" y="610">el soporte en clientes es desigual.</text>
+  </g>
+
+  <rect x="670" y="448" width="300" height="174" rx="12" fill="#1a2332" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="686" y="472" font-size="14" font-weight="700" fill="#e8eef5">Ecosistema 2024-2026</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="686" y="496">CA/B Forum (2024): CRL obligatoria,</text>
+    <text x="686" y="514">OCSP opcional en TLS público.</text>
+    <text x="686" y="532">Let's Encrypt apagó su OCSP en</text>
+    <text x="686" y="550">agosto de 2025 (solo CRL).</text>
+    <text x="686" y="568">Tendencia: CRL + vidas más cortas.</text>
+    <text x="686" y="592">En una PKI privada, OCSP + stapling</text>
+    <text x="686" y="610">sigue siendo una opción válida.</text>
+  </g>
+</svg>

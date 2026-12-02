@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Reference security architecture — arquitectura de referencia con la ubicación de cada componente</title>
+  <desc id="d">Zonas de arriba abajo: Internet, edge, DMZ, red interna y gestión. El tráfico de clientes pasa por la CDN, el NGFW de borde, el IPS inline, el WAF o reverse proxy, el load balancer, los servidores de aplicación, el firewall interno y la base de datos. El API gateway atiende las APIs, la VPN termina los túneles, el NAC controla el acceso de los usuarios, el forward proxy controla su salida, un TAP copia el enlace core hacia el IDS y los collectors envían los logs al SIEM.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="760" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">Reference architecture: component placement</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Arquitectura de referencia: de fuera (arriba) hacia dentro (abajo). Para cada pieza: qué ve, qué decide y qué pasa si falla.</text>
+
+  <!-- ===== Zonas ===== -->
+  <rect x="20" y="74" width="960" height="122" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="34" y="91" font-size="11.5" font-weight="700" fill="#8b9bb4" letter-spacing="1.5">INTERNET</text>
+  <rect x="20" y="206" width="960" height="76" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="34" y="223" font-size="11.5" font-weight="700" fill="#8b9bb4" letter-spacing="1.5">EDGE</text>
+  <rect x="20" y="292" width="960" height="96" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="34" y="309" font-size="11.5" font-weight="700" fill="#8b9bb4" letter-spacing="1.5">DMZ</text>
+  <rect x="20" y="398" width="960" height="180" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="34" y="415" font-size="11.5" font-weight="700" fill="#8b9bb4" letter-spacing="1.5">INTERNAL</text>
+  <rect x="20" y="588" width="960" height="128" rx="12" fill="#151d2a" stroke="#2d3a4f" stroke-width="1.5"/>
+  <text x="34" y="605" font-size="11.5" font-weight="700" fill="#8b9bb4" letter-spacing="1.5">MANAGEMENT / SECURITY</text>
+
+  <!-- ===== INTERNET: fila A ===== -->
+  <rect x="40" y="98" width="170" height="44" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="125" y="125" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Websites / SaaS</text>
+
+  <rect x="240" y="98" width="170" height="44" rx="10" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="325" y="116" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Attacker</text>
+  <text x="325" y="133" font-size="11.5" fill="#fca5a5" text-anchor="middle">DDoS · origin bypass</text>
+
+  <rect x="440" y="98" width="190" height="44" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="535" y="116" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Customers</text>
+  <text x="535" y="133" font-size="11.5" fill="#8b9bb4" text-anchor="middle">HTTPS al portal</text>
+
+  <rect x="660" y="98" width="140" height="44" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="730" y="125" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Remote workers</text>
+
+  <rect x="820" y="98" width="140" height="44" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="890" y="125" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Branch office</text>
+
+  <!-- ===== INTERNET: fila B (CDN) ===== -->
+  <rect x="240" y="158" width="390" height="32" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="256" y="179" font-size="14" font-weight="700" fill="#e8eef5">CDN edge</text>
+  <text x="336" y="179" font-size="12" fill="#cbd5e1">cache · <tspan fill="#f59e0b">TLS en el edge</tspan> · absorbe DDoS (anycast)</text>
+  <text x="660" y="178" font-size="11.5" fill="#8b9bb4" font-style="italic">remote access</text>
+  <text x="898" y="178" font-size="11.5" fill="#8b9bb4" font-style="italic">site-to-site</text>
+
+  <!-- ===== EDGE ===== -->
+  <rect x="250" y="222" width="170" height="48" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="335" y="242" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Edge NGFW</text>
+  <text x="335" y="260" font-size="11.5" fill="#8b9bb4" text-anchor="middle">default deny · egress</text>
+
+  <rect x="450" y="222" width="180" height="48" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="540" y="242" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">IPS (inline)</text>
+  <text x="540" y="260" font-size="11.5" fill="#8b9bb4" text-anchor="middle">fail-open o fail-closed</text>
+
+  <rect x="660" y="222" width="300" height="48" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="810" y="242" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">VPN concentrator</text>
+  <text x="810" y="260" font-size="11.5" fill="#8b9bb4" text-anchor="middle">remote access + site-to-site (IPsec / TLS)</text>
+
+  <text x="92" y="240" font-size="11.5" font-weight="700" fill="#ef4444">origin bypass ✗</text>
+  <text x="92" y="256" font-size="11" fill="#8b9bb4" font-style="italic">el origen solo</text>
+  <text x="92" y="270" font-size="11" fill="#8b9bb4" font-style="italic">acepta la CDN</text>
+
+  <!-- ===== DMZ ===== -->
+  <rect x="250" y="312" width="170" height="56" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="335" y="336" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">API gateway</text>
+  <text x="335" y="355" font-size="11.5" fill="#8b9bb4" text-anchor="middle">authN · rate limiting</text>
+
+  <rect x="450" y="312" width="180" height="56" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="540" y="336" font-size="14.5" font-weight="700" fill="#e8eef5" text-anchor="middle">WAF / reverse proxy</text>
+  <text x="540" y="355" font-size="11.5" fill="#f59e0b" text-anchor="middle">TLS termination · OWASP</text>
+
+  <rect x="660" y="312" width="170" height="56" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="745" y="336" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">L7 load balancer</text>
+  <text x="745" y="355" font-size="11.5" fill="#8b9bb4" text-anchor="middle">health checks · VIP</text>
+
+  <text x="842" y="330" font-size="11" fill="#8b9bb4" font-style="italic">tráfico VPN</text>
+  <text x="842" y="345" font-size="11" fill="#8b9bb4" font-style="italic">descifrado →</text>
+  <text x="842" y="360" font-size="11" fill="#8b9bb4" font-style="italic">FW interno</text>
+
+  <!-- ===== INTERNAL fila 1 ===== -->
+  <rect x="40" y="420" width="190" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="135" y="439" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Forward proxy / SWG</text>
+  <text x="135" y="457" font-size="11.5" fill="#8b9bb4" text-anchor="middle">egress · TLS inspection</text>
+
+  <rect x="250" y="420" width="170" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="335" y="439" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Microservices</text>
+  <text x="335" y="457" font-size="11.5" fill="#8b9bb4" text-anchor="middle">tras el API gateway</text>
+
+  <rect x="660" y="420" width="170" height="46" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="745" y="439" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">App servers</text>
+  <text x="745" y="457" font-size="11.5" fill="#8b9bb4" text-anchor="middle">stateless · autoscaling</text>
+
+  <!-- enlace core east-west + TAP -->
+  <line x1="135" y1="488" x2="745" y2="488" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="258" y="482" font-size="11" fill="#8b9bb4" font-style="italic">enlace core (east-west)</text>
+  <rect x="531" y="481" width="18" height="14" rx="3" fill="#0e3a44" stroke="#22d3ee" stroke-width="2"/>
+  <text x="556" y="482" font-size="11" font-weight="700" fill="#22d3ee">TAP</text>
+
+  <!-- ===== INTERNAL fila 2 ===== -->
+  <rect x="40" y="506" width="190" height="52" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="135" y="527" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">802.1X switch + NAC</text>
+  <text x="135" y="546" font-size="11.5" fill="#8b9bb4" text-anchor="middle">posture · RADIUS · MAB</text>
+
+  <rect x="660" y="506" width="170" height="52" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="745" y="527" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Internal NGFW</text>
+  <text x="745" y="546" font-size="11.5" fill="#8b9bb4" text-anchor="middle">segmentación east-west</text>
+
+  <rect x="850" y="506" width="110" height="52" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="905" y="527" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">DB tier</text>
+  <text x="905" y="546" font-size="11.5" fill="#8b9bb4" text-anchor="middle">datos sensibles</text>
+
+  <!-- ===== MANAGEMENT ===== -->
+  <rect x="40" y="614" width="200" height="54" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="140" y="636" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">Vulnerability scanner</text>
+  <text x="140" y="655" font-size="11.5" fill="#8b9bb4" text-anchor="middle">engines por segmento</text>
+
+  <rect x="450" y="614" width="180" height="54" rx="10" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="540" y="636" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">IDS sensor</text>
+  <text x="540" y="655" font-size="11.5" fill="#8b9bb4" text-anchor="middle">copia vía TAP · alerta</text>
+
+  <rect x="660" y="614" width="170" height="54" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="745" y="636" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">Collectors</text>
+  <text x="745" y="655" font-size="11.5" fill="#8b9bb4" text-anchor="middle">syslog/TLS · NetFlow</text>
+
+  <rect x="850" y="614" width="110" height="54" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="905" y="636" font-size="15" font-weight="700" fill="#e8eef5" text-anchor="middle">SIEM</text>
+  <text x="905" y="655" font-size="11.5" fill="#8b9bb4" text-anchor="middle">correlación</text>
+
+  <text x="40" y="700" font-size="11.5" fill="#8b9bb4" font-style="italic">Logs de FW, WAF, proxy, NAC y VPN → collectors → SIEM. El escáner necesita alcanzar cada segmento (y credenciales).</text>
+
+  <!-- ===== Flujos inline (gris) ===== -->
+  <g stroke="#8b9bb4" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="535" y1="142" x2="535" y2="156"/>
+    <line x1="335" y1="190" x2="335" y2="220"/>
+    <line x1="420" y1="246" x2="448" y2="246"/>
+    <line x1="540" y1="270" x2="540" y2="310"/>
+    <line x1="450" y1="340" x2="422" y2="340"/>
+    <line x1="630" y1="340" x2="658" y2="340"/>
+    <line x1="335" y1="368" x2="335" y2="418"/>
+    <line x1="745" y1="368" x2="745" y2="418"/>
+    <line x1="745" y1="466" x2="745" y2="504"/>
+    <line x1="830" y1="532" x2="848" y2="532"/>
+    <line x1="135" y1="506" x2="135" y2="468"/>
+    <line x1="60" y1="420" x2="60" y2="144"/>
+  </g>
+  <text x="424" y="333" font-size="11" fill="#cbd5e1">/api</text>
+  <text x="68" y="330" font-size="11" fill="#8b9bb4" font-style="italic">egress</text>
+  <text x="68" y="344" font-size="11" fill="#8b9bb4" font-style="italic">(vía edge FW)</text>
+
+  <!-- VPN (ámbar: túneles cifrados) -->
+  <g stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrA)">
+    <line x1="730" y1="142" x2="730" y2="220"/>
+    <line x1="890" y1="142" x2="890" y2="220"/>
+    <polyline points="935,270 935,490 790,490 790,504"/>
+  </g>
+
+  <!-- Ataque (rojo) -->
+  <line x1="325" y1="142" x2="325" y2="156" stroke="#ef4444" stroke-width="2" marker-end="url(#arrR)"/>
+  <polyline points="240,120 228,120 228,236 246,236" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+
+  <!-- Copias y logs (cian discontinuo) -->
+  <g stroke="#22d3ee" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arrC)">
+    <line x1="540" y1="495" x2="540" y2="612"/>
+    <line x1="630" y1="641" x2="658" y2="641"/>
+    <line x1="830" y1="641" x2="848" y2="641"/>
+    <line x1="745" y1="558" x2="745" y2="612"/>
+  </g>
+  <line x1="225" y1="614" x2="225" y2="562" stroke="#8b9bb4" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+  <text x="232" y="601" font-size="11" fill="#8b9bb4" font-style="italic">escaneos</text>
+
+  <!-- ===== Leyenda ===== -->
+  <line x1="40" y1="738" x2="80" y2="738" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="88" y="742" font-size="12" fill="#cbd5e1">tráfico inline</text>
+  <line x1="200" y1="738" x2="240" y2="738" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrA)"/>
+  <text x="248" y="742" font-size="12" fill="#cbd5e1">túnel VPN cifrado</text>
+  <line x1="380" y1="738" x2="420" y2="738" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrC)"/>
+  <text x="428" y="742" font-size="12" fill="#cbd5e1">copia (TAP) y logs: out-of-band</text>
+  <line x1="640" y1="738" x2="680" y2="738" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+  <text x="688" y="742" font-size="12" fill="#cbd5e1">ataque bloqueado (origin bypass)</text>
+</svg>

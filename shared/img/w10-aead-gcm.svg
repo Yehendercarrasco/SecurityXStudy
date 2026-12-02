@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">AEAD with AES-GCM: inputs, outputs and the nonce rule</title>
+  <desc id="d">AES-GCM recibe clave, nonce, plaintext y associated data, y produce ciphertext y un tag de 128 bits. La associated data viaja en claro pero queda protegida por el tag. Al descifrar, si el tag no cuadra no se entrega nada. Reutilizar un nonce con la misma clave revela el XOR de los plaintexts y permite forjar tags.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="650" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">AEAD with AES-GCM: inputs, outputs and the nonce rule</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cifra y autentica en una sola operación; la associated data (AAD) se autentica pero NO se cifra</text>
+
+  <!-- inputs -->
+  <text x="30" y="88" font-size="12" font-weight="700" fill="#8b9bb4">INPUTS · entradas</text>
+  <rect x="30" y="96" width="260" height="62" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+  <text x="46" y="121" font-size="14" font-weight="700" fill="#e8eef5">Key (K) · 128 o 256 bits</text>
+  <text x="46" y="142" font-size="12" fill="#cbd5e1">secreta; la comparten emisor y receptor</text>
+  <rect x="30" y="168" width="260" height="62" rx="10" fill="#1a2332" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="46" y="193" font-size="14" font-weight="700" fill="#e8eef5">Nonce / IV (N) · 96 bits</text>
+  <text x="46" y="214" font-size="12" fill="#cbd5e1">pública, pero ÚNICA por mensaje y clave</text>
+  <rect x="30" y="240" width="260" height="62" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="46" y="265" font-size="14" font-weight="700" fill="#e8eef5">Plaintext (P)</text>
+  <text x="46" y="286" font-size="12" fill="#cbd5e1">lo que hay que ocultar</text>
+  <rect x="30" y="312" width="260" height="62" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="46" y="337" font-size="14" font-weight="700" fill="#e8eef5">Associated data (A)</text>
+  <text x="46" y="358" font-size="12" fill="#cbd5e1">cabecera, ID de fila, tenant, versión</text>
+
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="292" y1="127" x2="346" y2="127"/>
+    <line x1="292" y1="199" x2="346" y2="199"/>
+    <line x1="292" y1="271" x2="346" y2="271"/>
+    <line x1="292" y1="343" x2="346" y2="343"/>
+  </g>
+
+  <!-- GCM box -->
+  <rect x="350" y="96" width="300" height="278" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="500" y="122" font-size="16" font-weight="700" fill="#e8eef5" text-anchor="middle">AES-GCM</text>
+  <text x="500" y="140" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Galois/Counter Mode (NIST SP 800-38D)</text>
+  <rect x="366" y="152" width="268" height="94" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="386" cy="172" r="11" fill="#3b82f6"/><text x="386" y="176.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="404" y="177" font-size="13" font-weight="700" fill="#e8eef5">CTR: cifrado</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="380" y="202">keystream = AES_K(N‖2), AES_K(N‖3)…</text>
+    <text x="380" y="222">C = P ⊕ keystream</text>
+    <text x="380" y="239" font-size="11" font-style="italic" fill="#8b9bb4">un one-time pad pseudoaleatorio</text>
+  </g>
+  <rect x="366" y="256" width="268" height="104" rx="10" fill="#243044" stroke="#2d3a4f"/>
+  <circle cx="386" cy="276" r="11" fill="#3b82f6"/><text x="386" y="280.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="404" y="281" font-size="13" font-weight="700" fill="#e8eef5">GHASH: autenticación</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="380" y="306">H = AES_K(0¹²⁸); polinomio sobre A y C</text>
+    <text x="380" y="326">T = GHASH_H(A, C) ⊕ AES_K(N‖1)</text>
+    <text x="380" y="346" font-size="11" font-style="italic" fill="#8b9bb4">H es secreta mientras N no se repita</text>
+  </g>
+
+  <!-- outputs -->
+  <text x="710" y="88" font-size="12" font-weight="700" fill="#8b9bb4">OUTPUTS · salidas</text>
+  <rect x="710" y="120" width="260" height="62" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="726" y="145" font-size="14" font-weight="700" fill="#e8eef5">Ciphertext (C)</text>
+  <text x="726" y="166" font-size="12" fill="#cbd5e1">mismo tamaño que P (sin padding)</text>
+  <rect x="710" y="192" width="260" height="62" rx="10" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="726" y="217" font-size="14" font-weight="700" fill="#e8eef5">Tag (T) · 128 bits</text>
+  <text x="726" y="238" font-size="12" fill="#cbd5e1">delata cualquier cambio en N, A o C</text>
+  <rect x="710" y="264" width="260" height="62" rx="10" fill="#1a2332" stroke="#a78bfa" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="726" y="289" font-size="14" font-weight="700" fill="#e8eef5">A, tal cual (en claro)</text>
+  <text x="726" y="310" font-size="12" fill="#cbd5e1">legible por routers, proxies o el DBA</text>
+  <g stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)">
+    <line x1="652" y1="151" x2="706" y2="151"/>
+    <line x1="652" y1="223" x2="706" y2="223"/>
+    <line x1="652" y1="295" x2="706" y2="295"/>
+  </g>
+  <text x="710" y="350" font-size="11.5" font-style="italic" fill="#8b9bb4">Se envían o guardan: N + A + C + T</text>
+  <text x="710" y="367" font-size="11.5" font-style="italic" fill="#8b9bb4">(el nonce no es secreto)</text>
+
+  <!-- decrypt -->
+  <rect x="30" y="392" width="940" height="74" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="50" y="420" font-size="15" font-weight="700" fill="#e8eef5">Decrypt(K, N, A, C, T)</text>
+  <text x="50" y="442" font-size="12" fill="#cbd5e1">Recalcula el tag y lo compara en tiempo</text>
+  <text x="50" y="458" font-size="12" fill="#cbd5e1">constante antes de liberar el plaintext.</text>
+  <rect x="330" y="406" width="270" height="46" rx="10" fill="#14532d" stroke="#22c55e"/>
+  <text x="465" y="427" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">✓ tag correcto → P</text>
+  <text x="465" y="444" font-size="11.5" fill="#bbf7d0" text-anchor="middle">confidencialidad + integridad</text>
+  <rect x="620" y="406" width="330" height="46" rx="10" fill="#450a0a" stroke="#ef4444"/>
+  <text x="785" y="427" font-size="14" font-weight="700" fill="#e8eef5" text-anchor="middle">✗ tag distinto → FAIL</text>
+  <text x="785" y="444" font-size="11.5" fill="#fecaca" text-anchor="middle">no se entrega ni un byte (RFC 5116)</text>
+
+  <!-- nonce reuse -->
+  <rect x="30" y="482" width="940" height="148" rx="12" fill="#1a2332" stroke="#ef4444" stroke-width="2"/>
+  <text x="50" y="509" font-size="15" font-weight="700" fill="#fecaca">Nonce reuse = catástrofe (misma K + mismo N, dos mensajes)</text>
+  <text x="50" y="535" font-size="13" font-weight="700" fill="#e8eef5">Confidencialidad</text>
+  <text x="50" y="554" font-size="12.5" fill="#cbd5e1">El keystream se repite: C₁ ⊕ C₂ = P₁ ⊕ P₂.</text>
+  <text x="50" y="572" font-size="12.5" fill="#cbd5e1">Si conoces P₁, lees P₂ ("two-time pad").</text>
+  <text x="500" y="535" font-size="13" font-weight="700" fill="#e8eef5">Integridad</text>
+  <text x="500" y="554" font-size="12.5" fill="#cbd5e1">Con dos tags bajo el mismo N se puede despejar H</text>
+  <text x="500" y="572" font-size="12.5" fill="#cbd5e1">y forjar mensajes que el receptor acepta (Joux).</text>
+  <text x="50" y="600" font-size="12.5" font-weight="700" fill="#22c55e">Remedio: nonce por contador, o aleatorio de 96 bits con máx. 2³² mensajes por clave · rotar la clave ·</text>
+  <text x="50" y="618" font-size="12.5" font-weight="700" fill="#22c55e">AES-GCM-SIV o XChaCha20-Poly1305 cuando no puedes garantizar nonces únicos.</text>
+</svg>

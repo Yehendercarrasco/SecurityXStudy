@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="Segoe UI, system-ui, sans-serif">
+<title>Despliegues blue/green y canary</title>
+<desc>Blue/green cambia todo el tráfico de golpe entre dos entornos; canary desplaza un porcentaje creciente de tráfico a la versión nueva.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b9bb4"/></marker></defs>
+<rect width="1000" height="460" rx="14" fill="#111823" stroke="#2d3a4f"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#e8eef5">Blue/green vs canary deployment</text>
+<text x="24" y="56" font-size="13" fill="#8b9bb4">Dos formas de publicar una versión nueva con poco riesgo y rollback rápido</text>
+<rect x="24" y="80" width="470" height="350" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+<text x="42" y="108" font-size="17" font-weight="bold" fill="#3b82f6">Blue/green</text>
+<text x="42" y="127" font-size="12" font-style="italic" fill="#8b9bb4">dos entornos completos; el tráfico cambia de golpe</text>
+<rect x="42" y="165" width="110" height="46" rx="10" fill="#243044" stroke="#8b9bb4" stroke-width="2"/>
+<text x="97" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eef5">Router / LB</text>
+<rect x="260" y="150" width="210" height="70" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+<text x="365" y="177" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b82f6">BLUE  v1 (actual)</text>
+<text x="365" y="200" text-anchor="middle" font-size="12.5" fill="#cbd5e1">100% del tráfico antes</text>
+<rect x="260" y="250" width="210" height="70" rx="10" fill="#243044" stroke="#22c55e" stroke-width="2"/>
+<text x="365" y="277" text-anchor="middle" font-size="15" font-weight="bold" fill="#22c55e">GREEN  v2 (nueva)</text>
+<text x="365" y="300" text-anchor="middle" font-size="12.5" fill="#cbd5e1">probada sin tráfico real</text>
+<path d="M152 188 H258" stroke="#8b9bb4" stroke-width="2" marker-end="url(#a)"/>
+<path d="M152 200 C200 200 200 280 258 280" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="42" y="350" font-size="13" fill="#cbd5e1">1. Despliega v2 en green.  2. Prueba.</text>
+<text x="42" y="370" font-size="13" fill="#cbd5e1">3. Cambia el router a green.  4. Si falla, vuelve a blue.</text>
+<text x="42" y="396" font-size="12" font-style="italic" fill="#8b9bb4">Rollback casi instantáneo; cuesta el doble de infraestructura.</text>
+<rect x="506" y="80" width="470" height="350" rx="12" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
+<text x="524" y="108" font-size="17" font-weight="bold" fill="#f59e0b">Canary</text>
+<text x="524" y="127" font-size="12" font-style="italic" fill="#8b9bb4">un pequeño porcentaje de usuarios prueba la versión nueva</text>
+<rect x="524" y="165" width="110" height="46" rx="10" fill="#243044" stroke="#8b9bb4" stroke-width="2"/>
+<text x="579" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eef5">Router / LB</text>
+<rect x="740" y="150" width="210" height="70" rx="10" fill="#243044" stroke="#3b82f6" stroke-width="2"/>
+<text x="845" y="177" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b82f6">v1 estable</text>
+<text x="845" y="200" text-anchor="middle" font-size="12.5" fill="#cbd5e1">95% del tráfico</text>
+<rect x="740" y="250" width="210" height="70" rx="10" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+<text x="845" y="277" text-anchor="middle" font-size="15" font-weight="bold" fill="#f59e0b">v2 canary</text>
+<text x="845" y="300" text-anchor="middle" font-size="12.5" fill="#cbd5e1">5% del tráfico</text>
+<path d="M634 188 H738" stroke="#8b9bb4" stroke-width="2" marker-end="url(#a)"/>
+<path d="M634 200 C680 200 680 280 738 280" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="524" y="350" font-size="13" fill="#cbd5e1">1. Envía 5%.  2. Vigila errores y latencia.</text>
+<text x="524" y="370" font-size="13" fill="#cbd5e1">3. Sube a 25%, 50%, 100%.  4. Si falla, vuelve a 0%.</text>
+<text x="524" y="396" font-size="12" font-style="italic" fill="#8b9bb4">Menos impacto si hay un bug; exige buen monitoreo.</text>
+<text x="24" y="452" font-size="12" font-style="italic" fill="#8b9bb4">Ambos asumen infraestructura inmutable: no se parchea el servidor, se sustituye.</text>
+</svg>

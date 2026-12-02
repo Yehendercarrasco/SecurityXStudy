@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Un dashboard por audiencia: SOC, CISO y junta</title>
+  <desc id="d">Tres dashboards de ejemplo construidos con los mismos datos. El del analista del SOC muestra la cola por prioridad, la salud de las fuentes y los SLA. El del CISO muestra la tendencia del MTTD, el MTTR, las fuentes críticas sanas y la calidad de detección. El de la junta muestra pocos indicadores de riesgo frente al apetito y la decisión que se pide.</desc>
+  <rect x="0" y="0" width="1000" height="590" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">One dashboard per audience</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Cada audiencia toma decisiones distintas; los widgets responden a su pregunta (valores de ejemplo).</text>
+
+  <!-- ============ SOC analyst ============ -->
+  <rect x="30" y="86" width="300" height="462" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="48" y="114" font-size="16" font-weight="700" fill="#e8eef5">SOC analyst</text>
+  <text x="48" y="132" font-size="12" font-style="italic" fill="#8b9bb4">tiempo real · ¿qué investigo ahora?</text>
+
+  <rect x="44" y="146" width="272" height="116" rx="9" fill="#243044"/>
+  <text x="56" y="166" font-size="12.5" font-weight="700" fill="#e8eef5">Cola por prioridad</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="56" y="190">P1</text><rect x="84" y="180" width="6" height="12" rx="3" fill="#ef4444"/><text x="96" y="190">3</text>
+    <text x="56" y="210">P2</text><rect x="84" y="200" width="14" height="12" rx="3" fill="#f59e0b"/><text x="104" y="210">11</text>
+    <text x="56" y="230">P3</text><rect x="84" y="220" width="58" height="12" rx="3" fill="#3b82f6"/><text x="148" y="230">46</text>
+    <text x="56" y="250">P4</text><rect x="84" y="240" width="150" height="12" rx="3" fill="#8b9bb4"/><text x="240" y="250">120</text>
+  </g>
+
+  <rect x="44" y="272" width="272" height="118" rx="9" fill="#243044"/>
+  <text x="56" y="292" font-size="12.5" font-weight="700" fill="#e8eef5">Salud de las fuentes</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="56" y="316"><tspan fill="#22c55e" font-weight="700">✓</tspan>  DC01 · 41 EPS</text>
+    <text x="56" y="338"><tspan fill="#ef4444" font-weight="700">✗</tspan>  DC02 · silencio desde 02:13</text>
+    <text x="56" y="360"><tspan fill="#f59e0b" font-weight="700">!</tspan>   FW-EDGE-01 · parseo 4 %</text>
+    <text x="56" y="382"><tspan fill="#22c55e" font-weight="700">✓</tspan>  M365 audit · latencia 12 min</text>
+  </g>
+
+  <rect x="44" y="400" width="272" height="134" rx="9" fill="#243044"/>
+  <text x="56" y="420" font-size="12.5" font-weight="700" fill="#e8eef5">SLA y casos</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="56" y="444">P1 sin asignar: <tspan font-weight="700" fill="#e8eef5">0</tspan></text>
+    <text x="56" y="466">P2 con más de 4 h abiertas: <tspan font-weight="700" fill="#e8eef5">2</tspan></text>
+    <text x="56" y="488">Casos abiertos: <tspan font-weight="700" fill="#e8eef5">17</tspan></text>
+    <text x="56" y="510">Alerta sintética de prueba 05:00: <tspan fill="#22c55e" font-weight="700">✓</tspan></text>
+  </g>
+
+  <!-- ============ CISO ============ -->
+  <rect x="350" y="86" width="300" height="462" rx="12" fill="#1a2332" stroke="#a78bfa" stroke-width="2"/>
+  <text x="368" y="114" font-size="16" font-weight="700" fill="#e8eef5">CISO / SOC manager</text>
+  <text x="368" y="132" font-size="12" font-style="italic" fill="#8b9bb4">mensual · ¿dónde invierto?</text>
+
+  <rect x="364" y="146" width="272" height="146" rx="9" fill="#243044"/>
+  <text x="376" y="166" font-size="12.5" font-weight="700" fill="#e8eef5">MTTD (horas), últimos 6 meses</text>
+  <g stroke="#2d3a4f">
+    <line x1="392" y1="262" x2="616" y2="262"/><line x1="392" y1="236.3" x2="616" y2="236.3"/><line x1="392" y1="210.6" x2="616" y2="210.6"/><line x1="392" y1="184.9" x2="616" y2="184.9"/>
+  </g>
+  <g font-size="10.5" fill="#8b9bb4" text-anchor="end">
+    <text x="386" y="265">0</text><text x="386" y="239">10</text><text x="386" y="214">20</text><text x="386" y="188">30</text>
+  </g>
+  <polyline points="404,184.9 444,195.2 484,205.4 524,208 564,215.7 604,220.9" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <g fill="#a78bfa" stroke="#243044" stroke-width="2">
+    <circle cx="404" cy="184.9" r="4"/><circle cx="444" cy="195.2" r="4"/><circle cx="484" cy="205.4" r="4"/><circle cx="524" cy="208" r="4"/><circle cx="564" cy="215.7" r="4"/><circle cx="604" cy="220.9" r="4"/>
+  </g>
+  <text x="412" y="180" font-size="11.5" fill="#cbd5e1">30 h</text>
+  <text x="604" y="240" font-size="11.5" font-weight="700" fill="#e8eef5" text-anchor="middle">16 h</text>
+  <g font-size="10.5" fill="#8b9bb4" text-anchor="middle">
+    <text x="404" y="280">jun</text><text x="444" y="280">jul</text><text x="484" y="280">ago</text><text x="524" y="280">sep</text><text x="564" y="280">oct</text><text x="604" y="280">nov</text>
+  </g>
+
+  <rect x="364" y="302" width="130" height="90" rx="9" fill="#243044"/>
+  <text x="376" y="322" font-size="12" font-weight="700" fill="#e8eef5">MTTR (respond)</text>
+  <text x="376" y="352" font-size="22" font-weight="700" fill="#e8eef5">3,0 h</text>
+  <text x="376" y="376" font-size="11.5" fill="#cbd5e1">↓ desde 6,2 h</text>
+  <rect x="506" y="302" width="130" height="90" rx="9" fill="#243044"/>
+  <text x="518" y="322" font-size="12" font-weight="700" fill="#e8eef5">Fuentes críticas OK</text>
+  <text x="518" y="352" font-size="22" font-weight="700" fill="#e8eef5">96 %</text>
+  <text x="518" y="376" font-size="11.5" fill="#cbd5e1">objetivo: 99 %</text>
+
+  <rect x="364" y="402" width="272" height="132" rx="9" fill="#243044"/>
+  <text x="376" y="422" font-size="12.5" font-weight="700" fill="#e8eef5">Calidad de detección</text>
+  <text x="376" y="446" font-size="12" fill="#cbd5e1">Cobertura MITRE ATT&amp;CK: 58 % (+6 puntos)</text>
+  <rect x="376" y="454" width="248" height="8" rx="4" fill="#1a2332"/><rect x="376" y="454" width="144" height="8" rx="4" fill="#a78bfa"/>
+  <text x="376" y="484" font-size="12" fill="#cbd5e1">% de FP en las 10 reglas top: 41 % → 28 %</text>
+  <text x="376" y="506" font-size="12" fill="#cbd5e1">Reglas sin disparar en 90 días: 7</text>
+  <text x="376" y="524" font-size="11" font-style="italic" fill="#8b9bb4">(candidatas a alert failure: revisar)</text>
+
+  <!-- ============ Board ============ -->
+  <rect x="670" y="86" width="300" height="462" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="688" y="114" font-size="16" font-weight="700" fill="#e8eef5">Board / junta</text>
+  <text x="688" y="132" font-size="12" font-style="italic" fill="#8b9bb4">trimestral · ¿dentro del apetito de riesgo?</text>
+
+  <rect x="684" y="146" width="272" height="210" rx="9" fill="#243044"/>
+  <text x="696" y="166" font-size="12.5" font-weight="700" fill="#e8eef5">Indicadores de riesgo (KRI)</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="696" y="192">Tiempo para contener un incidente grave</text>
+    <text x="696" y="210">3 h · apetito ≤ 4 h · <tspan fill="#22c55e" font-weight="700">✓ dentro</tspan></text>
+    <line x1="696" y1="224" x2="944" y2="224" stroke="#2d3a4f"/>
+    <text x="696" y="246">Sistemas críticos con CVE de KEV</text>
+    <text x="696" y="264">sin parche &gt; 14 días: 2 · apetito 0 · <tspan fill="#ef4444" font-weight="700">✗ fuera</tspan></text>
+    <line x1="696" y1="278" x2="944" y2="278" stroke="#2d3a4f"/>
+    <text x="696" y="300">Datos sensibles bajo control DLP</text>
+    <text x="696" y="318">92 % · objetivo 95 % · <tspan fill="#cbd5e1" font-weight="700">↑ mejora</tspan></text>
+    <text x="696" y="342" font-size="11" font-style="italic" fill="#8b9bb4">pocos indicadores, en lenguaje de negocio</text>
+  </g>
+
+  <rect x="684" y="366" width="272" height="58" rx="9" fill="#243044"/>
+  <text x="696" y="388" font-size="12.5" font-weight="700" fill="#e8eef5">Tendencia del riesgo global</text>
+  <text x="696" y="410" font-size="12" fill="#cbd5e1">↓ bajando de T1 a T3 (escala interna 1-5)</text>
+
+  <rect x="684" y="434" width="272" height="100" rx="9" fill="#243044"/>
+  <text x="696" y="454" font-size="12.5" font-weight="700" fill="#e8eef5">Decisión que se pide</text>
+  <text x="696" y="478" font-size="12" fill="#cbd5e1">Financiar el parcheo acelerado</text>
+  <text x="696" y="496" font-size="12" fill="#cbd5e1">del perímetro: el KRI de KEV está</text>
+  <text x="696" y="514" font-size="12" fill="#cbd5e1">fuera del apetito.</text>
+
+  <text x="500" y="574" font-size="12" font-style="italic" fill="#8b9bb4" text-anchor="middle">Mismos datos, distinto nivel de agregación: detalle → tendencias → riesgo de negocio.</text>
+</svg>

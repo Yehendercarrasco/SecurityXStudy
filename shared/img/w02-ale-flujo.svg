@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Quantitative risk analysis: from AV to ALE and safeguard value</title>
+  <desc id="d">Ejemplo resuelto: AV de 800,000 dólares por EF del 40 % da un SLE de 320,000; por un ARO de 0.25 da un ALE de 80,000 al año. Con el control, el ALE baja a 16,000 y cuesta 30,000 al año: valor neto de 34,000.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8eef5">Quantitative risk analysis: from AV to ALE</text>
+  <text x="30" y="62" font-size="13" fill="#8b9bb4">Ejemplo resuelto: ransomware en el clúster de facturación (formato del examen: coma de miles, punto decimal)</text>
+
+  <!-- Fila 1: AV x EF = SLE -->
+  <rect x="30" y="90" width="220" height="110" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="48" y="116" font-size="15" font-weight="700" fill="#e8eef5">AV</text>
+  <text x="78" y="116" font-size="12" font-style="italic" fill="#8b9bb4">asset value</text>
+  <text x="48" y="154" font-size="26" font-weight="700" fill="#e8eef5">$800,000</text>
+  <text x="48" y="182" font-size="12" fill="#cbd5e1">reconstrucción + ingresos</text>
+
+  <text x="275" y="155" font-size="30" font-weight="700" fill="#8b9bb4" text-anchor="middle">×</text>
+
+  <rect x="300" y="90" width="220" height="110" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="318" y="116" font-size="15" font-weight="700" fill="#e8eef5">EF</text>
+  <text x="344" y="116" font-size="12" font-style="italic" fill="#8b9bb4">exposure factor</text>
+  <text x="318" y="154" font-size="26" font-weight="700" fill="#e8eef5">40 %</text>
+  <text x="318" y="182" font-size="12" fill="#cbd5e1">% perdido en UN incidente</text>
+
+  <text x="545" y="155" font-size="30" font-weight="700" fill="#8b9bb4" text-anchor="middle">=</text>
+
+  <rect x="570" y="90" width="230" height="110" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="588" y="116" font-size="15" font-weight="700" fill="#e8eef5">SLE = AV × EF</text>
+  <text x="588" y="154" font-size="26" font-weight="700" fill="#22d3ee">$320,000</text>
+  <text x="588" y="182" font-size="12" font-style="italic" fill="#8b9bb4">single loss expectancy</text>
+
+  <text x="820" y="128" font-size="12.5" fill="#cbd5e1">Pérdida esperada de</text>
+  <text x="820" y="146" font-size="12.5" fill="#cbd5e1">UN solo incidente</text>
+  <text x="820" y="172" font-size="12" font-style="italic" fill="#8b9bb4">800,000 × 0.40</text>
+
+  <!-- conector SLE -> fila 2 -->
+  <path d="M685,202 L685,214 Q685,222 677,222 L148,222 Q140,222 140,230 L140,238" fill="none" stroke="#8b9bb4" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Fila 2: SLE x ARO = ALE -->
+  <rect x="30" y="244" width="220" height="110" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="48" y="270" font-size="15" font-weight="700" fill="#e8eef5">SLE</text>
+  <text x="48" y="308" font-size="26" font-weight="700" fill="#22d3ee">$320,000</text>
+  <text x="48" y="336" font-size="12" fill="#cbd5e1">de la fila anterior</text>
+
+  <text x="275" y="309" font-size="30" font-weight="700" fill="#8b9bb4" text-anchor="middle">×</text>
+
+  <rect x="300" y="244" width="220" height="110" rx="12" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="318" y="270" font-size="15" font-weight="700" fill="#e8eef5">ARO</text>
+  <text x="354" y="270" font-size="12" font-style="italic" fill="#8b9bb4">annualized rate of occ.</text>
+  <text x="318" y="308" font-size="26" font-weight="700" fill="#e8eef5">0.25</text>
+  <text x="318" y="336" font-size="12" fill="#cbd5e1">= 1 vez cada 4 años</text>
+
+  <text x="545" y="309" font-size="30" font-weight="700" fill="#8b9bb4" text-anchor="middle">=</text>
+
+  <rect x="570" y="244" width="230" height="110" rx="12" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="588" y="270" font-size="15" font-weight="700" fill="#e8eef5">ALE = SLE × ARO</text>
+  <text x="588" y="308" font-size="26" font-weight="700" fill="#22d3ee">$80,000</text>
+  <text x="702" y="308" font-size="13" fill="#cbd5e1">/ año</text>
+  <text x="588" y="336" font-size="12" font-style="italic" fill="#8b9bb4">annualized loss expectancy</text>
+
+  <text x="820" y="282" font-size="12.5" fill="#cbd5e1">Pérdida esperada</text>
+  <text x="820" y="300" font-size="12.5" fill="#cbd5e1">POR AÑO</text>
+  <text x="820" y="326" font-size="12" font-style="italic" fill="#8b9bb4">ARO 0.25, no 4</text>
+
+  <!-- Fila 3: valor del control -->
+  <rect x="30" y="378" width="940" height="200" rx="12" fill="#1a2332" stroke="#22c55e" stroke-width="2"/>
+  <text x="50" y="406" font-size="15" font-weight="700" fill="#e8eef5">¿Vale la pena el control? EDR + backups inmutables</text>
+  <text x="50" y="430" font-size="13" fill="#cbd5e1">Con el control: EF 20 % → SLE $160,000 · ARO 0.1 → ALE después = $16,000 / año · coste anual del control (ACS) = $30,000</text>
+
+  <rect x="50" y="446" width="200" height="66" rx="10" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="150" y="472" font-size="12.5" fill="#cbd5e1" text-anchor="middle">ALE antes</text>
+  <text x="150" y="499" font-size="20" font-weight="700" fill="#e8eef5" text-anchor="middle">$80,000</text>
+  <text x="270" y="487" font-size="26" font-weight="700" fill="#8b9bb4" text-anchor="middle">−</text>
+  <rect x="290" y="446" width="200" height="66" rx="10" fill="#243044" stroke="#22d3ee" stroke-width="2"/>
+  <text x="390" y="472" font-size="12.5" fill="#cbd5e1" text-anchor="middle">ALE después</text>
+  <text x="390" y="499" font-size="20" font-weight="700" fill="#e8eef5" text-anchor="middle">$16,000</text>
+  <text x="510" y="487" font-size="26" font-weight="700" fill="#8b9bb4" text-anchor="middle">−</text>
+  <rect x="530" y="446" width="200" height="66" rx="10" fill="#243044" stroke="#f59e0b" stroke-width="2"/>
+  <text x="630" y="472" font-size="12.5" fill="#cbd5e1" text-anchor="middle">Coste anual (ACS)</text>
+  <text x="630" y="499" font-size="20" font-weight="700" fill="#e8eef5" text-anchor="middle">$30,000</text>
+  <text x="750" y="487" font-size="26" font-weight="700" fill="#8b9bb4" text-anchor="middle">=</text>
+  <rect x="770" y="446" width="180" height="66" rx="10" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="860" y="472" font-size="12.5" fill="#bbf7d0" text-anchor="middle">Valor del control</text>
+  <text x="860" y="499" font-size="20" font-weight="700" fill="#e8eef5" text-anchor="middle">+$34,000 ✓</text>
+
+  <text x="50" y="540" font-size="12" font-style="italic" fill="#8b9bb4">Valor &gt; 0 → el control se justifica económicamente. Si costara $70,000/año: 80,000 − 16,000 − 70,000 = −$6,000 → no se justifica</text>
+  <text x="50" y="558" font-size="12" font-style="italic" fill="#8b9bb4">solo por pérdidas esperadas (aunque una ley o un contrato podrían exigirlo igualmente).</text>
+</svg>

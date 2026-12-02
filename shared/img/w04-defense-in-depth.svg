@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Defense in depth — capas de controles con detección transversal</title>
+  <desc id="d">Capas concéntricas desde fuera hacia dentro: políticas y personas, física, perímetro, red, host, aplicación y, en el centro, los datos. Un ataque atraviesa varias capas y lo detiene el EDR en la capa de host. A la derecha, la detección y respuesta que recorre todas las capas: logs y telemetría, collectors, SIEM y SOC.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b9bb4"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="560" rx="14" fill="#111823" stroke="#2d3a4f"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#e8eef5">Defense in depth</text>
+  <text x="30" y="60" font-size="13" fill="#8b9bb4">Capas independientes: el atacante tiene que vencerlas todas, y cada una da tiempo para detectarlo.</text>
+
+  <!-- ===== Capas concéntricas ===== -->
+  <rect x="30" y="96" width="570" height="444" rx="16" fill="#151d2a" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="44" y="114" font-size="13" font-weight="700" fill="#e8eef5">Policies &amp; people <tspan font-weight="400" fill="#8b9bb4">· políticas, formación, procesos</tspan></text>
+  <rect x="58" y="122" width="514" height="392" rx="16" fill="#18212f" stroke="#8b9bb4" stroke-width="2"/>
+  <text x="72" y="140" font-size="13" font-weight="700" fill="#e8eef5">Physical <tspan font-weight="400" fill="#8b9bb4">· acceso físico, CCTV</tspan></text>
+  <rect x="86" y="148" width="458" height="340" rx="16" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
+  <text x="100" y="166" font-size="13" font-weight="700" fill="#e8eef5">Perimeter <tspan font-weight="400" fill="#8b9bb4">· CDN/anti-DDoS, NGFW, WAF</tspan></text>
+  <rect x="114" y="174" width="402" height="288" rx="16" fill="#1d2738" stroke="#3b82f6" stroke-width="2"/>
+  <text x="128" y="192" font-size="13" font-weight="700" fill="#e8eef5">Network <tspan font-weight="400" fill="#8b9bb4">· segmentación, IDS/IPS, NAC</tspan></text>
+  <rect x="142" y="200" width="346" height="236" rx="16" fill="#202b3e" stroke="#3b82f6" stroke-width="2"/>
+  <text x="156" y="218" font-size="13" font-weight="700" fill="#e8eef5">Host <tspan font-weight="400" fill="#8b9bb4">· hardening, EDR, parches</tspan></text>
+  <rect x="170" y="226" width="290" height="184" rx="16" fill="#243044" stroke="#a78bfa" stroke-width="2"/>
+  <text x="184" y="244" font-size="13" font-weight="700" fill="#e8eef5">Application <tspan font-weight="400" fill="#8b9bb4">· SDLC seguro, RASP</tspan></text>
+  <rect x="198" y="252" width="234" height="132" rx="16" fill="#0e3a44" stroke="#22d3ee" stroke-width="2"/>
+  <text x="315" y="300" font-size="18" font-weight="700" fill="#e8eef5" text-anchor="middle">Data</text>
+  <text x="315" y="322" font-size="12.5" fill="#cbd5e1" text-anchor="middle">clasificación · cifrado</text>
+  <text x="315" y="342" font-size="12.5" fill="#cbd5e1" text-anchor="middle">DLP · backups inmutables</text>
+
+  <!-- Ataque -->
+  <text x="520" y="86" font-size="13" font-weight="700" fill="#ef4444">Attacker</text>
+  <line x1="580" y1="92" x2="498" y2="198" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <circle cx="494" cy="206" r="9" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="494" y="210.5" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">✗</text>
+  <text x="362" y="218" font-size="12" fill="#fca5a5">detenido por el EDR</text>
+
+  <!-- ===== Detección transversal ===== -->
+  <rect x="620" y="80" width="350" height="460" rx="12" fill="#151d2a" stroke="#22d3ee" stroke-width="2"/>
+  <text x="640" y="106" font-size="15" font-weight="700" fill="#22d3ee">Detection &amp; response</text>
+  <text x="640" y="124" font-size="12" fill="#8b9bb4" font-style="italic">atraviesa todas las capas</text>
+
+  <rect x="640" y="138" width="310" height="54" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="656" y="160" font-size="14" font-weight="700" fill="#e8eef5">Logs y telemetría</text>
+  <text x="656" y="179" font-size="12" fill="#cbd5e1">FW, WAF, IDS, EDR, IdP, aplicaciones</text>
+  <rect x="640" y="212" width="310" height="50" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="656" y="233" font-size="14" font-weight="700" fill="#e8eef5">Collectors</text>
+  <text x="656" y="251" font-size="12" fill="#cbd5e1">normalizan · búfer · transporte TLS</text>
+  <rect x="640" y="282" width="310" height="50" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="656" y="303" font-size="14" font-weight="700" fill="#e8eef5">SIEM</text>
+  <text x="656" y="321" font-size="12" fill="#cbd5e1">correlación · alertas · retención</text>
+  <rect x="640" y="352" width="310" height="50" rx="10" fill="#1a2332" stroke="#22d3ee" stroke-width="2"/>
+  <text x="656" y="373" font-size="14" font-weight="700" fill="#e8eef5">SOC</text>
+  <text x="656" y="391" font-size="12" fill="#cbd5e1">threat hunting · respuesta a incidentes</text>
+  <g stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)">
+    <line x1="795" y1="192" x2="795" y2="210"/>
+    <line x1="795" y1="262" x2="795" y2="280"/>
+    <line x1="795" y1="332" x2="795" y2="350"/>
+  </g>
+  <g stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrC)">
+    <line x1="602" y1="165" x2="638" y2="165"/>
+  </g>
+
+  <text x="640" y="432" font-size="12.5" font-weight="700" fill="#e8eef5">Principios</text>
+  <g font-size="12" fill="#cbd5e1">
+    <text x="640" y="452">• cada capa asume que la anterior puede fallar</text>
+    <text x="640" y="471">• preventivos + detectivos + correctivos</text>
+    <text x="640" y="490">• diversidad de controles (control diversity)</text>
+    <text x="640" y="509">• la identidad también es una capa: una</text>
+    <text x="652" y="526">credencial robada salta varias de golpe</text>
+  </g>
+</svg>
