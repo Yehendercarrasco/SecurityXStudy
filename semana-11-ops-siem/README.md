@@ -1,8 +1,8 @@
 # Semana 11 — Operaciones de seguridad: monitoreo y vulnerabilidades (Security Operations: monitoring & vulnerabilities)
 
 > [!KEY] Esta semana
-> Entras en el dominio 4 (*Security Operations*, 22 % del examen). En la **parte A** aprendes a confiar en tus datos y a convertirlos en detecciones: el pipeline del SIEM y sus fallos (parsing, duplicados, fuentes que se callan, retención), la correlación, las líneas base, las fuentes de datos, el tuning de alertas, la priorización y las métricas. En la **parte B** analizas vulnerabilidades y ataques (inyección, XSS, SSRF, deserialización, condiciones de carrera...) y las mitigaciones que reducen la superficie de ataque. Las dos partes se encuentran en el SOC: una alerta de explotación solo se prioriza bien si sabes qué vulnerabilidad hay detrás.
-> Tiempo estimado: **~10 h**.
+> Esta semana entras en el dominio 4 (*Security Operations*, 22 % del examen). En la **parte A** aprendes a confiar en tus datos y a convertirlos en detecciones: el pipeline del SIEM y sus fallos (parsing, duplicados, fuentes que se callan, retención), la correlación, las líneas base, las fuentes de datos, el tuning de alertas, la priorización y las métricas. En la **parte B** analizas vulnerabilidades y ataques (inyección, XSS, SSRF, deserialización, condiciones de carrera...) y las mitigaciones que reducen la superficie de ataque. Las dos partes se encuentran en el SOC, porque una alerta de explotación solo se prioriza bien si sabes qué vulnerabilidad hay detrás.
+> Calcula unas **10 h**.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [CySA+ · leer logs](../semana-00-nivelacion/teoria-cysa-plus.md#cy-logs) · [CySA+ · SIEM y SOAR](../semana-00-nivelacion/teoria-cysa-plus.md#cy-siem) · [CySA+ · gestión de vulnerabilidades](../semana-00-nivelacion/teoria-cysa-plus.md#cy-vulns) · [PenTest+ · vulnerabilidades típicas de un informe](../semana-00-nivelacion/teoria-pentest-plus.md#pt-vulns).
@@ -38,30 +38,30 @@
 ## Autoevaluación
 
 > [!QUIZ] Los eventos del firewall llegan con volumen normal, pero la regla de escaneo de puertos lleva dos días sin disparar desde un cambio de firmware. ¿Qué eslabón del pipeline revisas primero?
-> El **parsing**. Volumen normal + campos vacíos = parser que ya no entiende el formato nuevo. Es un *false negative* silencioso: corrige el parser, reprocesa si guardaste el original y vigila el % de eventos parseados por fuente.
+> El **parsing**. Si el volumen es normal pero los campos llegan vacíos, el parser ya no entiende el formato nuevo. Es un *false negative* silencioso. Corrige el parser, reprocesa los eventos si guardaste el original y vigila el % de eventos parseados por fuente.
 
 > [!QUIZ] ¿Por qué no se "arregla" la duplicación de eventos subiendo el umbral de la regla?
-> Porque tapa el síntoma: el día que un colector falle llegará una sola copia y la regla necesitará el doble de eventos reales (**false negatives**). Se deduplica por la identidad del evento o se deja un solo camino de recolección.
+> Porque solo tapa el síntoma. El día que un colector falle llegará una sola copia, y la regla necesitará el doble de eventos reales para saltar (**false negatives**). Lo correcto es deduplicar por la identidad del evento o dejar un único camino de recolección.
 
 > [!QUIZ] Un controlador de dominio deja de enviar logs justo después de un 4719 y un 1102. ¿Qué haces primero?
-> Tratarlo como posible **evasión** en un activo crítico: escalar e investigar por un canal independiente (EDR, otros DC), preservando evidencia. Reiniciar el agente no responde a "quién y por qué".
+> Lo tratas como una posible **evasión** en un activo crítico: escalas e investigas por un canal independiente (EDR, otros DC) y preservas la evidencia. Reiniciar el agente no responde a las preguntas de quién lo hizo y por qué.
 
 > [!QUIZ] Una regla ruidosa genera cientos de falsos positivos por una herramienta legítima. ¿Cuál es la respuesta BEST del examen?
-> Una **excepción estrecha y documentada** (proceso padre + firma + grupo de hosts + hash, con dueño y caducidad) y **validar** con un ataque simulado que la regla sigue detectando. Desactivar la regla o excluir el proceso globalmente crea puntos ciegos.
+> Una **excepción estrecha y documentada** (proceso padre, firma, grupo de hosts y hash, con un dueño y una fecha de caducidad), y después **validar** con un ataque simulado que la regla sigue detectando. Desactivar la regla o excluir el proceso de forma global crea puntos ciegos.
 
 > [!QUIZ] ¿Qué cinco factores de priorización de alertas nombra el objetivo 4.1?
-> **Criticality**, **impact**, **asset type**, **residual risk** y **data classification**. La severidad del fabricante es solo una entrada: no conoce tu negocio.
+> **Criticality**, **impact**, **asset type**, **residual risk** y **data classification**. La severidad que da el fabricante es solo una entrada más, porque el fabricante no conoce tu negocio.
 
 > [!QUIZ] Un CVE con CVSS 9.8 en un sistema interno aislado frente a uno con CVSS 7.5, incluido en KEV, en la VPN expuesta a Internet. ¿Cuál va primero y qué tiene que ver con la parte B?
-> El de **KEV en la VPN expuesta**: explotación activa + exposición pesan más que la severidad base. La parte B te da el otro lado: entender la vulnerabilidad (qué permite, qué mitigación compensatoria aplicar mientras llega el parche).
+> Va primero el de **KEV en la VPN expuesta**, porque la explotación activa y la exposición pesan más que la severidad base. La parte B te da el otro lado de la decisión: entender la vulnerabilidad, es decir, qué permite y qué mitigación compensatoria aplicar mientras llega el parche.
 
 ## Checklist
 
-- [ ] Teoría parte A leída y los 7 diagramas entendidos
-- [ ] Teoría parte B leída
-- [ ] Lab 04 completado con ≥ 85 %
-- [ ] Lab 14 completado con ≥ 85 %
-- [ ] Práctica 4.1 con ≥ 80 %
-- [ ] Práctica 4.2 con ≥ 80 %
-- [ ] Sé explicar en inglés el pipeline del SIEM y los cinco factores de priorización
-- [ ] 10 términos nuevos del glosario en tu error log
+- [ ] Has leído la parte A de la teoría y entiendes los 7 diagramas
+- [ ] Has leído la parte B de la teoría
+- [ ] Has completado el Lab 04 con ≥ 85 %
+- [ ] Has completado el Lab 14 con ≥ 85 %
+- [ ] Has hecho la práctica 4.1 con ≥ 80 %
+- [ ] Has hecho la práctica 4.2 con ≥ 80 %
+- [ ] Sabes explicar en inglés el pipeline del SIEM y los cinco factores de priorización
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario

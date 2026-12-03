@@ -3,7 +3,10 @@
  * expansión en inglés (como sale en el examen) y su traducción. El diccionario (shared/acronyms-data.js)
  * lo genera scripts/build.mjs; para añadir o corregir uno, edita scripts/acronyms-extra.mjs.
  * Funciona también con el contenido que se pinta después (quiz, labs, ventana de Completar).
- * No marca: código, flashcards (darían la respuesta), el buscador ni las preguntas en modo examen.
+ * No marca: código, flashcards y widgets de emparejar u ordenar (darían la respuesta), el buscador ni las
+ * preguntas en modo examen.
+ * El mismo tooltip (fijo y encajado en la pantalla) sirve a los términos bilingües [[inglés|español]] y al
+ * vocabulario del quiz (.term[data-es]): ratón, toque o foco con el teclado.
  * Requiere sx-core.js (que carga este archivo automáticamente). Para desactivarlo: window.SX_NO_ABBR = true.
  */
 (function (global) {
@@ -11,11 +14,11 @@
   var SX = global.SX;
   if (!SX || global.SXAbbr || global.SX_NO_ABBR) return;
   var ROOT = SX.root || "";
-  var MAP = null, RE = null, tip = null, cur = null, showT = 0, hideT = 0, touch = false, obs = null, queue = [], qT = 0;
+  var MAP = null, RE = null, tip = null, cur = null, showT = 0, hideT = 0, touch = false, obs = null, queue = [], qT = 0, shownAt = 0;
 
   // dónde no se marca nada (el subárbol entero se salta)
   var SKIP = "code,pre,kbd,samp,script,style,textarea,input,select,option,abbr,svg,math,title,noscript,iframe,canvas," +
-    ".sx-abbr-tip,.sx-search-bg,.sx-search-btn,.sx-cbar,.sx-toast,.term,.vocab,.flash-card,.topnav,.crumbs,.btn,.badge,.anchor,.no-abbr,[contenteditable]";
+    ".sx-abbr-tip,.sx-search-bg,.sx-search-btn,.sx-cbar,.sx-toast,.term,.vocab,.flash-card,.match-table,.order-list,.topnav,.crumbs,.btn,.badge,.anchor,.no-abbr,[contenteditable]";
   // dónde se marca pero no se muestra (simulacro en curso)
   var MUTE = "[data-no-abbr]";
 
@@ -129,13 +132,23 @@
 
   function show(a) {
     if (a.closest(MUTE)) return;
-    var k = a.getAttribute("data-k"), d = MAP[k];
-    if (!d) return;
+    var html;
+    if (a.classList.contains("term")) {
+      // término bilingüe: inglés del examen + traducción (y la expansión si el término es una sigla)
+      var es = a.getAttribute("data-es"), en = (a.textContent || "").trim(), x = MAP && MAP[en];
+      if (!es) return;
+      html = '<span class="en" lang="en">' + esc(en) + "</span>" + (x ? ' <span class="exp" lang="en">' + esc(x[0]) + "</span>" : "") + '<span class="es">' + esc(es) + "</span>";
+    } else {
+      var k = a.getAttribute("data-k"), d = MAP && MAP[k];
+      if (!d) return;
+      html = '<b lang="en">' + esc(k) + "</b> " + '<span class="en" lang="en">' + esc(d[0]) + "</span>" + (d[1] ? '<span class="es">' + esc(d[1]) + "</span>" : "");
+    }
     ensureTip();
     clearTimeout(hideT);
     if (cur && cur !== a) cur.removeAttribute("aria-describedby");
     cur = a;
-    tip.innerHTML = '<b lang="en">' + esc(k) + "</b> " + '<span class="en" lang="en">' + esc(d[0]) + "</span>" + (d[1] ? '<span class="es">' + esc(d[1]) + "</span>" : "");
+    shownAt = Date.now();
+    tip.innerHTML = html;
     tip.hidden = false;
     a.setAttribute("aria-describedby", "sxAbbrTip");
     place(a);
@@ -147,7 +160,7 @@
     if (now === true) go(); else { clearTimeout(hideT); hideT = setTimeout(go, 80); }
   }
 
-  function abbrOf(t) { return t && t.closest ? t.closest("abbr.sx-abbr") : null; }
+  function abbrOf(t) { return t && t.closest ? t.closest("abbr.sx-abbr, .term[data-es]") : null; }
 
   function bindEvents() {
     document.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; }, true);
@@ -173,13 +186,16 @@
     document.addEventListener("click", function (e) {
       var a = abbrOf(e.target);
       if (a && touch) {
-        if (a === cur) { hide(true); return; }
+        // segundo toque: lo cierra. Si se acaba de abrir (el toque enfoca un .term y el foco ya lo mostró), no.
+        if (a === cur && Date.now() - shownAt > 400) { hide(true); return; }
         show(a);
         clearTimeout(hideT);
         hideT = setTimeout(function () { hide(true); }, 4500);
       } else if (!a && cur) hide(true);
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) hide(true); });
+    document.addEventListener("focusin", function (e) { var a = abbrOf(e.target); if (a && a === e.target) show(a); });
+    document.addEventListener("focusout", function (e) { if (cur && e.target === cur) hide(true); });
     global.addEventListener("scroll", function () { if (cur) hide(true); }, { passive: true, capture: true });
     global.addEventListener("resize", function () { if (cur) hide(true); });
   }
@@ -187,7 +203,6 @@
   function start() {
     MAP = global.SX_ACRONYMS || {};
     if (!build() || !document.body) return;
-    bindEvents();
     var nodes = [];
     collect(document.body, nodes);
     run(nodes, 0);
@@ -195,6 +210,9 @@
   }
 
   function load() {
+    // a partir de aquí, el tooltip CSS de .term (::after, que en móvil podía ensanchar la página) se apaga y lo sustituye este
+    document.documentElement.classList.add("sx-tips");
+    bindEvents();
     if (global.SX_ACRONYMS) return start();
     var s = document.createElement("script");
     s.src = ROOT + "shared/acronyms-data.js";

@@ -214,6 +214,25 @@
     document.documentElement.style.setProperty("--cbar-h", bar.offsetHeight + "px");
   }
 
+  // En el móvil la barra se aparta al bajar leyendo y vuelve al subir o al llegar al final de la página,
+  // para que la lectura use toda la pantalla. En escritorio no se mueve.
+  function autoHideBar() {
+    var lastY = window.scrollY, ticking = false, mq = window.matchMedia("(max-width: 720px)");
+    function update() {
+      ticking = false;
+      if (!bar) return;
+      var y = window.scrollY, dy = y - lastY, root = document.documentElement;
+      var atEnd = y + window.innerHeight >= root.scrollHeight - 60;
+      var busy = root.classList.contains("sx-modal-open") || bar.contains(document.activeElement);
+      if (!mq.matches || busy || atEnd || y < 120) bar.classList.remove("is-away");
+      else if (dy > 8) bar.classList.add("is-away");
+      else if (dy < -8) bar.classList.remove("is-away");
+      if (Math.abs(dy) > 8 || atEnd) lastY = y;
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    mq.addEventListener ? mq.addEventListener("change", update) : mq.addListener(update);
+  }
+
   function goNext() {
     var n = next(cur);
     if (!n) { location.href = ROOT + "progreso.html"; return; }
@@ -687,6 +706,7 @@
     if (cur && cur.type === "lesson" && lessons.length > 1) { var l0 = lessonFromScroll(); if (l0) cur = l0; }
     renderBar();
     window.addEventListener("resize", sizeBody);
+    autoHideBar();
     if (cur) {
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("pagehide", function () { if (!restoring) saveLast(); });

@@ -1,7 +1,7 @@
 # Semana 02 — Gobierno, riesgo y cumplimiento (Governance, Risk & Compliance)
 
 > [!KEY] Qué vas a dominar
-> Cómo una organización **decide** su seguridad (*governance*), **prioriza** qué proteger y cuánto invertir (*risk management*) y **demuestra** que cumple (*compliance*). Es el núcleo del dominio 1 (20 % del examen). CAS-005 no pide recitar leyes: te sienta en la silla del CISO y te pide la opción **BEST** según el apetito de riesgo, el regulador, el contrato o el presupuesto.
+> Esta semana aprendes cómo una organización **decide** su seguridad (*governance*), **prioriza** qué proteger y cuánto invertir (*risk management*) y **demuestra** que cumple (*compliance*). Es el núcleo del dominio 1 (20 % del examen). CAS-005 no te pide recitar leyes: te sienta en la silla del CISO y te pide la opción **BEST** según el apetito de riesgo, el regulador, el contrato o el presupuesto.
 > **Objetivos CAS-005:** 1.1 (Given a set of organizational security requirements, implement the appropriate governance components) · 1.2 (Given a set of organizational security requirements, perform risk management activities) · 1.3 (Explain how compliance affects information security strategies)
 
 :::toc
@@ -11,12 +11,16 @@
 > [!TIP] Repaso exprés
 > Si algo de esta sección te suena nuevo, repásalo en la Semana 00: [Security+ · gobierno y riesgo](../semana-00-nivelacion/teoria-security-plus.md#sp-gobierno) · [Security+ · conceptos y tipos de control](../semana-00-nivelacion/teoria-security-plus.md#sp-conceptos) · [Security+ · change management](../semana-00-nivelacion/teoria-security-plus.md#sp-cambio).
 
-- **Governance**: quién fija la dirección, decide y rinde cuentas. **Risk management**: qué proteger, cuánto y en qué orden. **Compliance**: cumplir obligaciones externas (leyes, contratos) e internas (políticas) **y demostrarlo con evidencia**.
-- **Risk** combina **likelihood** e **impact** de que una **threat** explote una **vulnerability** sobre un **asset**. **Inherent risk**: antes de los controles; **residual risk**: después.
-- **Controls** por categoría (**technical**, **managerial**, **operational**, **physical**) y por función (**preventive**, **detective**, **corrective**, **deterrent**, **directive**, **compensating**).
-- Roles: **board**, **senior management**, **CISO**, **data owner** (clasifica y aprueba accesos), **data custodian** (opera backups y permisos), **data controller** (decide fines y medios) y **data processor** (trata datos por cuenta de otro). El objetivo 1.2 ordena los riesgos según la **CIA triad** más la privacidad.
+Antes de entrar en documentos, marcos y leyes, conviene fijar el vocabulario con el que se habla todo el tema. Casi todo lo que viene después es una combinación de estas piezas.
+
+- **Governance** responde a quién fija la dirección, quién decide y quién rinde cuentas. **Risk management** responde a qué proteger, cuánto y en qué orden. **Compliance** consiste en cumplir obligaciones externas (leyes, contratos) e internas (políticas) **y demostrarlo con evidencia**: cumplir sin poder demostrarlo, para un auditor, es lo mismo que no cumplir.
+- Un **risk** combina la **likelihood** (probabilidad) y el **impact** (daño) de que una **threat** (quien o lo que puede dañar) explote una **vulnerability** (la debilidad) sobre un **asset** (lo que vale). El **inherent risk** es el riesgo antes de aplicar controles; el **residual risk** es el que queda después.
+- Los **controls** se clasifican por categoría (**technical**, **managerial**, **operational**, **physical**) y por función (**preventive**, **detective**, **corrective**, **deterrent**, **directive**, **compensating**).
+- Los roles son estos: el **board** (la junta directiva), la **senior management** (la alta dirección), el **CISO** (*Chief Information Security Officer*, el responsable de seguridad), el **data owner** (clasifica los datos y aprueba accesos), el **data custodian** (opera backups y permisos), el **data controller** (decide para qué y con qué medios se tratan los datos personales) y el **data processor** (los trata por cuenta de otro). El objetivo 1.2 ordena los riesgos según la **CIA triad** (confidencialidad, integridad, disponibilidad) más la privacidad.
 
 ## 1. Documentación del programa {#documentacion}
+
+Cuando una empresa crece, la seguridad deja de vivir en la cabeza de una persona. Si el administrador que "sabía cómo se hacía todo" se marcha, o si dos equipos configuran lo mismo de formas distintas, no hay forma de exigir nada ni de demostrar nada a un auditor. Por eso la dirección escribe su intención en documentos, y cada documento tiene un nivel de obligación, un autor y una firma.
 
 **La idea en una frase:** la dirección expresa su intención en una **policy**; los **standards** y **baselines** la convierten en requisitos medibles, los **procedures** en pasos ejecutables y las **guidelines** aconsejan sin obligar.
 
@@ -24,57 +28,69 @@
 > La **policy** es la constitución: pocos principios estables aprobados por la máxima autoridad. El **standard** es la ley concreta ("máximo 120 km/h"): obligatoria y medible. El **procedure** es el reglamento ("cómo se tramita una multa, paso a paso"). La **guideline** es el folleto de consejos: útil, pero nadie te multa por ignorarlo.
 > *Dónde se rompe:* un standard no pasa por la "junta"; lo aprueba el CISO o un comité.
 
+La realidad tangible es mucho más prosaica: cada uno de estos documentos es un archivo (normalmente un PDF o una página de wiki) con un número de versión, un propietario y una fecha de revisión, guardado en un repositorio documental o un portal de políticas donde los empleados pueden consultarlo. La firma de quien lo aprueba, y el registro de que cada empleado lo ha leído, son la evidencia que luego pedirá el auditor.
+
 > [!HOW] Qué es cada documento
-> 1. **Policy**: **qué** y **por qué**, con alcance, roles y consecuencias; obligatoria, neutral respecto a la tecnología y revisada cada año. La aprueba **senior management** o el **board**, y esa firma es la evidencia del **management commitment** (*Information Security Policy*, *AUP*).
-> 2. **Standard**: requisitos **obligatorios y medibles** ("AES-256 en reposo", "MFA en todo acceso remoto"); lo aprueba el CISO o un comité, y se audita.
-> 3. **Baseline**: configuración mínima segura de **una plataforma**, derivada de un **CIS Benchmark** o un **STIG** (§16.1) y aplicada con GPO, Intune o IaC; desviarse es **configuration drift**.
-> 4. **Procedure** (SOP): pasos **obligatorios** y repetibles; lo aprueba el dueño del proceso y cambia a menudo.
-> 5. **Guideline**: recomendación **no obligatoria** (*should*, no *must*).
+> 1. **Policy**: dice **qué** se exige y **por qué**, con alcance, roles y consecuencias. Es obligatoria, neutral respecto a la tecnología y se revisa cada año. La aprueba la **senior management** o el **board**, y esa firma es la evidencia del **management commitment** (ejemplos: la *Information Security Policy* y la *AUP*, *Acceptable Use Policy*).
+> 2. **Standard**: fija requisitos **obligatorios y medibles** ("AES-256 en reposo", "MFA en todo acceso remoto"). Lo aprueba el CISO o un comité, y es lo que realmente se audita.
+> 3. **Baseline**: es la configuración mínima segura de **una plataforma concreta**. Se deriva de un **CIS Benchmark** o un **STIG** (§16.1) y se aplica con GPO, Intune o IaC; cualquier desviación posterior se llama **configuration drift**.
+> 4. **Procedure** (SOP, *Standard Operating Procedure*): son pasos **obligatorios** y repetibles. Lo aprueba el dueño del proceso y cambia a menudo.
+> 5. **Guideline**: es una recomendación **no obligatoria** (*should*, no *must*).
+
+Fíjate en cómo baja un mismo tema por toda la jerarquía. La figura lo hace con la autenticación, y justo debajo lo tienes narrado.
 
 ![Jerarquía documental: policy → standard/baseline → procedure, con guidelines como recomendación y un ejemplo completo para el tema "autenticación"](../shared/img/w02-piramide-documental.svg)
 
 > [!REAL] Un mismo tema en toda la jerarquía
-> La figura baja el tema "autenticación" por toda la jerarquía: la **policy** pide una fuerza proporcional a la clasificación; el **standard** exige MFA y, si la contraseña es el único factor, 15 caracteres sin caducidad periódica (NIST SP 800-63B-4); la **baseline** es la GPO del CIS Benchmark; el **procedure**, el reset de MFA con callback; la **guideline**, usar un gestor de contraseñas.
+> La **policy** pide una fuerza de autenticación proporcional a la clasificación de los datos. El **standard** concreta que se exige MFA y que, si la contraseña es el único factor, debe tener 15 caracteres y no caducar periódicamente (NIST SP 800-63B-4). La **baseline** es la GPO del CIS Benchmark que lo implanta en los equipos. El **procedure** describe el reset de MFA con callback. Y la **guideline** recomienda usar un gestor de contraseñas.
+
+Ahora piensa en qué pasa cuando un activo real no puede cumplir el standard. Ni se ignora la norma ni se reescribe la policy: se gestiona una excepción.
 
 > [!HOW] El proceso de excepciones
-> Si un activo no puede cumplir (un HMI legacy sin EDR), no se ignora la norma ni se reescribe la policy:
-> 1. El solicitante documenta la **business justification** y el alcance.
-> 2. Seguridad evalúa el riesgo y propone **compensating controls** (segmentación, monitorización, jump host con MFA).
-> 3. Aprueba el **risk owner** con autoridad suficiente, nunca el solicitante.
-> 4. La excepción **caduca** (p. ej. a los 90 días) y queda registrada; al vencer, se renueva, se cierra o se remedia.
+> Si un activo no puede cumplir (por ejemplo, un HMI legacy sin EDR), se sigue este camino:
+> 1. El solicitante documenta la **business justification** y el alcance, es decir, por qué el negocio lo necesita así y qué sistemas afecta.
+> 2. Seguridad evalúa el riesgo y propone **compensating controls** (segmentación, monitorización, jump host con MFA) que reduzcan el riesgo por otra vía.
+> 3. Aprueba el **risk owner** con autoridad suficiente, nunca el solicitante, porque quien pide la excepción no puede ser quien la autoriza.
+> 4. La excepción **caduca** (por ejemplo, a los 90 días) y queda registrada. Al vencer, se renueva, se cierra o se remedia.
 
 > [!WHY] ¿Por qué tantos niveles?
-> Porque cambian a velocidades distintas: si "AES-256" estuviera en la policy, cada cambio técnico tendría que volver a la junta. Y para auditar hace falta algo medible: el standard.
+> Porque cada nivel cambia a una velocidad distinta. Si "AES-256" estuviera escrito en la policy, cada cambio técnico tendría que volver a la junta para su aprobación. Y, además, para auditar hace falta algo medible, y eso es el standard.
 
 > [!EXAM] Cómo lo verás en inglés
 > - Colocaciones: *draft / approve / enforce a policy*, *mandatory standard*, *step-by-step procedure*, *non-binding guideline*, *grant an exception*.
 > - *"...statement of **management's intent**"* → **policy**; *"...laptops **must** use AES-256"* → **standard**; *"...**minimum configuration**"* → **baseline**; *"...**step-by-step**"* → **procedure**; *"...**recommended**"* → **guideline**; *"a legacy system cannot comply"* → **exception + compensating controls + expiration date**.
 
 > [!TRAP] Distractores típicos
-> - Confundir **standard** (*must*) con **guideline** (*should*).
-> - "Actualizar la policy" cuando el problema es técnico, o excepciones permanentes aprobadas por quien las pide.
+> - Confundir **standard** (*must*, obligatorio) con **guideline** (*should*, recomendado).
+> - Responder "actualizar la policy" cuando el problema es técnico, o conceder excepciones permanentes aprobadas por quien las pide.
 
 > [!QUIZ] Un HMI con Windows 7 no admite el agente EDR que exige el standard de endpoints. ¿Qué haces?
 > Una **exception** documentada: justificación, análisis de riesgo, controles compensatorios (zona OT aislada, allowlisting, monitorización pasiva), aprobación del risk owner y caducidad ligada al reemplazo.
 
 ## 2. Gestión del programa de seguridad {#programa}
 
+Tener documentos no basta: hace falta que las personas los conozcan, que la dirección los respalde y que cada tarea tenga un responsable. Esta sección recorre esas tres piezas, en ese orden.
+
 ### 2.1 Awareness and training {#awareness}
 
-**La idea en una frase:** **awareness** cambia lo que la gente **percibe**; **training** cambia lo que **sabe hacer** en su rol. Se mide el comportamiento, no la asistencia.
+Un empleado recibe un correo que parece de su jefe y hace clic. El cortafuegos más caro del mundo no lo evita, porque la persona es quien abre la puerta. De ahí nace la formación: no para que la gente "sepa de seguridad", sino para que cambie lo que hace.
+
+**La idea en una frase:** **awareness** cambia lo que la gente **percibe**; **training** cambia lo que **sabe hacer** en su rol. Lo que se mide es el comportamiento, no la asistencia.
 
 > [!ANALOGY] La vacuna
-> Una simulación de phishing es una exposición controlada para que el "sistema inmune" reaccione cuando llegue la amenaza real, con refuerzos periódicos y dosis específicas para los grupos de riesgo.
+> Una simulación de phishing es una exposición controlada para que el "sistema inmune" de la persona reaccione cuando llegue la amenaza real, con refuerzos periódicos y dosis específicas para los grupos de mayor riesgo.
 > *Dónde se rompe:* si castigas a quien hace clic, la gente deja de reportar, y eso es peor que el clic.
 
+En la práctica, una simulación es un correo falso que envía el propio equipo de seguridad (normalmente con una plataforma especializada). Si el usuario hace clic o introduce credenciales, la plataforma lo registra y le muestra al instante una página de aprendizaje; si pulsa el botón de reporte del cliente de correo, el mensaje llega al equipo de seguridad. Esos registros son las métricas.
+
 > [!HOW] Audiencias, temas y métricas
-> 1. **Todo el personal**: **phishing**, **social engineering** (vishing, smishing, pretexting), higiene de **security**, **privacy** (trato de la PII) y cómo reportar.
-> 2. **Role-based training**: devs → secure coding; finanzas → **BEC** (*business email compromise*); help desk → verificar identidad antes de resetear MFA; ejecutivos → whaling y deepfakes.
-> 3. **OPSEC**: no revelar lo que ayuda al adversario (viajes, proyectos, fotos de badges). **Situational awareness**: reconocer el riesgo del contexto (phishing dirigido tras anunciar una fusión).
-> 4. **Phishing simulations** periódicas y de dificultad creciente, con aprendizaje inmediato y botón de reporte. Métricas: **click rate**, **credential submission rate**, **report rate**, **time to report** y **repeat clickers**; la mejor señal de madurez es que suba el **report rate** (cada usuario que reporta es un sensor del SOC).
+> 1. **Todo el personal**: **phishing**, **social engineering** (vishing, smishing, pretexting), higiene de **security**, **privacy** (cómo tratar la PII) y cómo reportar un incidente.
+> 2. **Role-based training**: cada rol recibe lo que le toca. Los devs, secure coding; finanzas, **BEC** (*business email compromise*, el fraude por correo que suplanta a un directivo o proveedor); el help desk, verificar la identidad antes de resetear MFA; los ejecutivos, whaling y deepfakes.
+> 3. **OPSEC** (*operations security*) consiste en no revelar lo que ayuda al adversario: viajes, proyectos, fotos de badges. **Situational awareness** es reconocer el riesgo del contexto, por ejemplo esperar un phishing dirigido justo después de anunciar una fusión.
+> 4. Las **phishing simulations** deben ser periódicas y de dificultad creciente, con aprendizaje inmediato y botón de reporte. Se miden con **click rate**, **credential submission rate**, **report rate**, **time to report** y **repeat clickers**. La mejor señal de madurez es que suba el **report rate**, porque cada usuario que reporta es un sensor para el SOC.
 
 > [!REAL] El help desk como objetivo
-> Según lo publicado, el ataque de 2023 a MGM Resorts empezó con una llamada al help desk suplantando a un empleado (impacto estimado en su 8-K: unos $100 millones). El procedure de reset y el training del help desk son controles de primera línea (referencia: NIST SP 800-50 Rev. 1).
+> Según lo publicado, el ataque de 2023 a MGM Resorts empezó con una llamada al help desk suplantando a un empleado (impacto estimado en su 8-K: unos $100 millones). Por eso el procedure de reset y el training del help desk son controles de primera línea (referencia: NIST SP 800-50 Rev. 1).
 
 > [!EXAM] Cómo lo verás en inglés
 > - *run a phishing simulation*, *reporting rate*, *role-based training*, *acknowledge the AUP*.
@@ -82,12 +98,16 @@
 
 ### 2.2 Communication, reporting y management commitment {#comunicacion}
 
+Imagina que presentas a la junta una lista de 1.200 CVE críticos. Nadie sabe qué hacer con ella, así que no se decide nada y el presupuesto no llega. La dirección solo se compromete con lo que entiende, y eso exige traducir la seguridad al idioma del negocio.
+
 > [!HOW] Reporting a la junta y compromiso de la dirección
-> Sin **management commitment** no hay presupuesto, autoridad ni cultura, y la dirección solo se compromete con lo que entiende: se le reporta en negocio ("el 8 % de los sistemas de facturación está fuera del SLA de parcheo y el riesgo residual supera la tolerancia", no "1.200 CVE críticos"), con **KPI** (rendimiento del programa) y **KRI** (señales tempranas, p. ej. cuentas privilegiadas sin MFA), comparando con el **risk appetite**, **pidiendo decisiones** y escalando de inmediato los incidentes materiales.
+> Sin **management commitment** no hay presupuesto, autoridad ni cultura. Para conseguirlo, se le reporta a la dirección en términos de negocio ("el 8 % de los sistemas de facturación está fuera del SLA de parcheo y el riesgo residual supera la tolerancia", no "1.200 CVE críticos"). Se usan **KPI** (indicadores de rendimiento del programa) y **KRI** (indicadores de riesgo, señales tempranas como las cuentas privilegiadas sin MFA), se compara con el **risk appetite**, se **piden decisiones** y se escalan de inmediato los incidentes materiales.
 >
-> El compromiso se demuestra aprobando la policy, asignando roles y presupuesto y presidiendo la **management review** (*tone at the top*). Lo exigen ISO/IEC 27001 (cláusula 5.1), NIS2 (órganos de dirección responsables y formados) y la SEC (el 10-K describe cómo supervisa la junta el riesgo cyber). Trampa: un listado de CVE no es un informe para la junta.
+> El compromiso se demuestra aprobando la policy, asignando roles y presupuesto y presidiendo la **management review** (*tone at the top*, el ejemplo que da la cúpula). Lo exigen ISO/IEC 27001 (cláusula 5.1), NIS2 (órganos de dirección responsables y formados) y la SEC (el 10-K describe cómo supervisa la junta el riesgo cyber). Trampa: un listado de CVE no es un informe para la junta.
 
 ### 2.3 Matriz RACI {#raci}
+
+¿Quién aprueba el cambio en el firewall? Si la respuesta es "todos" o "no sé", el control que era de todos no lo hace nadie. La matriz RACI existe para que esa pregunta tenga siempre una respuesta única.
 
 **La idea en una frase:** una **RACI matrix** asigna por actividad quién la ejecuta (**Responsible**), quién responde por el resultado (**Accountable**), a quién se consulta antes (**Consulted**) y a quién se informa después (**Informed**).
 
@@ -95,24 +115,28 @@
 > Los operarios cargan las cajas (**R**); tú firmas el contrato y respondes si algo sale mal (**A**); a tu pareja le **consultas** dónde va cada mueble (**C**, ida y vuelta); al portero le **informas** del día (**I**, una sola vía).
 > *Dónde se rompe:* en casa pueden mandar dos; en RACI **nunca** hay dos A en una actividad.
 
+En la realidad, una RACI es simplemente una tabla (una hoja de cálculo o una página de wiki) que se anexa a la policy o al procedure y se guarda con ellos. Esa tabla es lo primero que consulta un auditor para saber a quién pedir la evidencia de cada control.
+
 > [!HOW] Reglas de construcción
-> 1. Filas = actividades; columnas = **roles**, no personas.
-> 2. **Exactamente una A por actividad** (dos A equivalen a ninguna) y al menos una R (la A puede ser también R).
-> 3. Pocas C, porque cada consulta añade latencia; revisa la matriz con cada reorganización u outsourcing.
+> 1. Las filas son actividades y las columnas son **roles**, no personas, para que la matriz sobreviva a los cambios de plantilla.
+> 2. Cada actividad tiene **exactamente una A** (dos A equivalen a ninguna) y al menos una R. La A puede ser también R.
+> 3. Conviene poner pocas C, porque cada consulta añade latencia. La matriz se revisa con cada reorganización u outsourcing.
 
 ![RACI de ejemplo para la revisión trimestral de accesos de un ERP: una sola A por fila](../shared/img/w02-raci.svg)
 
 > [!WHY] ¿Por qué una sola A?
-> Porque casi todos los fallos de gobierno son de **accountability**: el control que "era de todos" no lo hace nadie. Con una A, el auditor sabe a quién pedir la evidencia. Variantes: **RASCI** (*Supportive*) y **DACI**.
+> Porque casi todos los fallos de gobierno son de **accountability**: el control que "era de todos" no lo hace nadie. Con una sola A, el auditor sabe a quién pedir la evidencia. Existen variantes, como **RASCI** (añade *Supportive*) y **DACI**.
 
 > [!EXAM] Cómo lo verás en inglés
 > *Accountable = owns / signs off*; *Responsible = performs*; *Consulted = provides input before*; *Informed = kept up to date*. Pistas: *"ownership is unclear"*, *"two managers both approve"* → **RACI** con una sola A.
 
 > [!TRAP] Trampas
-> - El R hace; el A responde (delega la ejecución, no la rendición de cuentas).
+> - El R hace; el A responde. Se delega la ejecución, no la rendición de cuentas.
 > - **Internal audit** como R o A de un control operativo rompe su independencia: como mucho, **I**.
 
 ## 3. Governance frameworks: COBIT vs ITIL {#cobit-itil}
+
+Si en el examen te dan un escenario con "alinear la TI con los objetivos del negocio" y otro con "estandarizar cómo se atienden incidentes y cambios", la pregunta real es qué marco corresponde a cada nivel de la organización. Un marco de gobierno es, en la práctica, un documento publicado (libros y guías de la propia entidad que lo mantiene) del que una empresa toma objetivos y procesos para construir sus políticas internas.
 
 **La idea en una frase:** **COBIT** define **qué** debe lograr y controlar la empresa con su tecnología y cómo se gobierna; **ITIL** define **cómo** se entregan y operan los servicios de TI.
 
@@ -121,14 +145,14 @@
 > *Dónde se rompe:* COBIT también tiene objetivos operativos que se mapean con ITIL; se complementan.
 
 > [!HOW] COBIT 2019 (ISACA)
-> 1. Separa **governance** = **EDM** (*Evaluate, Direct and Monitor*: lo ejerce la junta) de **management** = **APO** (*Align, Plan and Organize*), **BAI** (*Build, Acquire and Implement*), **DSS** (*Deliver, Service and Support*) y **MEA** (*Monitor, Evaluate and Assess*).
-> 2. Tiene **40 objetivos**, p. ej. APO12 *Managed Risk*, APO13 *Managed Security*, BAI06 *Managed IT Changes* y BAI10 *Managed Configuration*.
-> 3. La **goals cascade** baja de las necesidades de los stakeholders a **enterprise goals** y **alignment goals**; mide **capability levels** (0-5).
+> 1. Separa **governance** de **management**. El governance es **EDM** (*Evaluate, Direct and Monitor*) y lo ejerce la junta. El management se reparte en **APO** (*Align, Plan and Organize*), **BAI** (*Build, Acquire and Implement*), **DSS** (*Deliver, Service and Support*) y **MEA** (*Monitor, Evaluate and Assess*).
+> 2. Tiene **40 objetivos**, por ejemplo APO12 *Managed Risk*, APO13 *Managed Security*, BAI06 *Managed IT Changes* y BAI10 *Managed Configuration*.
+> 3. La **goals cascade** baja desde las necesidades de los stakeholders hasta los **enterprise goals** y los **alignment goals**, y el marco mide la madurez con **capability levels** (0-5).
 
 > [!HOW] ITIL 4
-> 1. **Service Value System**: 7 **guiding principles**, governance, **service value chain**, 34 **practices** y **continual improvement**.
-> 2. Prácticas clave: **change enablement**, **incident** y **problem management**, **IT asset management**, **service configuration management** e **information security management**.
-> 3. Cambios **standard** (preautorizados, de bajo riesgo), **normal** (los autoriza una **change authority**, p. ej. un **CAB**) y **emergency** (vía rápida y revisión posterior).
+> 1. Su núcleo es el **Service Value System**: 7 **guiding principles**, governance, **service value chain**, 34 **practices** y **continual improvement**.
+> 2. Las prácticas clave para este examen son **change enablement**, **incident** y **problem management**, **IT asset management**, **service configuration management** e **information security management**.
+> 3. Distingue tres tipos de cambio: **standard** (preautorizado, de bajo riesgo), **normal** (lo autoriza una **change authority**, por ejemplo un **CAB**, *Change Advisory Board*) y **emergency** (vía rápida y revisión posterior).
 > 4. CAS-005 se escribió sobre ITIL 4; ya existe **ITIL (Version 5)**, pero los conceptos que se preguntan no cambian.
 
 > [!WHY] ¿Por qué separar governance de management?
@@ -139,23 +163,31 @@
 
 ## 4. Change and configuration management {#change-config}
 
+Un viernes por la tarde alguien "mejora" una regla del firewall sin avisar y el lunes los pagos no funcionan. Nadie sabe qué cambió, quién lo hizo ni de qué dependía esa regla. Esta sección trata de evitar exactamente eso: saber qué tienes, saber cómo se relaciona y controlar cómo cambia.
+
 **La idea en una frase:** no proteges lo que no sabes que tienes (**inventory**), no prevés el impacto de un cambio sin conocer las dependencias (**CMDB**) y no mantienes la seguridad si los cambios entran sin control (**change management**).
 
 ### 4.1 Asset management life cycle {#ciclo-activos}
 
+Un activo no aparece y desaparece de golpe: pasa por etapas, y cada etapa tiene un riesgo distinto. Un portátil puede llegar manipulado, quedarse sin parches durante años o acabar en un contenedor con los datos de un cliente. El ciclo de vida pone un control en cada paso.
+
 > [!HOW] De la compra a la destrucción
-> 1. **Plan/request** con requisitos de seguridad.
-> 2. **Acquire** a proveedores autorizados (riesgo de hardware falsificado o manipulado).
-> 3. **Register**: *asset tag* y alta en inventario/CMDB con **owner** y clasificación.
-> 4. **Deploy** con la **baseline**; **operate/maintain** con parches, cambios controlados y control del **EOL** (*end of life*).
-> 5. **Decommission**: retirar cuentas, certificados y licencias.
-> 6. **Dispose**: **sanitization** según NIST SP 800-88 (**clear**, **purge**, **destroy**), **cryptographic erase** en discos cifrados, **certificate of destruction** y **chain of custody**.
+> 1. **Plan/request**: se solicita el activo con sus requisitos de seguridad desde el principio.
+> 2. **Acquire**: se compra a proveedores autorizados, para reducir el riesgo de hardware falsificado o manipulado.
+> 3. **Register**: se le pone un *asset tag* (la etiqueta física) y se da de alta en el inventario o la CMDB, con su **owner** y su clasificación.
+> 4. **Deploy** con la **baseline**; después **operate/maintain**: parches, cambios controlados y vigilancia del **EOL** (*end of life*, cuando el fabricante deja de dar soporte).
+> 5. **Decommission**: se retiran cuentas, certificados y licencias asociados.
+> 6. **Dispose**: se aplica la **sanitization** según NIST SP 800-88 (**clear**, **purge**, **destroy**), o **cryptographic erase** en discos cifrados, y se guarda un **certificate of destruction** con su **chain of custody**.
 
 ### 4.2 Inventory vs CMDB {#cmdb}
+
+Dos cosas que se confunden: saber qué tienes y saber cómo se conecta. El inventario te dice que existe el servidor; la CMDB te dice que, si lo apagas, tres aplicaciones dejan de funcionar.
 
 > [!ANALOGY] Lista de invitados y árbol genealógico
 > El **inventory** es la lista de invitados; la **CMDB** es el árbol genealógico: muestra **cómo se relacionan** ("si la abuela no viene, tampoco los tres nietos que la traen en coche"). Para el impacto de un cambio necesitas el árbol.
 > *Dónde se rompe:* la CMDB solo sirve si se mantiene al día con **discovery** automático.
+
+La CMDB (*Configuration Management Database*) es, en concreto, una base de datos dentro de una herramienta ITSM; el inventario suele vivir en una herramienta de ITAM (*IT Asset Management*). Esta tabla te ayuda a decidir cuál usar según la pregunta del escenario.
 
 | | Inventory (ITAM) | CMDB |
 |---|---|---|
@@ -166,19 +198,21 @@
 > No parcheas el servidor que no conoces ni monitorizas el bucket que nadie registró. Por eso **CIS Controls v8** empieza por los inventarios de activos y de software, y **NIST CSF 2.0** abre Identify con **ID.AM** (*Asset Management*).
 
 > [!HOW] Change management
-> 1. **RFC** (*request for change*) con motivo, ventana y **backout plan**; **impact analysis** apoyado en la CMDB.
-> 2. Aprobación de la change authority o del CAB (o *standard change* preaprobado).
-> 3. Implementación en una **maintenance window**, probada antes fuera de producción.
-> 4. **Post-implementation review** y actualización de CMDB y baseline; después, **configuration management** vigila el **drift** (NIST SP 800-128).
+> 1. Se abre una **RFC** (*request for change*) con el motivo, la ventana y un **backout plan** (cómo deshacerlo si sale mal), y un **impact analysis** apoyado en la CMDB.
+> 2. La change authority o el CAB aprueba, salvo que sea un *standard change* ya preaprobado.
+> 3. Se implementa en una **maintenance window**, tras haberlo probado fuera de producción.
+> 4. Se hace una **post-implementation review** y se actualizan la CMDB y la baseline. Después, **configuration management** vigila el **drift** (NIST SP 800-128).
 
 > [!EXAM] Cómo lo verás en inglés
 > *"...outage after a firewall change made **without approval**"* → **formal change management**; *"...which services **depend on** the cluster"* → **CMDB**; *"...**unknown devices** on the network"* → **asset inventory** + discovery.
 
 > [!TRAP] Trampas
-> - Dependencias o impacto de un cambio = CMDB, no inventario.
+> - Si preguntan por dependencias o por el impacto de un cambio, la respuesta es la CMDB, no el inventario.
 > - Un **emergency change** también se registra y se revisa; solo cambia el momento de la aprobación.
 
 ## 5. Herramientas GRC {#grc-tools}
+
+Una empresa que cumple a la vez ISO 27001, SOC 2 y PCI DSS suele descubrir que cada auditor le pide "evidencia de MFA" con un formato distinto, y que tres equipos están capturando pantallas del mismo control. Las plataformas GRC (*Governance, Risk and Compliance*) nacieron para acabar con esa duplicación.
 
 **La idea en una frase:** una plataforma **GRC** centraliza controles, riesgos, evidencias y obligaciones para probar un control **una vez** y reutilizarlo en **muchos** frameworks.
 
@@ -187,14 +221,16 @@
 > *Dónde se rompe:* algunos enchufes piden más voltaje (PCI exige MFA en **todo** acceso al CDE); el mapeo debe marcar esas brechas.
 
 > [!HOW] Las cinco funciones del objetivo
-> 1. **Mapping**: un **common control framework** propio vinculado a cada marco (*test once, comply many*).
-> 2. **Automation**: conectores por API recogen evidencia (MFA del IdP, cifrado del MDM, AWS Config).
-> 3. **Compliance tracking**: % de controles que pasan y hallazgos abiertos por framework.
-> 4. **Documentation**: policies versionadas, aceptaciones, excepciones y trazabilidad.
-> 5. **Continuous monitoring**: alerta cuando un control falla (bucket público, admin sin MFA) en vez de esperar a la foto anual (NIST SP 800-137, **ISCM**).
+> 1. **Mapping**: la empresa mantiene un **common control framework** propio, vinculado a cada marco (*test once, comply many*).
+> 2. **Automation**: conectores por API recogen la evidencia directamente de los sistemas (MFA del IdP, cifrado del MDM, AWS Config).
+> 3. **Compliance tracking**: se ve qué % de controles pasa y cuántos hallazgos siguen abiertos por framework.
+> 4. **Documentation**: se guardan policies versionadas, aceptaciones, excepciones y trazabilidad.
+> 5. **Continuous monitoring**: la herramienta alerta cuando un control falla (bucket público, admin sin MFA) en vez de esperar a la foto anual (NIST SP 800-137, **ISCM**).
 
 > [!WHY] ¿Por qué mapear?
 > Porque los marcos piden casi lo mismo con distinto nombre: sin mapeo pagas varias veces por probar el mismo control y cada auditor recibe una evidencia distinta.
+
+La tabla siguiente muestra dos controles reales y el requisito equivalente en cada marco, para que veas que un mismo control del mundo físico se cita con identificadores distintos.
 
 > [!REAL] Un control, muchos marcos
 > | Control | Requisitos equivalentes |
@@ -208,6 +244,8 @@
 
 ## 6. Data governance en staging environments {#staging}
 
+Un desarrollador necesita reproducir un error y pide "una copia de producción". Es lo más cómodo, pero a partir de ese momento los datos reales de clientes viven en un portátil, en un entorno con permisos amplios y sin monitorización. La brecha de datos más barata de provocar es la que sale de un entorno de pruebas.
+
 **La idea en una frase:** los datos de producción no viajan tal cual a **development**, **testing** o **QA**, porque allí los controles son más débiles: se usan datos enmascarados, tokenizados o sintéticos, y cada dato se gobierna durante todo su **data life cycle**.
 
 > [!ANALOGY] Los ensayos de teatro
@@ -216,15 +254,17 @@
 
 > [!HOW] Entornos y técnicas
 > 1. **Production**: datos reales y controles completos.
-> 2. **Development** (permisos amplios, terceros) → **synthetic data**: generados con la estructura y la distribución reales, sin personas reales.
-> 3. **Testing** → **static data masking** (sustitución irreversible que conserva formatos y relaciones) y **subsetting** (solo la muestra necesaria).
-> 4. **QA/staging** → **tokenization** (token sin relación matemática con el dato; el mapeo vive en un **token vault** fuera del entorno) o **format-preserving encryption**.
-> 5. **Dynamic data masking** enmascara al consultar según el rol: útil en producción, pero no frena a quien lee la tabla. El **data owner** aprueba cada copia, que se registra y se borra al terminar.
+> 2. **Development** (permisos amplios, terceros): se usa **synthetic data**, generada con la estructura y la distribución reales pero sin personas reales.
+> 3. **Testing**: se aplica **static data masking** (sustitución irreversible que conserva formatos y relaciones) y **subsetting** (solo la muestra necesaria).
+> 4. **QA/staging**: se usa **tokenization** (un token sin relación matemática con el dato, cuyo mapeo vive en un **token vault** fuera del entorno) o **format-preserving encryption**.
+> 5. **Dynamic data masking** enmascara al consultar según el rol: es útil en producción, pero no frena a quien lee la tabla directamente. El **data owner** aprueba cada copia, que se registra y se borra al terminar.
 
 > [!WHY] ¿Por qué no copiar producción?
 > Porque en dev y test hay más personas con más permisos, menos monitorización y a veces terceros: el dato vale lo mismo para un atacante, pero está peor protegido. Además, usarlo para pruebas choca con la limitación de finalidad del GDPR y arrastra el entorno al alcance PCI.
 
 ![Data life cycle y flujo de datos de producción a entornos no productivos con synthetic data, masking y tokenization](../shared/img/w02-staging-datos.svg)
+
+Un dato real recorre seis etapas desde que nace hasta que se destruye, y en cada una hay un control distinto.
 
 > [!HOW] Data life cycle management
 > **Create** (clasificar, etiquetar, minimizar) → **Store** (cifrado, control de acceso) → **Use** (least privilege, DLP, masking) → **Share** (TLS, DLP, IRM, DPA) → **Archive** (**retention policy**, WORM, legal hold) → **Destroy** (NIST SP 800-88 o **crypto-shredding**: destruir la clave vuelve ilegibles todas las copias).
@@ -236,12 +276,16 @@
 > *"Developers need **realistic data** to reproduce a bug, but it contains PII"* → **static masking** de un subconjunto (o **synthetic data** si no necesitan realismo). *"...a QA database contains **live customer records**"* → eliminarlos, sustituirlos y revisar quién aprobó la copia.
 
 > [!TRAP] Trampas
-> - "Cifrar la base de datos de test": los desarrolladores la usan descifrada; el dato real sigue expuesto.
-> - Pseudonimizar ≠ anonimizar: con la tabla de correspondencia o el token vault se re-identifica.
+> - "Cifrar la base de datos de test": los desarrolladores la usan descifrada, así que el dato real sigue expuesto.
+> - Pseudonimizar no es anonimizar: con la tabla de correspondencia o el token vault se puede re-identificar.
 
 ## 7. Gestión de riesgos {#riesgo}
 
+Ninguna organización puede proteger todo con el mismo esfuerzo: el presupuesto es finito y los riesgos no lo son. La gestión de riesgos existe para decidir con criterio qué proteger primero, qué aceptar y qué no merece la pena gastar. La herramienta central es un documento vivo, el **risk register**, que esta sección va llenando paso a paso.
+
 ### 7.1 El ciclo, appetite y tolerance {#ciclo-riesgo}
+
+Antes de medir un solo riesgo hay que contestar otra pregunta: ¿cuánto riesgo está dispuesta a asumir la empresa? Si nadie lo ha dicho, cualquier prioridad es una opinión. Por eso el ciclo empieza en la junta y no en el equipo técnico.
 
 **La idea en una frase:** gestionar riesgo es un ciclo continuo (contexto → identificar → analizar → evaluar → tratar → monitorizar), y **evaluar** solo tiene sentido si la junta fijó antes cuánto riesgo acepta.
 
@@ -252,12 +296,12 @@
 ![Ciclo de gestión de riesgos con el risk register en el centro y las zonas de appetite, tolerance y capacity](../shared/img/w02-ciclo-riesgo.svg)
 
 > [!HOW] El ciclo
-> 1. **Frame/context**: alcance, criterios y **risk appetite statement** de la junta.
-> 2. **Identify** activos, amenazas y vulnerabilidades; **analyze** probabilidad e impacto (§7.2).
-> 3. **Evaluate**: comparar con appetite y tolerance, y **priorizar**.
+> 1. **Frame/context**: se define el alcance, los criterios y el **risk appetite statement** de la junta, que es un documento firmado.
+> 2. **Identify**: se listan activos, amenazas y vulnerabilidades. Después se **analyze** la probabilidad y el impacto (§7.2).
+> 3. **Evaluate**: se compara con el appetite y la tolerance y se **prioriza**.
 > 4. **Treat** (§7.4) y **monitor & review** con KRIs y **validation**.
 >
-> Todo vive en el **risk register** y se comunica durante todo el ciclo.
+> Todo se anota en el **risk register** y se comunica durante todo el ciclo.
 
 > [!EXAM] Definiciones que el examen separa
 > - **Risk appetite**: tipo y cantidad de riesgo que la organización **está dispuesta a perseguir o aceptar**; declaración amplia de la junta (*expansionary*, *conservative* o *neutral*).
@@ -266,21 +310,25 @@
 
 ### 7.2 Cualitativo vs cuantitativo {#cuantitativo}
 
+¿Cuánto cuesta un ransomware? Una respuesta es "alto"; otra es "$80,000 al año". La primera se decide en minutos pero no sirve para justificar una compra; la segunda sí, pero exige estimar números que nadie conoce con exactitud. De ahí los dos enfoques.
+
 **La idea en una frase:** el **qualitative analysis** ordena riesgos con escalas (bajo/medio/alto, matriz 5×5), de forma rápida y subjetiva; el **quantitative analysis** les pone dinero y frecuencia para compararlos con el coste de los controles.
 
+Para pasar de "alto" a una cifra se encadenan unas pocas fórmulas. Cada una usa el resultado de la anterior, así que léelas en orden.
+
 > [!HOW] La cadena de fórmulas
-> 1. **AV** (*asset value*): valor del activo (reposición, ingresos que sostiene). **EF** (*exposure factor*): % del valor que se pierde en **un** incidente.
-> 2. **SLE** (*single loss expectancy*) = **AV × EF**.
-> 3. **ARO** (*annualized rate of occurrence*): veces por año (0.25 = una vez cada 4 años).
-> 4. **ALE** (*annualized loss expectancy*) = **SLE × ARO**.
-> 5. **Valor del control** = **ALE antes − ALE después − coste anual del control** (ACS, *annualized cost of safeguard*); si es positivo, se justifica económicamente.
+> 1. **AV** (*asset value*) es el valor del activo (reposición, ingresos que sostiene). **EF** (*exposure factor*) es el % del valor que se pierde en **un** incidente.
+> 2. **SLE** (*single loss expectancy*) = **AV × EF**: lo que cuesta un incidente.
+> 3. **ARO** (*annualized rate of occurrence*) es cuántas veces ocurre por año (0.25 = una vez cada 4 años).
+> 4. **ALE** (*annualized loss expectancy*) = **SLE × ARO**: la pérdida esperada al año.
+> 5. **Valor del control** = **ALE antes − ALE después − coste anual del control** (ACS, *annualized cost of safeguard*). Si es positivo, el control se justifica económicamente.
 
 ![Flujo cuantitativo AV → SLE → ALE y valor del control, con el ejemplo resuelto del clúster de facturación](../shared/img/w02-ale-flujo.svg)
 
 > [!STEPS] Ejemplo resuelto: ransomware en el clúster de facturación
-> - AV $800,000 × EF 40 % → **SLE $320,000**; un incidente cada 4 años → ARO 0.25 → **ALE $80,000/año**.
-> - EDR + backups inmutables: EF 20 % y ARO 0.1 → **ALE después $16,000**; coste anual $30,000.
-> - **Valor = 80,000 − 16,000 − 30,000 = $34,000 > 0** → se justifica. A $70,000/año saldría −$6,000 (aunque una ley podría exigirlo igualmente).
+> - El clúster vale AV $800,000 y un incidente destruye el 40 % (EF 40 %), así que el **SLE es $320,000**. Si ocurre una vez cada 4 años, ARO = 0.25 y el **ALE es $80,000/año**.
+> - Con EDR y backups inmutables, el EF baja al 20 % y el ARO a 0.1, de modo que el **ALE después es $16,000**. Los controles cuestan $30,000 al año.
+> - **Valor = 80,000 − 16,000 − 30,000 = $34,000 > 0**, así que se justifica. A $70,000/año saldría −$6,000 (aunque una ley podría exigirlo igualmente).
 > - Formato del examen: coma de miles y punto decimal (`$1,200,000`, `0.25`).
 
 > [!WHY] ¿Por qué no hacerlo todo cuantitativo?
@@ -294,16 +342,20 @@
 > - Un control que cuesta al año más de lo que evita **no** es rentable.
 
 > [!QUIZ] AV = $200,000, EF = 25 % y ocurre dos veces al año. Un control de $60,000 al año baja el ARO a 0.5. ¿Se justifica?
-> SLE = $50,000; ALE = $100,000; ALE después = $25,000; valor = 100,000 − 25,000 − 60,000 = **$15,000 > 0** → sí se justifica.
+> SLE = $50,000; ALE = $100,000; ALE después = $25,000; valor = 100,000 − 25,000 − 60,000 = **$15,000 > 0**, así que sí se justifica.
 
 ### 7.3 Risk register, prioritization y severity impact {#risk-register}
 
+El risk register es una hoja de cálculo o un módulo de la herramienta GRC (§5), con una fila por riesgo. Es el documento que el auditor abre primero para ver si la organización conoce sus riesgos y quién responde de cada uno.
+
 > [!HOW] Registrar y priorizar
-> 1. Campos: ID, escenario, **risk owner**, likelihood, impact, **inherent risk**, controles, **residual risk**, respuesta, KRI, fecha y estado.
-> 2. **Severity impact** se mide en negocio (dinero, personas, regulación, reputación). **FIPS 199** clasifica el impacto en bajo, moderado o alto por pilar CIA y toma el más alto (*high water mark*).
-> 3. **Risk prioritization**: riesgo residual frente al appetite, no severidad técnica aislada. En vulnerabilidades: **CVSS** (severidad) + **EPSS** (probabilidad de explotación) + **CISA KEV** (explotadas activamente) + exposición y criticidad del activo; **SSVC** lo traduce en decisiones (`Track`, `Track*`, `Attend`, `Act`). Un CVSS 9.8 en un laboratorio aislado va **después** de un 7.5 del KEV expuesto a Internet en el sistema de pagos.
+> 1. Los campos habituales son: ID, escenario, **risk owner**, likelihood, impact, **inherent risk**, controles, **residual risk**, respuesta, KRI, fecha y estado.
+> 2. El **severity impact** se mide en negocio (dinero, personas, regulación, reputación). **FIPS 199** clasifica el impacto en bajo, moderado o alto por cada pilar de la CIA y se queda con el más alto (*high water mark*).
+> 3. La **risk prioritization** se hace sobre el riesgo residual frente al appetite, no sobre la severidad técnica aislada. En vulnerabilidades se combinan **CVSS** (severidad), **EPSS** (probabilidad de explotación), **CISA KEV** (las explotadas activamente), y la exposición y criticidad del activo; **SSVC** lo traduce en decisiones (`Track`, `Track*`, `Attend`, `Act`). Un CVSS 9.8 en un laboratorio aislado va **después** de un 7.5 del KEV expuesto a Internet en el sistema de pagos.
 
 ### 7.4 Respuesta al riesgo, remediation y validation {#remediacion}
+
+Una vez priorizado un riesgo, solo hay cuatro cosas que se pueden hacer con él. Esta tabla te sirve para elegir la respuesta cuando el escenario describe una acción concreta.
 
 | Respuesta | Qué haces | Ejemplo |
 |---|---|---|
@@ -322,6 +374,8 @@
 
 ### 7.5 Risk assessment frameworks {#frameworks-riesgo}
 
+Cuando el escenario menciona un organismo o un tipo de sistema, esa pista suele decidir qué framework de riesgo corresponde. La columna "Pista" de esta tabla resume esas señales.
+
 | Framework | Qué aporta | Pista |
 |---|---|---|
 | **NIST SP 800-30 Rev. 1** | Cómo **realizar** un risk assessment (preparar, conducir, comunicar, mantener) | "conduct a risk assessment" |
@@ -333,6 +387,8 @@
 
 ### 7.6 Impact analysis: extreme but plausible scenarios {#escenarios-extremos}
 
+Los planes de continuidad suelen fallar no por el incidente que se esperaba, sino por una combinación que nadie había imaginado, como un ransomware que además cifra los backups. Por eso, además de lo probable, se prueba lo extremo.
+
 **La idea en una frase:** además de lo probable, analiza escenarios **extremos pero plausibles** (*stress testing*) para saber si la organización sobrevive al peor día realista.
 
 > [!ANALOGY] La prueba de carga de un puente
@@ -340,9 +396,9 @@
 > *Dónde se rompe:* en una empresa, los efectos en cadena (proveedores, reputación) son mucho menos predecibles que el acero.
 
 > [!HOW] Cómo se construye
-> 1. Parte de los servicios críticos y sus dependencias (BIA, CMDB, terceros).
-> 2. Combina eventos creíbles: ransomware que también cifra los backups conectados, caída del proveedor cloud en el cierre de mes, una actualización defectuosa que tumba miles de equipos.
-> 3. Mide contra el **MTD** o la *impact tolerance*; prueba también al revés (**reverse stress testing**) y convierte el resultado en decisiones (diversificar, aislar backups, procedimientos manuales).
+> 1. Se parte de los servicios críticos y sus dependencias (BIA, CMDB, terceros).
+> 2. Se combinan eventos creíbles: ransomware que también cifra los backups conectados, caída del proveedor cloud en el cierre de mes, una actualización defectuosa que tumba miles de equipos.
+> 3. Se mide el resultado contra el **MTD** o la *impact tolerance*. También se prueba al revés (**reverse stress testing**: ¿qué haría falta para romper la empresa?) y se convierte el resultado en decisiones (diversificar, aislar backups, procedimientos manuales).
 
 > [!REAL] Origen y un caso real
 > El término viene de la regulación financiera (CPMI-IOSCO: *extreme but plausible*; reguladores británicos: *severe but plausible*). El 19 de julio de 2024, una actualización defectuosa de CrowdStrike Falcon dejó inservibles unos 8,5 millones de equipos Windows (estimación de Microsoft): **concentration risk** en un solo proveedor.
@@ -352,16 +408,20 @@
 
 ## 8. Third-party risk management {#terceros}
 
+Tu empresa puede tener un programa impecable y aun así sufrir una brecha porque el proveedor que aloja tus datos no lo tenía. El problema es que el riesgo no se queda en la puerta de tu organización: viaja con los datos hacia cada tercero que los toca.
+
 **La idea en una frase:** si un proveedor trata tus datos o sostiene tu servicio, su riesgo es tuyo, y se hereda por toda la cadena: **vendor** (proveedor directo), **subprocessor** (el proveedor de tu proveedor, la *fourth party*) y **supply chain** de software, hardware y servicios.
 
 > [!ANALOGY] La cocina del restaurante
 > Respondes ante el cliente aunque las verduras vengan de un distribuidor (vendor) que compra a varias granjas (subprocessors). Si una granja usa un pesticida prohibido, el cliente se intoxica en **tu** restaurante.
 > *Dónde se rompe:* en software la contaminación puede llegar firmada y por el canal oficial de actualizaciones (SolarWinds, 2020).
 
+En la práctica, la gestión de terceros deja un rastro documental concreto: un contrato con sus anexos (SLA, DPA), el informe de auditoría que el proveedor te entrega (un PDF de SOC 2 o el certificado ISO) y un cuestionario de seguridad respondido. Todo eso queda archivado por proveedor.
+
 > [!HOW] El ciclo de TPRM
-> 1. **Tiering** por criticidad y por los datos a los que accede cada proveedor.
-> 2. **Due diligence** proporcional al tier: **SOC 2 Type II** (controles operando durante un periodo) mejor que **Type I** (diseño en una fecha), revisando excepciones y **CUEC** (*complementary user entity controls*: lo que te toca a ti); alcance y vigencia del certificado **ISO/IEC 27001**; cuestionarios **SIG** (Shared Assessments) y **CAIQ** (CSA).
-> 3. **Contracting**: **right-to-audit**, SLA, plazo de aviso de brechas, **DPA** (GDPR art. 28: el subencargado requiere autorización del responsable y hereda las mismas obligaciones) y **BAA** si hay PHI.
+> 1. **Tiering**: se clasifica a cada proveedor según su criticidad y los datos a los que accede.
+> 2. **Due diligence** proporcional al tier. Un **SOC 2 Type II** (controles operando durante un periodo) vale más que un **Type I** (diseño en una fecha); se revisan sus excepciones y los **CUEC** (*complementary user entity controls*: lo que te toca a ti); se comprueban el alcance y la vigencia del certificado **ISO/IEC 27001**; y se piden cuestionarios **SIG** (Shared Assessments) y **CAIQ** (CSA).
+> 3. **Contracting**: el contrato incluye **right-to-audit**, SLA, plazo de aviso de brechas, **DPA** (GDPR art. 28: el subencargado requiere autorización del responsable y hereda las mismas obligaciones) y **BAA** si hay PHI.
 > 4. **Ongoing monitoring** (reevaluaciones, **security ratings**, avisos de nuevos subprocesadores) y **offboarding** (revocar accesos y borrar datos con certificado).
 
 > [!WHY] Cuarta parte y concentración
@@ -376,7 +436,11 @@
 
 ## 9. Availability: BC/DR, pruebas y backups {#bcdr}
 
+Un sistema caído cuesta dinero cada minuto, pero no todos los sistemas cuestan lo mismo. Esta sección responde, en orden, a tres preguntas: cuánto puede permitirse perder y esperar cada proceso (BIA), cómo se comprueba que el plan funciona (pruebas) y cómo se garantiza que las copias sobreviven a un ataque (backups).
+
 ### 9.1 BIA y métricas {#bia}
+
+Cuando un hospital se queda sin sistema de historias clínicas, esperar una hora es incómodo y esperar un día es peligroso. Pero el sistema de nóminas puede esperar tres días. Quien lo sabe es el negocio, no el equipo de TI, y la BIA es el ejercicio que lo pone por escrito.
 
 **La idea en una frase:** la **BIA** (*business impact analysis*) pregunta al negocio cuánto tiempo y cuántos datos puede perder cada proceso; de ahí salen el **RTO** y el **RPO** que deben cumplir los planes de **BC** (*business continuity*) y **DR** (*disaster recovery*).
 
@@ -386,7 +450,7 @@
 
 > [!HOW] Cómo se hace
 > 1. Identifica los **procesos de negocio** críticos (no los servidores), sus dueños y dependencias.
-> 2. Estima el impacto en el tiempo y fija el **MTD** (*maximum tolerable downtime*, también MTPD o MAO).
+> 2. Estima el impacto a lo largo del tiempo y fija el **MTD** (*maximum tolerable downtime*, también MTPD o MAO): el tiempo a partir del cual el daño es inaceptable.
 > 3. Deriva el **RTO** (restaurar el sistema), el **RPO** (pérdida máxima de datos, medida en tiempo) y el **WRT** (*work recovery time*: verificar datos y reanudar). Regla: **RTO + WRT ≤ MTD**.
 > 4. Elige la estrategia: sitio **hot**, **warm** o **cold**, réplica, journaling o backups.
 >
@@ -406,12 +470,14 @@
 
 ### 9.2 Pruebas de BC/DR {#pruebas-dr}
 
+Un plan de continuidad que nunca se ha probado es, en el mejor caso, una hipótesis. El problema es que probar de verdad puede tumbar producción. Por eso las pruebas forman una escalera: se sube de peldaño solo cuando el anterior ha dado confianza.
+
 > [!HOW] De menor a mayor disrupción
-> 1. **Checklist (read-through)**: cada responsable revisa el plan.
-> 2. **Tabletop / structured walkthrough**: el equipo recorre un escenario hablando; revela huecos de roles y comunicación.
-> 3. **Simulation**: se ensayan acciones reales en un entorno aislado.
+> 1. **Checklist (read-through)**: cada responsable lee el plan y revisa que su parte esté vigente.
+> 2. **Tabletop / structured walkthrough**: el equipo recorre un escenario hablando alrededor de una mesa. Revela huecos de roles y de comunicación.
+> 3. **Simulation**: se ensayan acciones reales, pero en un entorno aislado.
 > 4. **Parallel test**: el sitio alterno procesa datos reales **a la vez** que producción.
-> 5. **Full interruption**: se **detiene** producción y se opera desde el sitio de recuperación; la más realista y arriesgada (requiere aprobación de la alta dirección).
+> 5. **Full interruption**: se **detiene** producción y se opera desde el sitio de recuperación. Es la más realista y la más arriesgada, y requiere aprobación de la alta dirección.
 
 ![Escalera de pruebas de BC/DR ordenadas por disrupción, realismo y riesgo para producción](../shared/img/w02-pruebas-dr.svg)
 
@@ -420,6 +486,8 @@
 
 ### 9.3 Backups: connected vs disconnected {#backups}
 
+Durante años, un backup era una cinta que alguien guardaba en un cajón. Con la copia en red llegó la comodidad, y con ella el problema: el ransomware moderno busca los backups antes de cifrar, porque sin ellos la víctima no tiene más opción que pagar.
+
 **La idea en una frase:** un backup **connected** (online, alcanzable por la red) se restaura rápido, pero el ransomware y un admin comprometido también lo alcanzan; uno **disconnected** (offline, *air-gapped*) es más lento, pero sobrevive al peor día.
 
 > [!ANALOGY] La copia de las llaves
@@ -427,9 +495,9 @@
 > *Dónde se rompe:* un backup **inmutable** en la nube está en la red y aun así no se puede borrar mientras dura su retención: es una tercera vía.
 
 > [!HOW] Opciones y la regla 3-2-1-1-0
-> - **Connected**: snapshots, réplicas o un NAS unido al dominio; RTO corto, pero vulnerable al borrado y al cifrado.
-> - **Disconnected**: cintas fuera de la sede o un **air gap** lógico (una bóveda con red y credenciales separadas).
-> - **Immutable/WORM**: nadie puede borrar la copia hasta que vence la retención (p. ej. Amazon S3 Object Lock en modo *compliance*, ni siquiera el usuario root).
+> - **Connected**: son snapshots, réplicas o un NAS unido al dominio. Tienen un RTO corto, pero son vulnerables al borrado y al cifrado.
+> - **Disconnected**: son cintas fuera de la sede o un **air gap** lógico (una bóveda con red y credenciales separadas).
+> - **Immutable/WORM** (*write once, read many*): nadie puede borrar la copia hasta que vence la retención (p. ej. Amazon S3 Object Lock en modo *compliance*, ni siquiera el usuario root).
 > - **3-2-1-1-0** (regla popularizada por fabricantes de backup): 3 copias, 2 medios, 1 fuera de la sede, 1 offline o inmutable y 0 errores en las pruebas de restauración. CISA recomienda backups **offline y cifrados** y probar su restauración.
 
 > [!WHY] ¿Por qué caen los backups conectados?
@@ -444,7 +512,11 @@
 
 ## 10. Integrity: remote journaling, interference y antitampering {#integridad}
 
+Un banco restaura su base de datos tras un fallo y descubre que faltan las transferencias de las últimas dos horas, porque el backup era de anoche. Los datos existen, pero ya no son íntegros. Esta sección cubre tres amenazas a la integridad: las transacciones que no llegan a la copia, las señales corrompidas y las manipulaciones.
+
 **La idea en una frase:** la integridad se pierde por transacciones que no llegan a la copia, por interferencias que corrompen señales y por manipulaciones; cada caso tiene su control.
+
+La tabla siguiente te ayuda a elegir cuando el escenario fija un RPO: lo que cambia entre las tres técnicas es qué se envía al sitio remoto y con qué frecuencia.
 
 | Técnica | Qué envía al sitio remoto | Cuándo | RPO típico |
 |---|---|---|---|
@@ -452,25 +524,29 @@
 | **Remote journaling** | El **journal** de transacciones, en orden | Casi en tiempo real | Segundos a minutos |
 | **Replication / mirroring** | Una copia viva de la base de datos | Síncrona o asíncrona | Cero a segundos |
 
+El **journal** es, físicamente, un archivo de registro donde la base de datos anota cada transacción confirmada, en orden. Enviar ese archivo al sitio remoto a medida que se escribe es lo que se llama remote journaling.
+
 > [!HOW] Journaling, interference y antitampering
 > - **Remote journaling**: tras restaurar el backup se reaplican (*roll forward*) las transacciones del journal, en su orden exacto, hasta el instante del fallo. Es la respuesta típica para un RPO de minutos en sistemas transaccionales.
-> - **Interference**: la de señal (**EMI/RFI**, *crosstalk*, *jamming*, **spoofing GNSS**) corrompe datos, lecturas OT o marcas de tiempo → apantallamiento o fibra, **error detection/correction** (CRC, ECC, FEC) y fuentes de tiempo redundantes. La maliciosa (*data* y *system interference*, arts. 4 y 5 del Convenio de Budapest) → hashes, **digital signatures**, **FIM** y logs inmutables.
-> - **Antitampering**: **tamper-evident** (precintos, logs encadenados con hashes), **tamper-resistant** (carcasas, resina) y **tamper-responsive** (**zeroization** de claves en un HSM; FIPS 140-3 pide evidencia de manipulación en el nivel 2 y respuesta en el nivel 3); en software, **code signing**, Secure Boot y logs **WORM**.
+> - **Interference**: la de señal (**EMI/RFI**, *crosstalk*, *jamming*, **spoofing GNSS**) corrompe datos, lecturas OT o marcas de tiempo; se combate con apantallamiento o fibra, **error detection/correction** (CRC, ECC, FEC) y fuentes de tiempo redundantes. La maliciosa (*data* y *system interference*, arts. 4 y 5 del Convenio de Budapest) se combate con hashes, **digital signatures**, **FIM** y logs inmutables.
+> - **Antitampering**: puede ser **tamper-evident** (precintos, logs encadenados con hashes), **tamper-resistant** (carcasas, resina) o **tamper-responsive** (**zeroization** de claves en un HSM; FIPS 140-3 pide evidencia de manipulación en el nivel 2 y respuesta en el nivel 3). En software se usan **code signing**, Secure Boot y logs **WORM**.
 
 > [!EXAM] Pistas
 > *"...recover **every committed transaction** at the DR site"* → **remote journaling**, no electronic vaulting. *"...sensor readings **corrupted near heavy machinery**"* → **EMI**. *"...keys **erased** if the device is opened"* → **tamper-responsive**. Trampa: cifrar no garantiza integridad; hace falta hash, MAC, firma o cifrado autenticado.
 
 ## 11. Confidentiality: fugas, brechas, pruebas, reporting y cifrado {#confidencialidad}
 
+Un lunes alguien avisa de que una base de datos de clientes aparece en un foro. En ese momento no hay tiempo para decidir quién llama a quién: o el equipo ensayó la respuesta, o improvisa con las horas contadas por los reguladores. Esta sección cuenta el orden de esa respuesta y por qué el cifrado puede cambiar las obligaciones legales.
+
 **La idea en una frase:** ante una exposición de datos sensibles, la respuesta debe estar **ensayada** y seguir un orden (contener → evaluar → notificar → remediar); si los datos estaban **cifrados** y la clave sigue a salvo, el daño y las obligaciones se reducen.
 
 > [!HOW] Data leak response, pruebas y reporting
-> 1. **Detect & validate**: alerta de DLP, aviso externo o datos publicados.
-> 2. **Contain**: revocar accesos y tokens, rotar claves, cerrar el bucket o el enlace y pedir el *takedown*.
-> 3. **Assess scope**: tipo de dato (PII, PHI, PAN o **privileged data**, como comunicaciones abogado-cliente o credenciales privilegiadas), registros, jurisdicciones y cifrado.
-> 4. **Engage** a legal (que suele dirigir la investigación para preservar el *attorney-client privilege*), privacidad, comunicación y aseguradora; después, **notify** (§13) y **remediate**.
+> 1. **Detect & validate**: se confirma la alerta de DLP, el aviso externo o los datos publicados.
+> 2. **Contain**: se revocan accesos y tokens, se rotan claves, se cierra el bucket o el enlace y se pide el *takedown*.
+> 3. **Assess scope**: se determina el tipo de dato (PII, PHI, PAN o **privileged data**, como comunicaciones abogado-cliente o credenciales privilegiadas), los registros, las jurisdicciones y si estaba cifrado.
+> 4. **Engage**: se implica a legal (que suele dirigir la investigación para preservar el *attorney-client privilege*), privacidad, comunicación y la aseguradora. Después se hace la **notify** (§13) y se **remediate**.
 >
-> **Incident response testing**: tabletops con la dirección, ejercicios del SOC y simulaciones (purple team, *breach and attack simulation*) que miden **MTTD**, **MTTR** y plazos legales. **Reporting**: interno, externo (reguladores, clientes) y post-incidente; NIST SP 800-61 Rev. 3 (2025) lo alinea con CSF 2.0.
+> **Incident response testing**: son tabletops con la dirección, ejercicios del SOC y simulaciones (purple team, *breach and attack simulation*) que miden **MTTD**, **MTTR** y plazos legales. **Reporting**: puede ser interno, externo (reguladores, clientes) y post-incidente; NIST SP 800-61 Rev. 3 (2025) lo alinea con CSF 2.0.
 
 > [!HOW] Encryption y el "safe harbor"
 > El cifrado no impide el robo del soporte, pero vuelve los datos ininteligibles, y varias normas lo premian:
@@ -485,17 +561,21 @@
 
 ## 12. Privacy risk: derechos, soberanía y biometría {#privacidad}
 
+Un cliente escribe a tu empresa: "borra todos mis datos". Parece sencillo, hasta que descubres que están en la base de datos, en tres réplicas, en los backups y en el CRM de un proveedor. La privacidad obliga a saber dónde está cada dato y a cumplir derechos que la seguridad sola no contempla.
+
 **La idea en una frase:** la privacidad pregunta lo que la seguridad sola no responde: ¿tenemos derecho a tratar este dato, dónde puede estar y qué puede exigir la persona?
 
 > [!HOW] Derechos, ubicación y biometría
-> - **Data subject rights** (GDPR, arts. 15-22): **access** (exige *data mapping*), **rectification**, **erasure** (también en réplicas y backups, con excepciones legales), **restriction**, **portability** (formato estructurado y legible por máquina), **object** (p. ej. al marketing) y no quedar sujeto a **automated decision-making**. Plazo: **un mes**, ampliable dos (art. 12); verifica la identidad, porque un **DSAR** falso es una vía de fuga.
-> - **Data residency** = **dónde** están los datos (decisión de negocio). **Data sovereignty** = quedan sujetos a las **leyes del país** donde están y a veces a las del proveedor (la **CLOUD Act** permite requerir datos a proveedores de EE. UU. aunque estén fuera). **Data localization** = una **ley exige** que no salgan del país. Transferencias GDPR: **adequacy decision** (EU-US Data Privacy Framework, 2023), **SCC** o **BCR**, más regiones acotadas y **customer-managed keys**.
-> - **Biometrics**: en GDPR, la biometría para **identificar de forma unívoca** es **categoría especial** (art. 9) y suele exigir una **DPIA**; la CPRA la trata como *sensitive personal information* y la BIPA de Illinois exige consentimiento escrito. Una contraseña filtrada se cambia, una huella no: guarda **plantillas** (no imágenes), haz el **match en el dispositivo** (FIDO2/passkeys), combínala con otro factor y exige **liveness detection**.
+> - **Data subject rights** (GDPR, arts. 15-22): **access** (exige *data mapping*), **rectification**, **erasure** (también en réplicas y backups, con excepciones legales), **restriction**, **portability** (formato estructurado y legible por máquina), **object** (p. ej. al marketing) y no quedar sujeto a **automated decision-making**. El plazo es de **un mes**, ampliable dos (art. 12). Hay que verificar la identidad, porque un **DSAR** (*data subject access request*) falso es una vía de fuga.
+> - **Data residency** = **dónde** están los datos (decisión de negocio). **Data sovereignty** = quedan sujetos a las **leyes del país** donde están y a veces a las del proveedor (la **CLOUD Act** permite requerir datos a proveedores de EE. UU. aunque estén fuera). **Data localization** = una **ley exige** que no salgan del país. Para las transferencias GDPR se usa una **adequacy decision** (EU-US Data Privacy Framework, 2023), **SCC** o **BCR**, más regiones acotadas y **customer-managed keys**.
+> - **Biometrics**: en GDPR, la biometría para **identificar de forma unívoca** es **categoría especial** (art. 9) y suele exigir una **DPIA** (*data protection impact assessment*); la CPRA la trata como *sensitive personal information* y la BIPA de Illinois exige consentimiento escrito. Una contraseña filtrada se cambia, una huella no. Por eso se guardan **plantillas** (no imágenes), se hace el **match en el dispositivo** (FIDO2/passkeys), se combina con otro factor y se exige **liveness detection**.
 
 > [!EXAM] Pistas
 > *"...delete **all** my data"* → **erasure**; *"...my data in a **machine-readable format**"* → **portability**; *"...data must **remain within national borders**"* → **localization** (región local + claves del cliente); *"...**facial recognition** for timekeeping"* → DPIA, base legal y plantillas. Trampa: la residency no garantiza la sovereignty.
 
 ## 13. Crisis management y breach response {#crisis}
+
+Un ransomware paraliza la empresa. El equipo técnico trabaja en contener el ataque, pero alguien tiene que decidir qué se dice a los clientes, si se avisa al regulador y si se paga el rescate. Esas decisiones no son técnicas, y mezclar los dos planos provoca retrasos y errores de comunicación.
 
 **La idea en una frase:** **incident response** resuelve el problema técnico; **crisis management** gestiona la amenaza a la organización (reputación, clientes, reguladores); el **BCP** mantiene vivo el negocio y el **DRP** recupera la TI. Un ransomware grande activa los cuatro.
 
@@ -503,10 +583,14 @@
 > Los bomberos apagan el fuego (**incident response**); la gerencia decide qué decir a huéspedes, prensa y aseguradora (**crisis management**); recepción sigue registrando huéspedes en el edificio de al lado (**BCP**); mantenimiento reconstruye la cocina (**DRP**).
 > *Dónde se rompe:* en un ciberataque, el "fuego" puede seguir oculto mientras ya estás comunicando.
 
+Los cuatro planes se diferencian por quién los ejecuta y qué documento los guía. Esta tabla te sirve cuando una pregunta describe una actividad y te pide a qué plan pertenece.
+
 | | Incident response | Crisis management | BCP | DRP |
 |---|---|---|---|---|
 | Quién | CSIRT/SOC | **Crisis management team** (dirección, legal, comunicación) | Dueños de procesos | TI |
 | Objetivo (guía) | Contener y erradicar (SP 800-61) | Decidir y comunicar (ISO 22361) | Funciones críticas en marcha (ISO 22301) | Restaurar sistemas (SP 800-34) |
+
+Cada regulador pone su propio reloj a la notificación, y el escenario suele darte la jurisdicción para que elijas el plazo correcto.
 
 > [!HOW] Plazos de notificación (verificados)
 > | Régimen | A quién | Plazo |
@@ -527,9 +611,13 @@
 
 ## 14. Compliance por industria {#industria}
 
+Un hospital, un banco y una eléctrica guardan datos distintos y los supervisa un regulador distinto. Si preguntas "¿qué ley me aplica?", lo primero que debes saber es en qué sector estás: el sector decide qué datos son las joyas de la corona y quién te va a auditar.
+
 **La idea en una frase:** el sector determina cuáles son las "joyas de la corona" y quién te supervisa; la estrategia se diseña para cumplir y **demostrarlo**.
 
 ![Mapa de regulaciones por industria y región: leyes, estándares contractuales y marcos voluntarios](../shared/img/w02-mapa-regulaciones.svg)
+
+Esta tabla relaciona cada industria con sus normas clave. En el examen, la pista casi siempre es el sector que menciona el escenario.
 
 | Industria | Normas clave |
 |---|---|
@@ -543,20 +631,24 @@
 
 ## 15. Industry standards: PCI DSS, ISO/IEC 27000 y DMA {#estandares}
 
+Hay normas que no son leyes pero que, en la práctica, no puedes ignorar: las impone un contrato, un mercado o un cliente. Esta sección reúne tres de ellas, de naturaleza muy distinta: una exigida por las marcas de tarjeta (PCI DSS), una voluntaria y certificable (ISO/IEC 27000) y una ley de competencia europea con efectos en seguridad (DMA).
+
 ### 15.1 PCI DSS v4.0 {#pci-dss}
 
-**La idea en una frase:** **PCI DSS** protege los datos de tarjeta allí donde se almacenan, procesan o transmiten, y el gran movimiento de arquitectura es **reducir el alcance** (*scope*).
+A principios de los 2000 los robos masivos de números de tarjeta eran constantes y cada marca (Visa, Mastercard, etc.) tenía sus propias exigencias. Las marcas se unieron en el **PCI SSC** (*Payment Card Industry Security Standards Council*) y publicaron un único estándar que cualquier comercio o procesador debe cumplir si toca datos de tarjeta. No lo impone un gobierno, sino el contrato con el banco adquirente.
+
+**La idea en una frase:** **PCI DSS** (*Payment Card Industry Data Security Standard*) protege los datos de tarjeta allí donde se almacenan, procesan o transmiten, y el gran movimiento de arquitectura es **reducir el alcance** (*scope*).
 
 > [!ANALOGY] La cámara acorazada
 > El **CDE** (*cardholder data environment*) es la cámara acorazada: lo que está dentro o conectado se audita con lupa. Si su puerta da a un vestíbulo sin control (red plana), el vestíbulo entero pasa a ser "cámara". Segmentar y tokenizar es achicar la cámara.
 > *Dónde se rompe:* el CDE incluye **personas y procesos**, no solo sistemas.
 
 > [!HOW] Alcance, requisitos y validación
-> 1. **Alcance**: lo que almacena, procesa o transmite datos de titular (**CHD**, p. ej. el PAN) o **SAD** (CVV, PIN, banda: prohibido guardarlos tras la autorización), más lo conectado o lo que pueda afectar a su seguridad.
-> 2. **Reducirlo**: **segmentation** probada con pentest, **tokenization**, P2PE o página de pago alojada por el procesador.
+> 1. **Alcance**: entra todo lo que almacena, procesa o transmite datos de titular (**CHD**, *cardholder data*, p. ej. el PAN) o **SAD** (*sensitive authentication data*: CVV, PIN, banda; prohibido guardarlos tras la autorización), y también lo conectado o lo que pueda afectar a su seguridad.
+> 2. **Reducirlo**: se logra con **segmentation** probada mediante pentest, **tokenization**, P2PE (*point-to-point encryption*) o una página de pago alojada por el procesador.
 > 3. **12 requisitos**: controles de red, configuración segura, datos almacenados, cifrado en redes públicas, antimalware, software seguro, acceso por necesidad de conocer, autenticación, acceso físico, logs y monitorización, pruebas periódicas, y políticas y programa.
 > 4. **v4.0** añade el **customized approach**, el **targeted risk analysis** y MFA para **todo** acceso al CDE (8.4.2). Vigente: **v4.0.1** (2024); los requisitos *future-dated* son obligatorios desde el 31 de marzo de 2025.
-> 5. **Validación**: **ROC** de un **QSA** + **AOC** (grandes) o **SAQ** (pequeños); escaneos trimestrales de un **ASV**.
+> 5. **Validación**: un **QSA** (*Qualified Security Assessor*) emite el **ROC** (*Report on Compliance*) y el **AOC** (*Attestation of Compliance*) en los casos grandes; los pequeños usan un **SAQ** (*Self-Assessment Questionnaire*). Un **ASV** (*Approved Scanning Vendor*) hace escaneos trimestrales.
 
 > [!WHY] ¿Por qué obsesionarse con el alcance?
 > Porque todo lo que está en el CDE hereda los 12 requisitos: reducir el alcance baja a la vez el coste de la auditoría y la superficie de ataque.
@@ -566,32 +658,40 @@
 
 ### 15.2 ISO/IEC 27000 series {#iso-27000}
 
+Las empresas necesitaban una forma reconocida internacionalmente de demostrar que gestionan bien su seguridad, algo que un cliente pudiera comprobar sin leer cientos de páginas. La respuesta fue un sistema de gestión certificable. Un **ISMS** (*Information Security Management System*) es el conjunto de políticas, procesos y registros con los que una organización gestiona su seguridad de forma continua.
+
 > [!HOW] La familia que más aparece
-> - **ISO/IEC 27001:2022**: requisitos de un **ISMS**; cláusulas **4 a 10** obligatorias (ciclo **PDCA**) y **certificable**. El **Annex A** lista **93 controles** en **4 temas**: organizacionales (37), de personas (8), físicos (14) y tecnológicos (34), cuya selección se justifica en el **Statement of Applicability (SoA)**.
-> - **ISO/IEC 27002:2022**: **guía de implementación** de esos controles, con atributos; **no** es certificable.
+> - **ISO/IEC 27001:2022**: define los requisitos de un **ISMS**; las cláusulas **4 a 10** son obligatorias (ciclo **PDCA**, *Plan-Do-Check-Act*) y es **certificable**. El **Annex A** lista **93 controles** en **4 temas**: organizacionales (37), de personas (8), físicos (14) y tecnológicos (34). La selección de controles se justifica en el **Statement of Applicability (SoA)**, el documento donde dices cuáles aplicas y por qué.
+> - **ISO/IEC 27002:2022**: es la **guía de implementación** de esos controles, con atributos; **no** es certificable.
 > - Otras: **27005** (riesgo), **27017** (cloud), **27018** (PII en nube pública), **27701** (privacidad), **27035** (incidentes) y **27037** (evidencia digital).
 > - Certificación: auditoría en dos etapas, **surveillance audits** anuales y recertificación cada **3 años** (la migración desde la versión 2013 terminó el 31 de octubre de 2025). Trampa: "certificarse en 27002" no existe, y todo certificado cubre un **alcance** concreto.
 
 ### 15.3 Digital Markets Act (DMA) {#dma}
 
+Unas pocas plataformas controlan la puerta de entrada de millones de usuarios: sistemas operativos, tiendas de apps, navegadores. La UE concluyó que la competencia normal no bastaba para limitar ese poder y aprobó una norma específica, que afecta a seguridad porque obliga a abrir cosas que antes estaban cerradas.
+
 > [!HOW] Qué es y por qué importa en seguridad
-> - **Reglamento (UE) 2022/1925**, aplicable desde mayo de 2023, para **gatekeepers**: grandes plataformas de **core platform services** (sistemas operativos, navegadores, buscadores, tiendas de apps, redes sociales, mensajería, cloud, publicidad). Designados: Alphabet, Amazon, Apple, ByteDance, Meta y Microsoft (2023) y Booking (2024), por superar umbrales de facturación o capitalización y de usuarios (más de 45 millones de usuarios finales mensuales en la UE).
-> - Obligaciones con impacto en seguridad: **interoperabilidad** (mensajería), **sideloading** y tiendas alternativas, **portabilidad** y no combinar datos personales sin consentimiento; el gatekeeper solo puede limitarlas con medidas **estrictamente necesarias y proporcionadas**.
-> - Multas de hasta el **10 %** de la facturación mundial (20 % si reincide); en abril de 2025, Apple (500 millones de euros) y Meta (200 millones).
+> - Es el **Reglamento (UE) 2022/1925**, aplicable desde mayo de 2023, para **gatekeepers**: grandes plataformas de **core platform services** (sistemas operativos, navegadores, buscadores, tiendas de apps, redes sociales, mensajería, cloud, publicidad). Los designados son Alphabet, Amazon, Apple, ByteDance, Meta y Microsoft (2023) y Booking (2024), por superar umbrales de facturación o capitalización y de usuarios (más de 45 millones de usuarios finales mensuales en la UE).
+> - Las obligaciones con impacto en seguridad son la **interoperabilidad** (mensajería), el **sideloading** y las tiendas alternativas, la **portabilidad** y no combinar datos personales sin consentimiento. El gatekeeper solo puede limitarlas con medidas **estrictamente necesarias y proporcionadas**.
+> - Las multas llegan hasta el **10 %** de la facturación mundial (20 % si reincide); en abril de 2025, Apple (500 millones de euros) y Meta (200 millones).
 
 > [!TRAP] DMA vs DSA vs GDPR
 > **DMA** = competencia en mercados digitales; **DSA** = contenido ilegal y moderación; **GDPR** = datos personales. *Gatekeeper*, *interoperability*, *sideloading* → DMA. En una empresa, el impacto suele ser controlar con **MDM** las fuentes de apps de los dispositivos corporativos.
 
 ## 16. Security and reporting frameworks {#frameworks-seguridad}
 
+Si cada empresa inventara sus propios controles desde cero, ningún auditor ni cliente podría compararlas. Los frameworks resuelven eso con un lenguaje común. Aquí tienes los que el examen espera que distingas, empezando por los más técnicos y terminando por los que sirven para rendir cuentas ante terceros.
+
 ### 16.1 Benchmarks y foundational best practices {#benchmarks}
+
+Un administrador que instala un servidor Windows con la configuración por defecto lo deja con servicios y opciones que nadie necesita. ¿Quién decide qué activar y qué apagar? Los benchmarks son esa respuesta publicada por quien lo ha estudiado.
 
 **La idea en una frase:** un **benchmark** es una receta de configuración segura para una tecnología (la materia prima de tus baselines); una **foundational best practice** es la lista priorizada de qué hacer primero.
 
 > [!HOW] CIS Benchmarks, STIGs y CIS Controls
-> - **CIS Benchmarks** (*Center for Internet Security*): guías de consenso por producto con perfiles **Level 1** (básico) y **Level 2** (defensa en profundidad); se verifican con **CIS-CAT** y hay **CIS Hardened Images** en los marketplaces cloud.
-> - **DISA STIGs**: obligatorias en el Departamento de Defensa de EE. UU.; hallazgos **CAT I** (alta), **CAT II** (media) y **CAT III** (baja), en formato SCAP/XCCDF.
-> - **CIS Controls v8/v8.1**: 18 controles y 153 *safeguards* por **Implementation Groups**: **IG1** (56, *essential cyber hygiene*), **IG2** (entornos más complejos) e **IG3** (las 153, frente a adversarios sofisticados); la v8.1 (2024) se alinea con **Govern** de CSF 2.0.
+> - **CIS Benchmarks** (*Center for Internet Security*): son guías de consenso por producto con perfiles **Level 1** (básico) y **Level 2** (defensa en profundidad). Se verifican con **CIS-CAT** y hay **CIS Hardened Images** en los marketplaces cloud.
+> - **DISA STIGs** (*Security Technical Implementation Guides*): son obligatorias en el Departamento de Defensa de EE. UU. Sus hallazgos se clasifican en **CAT I** (alta), **CAT II** (media) y **CAT III** (baja), en formato SCAP/XCCDF.
+> - **CIS Controls v8/v8.1**: son 18 controles y 153 *safeguards* repartidos en **Implementation Groups**: **IG1** (56, *essential cyber hygiene*), **IG2** (entornos más complejos) e **IG3** (las 153, frente a adversarios sofisticados). La v8.1 (2024) se alinea con **Govern** de CSF 2.0.
 > - Flujo: benchmark → *tailoring* → baseline aprobada → despliegue (GPO, MDM, IaC) → escaneo de drift → excepciones.
 
 > [!EXAM] Pistas
@@ -599,11 +699,13 @@
 
 ### 16.2 SOC 2 {#soc2}
 
-**La idea en una frase:** un **SOC 2** es un **informe de attestation** de una firma CPA independiente sobre los controles de una organización de servicios, evaluados contra los **Trust Services Criteria** del AICPA.
+Un cliente quiere saber si su proveedor cloud es seguro, pero no puede auditarlo él mismo, ni el proveedor puede dejar entrar a cientos de auditores. La solución fue que un auditor independiente examine al proveedor una vez y entregue un informe que cualquier cliente pueda leer. Ese informe es el SOC 2: un PDF firmado por una firma de auditoría, que el proveedor comparte bajo NDA.
+
+**La idea en una frase:** un **SOC 2** (*System and Organization Controls 2*) es un **informe de attestation** de una firma CPA independiente sobre los controles de una organización de servicios, evaluados contra los **Trust Services Criteria** del AICPA.
 
 > [!HOW] Cómo leerlo
 > 1. Criterios: **Security** (obligatorio) más **Availability**, **Processing Integrity**, **Confidentiality** y **Privacy**.
-> 2. **Type I**: diseño **en una fecha**. **Type II**: diseño **y eficacia operativa** durante un **periodo** (normalmente 3-12 meses), con pruebas y excepciones.
+> 2. **Type I**: describe el diseño **en una fecha**. **Type II**: cubre el diseño **y la eficacia operativa** durante un **periodo** (normalmente 3-12 meses), con pruebas y excepciones.
 > 3. Revisa la opinión (*unqualified* = limpia), los **CUEC** y los subservicios (**inclusive** o **carve-out**).
 > 4. **SOC 1** = controles sobre la información financiera (SOX); **SOC 2** = seguridad, uso restringido; **SOC 3** = resumen público.
 >
@@ -611,15 +713,19 @@
 
 ### 16.3 NIST Cybersecurity Framework 2.0 {#nist-csf}
 
+Tras los ataques a infraestructuras críticas, el gobierno de EE. UU. pidió un lenguaje común para que organizaciones de cualquier tamaño hablaran de ciberseguridad, sin imponer controles concretos. De ahí nació el CSF, un documento voluntario del NIST (*National Institute of Standards and Technology*).
+
 > [!HOW] Estructura (febrero de 2024)
 > 1. **Core**: 6 **functions**, 22 categorías y 106 subcategorías: **Govern (GV)**, **Identify (ID)**, **Protect (PR)**, **Detect (DE)**, **Respond (RS)** y **Recover (RC)**. **Govern** es nueva y envuelve a las demás (estrategia de riesgo, roles, políticas, supervisión y **supply chain**, GV.SC).
-> 2. **Profiles**: **Current** frente a **Target** = **gap analysis** y hoja de ruta; los **Community Profiles** los comparte un sector o caso de uso (SP 800-61 Rev. 3 es uno).
-> 3. **Tiers**: rigor de la gestión del riesgo (**Partial**, **Risk Informed**, **Repeatable**, **Adaptive**), no una nota que "aprobar".
-> 4. **Voluntario** y no certificable; se enlaza con SP 800-53, ISO 27001 o CIS mediante *informative references*.
+> 2. **Profiles**: comparar el perfil **Current** con el **Target** da el **gap analysis** y la hoja de ruta. Los **Community Profiles** los comparte un sector o caso de uso (SP 800-61 Rev. 3 es uno).
+> 3. **Tiers**: miden el rigor de la gestión del riesgo (**Partial**, **Risk Informed**, **Repeatable**, **Adaptive**); no son una nota que "aprobar".
+> 4. Es **voluntario** y no certificable; se enlaza con SP 800-53, ISO 27001 o CIS mediante *informative references*.
 >
 > Pistas: *"...compare **current** with **desired** state"* → **Profiles**; *"...the board sets risk strategy and oversight"* → **Govern**; *"...a shared baseline for a sector"* → **Community Profile**.
 
 ### 16.4 Cloud Security Alliance: CCM y STAR {#csa}
+
+Cuando contratas cloud, la responsabilidad de seguridad se reparte entre el proveedor y tú, y cada proveedor lo explica a su manera. La CSA (*Cloud Security Alliance*) publicó un conjunto de herramientas comunes para que esa conversación sea comparable.
 
 > [!HOW] El kit de confianza cloud
 > - **CCM** (*Cloud Controls Matrix*, v4.1): 197 objetivos de control en 17 dominios, mapeados a ISO, NIST y PCI, con la responsabilidad repartida entre proveedor y cliente.
@@ -629,10 +735,14 @@
 
 ## 17. Audits vs assessments vs certifications {#auditorias}
 
+Tres palabras que en la vida diaria se usan como sinónimos y que en el examen significan cosas distintas: quién evalúa, con qué independencia y qué documento entrega al final.
+
 **La idea en una frase:** un **assessment** evalúa para mejorar (puede hacerlo tu equipo); un **audit** verifica formalmente y con independencia contra criterios; una **certification** es la declaración de un organismo acreditado de que cumples una norma certificable.
 
 > [!ANALOGY] El coche
 > **Assessment** = la revisión de tu mecánico; **audit** = la inspección técnica oficial; **certification** = la pegatina que te dan si la pasas. *Dónde se rompe:* algunas auditorías (SOC 2) acaban en una *attestation*, no en una pegatina.
+
+Si dudas entre estos tres, esta tabla lo resuelve mirando quién actúa y qué entrega: el assessment da un plan de mejora, el audit regulatorio puede acabar en sanciones y la certificación termina en un certificado.
 
 | | Internal security assessment | Regulatory audit | External certification |
 |---|---|---|---|
@@ -644,6 +754,8 @@
 
 ## 18. Privacy regulations comparadas {#leyes-privacidad}
 
+Las leyes de privacidad se parecen en lo que protegen pero difieren en lo que exigen primero: algunas piden una base legal antes de tratar el dato, otras te dejan tratarlo y solo permiten que el usuario se oponga. Esta tabla contrasta cuatro leyes que el examen suele enfrentar.
+
 | | **GDPR** (UE) | **CCPA/CPRA** (California) | **LGPD** (Brasil) | **COPPA** (EE. UU.) |
 |---|---|---|---|---|
 | Aplica a | Datos de personas que están en la UE (extraterritorial) | Empresas sobre umbrales (más de $25 millones de ingresos ajustados, 100 000 consumidores u hogares, o la mitad de ingresos por vender o compartir datos) | Datos tratados en Brasil o de personas en Brasil | Servicios online dirigidos a **menores de 13** |
@@ -652,13 +764,17 @@
 | Sanción máxima | 20 millones de euros o 4 % de la facturación mundial | Multa por violación; acción privada por ciertas brechas | 2 % de la facturación en Brasil, hasta R$50 millones por infracción | Multa civil por violación |
 
 > [!HOW] Derechos y novedades
-> GDPR y LGPD comparten acceso, rectificación, supresión, portabilidad, oposición y revisión de decisiones automatizadas; la CCPA/CPRA da derecho a saber, borrar, corregir, hacer opt-out, limitar el uso de datos sensibles y no ser discriminado. La **COPPA Rule de 2025** (vigente desde el 23 de junio de 2025; obligatoria desde el 22 de abril de 2026) exige consentimiento parental **separado** para revelar datos a terceros, **política de retención** y **programa de seguridad** escritos, e incluye los identificadores biométricos.
+> GDPR y LGPD comparten acceso, rectificación, supresión, portabilidad, oposición y revisión de decisiones automatizadas. La CCPA/CPRA da derecho a saber, borrar, corregir, hacer opt-out, limitar el uso de datos sensibles y no ser discriminado. La **COPPA Rule de 2025** (vigente desde el 23 de junio de 2025; obligatoria desde el 22 de abril de 2026) exige consentimiento parental **separado** para revelar datos a terceros, y una **política de retención** y un **programa de seguridad** escritos; además, incluye los identificadores biométricos.
 >
 > Pistas: *"...EU residents, 72 hours, DPO"* → **GDPR**; *"...California, opt out of the sale"* → **CCPA/CPRA**; *"...Brazil, ANPD"* → **LGPD**; *"...children under 13"* → **COPPA**. Trampa: GDPR protege a quien **está en la UE**, no solo a sus ciudadanos.
 
 ## 19. Cumplimiento transjurisdiccional {#transjurisdiccional}
 
+Una empresa moderna tiene empleados en un país, servidores en otro y clientes en un tercero. Cada jurisdicción tiene sus reglas sobre qué conservar, qué exportar y qué firmar con quién. Esta sección recoge los cuatro cruces que el examen pregunta: litigios, deber de diligencia, controles de exportación y contratos.
+
 ### 19.1 e-discovery y legal hold {#legal-hold}
+
+Imagina que recibes una carta de reclamación y, esa misma noche, el sistema borra los correos de más de 90 días como siempre ha hecho. Sin querer, has destruido pruebas. Para evitarlo existe el legal hold.
 
 **La idea en una frase:** cuando un litigio o una investigación es **razonablemente previsible**, debes **preservar** la información relevante (**legal hold**) aunque la retención diga que toca borrarla, y entregarla después de forma defendible (**e-discovery**).
 
@@ -667,8 +783,8 @@
 > *Dónde se rompe:* la cinta rodea un lugar; el hold se aplica a **personas (custodians) y repositorios** repartidos entre cloud, SaaS y dispositivos.
 
 > [!HOW] Cómo funciona
-> 1. **Trigger**: demanda, carta de reclamación o investigación regulatoria; no esperes a la citación formal.
-> 2. Legal emite el **hold notice** a los **custodians** y a TI, y se suspenden los borrados automáticos (correo, rotación de logs, cuentas de quien se va).
+> 1. **Trigger**: una demanda, una carta de reclamación o una investigación regulatoria. No esperes a la citación formal.
+> 2. Legal emite el **hold notice** (un escrito formal) a los **custodians** y a TI, y se suspenden los borrados automáticos (correo, rotación de logs, cuentas de quien se va).
 > 3. Se preserva **in place** (*in-place hold* de Microsoft 365, *legal hold* de S3 Object Lock) o se recoge con **chain of custody**, siguiendo el **EDRM**: identification → preservation → collection → processing → review → analysis → production → presentation (la revisión de 2026 añade *disposition*).
 > 4. Legal **libera** el hold al cerrar el asunto.
 >
@@ -681,6 +797,8 @@
 > *"...notice of a **lawsuit**; email is deleted after 90 days"* → **legal hold** inmediato sobre custodios y sistemas relevantes. Vocabulario: *ESI* (*electronically stored information*), *custodian*, *preserve*, *spoliation*.
 
 ### 19.2 Due diligence vs due care {#due-care}
+
+Son dos expresiones casi idénticas en español ("diligencia debida" y "cuidado debido") y por eso el examen las enfrenta. Lo que las separa es el momento: una es antes de decidir y la otra es después.
 
 > [!HOW] La distinción que pide el examen
 > - **Due diligence** = **investigar y conocer** (evaluar riesgos, revisar el SOC 2 antes de firmar, examinar una empresa antes de comprarla): "hacer los deberes".
@@ -696,12 +814,16 @@
 
 ### 19.3 Export controls {#export-controls}
 
+El cifrado fuerte, que hoy está en cualquier navegador, fue durante años considerado munición. Ese origen explica por qué todavía hay reglas sobre quién puede recibir ciertas tecnologías.
+
 > [!HOW] Lo esencial
-> - **EAR** (Departamento de Comercio, BIS): bienes de **doble uso**, incluido casi todo el **cifrado** comercial (Categoría 5, Parte 2); el de mercado masivo suele salir con la **License Exception ENC**. **ITAR** (Departamento de Estado, DDTC): artículos, datos técnicos y servicios de **defensa**, más estricto.
+> - **EAR** (Departamento de Comercio, BIS): regula los bienes de **doble uso**, incluido casi todo el **cifrado** comercial (Categoría 5, Parte 2); el de mercado masivo suele salir con la **License Exception ENC**. **ITAR** (Departamento de Estado, DDTC): regula artículos, datos técnicos y servicios de **defensa**, y es más estricto.
 > - **Wassenaar Arrangement**: 42 estados coordinan listas de armas convencionales y bienes de doble uso.
-> - **Deemed export**: dar acceso a tecnología controlada a un **extranjero dentro de tu país** cuenta como exportación; afecta a quién administra repositorios ITAR o da soporte cloud (de ahí regiones como AWS GovCloud (US), operadas por personal estadounidense). Las **sanciones** (OFAC) limitan a quién vendes.
+> - **Deemed export**: dar acceso a tecnología controlada a un **extranjero dentro de tu país** cuenta como exportación. Afecta a quién administra repositorios ITAR o da soporte cloud (de ahí regiones como AWS GovCloud (US), operadas por personal estadounidense). Las **sanciones** (OFAC) limitan a quién vendes.
 
 ### 19.4 Contractual obligations {#contratos}
+
+En GRC, el contrato es donde las obligaciones se vuelven exigibles. Esta tabla te ayuda cuando el escenario describe una necesidad (auditar, proteger PHI, medir disponibilidad) y te pide qué documento falta.
 
 | Acuerdo | Qué fija |
 |---|---|
@@ -720,6 +842,8 @@
 > Un **BAA** (HIPAA), un **DPA** con mecanismo de transferencia (SCC o Data Privacy Framework) y, en el contrato, **right-to-audit**, plazos de aviso de brechas y un **SLA**.
 
 ## 20. Comparativas y decisiones {#decisiones}
+
+Cuando llegues al examen, las pistas del enunciado te llevan casi directamente a la respuesta. Esta tabla junta las más frecuentes de toda la semana: busca la frase que reconoces y mira qué se elige.
 
 | Si el escenario dice... | Elige |
 |---|---|

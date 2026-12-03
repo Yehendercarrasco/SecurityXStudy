@@ -1,15 +1,15 @@
 # Semana 12 — Threat hunting, inteligencia de amenazas y análisis para la respuesta a incidentes (Threat hunting, threat intelligence & incident response analysis)
 
 > [!KEY] Esta semana
-> Aprenderás a **cazar** amenazas con hipótesis, a evaluar y compartir inteligencia (**STIX/TAXII**, **TLP**), a convertirla en detecciones (**Sigma, YARA, RITA, Snort**) y a analizar un incidente abierto: evidencia, malware, memoria, disco, red, host, metadatos, línea de tiempo y causa raíz, dentro del ciclo de NIST SP 800-61. En el examen elegirás la acción **FIRST** o **BEST** sin destruir evidencia ni alertar al atacante. Tiempo estimado: ~10 h.
+> Esta semana aprendes a **cazar** amenazas a partir de hipótesis, a evaluar y compartir inteligencia (**STIX/TAXII**, **TLP**) y a convertirla en detecciones (**Sigma, YARA, RITA, Snort**). También aprendes a analizar un incidente abierto dentro del ciclo de NIST SP 800-61: evidencia, malware, memoria, disco, red, host, metadatos, línea de tiempo y causa raíz. En el examen te tocará elegir la acción **FIRST** o **BEST** sin destruir evidencia y sin alertar al atacante, y eso es justo lo que vas a practicar. Calcula unas 10 h.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [CySA+ · IoC, inteligencia y frameworks](../semana-00-nivelacion/teoria-cysa-plus.md#cy-ioc) · [CySA+ · threat hunting](../semana-00-nivelacion/teoria-cysa-plus.md#cy-hunting) · [CySA+ · análisis de malware](../semana-00-nivelacion/teoria-cysa-plus.md#cy-malware) · [CySA+ · respuesta a incidentes](../semana-00-nivelacion/teoria-cysa-plus.md#cy-ir) · [PenTest+ · purple teaming](../semana-00-nivelacion/teoria-pentest-plus.md#pt-purple).
 
 ## Objetivos CAS-005
 
-- **4.3** *Given a scenario, apply threat-hunting and threat intelligence concepts.* — Dado un escenario, aplicar conceptos de caza de amenazas e inteligencia de amenazas.
-- **4.4** *Given a scenario, analyze data and artifacts in support of incident response activities.* — Dado un escenario, analizar datos y artefactos en apoyo de las actividades de respuesta a incidentes.
+- **4.3** *Given a scenario, apply threat-hunting and threat intelligence concepts.* — Dado un escenario, aplica conceptos de caza de amenazas e inteligencia de amenazas.
+- **4.4** *Given a scenario, analyze data and artifacts in support of incident response activities.* — Dado un escenario, analiza datos y artefactos en apoyo de las actividades de respuesta a incidentes.
 
 ## Plan de estudio
 
@@ -37,29 +37,29 @@
 ## Autoevaluación
 
 > [!QUIZ] ¿Qué lenguaje de reglas inspecciona logs, cuál archivos y memoria, cuál paquetes y cuál logs de Zeek?
-> **Sigma** inspecciona logs (en cualquier SIEM), **YARA** archivos y memoria, **Snort/Suricata** paquetes y **RITA** logs de Zeek para detectar beaconing. Sigma se convierte con un backend a la consulta de tu SIEM.
+> **Sigma** inspecciona logs (en cualquier SIEM), **YARA** inspecciona archivos y memoria, **Snort/Suricata** inspeccionan paquetes y **RITA** analiza logs de Zeek para detectar beaconing. Una regla Sigma se convierte con un backend a la consulta de tu SIEM.
 
 > [!QUIZ] ¿Cuál es la diferencia entre STIX y TAXII?
-> **STIX** es el formato (JSON de objetos y relaciones: indicator, malware, relationship, sighting). **TAXII** es el transporte (API REST sobre HTTPS con API roots y collections).
+> **STIX** es el formato: JSON con objetos y relaciones (indicator, malware, relationship, sighting). **TAXII** es el transporte: una API REST sobre HTTPS con API roots y collections.
 
 > [!QUIZ] Un servidor sospechoso sigue encendido y con el disco cifrado. ¿Qué capturas primero y por qué?
-> La **memoria** (y conexiones y procesos), por el *order of volatility* (RFC 3227): se pierde al apagar y contiene la clave del cifrado y el código inyectado. Después, la imagen del disco con su hash y la cadena de custodia.
+> Capturas primero la **memoria** (y las conexiones y los procesos), por el *order of volatility* (RFC 3227): se pierde al apagar y contiene la clave del cifrado y el código inyectado. Después haces la imagen del disco, con su hash y la cadena de custodia.
 
 > [!QUIZ] Los eventos de varios sistemas aparecen desordenados en la timeline. ¿Qué haces?
-> **Normalizar todas las marcas a UTC** (considerando zona, horario de verano y clock skew) y verificar NTP; después, la super timeline con Plaso.
+> **Normalizas todas las marcas de tiempo a UTC**, teniendo en cuenta la zona horaria, el horario de verano y el clock skew, y verificas el NTP. Después construyes la super timeline con Plaso.
 
 > [!QUIZ] En una cabecera de email, ¿dónde está el servidor de origen?
-> En el **Received más bajo** (se leen de abajo arriba). `From:` es falsificable; se comprueba con SPF, DKIM y DMARC.
+> En el **Received más bajo**, porque las cabeceras Received se leen de abajo arriba. El campo `From:` es falsificable, y por eso se comprueba con SPF, DKIM y DMARC.
 
 > [!QUIZ] ¿Por qué un root cause analysis no termina en "el usuario hizo clic"?
-> Porque busca el **control o proceso que falló** (5 Whys, fishbone), es *blameless* y produce acciones correctivas con responsable y fecha.
+> Porque busca el **control o proceso que falló** (con 5 Whys o fishbone), es *blameless* y produce acciones correctivas con responsable y fecha.
 
 ## Checklist
 
-- [ ] Teoría leída y diagramas entendidos (hunting loop, Pyramid of Pain, order of volatility, timeline)
-- [ ] Lab 05 completado con ≥ 85 %
-- [ ] Lab 15 completado con ≥ 85 %
-- [ ] Lab 06 completado con ≥ 85 %
-- [ ] Práctica 4.3 y 4.4 con ≥ 80 %
-- [ ] Evaluación del dominio 4 hecha y errores revisados
-- [ ] 10 términos nuevos del glosario en tu error log
+- [ ] Has leído la teoría y entiendes los diagramas (hunting loop, Pyramid of Pain, order of volatility, timeline)
+- [ ] Has completado el Lab 05 con ≥ 85 %
+- [ ] Has completado el Lab 15 con ≥ 85 %
+- [ ] Has completado el Lab 06 con ≥ 85 %
+- [ ] Has hecho la práctica de 4.3 y 4.4 con ≥ 80 %
+- [ ] Has hecho la evaluación del dominio 4 y revisado tus errores
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario

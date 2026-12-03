@@ -1,7 +1,7 @@
 # Lab 19 — Design the secure architecture (PBQ)
 
 > [!KEY] Qué practicas
-> Una PBQ completa de diseño en inglés, como las del examen: ubicar cada componente de seguridad, elegir IDS o IPS y su *fail mode*, diseñar la alta disponibilidad para un RTO/RPO dado, diagnosticar un load balancer, ordenar los gates de un pipeline, elegir la técnica de *software assurance*, colocar la DLP, proteger un sistema legacy, responder a una CVE con el SBOM y colocar sensores para detectar *lateral movement*.
+> Casi todos los equipos de seguridad tienen los componentes correctos pero mal colocados: un IPS que se abre ante un fallo, un WAF que no ve el tráfico o un sensor que no cubre el movimiento lateral. Esta PBQ de diseño, en inglés como las del examen, te enseña a razonar la colocación en lugar de memorizar listas. Al terminar sabrás ubicar cada componente de seguridad, elegir IDS o IPS y su *fail mode*, diseñar la alta disponibilidad para un RTO/RPO dado, diagnosticar un load balancer, ordenar los gates de un pipeline, elegir la técnica de *software assurance*, colocar la DLP, proteger un sistema legacy, responder a una CVE con el SBOM y colocar sensores para detectar *lateral movement*.
 > **Objetivos CAS-005:** 2.1, 2.3 y 2.2 · **Duración:** unos 50 minutos · **Pasos:** 13
 
 ## Escenario
@@ -9,6 +9,8 @@
 Eres el arquitecto de seguridad de **MedAndes Health**, un grupo hospitalario con un portal de pacientes en la nube (web + API FHIR), pagos con tarjeta (CDE de PCI DSS), una red clínica on-premises con un equipo de resonancia que no se puede parchear, personal presencial y remoto, y un pipeline DevSecOps.
 
 ## Qué vas a hacer
+
+Esta tabla es tu lista de decisiones de diseño; la última columna indica a qué objetivo del examen corresponde cada una.
 
 | Paso | Decisión | Tipo de tarea | Objetivo |
 |---|---|---|---|
@@ -28,6 +30,8 @@ Eres el arquitecto de seguridad de **MedAndes Health**, un grupo hospitalario co
 
 ## Conceptos previos
 
+Estos apartados de la semana 4 te dan los criterios de colocación que usarás en cada paso.
+
 - [Cómo razonar la colocación de componentes](../../semana-04-arch-resilient/teoria.md#colocacion)
 - [IDS, IPS, taps y SPAN](../../semana-04-arch-resilient/teoria.md#ids-ips) y [forward vs reverse proxy](../../semana-04-arch-resilient/teoria.md#proxy)
 - [Load balancing](../../semana-04-arch-resilient/teoria.md#load-balancing) y [recoverability](../../semana-04-arch-resilient/teoria.md#recoverability)
@@ -36,8 +40,8 @@ Eres el arquitecto de seguridad de **MedAndes Health**, un grupo hospitalario co
 
 ## Cómo sacarle partido
 
-- [ ] Lee cada artefacto antes de mirar las opciones: en las PBQ la pista está en el log o en la configuración.
-- [ ] Justifica en voz alta (en inglés) por qué descartas cada distractor.
-- [ ] Repite el lab hasta superar el 85% y anota en tu error log las decisiones que fallaste.
+- [ ] Lee cada artefacto antes de mirar las opciones, porque en las PBQ la pista está en el log o en la configuración.
+- [ ] Justifica en voz alta, en inglés, por qué descartas cada distractor.
+- [ ] Repite el lab hasta superar el 85 % y anota en tu error log las decisiones que fallaste.
 
 [Abrir el lab](index.html)

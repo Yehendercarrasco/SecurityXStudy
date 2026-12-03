@@ -1,7 +1,7 @@
 # Semana 03 — Threat modeling y adopción segura de IA (Threat modeling & AI adoption challenges)
 
 > [!KEY] Esta semana
-> Aprenderás a hacer threat modeling como disciplina de diseño: perfilar actores, determinar la superficie de ataque, dibujar un DFD con trust boundaries, aplicar STRIDE, usar ATT&CK, CAPEC, Kill Chain y Diamond Model como herramientas del defensor y priorizar con attack trees. Después, los desafíos de adoptar IA: gobierno y privacidad, amenazas al modelo, ataques potenciados por IA, riesgos de uso y cómo gobernar un asistente con permisos, guardrails, DLP y transparencia. Cierra el dominio 1 (20 % del examen). Tiempo estimado: ~9 h.
+> En la primera mitad aprendes a hacer threat modeling como una disciplina de diseño: perfilas a los actores, determinas la superficie de ataque, dibujas un DFD con trust boundaries, aplicas STRIDE, usas ATT&CK, CAPEC, Kill Chain y Diamond Model como herramientas del defensor y priorizas con attack trees. En la segunda mitad pasas a los desafíos de adoptar IA: gobierno y privacidad, amenazas al modelo, ataques potenciados por IA, riesgos de uso y cómo gobernar un asistente con permisos, guardrails, DLP y transparencia. Con esta semana cierras el dominio 1 (20 % del examen). Calcula unas 9 h.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Security+ · actores, vectores e ingeniería social](../semana-00-nivelacion/teoria-security-plus.md#sp-amenazas) · [PenTest+ · el ciclo de ataque visto por el defensor](../semana-00-nivelacion/teoria-pentest-plus.md#pt-fases) · [CySA+ · IoC, inteligencia y frameworks](../semana-00-nivelacion/teoria-cysa-plus.md#cy-ioc).
@@ -34,32 +34,32 @@
 ## Autoevaluación
 
 > [!QUIZ] ¿Qué cuatro preguntas guían cualquier threat model?
-> *What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?* Es decir: alcance y DFD, identificación de amenazas, respuesta (controles o decisión de riesgo) y validación.
+> *What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?* Es decir: alcance y DFD, identificación de amenazas, respuesta (con controles o con una decisión de riesgo) y validación.
 
 > [!QUIZ] ¿Qué categorías STRIDE aplicas a un data flow y cuáles a una external entity?
-> **Data flow:** Tampering, Information disclosure y Denial of service. **External entity:** Spoofing y Repudiation. Un process recibe las seis; un data store, T, I, D (y R si es un log).
+> A un **data flow** le aplicas Tampering, Information disclosure y Denial of service. A una **external entity**, Spoofing y Repudiation. Un process recibe las seis categorías, y un data store recibe T, I y D (y también R si es un log).
 
 > [!QUIZ] ¿Para qué usarías ATT&CK y para qué CAPEC?
-> **ATT&CK**, para operación: mapear detecciones a técnicas reales y encontrar brechas (*gap analysis*). **CAPEC**, para desarrollo: patrones de ataque ligados a CWE con los que escribir abuse cases y pruebas.
+> **ATT&CK** sirve para la operación: mapeas tus detecciones a técnicas reales y encuentras brechas (*gap analysis*). **CAPEC** sirve para el desarrollo: ofrece patrones de ataque ligados a CWE con los que escribes abuse cases y pruebas.
 
 > [!QUIZ] En un attack tree, ¿cómo se propaga el coste en un nodo OR y en uno AND?
-> **OR → el mínimo** de sus hijos (al atacante le basta la rama más barata). **AND → la suma** (necesita todos los pasos). La raíz marca el camino crítico; tras cada control, se recalcula.
+> En un nodo **OR** el coste es **el mínimo** de sus hijos, porque al atacante le basta la rama más barata. En un nodo **AND** es **la suma**, porque necesita completar todos los pasos. La raíz marca el camino crítico, y después de añadir cada control se recalcula.
 
 > [!QUIZ] Un asistente de IA resume correos externos y puede enviar respuestas. ¿Qué control limita MEJOR el impacto de una prompt injection indirecta?
-> **Least privilege y aprobación humana**: que solo cree borradores y que una persona apruebe el envío. Una instrucción en el system prompt es texto contra texto, no un control.
+> **Least privilege y aprobación humana**: el asistente solo debe crear borradores y una persona aprueba el envío. Una instrucción en el system prompt no es un control real, porque es texto contra texto.
 
 > [!QUIZ] ¿Qué diferencia hay entre model theft y model inversion?
-> En **model theft** se llevan el modelo (los pesos, o una réplica a base de consultas). En **model inversion** se llevan los **datos** que el modelo aprendió, reconstruidos a partir de sus salidas.
+> En **model theft** el atacante se lleva el modelo, ya sean los pesos o una réplica construida a base de consultas. En **model inversion** se lleva los **datos** con los que se entrenó el modelo, reconstruidos a partir de sus salidas.
 
 > [!QUIZ] Una videollamada del «CFO» pide una transferencia urgente y confidencial. ¿Qué controles la frenan?
-> **Out-of-band verification** (devolver la llamada a un número del directorio corporativo) y **doble autorización** por encima de un umbral. Ver la cara o reconocer la voz ya no prueba la identidad.
+> La **out-of-band verification** (devolver la llamada a un número del directorio corporativo) y la **doble autorización** por encima de un umbral. Ver una cara o reconocer una voz ya no prueba la identidad.
 
 ## Checklist
 
-- [ ] Teoría leída y los 5 diagramas entendidos (sabrías redibujar el DFD con STRIDE per element)
-- [ ] Lab 01 completado con ≥ 85 %
-- [ ] Lab 13 completado con ≥ 85 %
-- [ ] Práctica de 1.4 y 1.5 con ≥ 80 %
-- [ ] Evaluación del dominio 1 con ≥ 75 %
-- [ ] Resumen en inglés leído en voz alta sin traducir
-- [ ] 10 términos nuevos del glosario en tu error log, con su frase de ejemplo
+- [ ] Has leído la teoría y entiendes los 5 diagramas (sabrías redibujar el DFD con STRIDE per element)
+- [ ] Has completado el Lab 01 con ≥ 85 %
+- [ ] Has completado el Lab 13 con ≥ 85 %
+- [ ] Has hecho la práctica de 1.4 y 1.5 con ≥ 80 %
+- [ ] Has sacado ≥ 75 % en la evaluación del dominio 1
+- [ ] Has leído el resumen en inglés en voz alta, sin traducirlo
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario, cada uno con su frase de ejemplo

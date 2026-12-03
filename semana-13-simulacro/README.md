@@ -1,7 +1,7 @@
 # Semana 13 — Simulacro 1 y análisis de errores (Full practice exam #1)
 
 > [!KEY] Esta semana
-> Primer ensayo general: 90 preguntas en 165 minutos, en condiciones de examen. Lo importante no es la nota sino **lo que haces después**: cada error es un mapa de lo que aún no dominas. Tiempo estimado: ~9 h.
+> Esta semana haces tu primer ensayo general: 90 preguntas en 165 minutos, en condiciones reales de examen. No te obsesiones con la nota, porque lo que de verdad importa es **lo que haces después**: cada error es un mapa de lo que todavía no dominas, y trabajar sobre ese mapa es lo que te sube el resultado. Calcula unas 9 h.
 
 ## Objetivos CAS-005
 
@@ -51,7 +51,7 @@ Todos (1.1 – 4.4), en la proporción oficial: GRC 20 % · Arquitectura 27 % ·
 
 ## Checklist
 
-- [ ] Simulacro 1 hecho en condiciones reales (165 min, sin interrupciones)
-- [ ] Todas las falladas revisadas y anotadas en el cuaderno de errores
-- [ ] 3 objetivos más débiles identificados y reforzados (teoría + lab + práctica)
-- [ ] Cola de [errores](../evaluaciones/repaso.html) vaciada
+- [ ] Has hecho el simulacro 1 en condiciones reales (165 min, sin interrupciones)
+- [ ] Has revisado todas las preguntas falladas y las has anotado en el cuaderno de errores
+- [ ] Has identificado tus 3 objetivos más débiles y los has reforzado (teoría, lab y práctica)
+- [ ] Has vaciado la cola de [errores](../evaluaciones/repaso.html)

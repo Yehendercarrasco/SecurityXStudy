@@ -1,47 +1,55 @@
 # Cheatsheet -- Threat modeling (CAS-005)
 
-Dominio 1.4 + SDLC. Pair con lab-01.
+Dominio 1.4 + SDLC. Va de la mano del lab-01. Sirve para elegir metodología y relacionar cada amenaza con su control.
 
-## Metodologias
+## Metodologías {#metodologias}
 
-| Metodo | Entrada | Salida | Cuando elegir |
+La tabla te ayuda a escoger método según lo que tengas de entrada y lo que necesites de salida.
+
+| Método | Entrada | Salida | Cuándo elegir |
 |--------|---------|--------|---------------|
-| STRIDE | DFD, componentes | Amenaza por tipo | Design review rapido |
-| PASTA | Activos, negocio | Riesgo priorizado | Enfoque business risk |
-| Attack trees | Objetivo raiz | Ramas de ataque | Analisis de objetivos |
-| ATT&CK | TTPs conocidos | Gaps deteccion | Purple team / SOC |
-| CAPEC | Patrones abstractos | Vinculo CWE | Complemento STRIDE |
+| STRIDE | DFD, componentes | Amenaza por tipo | Design review rápido |
+| PASTA | Activos, negocio | Riesgo priorizado | Enfoque de business risk |
+| Attack trees | Objetivo raíz | Ramas de ataque | Análisis de objetivos |
+| ATT&CK | TTPs conocidos | Gaps de detección | Purple team / SOC |
+| CAPEC | Patrones abstractos | Vínculo con CWE | Complemento de STRIDE |
 
 ## STRIDE -> control
+
+Cada letra de STRIDE tiene un control arquetipo que el examen espera como respuesta.
 
 | Amenaza | Control arquetipo |
 |---------|-------------------|
 | Spoofing | MFA, certificados, mutual TLS |
-| Tampering | Firma, HMAC, integridad log |
-| Repudiation | Auditoria inmutable, timestamp NTP |
-| Information disclosure | Cifrado, minimizacion, RBAC |
+| Tampering | Firma, HMAC, integridad de logs |
+| Repudiation | Auditoría inmutable, timestamp con NTP |
+| Information disclosure | Cifrado, minimización, RBAC |
 | Denial of service | Rate limit, HA, anti-DDoS |
 | Elevation | Least privilege, SoD, PAM |
 
 ## Modelos de ataque
 
+Tres formas de describir un ataque, con la pregunta típica de cada una.
+
 | Modelo | Idea | Pregunta examen |
 |--------|------|-----------------|
-| Kill Chain | Fases lineales ataque | Donde cortar: delivery vs C2 |
-| Diamond | 4 vertices campana | Victima-adversario-capacidad-infra |
-| ATT&CK | Matriz tacticas/tecnicas | "Que tecnica es credential dumping?" |
+| Kill Chain | Fases lineales del ataque | Dónde cortar: delivery vs C2 |
+| Diamond | 4 vértices por campaña | Víctima-adversario-capacidad-infra |
+| ATT&CK | Matriz de tácticas y técnicas | "¿Qué técnica es credential dumping?" |
 
 ## DFD y trust boundaries
 
-- Dato cruza **trust boundary** -> STRIDE en ese flujo.
-- **Distractor:** Amenaza en componente sin entrada externa -> revisar si hay boundary omitida.
-- Mantener threat model **vivo**: cambio de arquitectura = revision.
+- Cuando un dato cruza una **trust boundary**, aplica STRIDE a ese flujo.
+- **Distractor:** si hay una amenaza en un componente sin entrada externa, revisa si falta una boundary.
+- Mantén el threat model **vivo**: cada cambio de arquitectura exige una revisión.
 
 ## Shift-left
 
+La tabla pone una actividad de seguridad en cada fase del SDLC, para encontrar los fallos cuanto antes.
+
 | Fase SDLC | Actividad seguridad |
 |-----------|---------------------|
-| Requisitos | Abus cases, privacidad |
+| Requisitos | Abuse cases, privacidad |
 | Design | Threat model, arquitectura segura |
 | Build | SAST, SCA, code review |
 | Test | DAST, pentest limitado |
@@ -53,5 +61,5 @@ Dominio 1.4 + SDLC. Pair con lab-01.
 | Vignette | Respuesta |
 |----------|-----------|
 | API nueva expuesta a internet | Threat model + authZ + rate limit |
-| Solo pentest anual | Insuficiente; anadir TM en design |
-| "Spoofing" en email saliente | SPF/DKIM/DMARC + awareness BEC |
+| Solo un pentest anual | Es insuficiente; añadir TM en design |
+| "Spoofing" en el email saliente | SPF/DKIM/DMARC + awareness contra BEC |

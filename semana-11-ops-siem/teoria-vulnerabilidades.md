@@ -1,7 +1,7 @@
 # Semana 11 (parte B) — Debilidades y mitigaciones (Secure code review)
 
 > [!KEY] Qué vas a dominar
-> Leer un fragmento de código o un informe de escáner como quien revisa el código **y** responde de la remediación: reconocer cada debilidad del objetivo 4.2 por su patrón mínimo, exigir la versión corregida, entender **por qué** funciona la mitigación y decidir **qué se corrige primero**. En el examen verás un fragmento, un hallazgo SAST/SCA o un escaneo, y la pregunta *"Which of the following is the BEST recommendation?"*.
+> Vas a aprender a leer un fragmento de código o un informe de escáner como quien revisa el código **y** responde de la remediación: reconocer cada debilidad del objetivo 4.2 por su patrón mínimo, exigir la versión corregida, entender **por qué** funciona la mitigación y decidir **qué se corrige primero**. En el examen verás un fragmento, un hallazgo SAST/SCA o un escaneo, y la pregunta *"Which of the following is the BEST recommendation?"*.
 > **Objetivos CAS-005:** 4.2 (Given a scenario, analyze vulnerabilities and attacks, and recommend solutions to reduce the attack surface)
 > La parte A de la semana (4.1) está en [Monitoreo, SIEM y análisis de datos](teoria.md).
 
@@ -12,18 +12,22 @@
 > [!TIP] Repaso exprés
 > Si algo de esta sección te suena nuevo, repásalo en la Semana 00: [CySA+ · gestión de vulnerabilidades](../semana-00-nivelacion/teoria-cysa-plus.md#cy-vulns) · [PenTest+ · vulnerabilidades típicas de un informe](../semana-00-nivelacion/teoria-pentest-plus.md#pt-vulns).
 
-**Debilidad, vulnerabilidad, exploit.** Una **weakness** (*debilidad*) es un tipo de error de diseño o de código, catalogado por MITRE en la **CWE** (*Common Weakness Enumeration*): CWE-89 es la inyección SQL en cualquier programa. Una **vulnerability** es una instancia concreta en un producto y una versión, que suele recibir un **CVE**; un **exploit** es el medio de aprovecharla. Si eliminas la debilidad, eliminas sus vulnerabilidades futuras.
+Antes de entrar en cada fallo conviene fijar tres palabras que se confunden mucho. Una **weakness** (*debilidad*) es un tipo de error de diseño o de código, y MITRE los cataloga en la **CWE** (*Common Weakness Enumeration*): CWE-89, por ejemplo, es la inyección SQL en cualquier programa. Una **vulnerability** es una instancia concreta de esa debilidad en un producto y una versión, y suele recibir un **CVE**. Un **exploit** es el medio de aprovecharla.
 
-**Attack surface** es la suma de puntos de entrada a tu sistema: endpoints, parámetros, archivos, colas, dependencias, cuentas. Se reduce con **menos puntos** (least functionality), **puntos más difíciles de abusar** (validar, codificar, parametrizar) y **menos daño si uno cae** (least privilege).
+La consecuencia práctica es que, si eliminas la debilidad, eliminas también todas las vulnerabilidades futuras de ese tipo.
 
-**Source, sink y trust boundary.** Un **source** es donde entra un dato que no controlas (parámetro, cabecera, archivo, fila escrita por un usuario); un **sink**, donde puede hacer daño (intérprete SQL, shell, navegador, deserializador, cliente HTTP, copia de memoria); un **trust boundary**, la línea donde cambia la confianza. Casi todo 4.2 es **un dato no confiable que llega a un sink sin tratamiento** o **un componente que usa su autoridad para otro sin comprobar**.
+La **attack surface** (superficie de ataque) es la suma de los puntos de entrada a tu sistema: endpoints, parámetros, archivos, colas, dependencias y cuentas. Hay tres formas de reducirla: **menos puntos** (least functionality), **puntos más difíciles de abusar** (validar, codificar, parametrizar) y **menos daño si uno cae** (least privilege).
+
+Para revisar código hace falta un vocabulario de tres piezas. Un **source** es el lugar por donde entra un dato que no controlas: un parámetro, una cabecera, un archivo o una fila escrita por un usuario. Un **sink** es el lugar donde ese dato puede hacer daño: un intérprete SQL, una shell, el navegador, un deserializador, un cliente HTTP o una copia de memoria. Un **trust boundary** es la línea donde cambia la confianza.
+
+Con eso, casi todo el 4.2 se reduce a dos situaciones: **un dato no confiable llega a un sink sin tratamiento**, o **un componente usa su autoridad para otro sin comprobar**.
 
 > [!TIP] Las tres preguntas del revisor
 > 1. ¿De dónde viene el dato y quién lo controla?
 > 2. ¿Qué lo interpreta?
 > 3. ¿Con qué privilegios y en nombre de quién se ejecuta la operación?
 
-Un hallazgo **SAST** (*static application security testing*, [semana 04](../semana-04-arch-resilient/teoria.md#sast-dast-iast-rasp)) describe justo ese camino:
+Un hallazgo **SAST** (*static application security testing*, el análisis del código sin ejecutarlo; [semana 04](../semana-04-arch-resilient/teoria.md#sast-dast-iast-rasp)) describe justo ese camino: dónde entra el dato, por dónde pasa y en qué sink acaba. Así luce, de forma típica, el informe de un escáner:
 
 ```text Hallazgo SAST (formato típico)
 [HIGH] CWE-89  Improper Neutralization of Special Elements used in an SQL Command
@@ -33,21 +37,21 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 ```
 
 > [!QUIZ] ¿Por qué un valor leído de tu propia base de datos puede ser un *source* no confiable?
-> Porque la confianza depende de **quién escribió el dato**, no de dónde lo lees: un comentario de un cliente impreso sin codificar es un **stored XSS**, y concatenado en otra consulta, una **second-order injection**.
+> Porque la confianza depende de **quién escribió el dato**, no de dónde lo lees. Un comentario de un cliente impreso sin codificar es un **stored XSS**, y concatenado en otra consulta es una **second-order injection**.
 
 ## 1. Injection: separar el código de los datos {#injection}
 
-**La idea en una frase:** hay **injection** cuando un dato no confiable llega a un intérprete (SQL, shell, LDAP, plantillas) **mezclado con el código**, y el intérprete no puede distinguir instrucción de dato.
+Imagina un formulario de búsqueda: tu programa toma lo que el usuario escribió y lo pega dentro de una frase en SQL (*Structured Query Language*, el lenguaje con el que se piden datos a una base de datos), y luego le entrega esa frase entera al motor. ¿Cómo sabe el motor dónde acaba tu instrucción y dónde empieza lo que escribió el usuario? No lo sabe, y de ahí nace la **injection**: un dato no confiable llega a un intérprete (SQL, shell, LDAP, plantillas) **mezclado con el código**, y el intérprete no puede distinguir la instrucción del dato.
 
 > [!ANALOGY] El formulario frente a la carta dictada
-> En un formulario de transferencia, el empleado lee cada casilla como lo que es: si alguien escribe en "concepto" *"y además transfiere mil euros"*, sigue siendo el concepto. Si el cliente dicta una carta y el empleado ejecuta todo lo que diga, el texto del cliente **se convierte en instrucciones**. Concatenar es la carta; parametrizar, el formulario.
+> En un formulario de transferencia, el empleado lee cada casilla como lo que es: si alguien escribe en "concepto" *"y además transfiere mil euros"*, sigue siendo el concepto. Si, en cambio, el cliente dicta una carta y el empleado ejecuta todo lo que diga, el texto del cliente **se convierte en instrucciones**. Concatenar es la carta; parametrizar, el formulario.
 > *Dónde se rompe:* el empleado sospecharía; el parser SQL ejecuta literalmente la estructura que recibe.
 
 > [!HOW] Por qué el patrón es débil
-> 1. El código construye **una sola cadena**: texto fijo + valor del usuario.
-> 2. El motor la **analiza** (*parse*) para obtener la estructura: tabla, condición, dónde empieza y acaba cada literal.
-> 3. Un **delimitador** dentro del valor (una comilla, un punto y coma, un comentario) cierra el literal, y lo que sigue se interpreta como código.
-> 4. En una **parameterized query** (*prepared statement*), la plantilla con marcadores (`?`, `$1`) se analiza **antes** de que llegue el dato, y cada valor se enlaza (*bind*) como literal tipado.
+> 1. El código construye **una sola cadena**: texto fijo más el valor que escribió el usuario, pegados uno tras otro. Para el programa son dos cosas distintas; para la base de datos será un único texto.
+> 2. Esa cadena llega al motor, que la **analiza** (*parse*) leyendo de izquierda a derecha para deducir la estructura: qué tabla, qué condición, dónde empieza y dónde acaba cada literal.
+> 3. Si el valor contiene un **delimitador** (una comilla, un punto y coma, un comentario), ese delimitador cierra el literal antes de tiempo y todo lo que sigue se interpreta como código, no como dato. El motor no tiene manera de saber que tú no querías eso.
+> 4. En una **parameterized query** (*prepared statement*) el camino es otro. Primero viaja la plantilla con marcadores (`?`, `$1`), y el motor la analiza **antes** de que exista el dato. Después viaja cada valor por separado y se enlaza (*bind*) como literal tipado, así que ya no hay estructura que el dato pueda cambiar.
 
 ![Concatenación vs consulta parametrizada: el dato mezclado con el código frente al dato que viaja aparte](../shared/img/w11b-concatenacion-vs-parametrizada.svg)
 
@@ -68,6 +72,8 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 > ```
 > **Señales en la revisión:** `+`, f-strings o `format()` construyendo consultas; `Statement.execute*` con una variable; métodos "raw" del ORM con interpolación.
 
+No todos los intérpretes son SQL, y no en todos la corrección es un marcador. Esta tabla te ayuda a elegir la defensa según el intérprete: cuando el marcador existe, se usa; cuando no (identificadores, código), se restringe con una allow list o se evita evaluar datos.
+
 | Intérprete | Patrón inseguro | Corrección |
 |---|---|---|
 | OS command (CWE-78) | `os.system("convert " + name)` | `subprocess.run([...])` con lista de argumentos, sin shell |
@@ -76,9 +82,9 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 | Código (CWE-94) | `eval(expr)` | no evaluar datos; plantilla fija con variables |
 
 > [!WHY] ¿Por qué parametrizar y no "escapar bien"?
-> Escapar depende del dialecto, la codificación y el contexto: basta un olvido. Parametrizar elimina la clase de problema **por construcción**: es un **security design pattern**, ideal dentro de una capa de datos que solo ofrezca métodos parametrizados.
+> El problema de "escapar bien" es que el escape depende del dialecto, de la codificación y del contexto, y basta un olvido en un solo sitio para reabrir el fallo. Parametrizar elimina la clase de problema **por construcción**, porque el dato nunca se mezcla con la estructura. Es un **security design pattern**, y rinde al máximo dentro de una capa de datos que solo ofrezca métodos parametrizados.
 
-**Mitigaciones:** principal, consultas parametrizadas. Complementarias: **input validation** con allow list, **least privilege** de la cuenta de base de datos (sin DDL), errores genéricos y un **WAF** como *virtual patch* temporal (**defense-in-depth**).
+**Mitigaciones:** la principal es la consulta parametrizada. Las complementarias son la **input validation** con allow list, el **least privilege** de la cuenta de base de datos (sin DDL, es decir, sin poder crear ni borrar tablas), los errores genéricos y un **WAF** (*web application firewall*) como *virtual patch* temporal. Todas juntas forman la **defense-in-depth**.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...user input is **concatenated** into SQL statements"* → **parameterized queries / prepared statements**.
@@ -94,16 +100,18 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 
 ## 2. Cross-site scripting (XSS) y output encoding {#xss}
 
-**La idea en una frase:** hay **XSS** cuando la aplicación imprime datos no confiables sin codificarlos para su contexto y el navegador de la víctima los ejecuta como HTML o JavaScript **con el origen del sitio**: el script lee la página y actúa como el usuario. Variantes: **stored**, **reflected** y **DOM-based** (un sink del cliente como `innerHTML`).
+Cuando un usuario escribe un comentario en una web y ese comentario aparece en la página que ven otros, el navegador de cada lector tiene que decidir si lo que recibe es texto o es una orden. Si la aplicación lo imprimió sin tratarlo, el navegador lo interpreta como HTML y, si trae un script, lo ejecuta. Eso es **XSS** (*cross-site scripting*): la aplicación imprime datos no confiables sin codificarlos para su contexto y el navegador de la víctima los ejecuta como HTML o JavaScript **con el origen del sitio** (esquema, host y puerto). Por eso el script puede leer la página y actuar como el usuario.
+
+Hay tres variantes. En **stored**, el dato malicioso queda guardado en la base de datos y se sirve a todos. En **reflected**, viaja en la petición y vuelve en la respuesta. Y en **DOM-based**, el fallo está en el JavaScript del cliente, en un sink como `innerHTML`.
 
 > [!ANALOGY] Las comillas de una cita
 > En un periódico, la cita va entre comillas y nadie confunde las palabras del entrevistado con las del diario. **Output encoding** es entrecomillar los datos, pero cada "idioma" tiene sus comillas: entidades en HTML (`&lt;`), *percent-encoding* en una URL (`%3C`), escapes Unicode en JavaScript (`\u003c`).
 > *Dónde se rompe:* dentro de un `<script>`, un `onclick` o un `style` no hay comillas fiables: ahí la regla es **no poner datos**.
 
 > [!HOW] Por qué el patrón es débil
-> 1. El navegador analiza el HTML, donde `<`, `>`, `"`, `'` y `&` son estructurales.
-> 2. Un dato con esos caracteres sin codificar **cambia el modo** del parser: abre una etiqueta, cierra un atributo, empieza un script.
-> 3. El encoding los convierte en su forma literal **para ese contexto**, y se aplica **al imprimir**, cuando se conoce el contexto.
+> 1. El navegador recibe el HTML y lo analiza. En ese lenguaje, los caracteres `<`, `>`, `"`, `'` y `&` son **estructurales**: abren etiquetas, cierran atributos o inician entidades.
+> 2. Si un dato que los contiene se imprime sin codificar, **cambia el modo** del parser: abre una etiqueta, cierra un atributo o empieza un script, y lo que era un dato pasa a ser estructura.
+> 3. El **encoding** convierte esos caracteres en su forma literal **para ese contexto** (en HTML no se codifica igual que en una URL). Se aplica **al imprimir**, porque solo en ese momento sabes en qué contexto va a caer el dato.
 
 ![Output encoding según el contexto: un mismo dato, seis sinks y la regla de cada uno](../shared/img/w11b-output-encoding-contextos.svg)
 
@@ -122,7 +130,7 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 > ```
 > Busca la "salida cruda" de cada motor: `<%- %>` (EJS), `{{{ }}}` (Handlebars), `|safe` (Jinja2), `Html.Raw()` (Razor), `dangerouslySetInnerHTML` (React), `v-html` (Vue). Para HTML enriquecido, un **sanitizer** con allow list (DOMPurify).
 
-**Mitigaciones:** principal, **output encoding** por contexto (auto-escaping). Complementarias (defense-in-depth): **Content-Security-Policy** con nonces, cookies `HttpOnly` e **input validation** de los campos con formato conocido.
+**Mitigaciones:** la principal es el **output encoding** por contexto, que los motores modernos hacen solo mediante el auto-escaping. Las complementarias (defense-in-depth) son la **Content-Security-Policy** (una cabecera que limita de dónde puede ejecutarse JavaScript) con nonces, las cookies `HttpOnly` (que el script no puede leer) y la **input validation** de los campos con formato conocido.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...comments posted by users **execute script in other users' browsers**"* → stored XSS → **output encoding**.
@@ -139,7 +147,7 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 
 ## 3. Autoridad prestada: confused deputy, CSRF y SSRF {#deputy}
 
-**La idea en una frase:** un **deputy** es un componente con autoridad propia (permisos, las cookies del usuario, una posición en la red) que actúa a petición de otro; se **confunde** cuando usa *su* autoridad para algo que el solicitante no podría hacer. CSRF y SSRF son casos particulares.
+¿Qué pasa cuando alguien con permisos actúa a petición de otro que no los tiene, y no comprueba si ese otro tiene derecho a lo que pide? Ese alguien es un **deputy** (*delegado*): un componente con autoridad propia (permisos, las cookies del usuario, una posición en la red) que actúa a petición de otro. Se **confunde** cuando usa *su* autoridad para algo que el solicitante no podría hacer por sí mismo. CSRF y SSRF son casos particulares de este mismo patrón.
 
 > [!ANALOGY] El mensajero con llave maestra
 > Si cualquiera puede darle al mensajero una nota "lleva esto al despacho de dirección" y él la cumple sin preguntar quién la manda, cualquier visitante usa la llave maestra sin tenerla.
@@ -147,7 +155,7 @@ Un hallazgo **SAST** (*static application security testing*, [semana 04](../sema
 
 ### 3.1 Confused deputy {#confused-deputy}
 
-El término viene de Norm Hardy (1988): un compilador con permiso para escribir en el archivo de facturación dejaba al usuario elegir el archivo de salida, y un usuario eligió el de facturación. Tres condiciones: el deputy tiene una autoridad que el solicitante no tiene, el solicitante **elige el objeto** y el deputy **no comprueba** su derecho sobre él.
+El término viene de Norm Hardy (1988). Un compilador tenía permiso para escribir en el archivo de facturación, dejaba al usuario elegir el archivo de salida, y un usuario eligió justo el de facturación. De ahí salen las tres condiciones del patrón: el deputy tiene una autoridad que el solicitante no tiene, el solicitante **elige el objeto** y el deputy **no comprueba** su derecho sobre él.
 
 ```python Inseguro: el servicio usa SU credencial sobre el objeto que elige el usuario
 @app.get("/documents/<doc_id>")
@@ -164,7 +172,7 @@ def get_document(doc_id):
     return storage.read(doc.path, credentials=DOCS_READONLY_CREDS)
 ```
 
-En la nube: si el rol que asume un proveedor SaaS solo confía en "la cuenta del proveedor", otro cliente podría lograr que el proveedor use **tu** rol. AWS lo evita con un **external ID** único por cliente (y con `aws:SourceArn` o `aws:SourceAccount` para sus servicios):
+El mismo patrón aparece entre cuentas de la nube. Muchos proveedores SaaS acceden a tu cuenta asumiendo un rol IAM que tú creas. Si ese rol solo confía en "la cuenta del proveedor", otro cliente del mismo proveedor podría lograr que el proveedor use **tu** rol. AWS lo evita con un **external ID**, un valor único por cliente que el proveedor debe presentar al asumir el rol (y con `aws:SourceArn` o `aws:SourceAccount` para sus propios servicios). Fíjate en la condición del ejemplo:
 
 ```json Trust policy de un rol asumido por un proveedor SaaS
 {
@@ -175,11 +183,13 @@ En la nube: si el rol que asume un proveedor SaaS solo confía en "la cuenta del
 }
 ```
 
-Un **agente de IA** que obedece instrucciones escondidas en un documento es otro deputy confundido: sus herramientas deben actuar con los permisos del usuario y pedir aprobación humana para lo sensible ([semana 03](../semana-03-grc-threat/teoria.md)). **Mitigaciones:** autorizar cada objeto con la identidad del solicitante (*complete mediation*), **least privilege** del deputy y credenciales de alcance limitado (*valet key*).
+Un **agente de IA** que obedece instrucciones escondidas en un documento es otro deputy confundido: sus herramientas deben actuar con los permisos del usuario y pedir aprobación humana para lo sensible ([semana 03](../semana-03-grc-threat/teoria.md)).
+
+**Mitigaciones:** autorizar cada objeto con la identidad del solicitante (*complete mediation*), aplicar **least privilege** al deputy y usar credenciales de alcance limitado (*valet key*).
 
 ### 3.2 Cross-site request forgery (CSRF) {#csrf}
 
-**Qué es y por qué importa:** una web ajena hace que el navegador de la víctima envíe una petición a tu aplicación con las cookies de sesión adjuntas; el navegador es el deputy. El atacante no ve la respuesta, pero provoca **acciones que cambian estado** (cambiar el email, transferir).
+Estás conectado a tu banco en una pestaña y abres otra con una página ajena. Esa página consigue que tu navegador envíe una petición a tu banco, y como el navegador adjunta las cookies de sesión a cualquier petición hacia ese sitio, sin importar quién la iniciara, el banco la acepta como tuya. Eso es **CSRF** (*cross-site request forgery*): el navegador es el deputy. El atacante no ve la respuesta, pero provoca **acciones que cambian estado**, como cambiar el email o hacer una transferencia.
 
 ```python Inseguro: la cookie de sesión basta para cambiar el email
 @app.post("/account/email")
@@ -195,11 +205,13 @@ def change_email(): ...
 # Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax
 ```
 
-**Por qué funciona:** el **anti-CSRF token** (*synchronizer token pattern*) es un valor impredecible ligado a la sesión que solo tu página conoce, porque la **same-origin policy** impide que otra web lo lea. **SameSite=Lax/Strict** evita que el navegador adjunte la cookie a peticiones iniciadas desde otro sitio. Complementos: comprobar `Origin` o `Sec-Fetch-Site`, reautenticar lo crítico y no cambiar estado con `GET`. Un XSS anula el token, porque corre en tu origen.
+**Por qué funciona.** El **anti-CSRF token** (*synchronizer token pattern*) es un valor impredecible, ligado a la sesión, que solo tu página conoce, porque la **same-origin policy** del navegador impide que otra web lo lea. Una petición forjada no puede incluirlo y el servidor la rechaza. La cookie **SameSite=Lax/Strict** va por otro camino: evita que el navegador adjunte la cookie a peticiones iniciadas desde otro sitio.
+
+Como complementos, comprueba `Origin` o `Sec-Fetch-Site`, reautentica las acciones críticas y no cambies estado con `GET`. Un XSS anula el token, porque el script corre en tu origen y puede leerlo.
 
 ### 3.3 Server-side request forgery (SSRF) {#ssrf}
 
-**Qué es y por qué importa:** el servidor descarga una URL que elige el usuario; como la petición sale **del servidor**, alcanza la red interna, paneles de administración o el **metadata service** de la nube con su posición de red y sus credenciales.
+Muchas aplicaciones descargan una URL por ti: previsualizar un enlace, importar una imagen, comprobar un webhook. Si esa URL la elige el usuario, aparece el **SSRF** (*server-side request forgery*). La petición sale **del servidor**, no del navegador, así que alcanza la red interna, los paneles de administración o el **metadata service** de la nube (el servicio que entrega a la instancia información y credenciales temporales de su rol), con la posición de red y las credenciales del servidor.
 
 ```python Inseguro: descarga cualquier URL que indique el usuario
 @app.post("/preview")
@@ -224,7 +236,7 @@ def preview():
     return extract_title(r.text)
 ```
 
-**Por qué funciona:** el **allow list** de destinos obliga a encajar en lo previsto, mientras que un deny list ("localhost") falla ante otras formas de escribir una dirección interna. Resolver una vez y conectar a esa IP cierra la ventana entre validar y usar (un TOCTOU, [§5.2](#toctou)), y sin redirecciones nadie te reenvía a un destino interno. Defense-in-depth: salida por un proxy sin acceso a rangos internos, **IMDSv2** ([semana 06](../semana-06-arch-cloud-zt/teoria.md#imds)) y **least privilege** del rol.
+**Por qué funciona:** el **allow list** de destinos obliga a encajar en lo previsto, mientras que un deny list ("localhost") falla ante las otras formas de escribir una dirección interna. Resolver el nombre una vez y conectar a esa IP cierra la ventana entre validar y usar, que es un TOCTOU ([§5.2](#toctou)), y sin redirecciones nadie te reenvía a un destino interno. Como defense-in-depth, saca el tráfico por un proxy sin acceso a rangos internos, exige **IMDSv2** ([semana 06](../semana-06-arch-cloud-zt/teoria.md#imds)) y aplica **least privilege** al rol.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...a user clicked a link and **their email address was changed**"* → **CSRF** → *anti-CSRF tokens*, *SameSite cookies*.
@@ -240,7 +252,7 @@ def preview():
 
 ## 4. Memoria: unsafe memory utilization, overflows y deprecated functions {#memoria}
 
-**La idea en una frase:** C y C++ no comprueban los límites de la memoria. **Unsafe memory utilization** agrupa los errores resultantes: salir de un buffer (**overflow**), usar memoria liberada (**use-after-free**), liberarla dos veces (**double free**) o leerla sin inicializar. Van del cuelgue a la ejecución de código: Microsoft y Chromium han publicado que en torno al 70 % de sus vulnerabilidades graves son de memoria.
+En C y C++ nadie vigila los límites de la memoria por ti: si le dices al programa que copie 40 bytes en un hueco de 16, lo hace. La **unsafe memory utilization** agrupa los errores que resultan de ahí: salir de un buffer (**overflow**), usar memoria ya liberada (**use-after-free**), liberarla dos veces (**double free**) o leerla sin inicializar. Las consecuencias van del cuelgue a la ejecución de código, y por eso pesan tanto: Microsoft y Chromium han publicado que en torno al 70 % de sus vulnerabilidades graves son de memoria.
 
 > [!ANALOGY] El aparcacoches que no cuenta
 > Un buffer son 16 plazas reservadas; `strcpy` aparca todos los coches que llegan sin contar, y el 17 ocupa la plaza del vecino, que quizá guardaba la "dirección de retorno" de la función.
@@ -249,9 +261,9 @@ def preview():
 ### 4.1 Overflows {#overflows}
 
 > [!HOW] Por qué el patrón es débil
-> 1. Se copia en un buffer fijo (`char name[16]`) un dato cuya longitud decide el usuario, **sin comprobar el destino** (`strcpy`, `strcat`, `sprintf`, `gets`).
-> 2. Lo que sobra pisa la memoria contigua: variables, metadatos del heap o la dirección de retorno.
-> 3. **Integer overflow**: `count * size` supera el máximo del tipo y "da la vuelta"; se reserva poco, se copia mucho.
+> 1. Se copia, en un buffer de tamaño fijo (`char name[16]`), un dato cuya longitud decide el usuario, **sin comprobar el destino** (`strcpy`, `strcat`, `sprintf`, `gets`).
+> 2. Lo que sobra no desaparece: pisa la memoria contigua, que puede contener otras variables, metadatos del heap o la dirección de retorno (el punto al que la función volverá al terminar).
+> 3. El **integer overflow** llega por otro camino. El cálculo `count * size` supera el máximo del tipo y "da la vuelta" a un número pequeño, así que se reserva poca memoria y luego se copia mucha.
 
 > [!REAL] Inseguro vs corregido (C)
 > ```c Inseguro: copia sin límite (CWE-120)
@@ -278,7 +290,7 @@ def preview():
 
 ### 4.2 Otros usos inseguros de memoria {#unsafe-memory}
 
-Un **use-after-free** (CWE-416) o un **double free** (CWE-415) delatan una propiedad confusa: no está claro **quién** libera cada objeto.
+Un **use-after-free** (CWE-416) es seguir usando un objeto cuya memoria ya devolviste, como seguir usando la llave de una taquilla que ya entregaste. Un **double free** (CWE-415) es devolverla dos veces. En ambos casos el síntoma de fondo es el mismo: no está claro **quién** es dueño de cada objeto y quién debe liberarlo.
 
 ```c Use-after-free (CWE-416) y su corrección
 free(session);
@@ -289,11 +301,13 @@ free(session);
 session = NULL;                   /* ...y anular el puntero */
 ```
 
-**Mitigaciones:** **memory-safe functions** (APIs que reciben el tamaño, aritmética comprobada, un único dueño por objeto, `std::unique_ptr` en C++) y, para el código nuevo, **memory-safe languages** (Rust, Go, Java, C#), como recomiendan CISA y la NSA. *Stack canaries*, `_FORTIFY_SOURCE`, **ASLR** y **DEP/NX** no corrigen el fallo: dificultan explotarlo (defense-in-depth). En pruebas, **fuzzing** con AddressSanitizer.
+**Mitigaciones:** la corrección real son las **memory-safe functions** (APIs que reciben el tamaño, aritmética comprobada, un único dueño por objeto, `std::unique_ptr` en C++) y, para el código nuevo, los **memory-safe languages** (Rust, Go, Java, C#), como recomiendan CISA y la NSA.
+
+Otras defensas no corrigen el fallo, sino que dificultan explotarlo (defense-in-depth): los *stack canaries* (un valor centinela colocado antes de la dirección de retorno, que se comprueba al salir de la función), `_FORTIFY_SOURCE`, **ASLR** (colocar el programa en direcciones aleatorias) y **DEP/NX** (marcar la memoria de datos como no ejecutable). En las pruebas, el **fuzzing** (alimentar al programa con entradas malformadas en masa) con AddressSanitizer destapa estos errores antes de producción.
 
 ### 4.3 Deprecated functions {#deprecated}
 
-**Qué es y por qué importa:** una API marcada como obsoleta por insegura o por tener sustituta. Usarla mantiene el riesgo y, cuando la eliminen, te ata a versiones antiguas.
+¿Qué hacer con una función que ya sabemos que es peligrosa? Los fabricantes la marcan como obsoleta (*deprecated*) por insegura o porque existe una sustituta mejor. Seguir usándola mantiene el riesgo y, cuando por fin la eliminen, te ata a versiones antiguas. Esta tabla recoge las más típicas con su sustituta; si en el examen ves una de la columna izquierda, la respuesta es la de la derecha.
 
 | Obsoleta o prohibida | Problema | Sustituta |
 |---|---|---|
@@ -303,7 +317,7 @@ session = NULL;                   /* ...y anular el puntero */
 | `new Buffer(n)` (Node.js) | en versiones antiguas, memoria sin inicializar | `Buffer.alloc(n)` |
 | funciones `mysql_*` (eliminadas en PHP 7) | sin consultas preparadas | PDO o mysqli con parámetros |
 
-Se previene con avisos del compilador tratados como errores (`-Werror=deprecated-declarations`) y reglas SAST que bloquean la lista.
+Se previene con avisos del compilador tratados como errores (`-Werror=deprecated-declarations`) y con reglas SAST que bloquean la lista de funciones prohibidas en el pipeline, de modo que nadie pueda reintroducirlas.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...**crashes when it receives an unusually long input**"*, *"...copies input into a **fixed-size buffer**"* → **buffer overflow** → *bounds checking*, *memory-safe functions*.
@@ -321,7 +335,7 @@ Se previene con avisos del compilador tratados como errores (`-Werror=deprecated
 
 ### 5.1 Race conditions {#race}
 
-**La idea en una frase:** hay una **race condition** cuando el resultado depende del orden, que nadie controla, en que hilos o peticiones acceden a un recurso compartido; el caso típico es **leer → decidir → escribir** en pasos separados.
+Dos clientes canjean la misma tarjeta regalo en el mismo milisegundo, y ambos consiguen gastar el saldo completo. Eso es una **race condition**: el resultado depende del orden, que nadie controla, en que hilos o peticiones acceden a un recurso compartido. El caso típico es el patrón de leer, decidir y escribir en pasos separados, porque entre un paso y otro otra petición puede colarse.
 
 > [!ANALOGY] Dos cajeros y una libreta
 > Dos cajeros leen a la vez "saldo 100", cada uno paga 100 y anota "saldo 0": el banco pagó 200. Los dos comprobaron, pero comprobar y anotar no fue un solo gesto.
@@ -346,23 +360,23 @@ Se previene con avisos del compilador tratados como errores (`-Werror=deprecated
 >             raise InsufficientFunds()           # el saldo ya lo gastó otra petición
 >     ship_order()
 > ```
-> **Por qué funciona:** comprobación y escritura van en una sentencia que el motor ejecuta de forma atómica, bloqueando la fila. Alternativas: `SELECT ... FOR UPDATE`, bloqueo optimista con una columna de versión e **idempotency keys**.
+> **Por qué funciona:** la comprobación y la escritura van en una sola sentencia, que el motor ejecuta de forma atómica bloqueando la fila: la segunda petición ve ya el saldo descontado y falla limpiamente. Las alternativas son `SELECT ... FOR UPDATE`, el bloqueo optimista con una columna de versión y las **idempotency keys** (una clave que hace que repetir la misma petición no la ejecute dos veces).
 
-Dentro de un proceso, el estado compartido entre hilos se protege con **thread-safe functions** ([§9.1](#safe-functions)), *locks* u objetos inmutables.
+Dentro de un mismo proceso, el estado compartido entre hilos se protege con **thread-safe functions** ([§9.1](#safe-functions)), con *locks* (candados que dejan pasar a un hilo cada vez) o con objetos inmutables.
 
 ### 5.2 Time of check, time of use (TOCTOU) {#toctou}
 
-**La idea en una frase:** en un **TOCTOU** el programa **comprueba** un recurso (permisos, IP de destino, firma) y después lo **usa por su nombre**; si entretanto el nombre apunta a otro objeto, la comprobación no vale para lo que se usa.
+Comprobar algo y usarlo no son el mismo gesto, y entre ambos el mundo puede cambiar. En un **TOCTOU** (*time of check, time of use*) el programa **comprueba** un recurso (permisos, IP de destino, firma) y después lo **usa por su nombre**. Si entretanto ese nombre apunta a otro objeto, la comprobación ya no vale para lo que se está usando.
 
 > [!ANALOGY] La caja del mostrador
 > Revisas una caja, la dejas en el mostrador y al volver te llevas "la caja con esa etiqueta"; si alguien cambió las etiquetas, te llevas otra. Lo seguro es **no soltar la caja** (un descriptor abierto) o revisarla y llevártela **en el mismo gesto** (una operación atómica).
 > *Dónde se rompe:* tú notarías el cambio; el sistema operativo resuelve el nombre de nuevo cada vez.
 
 > [!HOW] La ventana, paso a paso
-> 1. **t1 (check):** un programa privilegiado pregunta con `access(path, W_OK)` si el **usuario real** puede escribir en ese **nombre**.
-> 2. **Ventana:** pasan microsegundos o milisegundos.
-> 3. **t2 (use):** `open(path, O_WRONLY)` resuelve el nombre **otra vez**, con los privilegios del programa; si ahora apunta a otro objeto, escribe en algo que nunca comprobó.
-> 4. **Corrección:** abrir una sola vez, con los privilegios del usuario y sin seguir enlaces, y comprobar el **descriptor** (`fstat`).
+> 1. **t1 (check):** un programa privilegiado pregunta con `access(path, W_OK)` si el **usuario real** puede escribir en ese **nombre** de archivo.
+> 2. **Ventana:** pasan microsegundos o milisegundos. Es poco, pero alguien que lo repita muchas veces la acaba aprovechando.
+> 3. **t2 (use):** `open(path, O_WRONLY)` resuelve el nombre **otra vez**, ahora con los privilegios del programa. Si el nombre apunta a otro objeto, el programa escribe en algo que nunca comprobó.
+> 4. **Corrección:** abrir una sola vez, con los privilegios del usuario y sin seguir enlaces, y comprobar el **descriptor** (`fstat`), que ya no cambia de objeto.
 
 ![TOCTOU: la ventana entre comprobar y usar, y la versión que opera siempre sobre el mismo descriptor](../shared/img/w11b-toctou-ventana.svg)
 
@@ -382,7 +396,7 @@ Dentro de un proceso, el estado compartido entre hilos se protege con **thread-s
 > write(fd, data, len);                    /* se escribe en el objeto comprobado */
 > ```
 
-También ocurre al verificar la firma de un instalador y ejecutarlo luego por su ruta desde una carpeta escribible por otros. **Mitigaciones:** **atomic functions** que comprueban y actúan en un paso (`open` con `O_CREAT|O_EXCL`, `mkstemp`, `rename`, `UPDATE ... WHERE`), trabajar sobre el **handle**, **least privilege** y directorios que nadie más pueda escribir.
+El mismo patrón aparece al verificar la firma de un instalador y ejecutarlo luego por su ruta desde una carpeta que otros pueden escribir. **Mitigaciones:** las **atomic functions** comprueban y actúan en un solo paso (`open` con `O_CREAT|O_EXCL`, `mkstemp`, `rename`, `UPDATE ... WHERE`); trabajar sobre el **handle** (el descriptor ya abierto) en lugar de sobre el nombre; **least privilege**; y directorios que nadie más pueda escribir.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...**checks the file permissions and then opens the file**"*, *"...a symbolic link was **swapped**"* → **TOCTOU** → *atomic operations*, *check the opened handle*.
@@ -397,7 +411,7 @@ También ocurre al verificar la firma de un instalador y ejecutarlo luego por su
 
 ## 6. Insecure deserialization {#deserialization}
 
-**La idea en una frase:** **deserialization** reconstruye un objeto a partir de bytes. Los formatos nativos (`ObjectInputStream`, `pickle`, `unserialize`, `BinaryFormatter`) deciden **qué clases instanciar** y ejecutan su lógica al cargar: si los bytes vienen de un atacante, él elige qué código corre **antes** de que puedas validar nada.
+**Deserialization** es reconstruir un objeto a partir de bytes. Un objeto serializado es una secuencia de bytes (en Java, Python o .NET, un formato propio de cada plataforma) que describe la clase y los valores de sus campos; suele viajar en una cookie, un campo oculto o el cuerpo de una petición, a menudo en Base64. El problema es que los formatos nativos (`ObjectInputStream`, `pickle`, `unserialize`, `BinaryFormatter`) deciden **qué clases instanciar** y ejecutan su lógica al cargar. Si los bytes vienen de un atacante, él elige qué código corre **antes** de que puedas validar nada.
 
 > [!ANALOGY] El mueble que se monta solo
 > JSON es una lista de piezas: tú decides cómo montarlas. Un objeto serializado nativo es un kit que se monta solo al abrir la caja; si viene de un desconocido, abrirla ya es el riesgo.
@@ -420,7 +434,7 @@ También ocurre al verificar la firma de un instalador y ejecutarlo luego por su
 > ```
 > La documentación de Python advierte que `pickle` no es seguro con datos no confiables. Mejor diseño aún: guardar el carrito en el servidor y enviar solo un identificador.
 
-**Por qué funciona:** un formato de **solo datos** no puede decir "instancia esta clase", y el esquema (**input validation**) fija campos y tipos. Si el nativo es inevitable: **HMAC** o firma verificados **antes** de cargar, **allow list** de clases (`ObjectInputFilter` en Java) y **least privilege**. En YAML, `yaml.safe_load`; en .NET, Microsoft retiró `BinaryFormatter` en .NET 9.
+**Por qué funciona:** un formato de **solo datos** no puede decir "instancia esta clase", y el esquema (**input validation**) fija los campos y tipos permitidos. Si el formato nativo es inevitable, hay tres defensas: un **HMAC** (un código que prueba que nadie alteró los bytes) o una firma, verificados **antes** de cargar; una **allow list** de clases (`ObjectInputFilter` en Java); y **least privilege**. En YAML usa `yaml.safe_load`; en .NET, Microsoft retiró `BinaryFormatter` en .NET 9.
 
 > [!EXAM] Cómo lo verás en inglés
 > *"...the application **accepts serialized Java objects** from clients"* → BEST: *"use a data-only format such as JSON with schema validation"*; si no se puede, *"allow list of classes"* o *"verify an HMAC before deserializing"*.
@@ -432,7 +446,9 @@ También ocurre al verificar la firma de un instalador y ejecutarlo luego por su
 
 ### 7.1 Unsecure configuration {#unsecure-config}
 
-**Qué es y por qué importa:** código correcto, despliegue inseguro: valores por defecto, depuración activa, permisos amplios o servicios que nadie apagó, muy frecuente en la nube. **Se reconoce** por el modo *debug* en producción (trazas y variables en la página de error; el depurador de Werkzeug ofrece una consola interactiva), cuentas por defecto, listado de directorios, CORS abierto **con credenciales** y consolas de administración expuestas.
+Imagina que desarrollas una aplicación impecable y la despliegas con el modo de depuración encendido, la cuenta de administrador con su contraseña de fábrica y la consola de administración abierta a Internet. El código estaba bien; el **despliegue**, no. Eso es una **unsecure configuration**, y es muy frecuente en la nube, donde un solo ajuste en un panel puede exponer un servicio entero.
+
+Se reconoce por señales muy concretas: el modo *debug* en producción (la página de error enseña trazas y variables, y el depurador de Werkzeug llega a ofrecer una consola interactiva), las cuentas por defecto, el listado de directorios y las consolas de administración expuestas. Otra señal típica es el **CORS** abierto **con credenciales**. CORS (*Cross-Origin Resource Sharing*) es el mecanismo con el que un servidor le dice al navegador qué otros orígenes pueden leer sus respuestas; si lo abres a todos y además permites cookies, cualquier web ajena puede leer lo que tu usuario ve, como muestra el ejemplo.
 
 ```python Inseguro: settings.py de producción (Django)
 DEBUG = True                          # páginas de error con trazas y variables
@@ -448,14 +464,14 @@ CORS_ALLOWED_ORIGINS = ["https://app.example.com"]   # allow list explícita
 CORS_ALLOW_CREDENTIALS = True
 ```
 
-**Mitigaciones:** **secure baseline** (CIS Benchmarks, STIG) aplicada como código, detección de *drift* (CSPM), **least functionality**, **fail secure** en los errores (mensaje genérico fuera, detalle en el log) y escaneo del IaC en el pipeline.
+Para arreglarlo se empieza por una **secure baseline**: una configuración de referencia endurecida (CIS Benchmarks, STIG) que se aplica como código, de modo que cada despliegue nazca igual. Después se añade la detección de *drift* (CSPM, *cloud security posture management*), que avisa cuando algo se aparta de esa referencia; **least functionality**; **fail secure** en los errores, con mensaje genérico hacia fuera y detalle solo en el log; y el escaneo del IaC (*infrastructure as code*) dentro del pipeline.
 
 ### 7.2 Embedded secrets, secrets management y key rotation {#embedded-secrets}
 
-**Qué es y por qué importa:** contraseñas, claves de API o claves privadas escritas en el código, en configuración versionada, en imágenes o en el JavaScript del navegador. Quien vea el repositorio, una copia, un log del build o el binario las tiene, y no caducan solas.
+Un desarrollador necesita probar contra la base de datos, escribe la contraseña en el código "solo un momento" y hace commit. Desde ese instante vive en el historial de Git, en cada clon, en cada copia de seguridad y en cada log del build. Eso es un **embedded secret**: una contraseña, una clave de API o una clave privada escrita en el código, en configuración versionada, en una imagen o en el JavaScript que descarga el navegador. Quien vea el repositorio, una copia, un log o el binario la tiene, y la credencial no caduca sola.
 
 > [!ANALOGY] La llave debajo del felpudo
-> Si alguna vez estuvo ahí, supón que alguien la copió aunque ya no esté: **cambias la cerradura** (rotas la credencial).
+> Dejar la llave debajo del felpudo. Aunque mañana la retires, si alguna vez estuvo ahí debes suponer que alguien la copió. La respuesta no es esconderla mejor, sino **cambiar la cerradura**: rotar la credencial.
 > *Dónde se rompe:* una llave copiada a veces deja rastro; una clave copiada de un repositorio, no.
 
 ```python Inseguro: credenciales en el código (CWE-798; claves de ejemplo de la documentación de AWS)
@@ -477,11 +493,13 @@ conn = psycopg2.connect(host=db["host"], user=db["username"], password=db["passw
 > 3. **Sacarlo del código**: gestor de secretos o, mejor, identidad de la carga (rol IAM, *managed identity*, OIDC).
 > 4. **Prevenir**: *hooks* de pre-commit, **secret scanning** y *push protection*.
 
-**Secrets management**: un almacén central (Vault, AWS Secrets Manager, Azure Key Vault) cifrado con KMS o HSM, acceso por la identidad de cada carga, auditoría de lecturas y, si se puede, **secretos dinámicos** de vida corta. **Key rotation**: sustituir claves periódicamente y ante eventos, lo que acorta la vida útil de un secreto robado. Diseña para rotar: dos versiones válidas durante el cambio y rotación automatizada.
+La solución tiene dos piezas. **Secrets management** es un almacén central (Vault, AWS Secrets Manager, Azure Key Vault) cifrado con KMS (*key management service*) o con un HSM (*hardware security module*, un dispositivo que protege las claves). En la práctica, la aplicación arranca, se autentica ante el almacén con la identidad de su carga, pide el secreto y lo usa; el acceso queda auditado y, si se puede, los **secretos son dinámicos** y de vida corta.
+
+La otra pieza es la **key rotation**: sustituir las claves periódicamente y ante eventos como una sospecha de fuga. Así, un secreto robado deja de servir pronto. Diseña pensando en rotar: mantén dos versiones válidas durante el cambio y automatiza el proceso para que no dependa de que alguien se acuerde.
 
 ### 7.3 Weak ciphers {#weak-ciphers}
 
-**Qué es y por qué importa:** algoritmos, modos, claves o protocolos que ya no dan la seguridad prevista: SSL y TLS 1.0/1.1 (retirados por RFC 8996), RC4 (prohibido en TLS por RFC 7465), DES y 3DES, el intercambio RSA estático (sin **forward secrecy**), ECB, MD5 o SHA-1 en firmas y RSA de menos de 2048 bits.
+Los algoritmos criptográficos envejecen: se descubren ataques o el cálculo se abarata hasta que romperlos es práctico. Un **weak cipher** es un algoritmo, modo, clave o protocolo que ya no da la seguridad prevista. La lista que debes reconocer es esta: SSL y TLS 1.0/1.1 (retirados por RFC 8996), RC4 (prohibido en TLS por RFC 7465), DES y 3DES, el intercambio RSA estático, que carece de **forward secrecy** (si hoy roban la clave del servidor, también se podrían descifrar las sesiones grabadas en el pasado), el modo ECB (cifra cada bloque igual, así que los patrones del texto original se ven en el cifrado), MD5 o SHA-1 en firmas y RSA de menos de 2048 bits.
 
 > [!REAL] Inseguro vs corregido
 > ```java Inseguro: DES en modo ECB
@@ -504,11 +522,11 @@ conn = psycopg2.connect(host=db["host"], user=db["username"], password=db["passw
 > ```
 > Validación: `openssl s_client -connect portal.example.com:443 -tls1_1` debe fallar en el handshake.
 
-**Por qué funciona:** **ECDHE** da forward secrecy y las suites **AEAD** (AES-GCM, ChaCha20-Poly1305) cifran y autentican a la vez; TLS 1.3 elimina el resto. Mitigaciones del temario: **encryption** con algoritmos vigentes (NIST SP 800-52 Rev. 2) y **crypto agility**, con un inventario criptográfico ([semana 10](../semana-10-eng-crypto/teoria.md)). Si un cliente *legacy* solo habla TLS 1.0, **aíslalo** en un endpoint propio en vez de debilitar a todos.
+**Por qué funciona:** **ECDHE** (*Elliptic Curve Diffie-Hellman Ephemeral*) negocia una clave de sesión nueva en cada conexión, y eso da forward secrecy. Las suites **AEAD** (*authenticated encryption with associated data*: AES-GCM, ChaCha20-Poly1305) cifran y autentican a la vez, de modo que nadie puede alterar el mensaje sin que se note; TLS 1.3 elimina todo lo demás. Las mitigaciones del temario son **encryption** con algoritmos vigentes (NIST SP 800-52 Rev. 2) y **crypto agility**, la capacidad de cambiar de algoritmo sin rehacer el sistema, apoyada en un inventario criptográfico ([semana 10](../semana-10-eng-crypto/teoria.md)). Si un cliente *legacy* solo habla TLS 1.0, **aíslalo** en un endpoint propio en lugar de debilitar a todos los demás.
 
 ### 7.4 Directory service misconfiguration {#directory-service}
 
-**Qué es y por qué importa:** el directorio (Active Directory, OpenLDAP) decide quién es quién, así que su mala configuración debilita a toda la organización: *binds* LDAP en claro o sin firma, *bind* anónimo, ACL amplias, cuentas de servicio en *Domain Admins* y delegación sin restricciones.
+Cuando un usuario inicia sesión en la red de una empresa, alguien tiene que decir quién es y a qué pertenece. Ese alguien es el directorio (Active Directory, OpenLDAP), al que las aplicaciones consultan mediante **LDAP** (*Lightweight Directory Access Protocol*). Como el directorio decide quién es quién, su mala configuración debilita a toda la organización. Las señales típicas son los *binds* LDAP (el inicio de sesión de la aplicación en el directorio) en claro o sin firma, el *bind* anónimo, las ACL (listas de control de acceso) demasiado amplias, las cuentas de servicio dentro de *Domain Admins* y la delegación sin restricciones.
 
 ```python Inseguro: bind simple en claro, cuenta privilegiada y filtro concatenado
 conn = ldap.initialize("ldap://dc01.corp.example:389")
@@ -523,7 +541,7 @@ flt = "(sAMAccountName=%s)" % ldap.filter.escape_filter_chars(username)   # esca
 conn.search_s(BASE, ldap.SCOPE_SUBTREE, flt, ["displayName", "mail"])
 ```
 
-En el servidor: exigir **LDAP signing** y **channel binding** (Microsoft ADV190023) o LDAPS, usando el evento **2889** del registro *Directory Service* para localizar a los clientes que aún no firman; desactivar el *bind* anónimo; **gMSA** para las cuentas de servicio (el dominio rota su contraseña); y revisar periódicamente ACL y grupos privilegiados. Mitigaciones del temario: least privilege, encryption, key rotation e input validation.
+Las correcciones en el servidor son cuatro. Primero, exigir **LDAP signing** y **channel binding** (Microsoft ADV190023) o LDAPS (LDAP sobre TLS), usando el evento **2889** del registro *Directory Service* para localizar a los clientes que aún no firman. Segundo, desactivar el *bind* anónimo. Tercero, usar **gMSA** (*group managed service account*) para las cuentas de servicio, de modo que el propio dominio rote su contraseña. Y cuarto, revisar periódicamente las ACL y los grupos privilegiados. Las mitigaciones del temario que se aplican aquí son least privilege, encryption, key rotation e input validation.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...API keys were **committed to a public repository**"* → FIRST **revoke/rotate**, luego **secrets management**.
@@ -533,7 +551,7 @@ En el servidor: exigir **LDAP signing** y **channel binding** (Microsoft ADV1900
 
 > [!TRAP] Distractores típicos
 > - "Delete the secret in a new commit" o "make the repository private": primero se **rota**.
-> - "Use a larger RSA key" no arregla un protocolo débil; "enable HSTS" no elige suites; "change the LDAP port" es oscuridad.
+> - "Use a larger RSA key" no arregla un protocolo débil; "enable HSTS" no elige suites; "change the LDAP port" es seguridad por oscuridad.
 
 > [!QUIZ] Proponen mover las credenciales a un `.env` que también se sube al repositorio. ¿Qué contestas?
 > Que sigue siendo un *embedded secret*. El `.env` solo puede vivir en el entorno de ejecución; lo correcto es un **gestor de secretos** o la **identidad de la carga**, con rotación.
@@ -542,7 +560,7 @@ En el servidor: exigir **LDAP signing** y **channel binding** (Microsoft ADV1900
 
 ### 8.1 Outdated/unpatched software and libraries {#outdated}
 
-**Qué es y por qué importa:** software con vulnerabilidades **publicadas** y parche disponible; la vía de entrada más común, porque el análisis ya está hecho. Casi todo lo que despliegas son **dependencias** directas y **transitivas**: con Log4Shell (CVE-2021-44228, diciembre de 2021) muchas organizaciones tardaron días en saber **dónde** tenían Log4j 2.
+Cuando se publica un CVE con parche, el análisis del fallo ya está hecho y cualquiera puede aprovecharlo. Por eso el software **outdated/unpatched** es la vía de entrada más común. Y el problema se agrava porque casi todo lo que despliegas son **dependencias**: las directas, que tú eliges, y las **transitivas**, que arrastra una dependencia tuya sin que las veas. Con Log4Shell (CVE-2021-44228, diciembre de 2021), muchas organizaciones tardaron días en saber **dónde** tenían Log4j 2.
 
 ```text Inseguro: informe SCA (fragmento)
 Dependency                            Version  Fixed in  Severity  Notes
@@ -561,11 +579,11 @@ org.apache.logging.log4j:log4j-core   2.14.1   2.17.1    Critical  CVE-2021-4422
 </dependencyManagement>
 ```
 
-**Mitigaciones:** actualizar la dependencia directa o fijar la transitiva (como arriba, o con `overrides` en npm), reconstruir, probar y desplegar; después, **puerta SCA** en el pipeline y PR automáticas (Dependabot, Renovate). El **SBOM** responde "¿dónde tenemos X?" ([semana 04](../semana-04-arch-resilient/teoria.md#sca-sbom)).
+**Mitigaciones:** actualizar la dependencia directa o fijar la transitiva (como arriba, o con `overrides` en npm), reconstruir, probar y desplegar. Después, para que no vuelva a pasar, pon una **puerta SCA** (*software composition analysis*, el análisis que compara tus dependencias con las vulnerabilidades publicadas) en el pipeline y activa las PR automáticas (Dependabot, Renovate). El **SBOM** (*software bill of materials*, el inventario de componentes de cada aplicación) responde a "¿dónde tenemos X?" ([semana 04](../semana-04-arch-resilient/teoria.md#sca-sbom)).
 
 ### 8.2 End-of-life software {#eol}
 
-**Qué es y por qué importa:** sin soporte del fabricante no hay parches: cada vulnerabilidad nueva queda abierta. Afecta a sistemas operativos (Windows Server 2012 R2 terminó su soporte extendido en octubre de 2023), *runtimes* (Python 2, en 2020) y librerías abandonadas.
+¿Qué pasa cuando el fabricante deja de publicar parches? Que cada vulnerabilidad nueva queda abierta para siempre. Eso es el software **end-of-life** (EOL), y afecta a sistemas operativos (Windows Server 2012 R2 terminó su soporte extendido en octubre de 2023), *runtimes* (Python 2, en 2020) y librerías abandonadas.
 
 ```dockerfile Inseguro: runtime fuera de soporte
 FROM python:2.7
@@ -575,11 +593,11 @@ FROM python:2.7
 FROM python:3.12-slim@sha256:<digest-verificado>
 ```
 
-**Mitigaciones**, por orden: migrar; soporte extendido (ESU) como puente; aislar y compensar (segmentación con allow list, **application allow listing**, *virtual patching*, monitorización); y aceptación formal y temporal del riesgo ([semana 04](../semana-04-arch-resilient/teoria.md#eol)).
+**Mitigaciones**, por orden de preferencia: migrar; usar el soporte extendido (ESU) como puente; aislar y compensar (segmentación con allow list, **application allow listing**, *virtual patching* y monitorización); y, si nada de eso es posible, la aceptación formal y temporal del riesgo ([semana 04](../semana-04-arch-resilient/teoria.md#eol)).
 
 ### 8.3 Vulnerable third parties {#third-parties}
 
-**Qué es y por qué importa:** tu superficie incluye a tus proveedores: librerías, SDK, SaaS, servicios gestionados con acceso remoto y productos expuestos. Ejemplos: **MOVEit Transfer** (2023, una inyección SQL explotada de forma masiva), **SolarWinds Orion** (2020, una actualización firmada con un implante) y **Kaseya VSA** (2021, la herramienta de un proveedor gestionado usada para distribuir ransomware). En la revisión: *scopes* OAuth totales, accesos permanentes, *webhooks* sin firma y scripts externos sin integridad.
+Tu superficie de ataque no termina en tu código: incluye a tus proveedores. Hablamos de librerías, SDK, SaaS, servicios gestionados con acceso remoto y productos expuestos. Tres casos que conviene recordar: **MOVEit Transfer** (2023, una inyección SQL explotada de forma masiva), **SolarWinds Orion** (2020, una actualización firmada que llevaba un implante) y **Kaseya VSA** (2021, la herramienta de un proveedor de servicios gestionados usada para distribuir ransomware). En la revisión, busca *scopes* OAuth totales, accesos permanentes, *webhooks* sin firma y scripts externos sin control de integridad.
 
 ```html Inseguro: script de un tercero sin control de integridad
 <script src="https://cdn.vendor.example/widget.js"></script>
@@ -590,13 +608,13 @@ FROM python:3.12-slim@sha256:<digest-verificado>
         integrity="sha384-<hash-de-la-versión-revisada>" crossorigin="anonymous"></script>
 ```
 
-**Mitigaciones:** gestión del riesgo de proveedores (evaluación, SBOM/VEX, cláusulas de parcheo y notificación), **least privilege** y acceso *just-in-time*, segmentación y **dependency management** (versiones fijadas e integridad verificada).
+**Mitigaciones:** gestión del riesgo de proveedores (evaluación, SBOM/VEX, cláusulas de parcheo y de notificación), **least privilege** y acceso *just-in-time*, segmentación y **dependency management**, es decir, versiones fijadas e integridad verificada. En el ejemplo, la etiqueta `integrity` hace que el navegador compare el hash del script descargado con el que tú revisaste y se niegue a ejecutarlo si no coincide.
 
 ### 8.4 Implants {#implants}
 
-**Qué es y por qué importa:** código o hardware malicioso colocado **a propósito** (en el código, una dependencia, el build, el firmware UEFI o BMC, o el hardware) y diseñado para pasar la revisión. Caso **xz Utils** (CVE-2024-3094, marzo de 2024): un mantenedor que se había ganado la confianza del proyecto durante años ocultó una puerta trasera en los paquetes de release y en archivos de prueba, no en el código revisable; la destapó un ingeniero que investigaba medio segundo de retraso en SSH.
+¿Y si el código malicioso no es un error, sino algo colocado **a propósito**? Eso es un **implant**: código o hardware malicioso insertado en el código, una dependencia, el build, el firmware UEFI o BMC, o el hardware, y diseñado para pasar la revisión. El caso de referencia es **xz Utils** (CVE-2024-3094, marzo de 2024). Un mantenedor que se había ganado la confianza del proyecto durante años ocultó una puerta trasera en los paquetes de release y en archivos de prueba, no en el código revisable. La destapó un ingeniero que investigaba medio segundo de retraso en SSH.
 
-**Señales de alarma** (*hidden functionality*, CWE-912): condiciones no documentadas que saltan la autenticación, blobs ofuscados que se ejecutan, scripts de build que alteran el resultado, conexiones a destinos desconocidos y diferencias entre el artefacto publicado y el repositorio.
+**Señales de alarma** (*hidden functionality*, CWE-912): condiciones no documentadas que saltan la autenticación, blobs ofuscados que se ejecutan, scripts de build que alteran el resultado, conexiones a destinos desconocidos y diferencias entre el artefacto publicado y el repositorio. El fragmento siguiente es el tipo de lógica oculta que un revisor debe cuestionar.
 
 ```java Señal de alarma: lógica oculta que salta la autenticación (CWE-912)
 if ("svc_maint".equals(user) && token.hashCode() == 0x5f3a9c21) {
@@ -610,11 +628,11 @@ git checkout 4f2c9e1 && make dist         # build reproducible en el pipeline, n
 sha256sum dist/libfoo-5.6.1.tar.gz        # debe coincidir con el hash del artefacto publicado
 ```
 
-El implante no se "corrige": se elimina y se trata como **incidente**. **Mitigaciones:** **code signing** con claves en un HSM, builds del pipeline desde el repositorio revisado, **builds reproducibles** con *provenance* firmada (SLSA), revisión por dos personas, **Secure Boot** con firmware firmado y **application allow listing**.
+Un implante no se "corrige": se elimina y se trata como **incidente**. Las **mitigaciones** previenen que llegue o lo hacen detectable: **code signing** con claves en un HSM, builds del pipeline desde el repositorio revisado, **builds reproducibles** con *provenance* firmada (SLSA), revisión por dos personas, **Secure Boot** con firmware firmado y **application allow listing**. Lo que hace el ejemplo de proceso es comprobar que el artefacto publicado se obtiene realmente del código revisado.
 
 ### 8.5 Poisoning {#poisoning}
 
-**Qué es y por qué importa:** introducir datos falsos en una fuente que otros consumen como confiable: una caché (**DNS** o **web cache poisoning**), la tabla ARP, un registro de paquetes (*dependency confusion*) o los datos de entrenamiento de una IA (**data poisoning**). Todos los consumidores heredan la mentira. En código, el caso típico es una respuesta cacheable que depende de una cabecera ajena a la **cache key**: una petición manipulada fija lo que la CDN sirve a todos.
+Si alguien consigue que una fuente compartida diga una mentira, todos los que la consultan la creen. Eso es el **poisoning**: introducir datos falsos en una fuente que otros consumen como confiable, como una caché (**DNS** o **web cache poisoning**), la tabla ARP, un registro de paquetes (*dependency confusion*) o los datos de entrenamiento de una IA (**data poisoning**). Todos los consumidores heredan la mentira. En código, el caso típico es una respuesta cacheable que depende de una cabecera ajena a la **cache key** (lo que la caché usa para decidir si dos peticiones son "la misma"): una petición manipulada fija lo que la CDN sirve a todos.
 
 ```python Inseguro: URL absoluta construida desde una cabecera del cliente, en una página cacheable
 host = request.headers.get("X-Forwarded-Host", request.host)
@@ -631,7 +649,7 @@ resp.headers["Cache-Control"] = "public, max-age=600"
 # e incluirla en la clave de caché (Vary), o no cachear esa respuesta.
 ```
 
-**Mitigaciones:** **verificar integridad y origen** de lo que entra en la fuente compartida y **aceptar solo lo esperado**: DNSSEC, DHCP snooping y Dynamic ARP Inspection, registros privados con versiones fijadas por hash y procedencia de los datos de entrenamiento ([semana 03](../semana-03-grc-threat/teoria.md)).
+**Mitigaciones:** **verificar la integridad y el origen** de lo que entra en la fuente compartida y **aceptar solo lo esperado**. Eso se traduce en DNSSEC, DHCP snooping y Dynamic ARP Inspection, registros privados con versiones fijadas por hash y procedencia verificada de los datos de entrenamiento ([semana 03](../semana-03-grc-threat/teoria.md)).
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"...critical vulnerability in a **widely used open-source library**; which applications are affected?"* → **SBOM**, luego **update** + **SCA gate**.
@@ -639,18 +657,22 @@ resp.headers["Cache-Control"] = "public, max-age=600"
 > - *"...the **release package contains code that is not in the repository**"* → posible **implant** → *reproducible builds*, verificar firma y *provenance*.
 
 > [!TRAP] Distractores típicos
-> - "Upgrade to the latest version" ante un implante: la última puede ser la manipulada.
+> - "Upgrade to the latest version" ante un implante: la última versión puede ser precisamente la manipulada.
 > - "It is signed, so it is safe": la firma prueba **origen e integridad**, no bondad (SolarWinds estaba firmado).
-> - "Keep the EOL server; it is behind the firewall": no, sin aceptación formal ni controles.
+> - "Keep the EOL server; it is behind the firewall": no, sin aceptación formal ni controles compensatorios.
 
 > [!QUIZ] ¿Por qué una librería incluida pero no usada es superficie de ataque?
 > Porque sus vulnerabilidades viajan contigo, sus clases sirven en una **deserialización** insegura y un **implante** en ella se ejecuta igual. Quitarla es **least functionality** aplicada al código.
 
 ## 9. Las mitigaciones del temario {#mitigaciones}
 
-Aquí se completan las mitigaciones que aún no viste a fondo. La pareja de base: **input validation** (en el servidor, con allow list de tipo, longitud, formato y rango, tras **canonicalizar**) reduce lo que entra, y **output encoding** neutraliza lo que sale; ninguna sustituye a parametrizar.
+Hasta aquí has visto cada debilidad con su arreglo concreto. Esta sección reúne las mitigaciones **transversales** del temario, las que sirven contra muchas debilidades a la vez y que el examen nombra por separado.
+
+Empieza por la pareja de base. La **input validation** (validar la entrada) se hace siempre en el servidor, con una allow list de tipo, longitud, formato y rango, y solo después de **canonicalizar**: convertir el dato a su forma normal única, para que nadie lo cuele disfrazado con otra codificación. Reduce lo que entra. El **output encoding** neutraliza lo que sale hacia cada contexto. Ninguna de las dos sustituye a parametrizar.
 
 ### 9.1 Safe functions: atomic, memory-safe y thread-safe {#safe-functions}
+
+Si el enunciado te pregunta qué tipo de función segura corrige un fallo, esta tabla lo decide: cada tipo garantiza una cosa distinta (que el paso sea indivisible, que no se salga del buffer o que varios hilos convivan) y por eso frena una debilidad diferente.
 
 | Tipo | Qué garantiza | Inseguro → seguro | Contra qué |
 |---|---|---|---|
@@ -660,14 +682,17 @@ Aquí se completan las mitigaciones que aún no viste a fondo. La pareja de base
 
 ### 9.2 Security design patterns {#design-patterns}
 
-Un **security design pattern** hace que **el camino seguro sea el camino por defecto**:
-- **Capa de datos parametrizada** y **encoder central**: nadie concatena SQL ni imprime HTML crudo.
-- **Complete mediation**: autorizar cada acceso al usarse, en un punto central.
-- **Fail-safe defaults** (*deny by default*) y **least privilege** (Saltzer y Schroeder, 1975).
-- **Gatekeeper** (intermediario que valida ante un backend oculto) y **valet key** (token limitado, como una URL prefirmada).
-- **Privilege separation** (OpenSSH) e **immutable infrastructure** (reconstruir la imagen, no parchear en caliente).
+El problema de pedirle a cada programador que "se acuerde" de parametrizar o de codificar es que, tarde o temprano, alguien se olvida. Un **security design pattern** lo resuelve al revés: diseña el sistema para que **el camino seguro sea el camino por defecto** y el inseguro exija esfuerzo. Estos son los del temario:
+
+- **Capa de datos parametrizada** y **encoder central**: nadie concatena SQL ni imprime HTML crudo, porque la única puerta disponible ya hace lo correcto.
+- **Complete mediation**: cada acceso se autoriza en el momento de usarse y en un punto central, no una vez al principio de la sesión.
+- **Fail-safe defaults** (*deny by default*: si nadie lo permite explícitamente, se deniega) y **least privilege**, dos principios de Saltzer y Schroeder (1975).
+- **Gatekeeper**, un intermediario que valida las peticiones ante un backend que queda oculto, y **valet key**, un token de alcance limitado, como una URL prefirmada que solo sirve para un objeto.
+- **Privilege separation** (OpenSSH lo aplica: separa el código con privilegios del que trata datos de la red) e **immutable infrastructure** (si hay que cambiar algo, reconstruyes la imagen en lugar de parchear en caliente).
 
 ### 9.3 Updating/patching: OS, software, hypervisor, firmware y system images {#patching}
+
+Parchear no se hace igual en todas las capas: cambian el ritmo, el riesgo y la forma de hacerlo. La tabla recorre las cinco capas del temario; fíjate en que en el hypervisor y en el firmware el fallo queda **por debajo** de las herramientas que normalmente te protegen, y por eso su parcheo se planifica de otra manera.
 
 | Capa | Por qué es especial | Cómo se hace bien |
 |---|---|---|
@@ -678,16 +703,22 @@ Un **security design pattern** hace que **el camino seguro sea el camino por def
 | **System images** | cada instancia nace con lo que tenga la *golden image* | parchear la **imagen**, reconstruir periódicamente y fijar por *digest* |
 
 > [!TRAP] Parchear el contenedor en marcha
-> "Run the package update inside the running containers" se pierde al reiniciar y deja instancias distintas a su imagen: **reconstruye la imagen base** y redespliega.
+> Si alguien propone "Run the package update inside the running containers", la respuesta es no: el cambio se pierde al reiniciar el contenedor y deja instancias distintas de su imagen. **Reconstruye la imagen base** y redespliega.
 
 ### 9.4 Least privilege y least functionality {#least}
 
-**Least privilege**: permisos mínimos y durante el tiempo mínimo (cuenta de base de datos sin DDL, contenedor sin root, rol limitado a un bucket, administración *just-in-time*). No impide el fallo, pero **limita su radio de impacto**. **Least functionality** (control CM-7 de NIST SP 800-53): quitar lo que no se necesita (módulos, rutas de depuración, aplicaciones de ejemplo, puertos, servicios, compiladores en producción, dependencias sin uso). Lo que no existe no se puede atacar; de ahí las imágenes mínimas (*distroless*).
+Piensa en un empleado nuevo al que le das las llaves de todo el edificio "por si acaso". No hace falta que sea malicioso: basta con que pierda la tarjeta. En software pasa igual.
+
+**Least privilege** significa dar permisos mínimos y solo durante el tiempo mínimo: una cuenta de base de datos sin DDL, un contenedor sin root, un rol limitado a un bucket, administración *just-in-time*. No impide que exista el fallo, pero **limita su radio de impacto**.
+
+**Least functionality** (control CM-7 de NIST SP 800-53) va un paso más allá y quita lo que no se necesita: módulos, rutas de depuración, aplicaciones de ejemplo, puertos, servicios, compiladores en producción y dependencias sin uso. Lo que no existe no se puede atacar, y de ahí vienen las imágenes mínimas (*distroless*).
 
 ### 9.5 Fail secure vs fail safe {#fail-secure}
 
-- **Fail secure** (*fail closed*): ante un fallo, **deniega** o bloquea para proteger los activos. Si el servicio de autorización no responde, la API devuelve un error, no los datos.
-- **Fail safe** (*fail open* en muchos contextos): ante un fallo, prioriza la **seguridad de las personas** o la continuidad: la puerta se abre en un incendio; un IPS ante la monitorización de pacientes deja pasar el tráfico si cae ([semana 04](../semana-04-arch-resilient/teoria.md#ids-ips)).
+Cuando un componente falla, ¿qué debe pasar con el acceso? Depende de qué estés protegiendo, y por eso hay dos respuestas con nombres parecidos:
+
+- **Fail secure** (*fail closed*): ante un fallo, **deniega** o bloquea para proteger los activos. Si el servicio de autorización no responde, la API devuelve un error en lugar de entregar los datos.
+- **Fail safe** (*fail open* en muchos contextos): ante un fallo, prioriza la **seguridad de las personas** o la continuidad. La puerta de un edificio se abre en un incendio, y un IPS delante de la monitorización de pacientes deja pasar el tráfico si cae ([semana 04](../semana-04-arch-resilient/teoria.md#ids-ips)).
 
 ```java Inseguro: si la comprobación falla, se concede (fail open accidental)
 boolean allowed = true;
@@ -703,39 +734,42 @@ if (!allowed) throw new AccessDeniedException();
 ```
 
 > [!TRAP] El nombre engaña
-> El principio **fail-safe defaults** de Saltzer y Schroeder significa "deniega por defecto", es decir, **fail secure**. Lee el contexto: con personas o procesos físicos en juego (OT, puertas, equipos médicos), *fail safe* = seguridad física; en control de acceso de software, casi siempre **fail secure**.
+> El principio **fail-safe defaults** de Saltzer y Schroeder significa "deniega por defecto", es decir, **fail secure**. Por eso conviene leer el contexto: con personas o procesos físicos en juego (OT, puertas, equipos médicos), *fail safe* es seguridad física; en el control de acceso de software, casi siempre quieres **fail secure**.
 
 ### 9.6 Code signing {#code-signing}
 
-**Code signing** es firmar ejecutables, scripts, paquetes, imágenes y firmware para que quien los ejecute verifique **quién** los publicó y que **no han cambiado**. Se firma el hash con una clave privada guardada en un HSM, un sello de tiempo (RFC 3161) mantiene la firma válida cuando caduca el certificado y la verificación se **impone** al ejecutar: App Control for Business (WDAC), `AllSigned` en PowerShell, Secure Boot o una política de admisión de Kubernetes.
+**Code signing** consiste en firmar ejecutables, scripts, paquetes, imágenes y firmware para que quien los ejecute pueda comprobar **quién** los publicó y que **no han cambiado**. El mecanismo es este: se calcula el hash del artefacto y se firma ese hash con una clave privada, que debe guardarse en un HSM (*hardware security module*, un dispositivo que protege las claves). Un sello de tiempo (RFC 3161) mantiene la firma válida aunque el certificado caduque después. Y lo que de verdad la hace útil es que la verificación se **impone** al ejecutar: App Control for Business (WDAC), `AllSigned` en PowerShell, Secure Boot o una política de admisión de Kubernetes.
 
 ```bash Firmar y verificar una imagen de contenedor (Sigstore cosign)
 cosign sign --key cosign.key registry.example.com/claims-api@sha256:<digest>
 cosign verify --key cosign.pub registry.example.com/claims-api@sha256:<digest>
 ```
 
-Límite: prueba origen e integridad, no que el código sea seguro; si el atacante entra en el build, el artefacto malicioso sale firmado (SolarWinds). Se firma tras pasar las comprobaciones y con la clave fuera del build.
+El límite es que la firma prueba origen e integridad, no que el código sea seguro: si el atacante entra en el build, el artefacto malicioso sale firmado (SolarWinds). Por eso se firma **después** de pasar las comprobaciones y con la clave fuera del entorno de build.
 
 ### 9.7 Indexing: qué significa (y qué no) {#indexing}
 
-Con honestidad: el temario lista **Indexing** como mitigación **sin definirlo**. En la versión anterior del examen (CAS-004) aparecía *indexing and search* dentro de la analítica de datos de seguridad. Lecturas razonables:
-1. **Controlar qué se indexa y se expone**, la más ligada a reducir la superficie: desactivar el **directory indexing** del servidor web (`Options -Indexes` en Apache, `autoindex off` en nginx) y evitar que los buscadores indexen contenido sensible. `robots.txt` **no** es un control de seguridad (es público y voluntario): lo sensible se protege con autenticación.
-2. **Indexar para encontrar** (*indexing and search*): índices de logs, inventarios, SBOM y repositorios para localizar en minutos un secreto expuesto o una versión vulnerable.
-3. **Indexación con comprobación de límites** en el código: validar cada índice contra el tamaño del array, la defensa directa contra los accesos fuera de límites.
+Una nota de honestidad: el temario lista **Indexing** como mitigación **sin definirlo**. En la versión anterior del examen (CAS-004) aparecía *indexing and search* dentro de la analítica de datos de seguridad. Hay tres lecturas razonables, y conviene conocerlas todas:
 
-**Regla práctica:** listados de directorios o buscadores → (1); encontrar rápido algo → (2); arrays o buffers → (3).
+1. **Controlar qué se indexa y se expone**, la más ligada a reducir la superficie: desactivar el **directory indexing** del servidor web (`Options -Indexes` en Apache, `autoindex off` en nginx) y evitar que los buscadores indexen contenido sensible. `robots.txt` **no** es un control de seguridad, porque es público y voluntario: lo sensible se protege con autenticación.
+2. **Indexar para encontrar** (*indexing and search*): índices de logs, inventarios, SBOM y repositorios para localizar en minutos un secreto expuesto o una versión vulnerable.
+3. **Indexación con comprobación de límites** en el código: validar cada índice contra el tamaño del array, que es la defensa directa contra los accesos fuera de límites.
+
+**Regla práctica:** si el enunciado habla de listados de directorios o de buscadores, piensa en (1); si habla de encontrar algo rápido, en (2); si habla de arrays o buffers, en (3).
 
 ### 9.8 Allow listing {#allow-listing}
 
-**Allow listing** define lo permitido y deniega el resto (modelo positivo); el **deny listing** enumera lo prohibido y deja pasar cualquier variante imprevista. Lo viste en entradas, destinos de SSRF, clases deserializables, orígenes CORS y columnas de `ORDER BY`. En sistemas, **application allow listing** (App Control for Business, AppLocker) solo ejecuta binarios aprobados o firmados: ideal en servidores, OT y sistemas EOL, donde el software cambia poco.
+**Allow listing** define lo permitido y deniega todo lo demás (modelo positivo). El **deny listing** hace lo contrario: enumera lo prohibido y deja pasar cualquier variante que no hayas previsto, y ahí está su debilidad. Ya lo has visto en las entradas, los destinos de SSRF, las clases deserializables, los orígenes CORS y las columnas de `ORDER BY`. En sistemas, el **application allow listing** (App Control for Business, AppLocker) solo ejecuta binarios aprobados o firmados, y encaja muy bien en servidores, OT y sistemas EOL, donde el software cambia poco.
 
 ### 9.9 Defense-in-depth y encryption {#defense-in-depth}
 
-**Defense-in-depth** combina la corrección de la causa raíz con capas que contienen el daño (WAF, CSP, least privilege, segmentación, monitorización); un *virtual patch* es un **puente temporal**, con fecha de cierre. **Encryption** protege los datos en tránsito (TLS 1.2/1.3) y en reposo. Trampa clásica: cifrar la base de datos **no** frena una inyección SQL, porque la aplicación descifra para sus consultas legítimas.
+**Defense-in-depth** combina la corrección de la causa raíz con capas que contienen el daño si esa corrección falla (WAF, CSP, least privilege, segmentación, monitorización). Un *virtual patch* es un **puente temporal**, con fecha de cierre, y no una solución. **Encryption** protege los datos en tránsito (TLS 1.2/1.3) y en reposo. Una trampa clásica: cifrar la base de datos **no** frena una inyección SQL, porque la aplicación descifra para sus consultas legítimas y la consulta inyectada se ejecuta con ese mismo acceso.
 
 ## 10. Comparativas y decisiones: debilidad → mitigación {#decisiones}
 
 ![Mapa debilidad → mitigación: cinco familias por causa raíz y las mitigaciones transversales](../shared/img/w11b-mapa-debilidades-mitigaciones.svg)
+
+Este es el mapa para el día del examen. Si dudas entre qué mitigación elegir, ubica primero la debilidad en la columna izquierda: la central es la que corrige la causa, y la de la derecha solo contiene el daño o dificulta la explotación, así que casi nunca es la respuesta BEST.
 
 | Debilidad (EN) | Mitigación principal | Complementaria |
 |---|---|---|
@@ -762,17 +796,20 @@ Con honestidad: el temario lista **Indexing** como mitigación **sin definirlo**
 
 ## 11. Priorizar la remediación {#priorizacion}
 
-**La idea en una frase:** como no puedes arreglarlo todo a la vez, ordenas por **riesgo real**: cuán grave es, cuán probable es que lo exploten, si ya lo explotan y cuánto te importa el activo. Cómo llegan estas señales al SOC está en la [parte A](teoria.md#malware-vulns); aquí decides el orden de la cola.
+Imagina que tras un escaneo tienes 400 hallazgos y un equipo que corrige 20 a la semana. No puedes arreglarlo todo a la vez, así que ordenas por **riesgo real**: cuán grave es, cuán probable es que lo exploten, si ya lo están explotando y cuánto te importa el activo afectado. Cómo llegan estas señales al SOC está en la [parte A](teoria.md#malware-vulns); aquí decides el orden de la cola.
 
 > [!HOW] Las cuatro señales
-> 1. **CVSS** (FIRST; versión 4.0 desde 2023): **severidad** de 0 a 10. La base (CVSS-B) no conoce tu entorno; las métricas de amenaza y de entorno (CVSS-BT, BE, BTE) la ajustan.
-> 2. **EPSS** (FIRST): **probabilidad**, de 0 a 1, de explotación en los próximos 30 días, recalculada a diario.
-> 3. **CISA KEV**: **explotación activa confirmada** y acción de remediación clara (la BOD 22-01 fija plazos a las agencias federales de EE. UU.). No estar en KEV no prueba que no se explote.
-> 4. **Contexto del activo**: criticidad, exposición (¿desde Internet? ¿sin login?), datos y controles compensatorios (CMDB, BIA).
+> Cada señal responde a una pregunta distinta, y por eso se usan juntas:
+> 1. **CVSS** (FIRST; versión 4.0 desde 2023) mide la **severidad** de 0 a 10. La puntuación base (CVSS-B) no conoce tu entorno; las métricas de amenaza y de entorno (CVSS-BT, BE, BTE) la ajustan.
+> 2. **EPSS** (FIRST) estima la **probabilidad**, de 0 a 1, de que se explote en los próximos 30 días, y se recalcula a diario.
+> 3. **CISA KEV** (catálogo de vulnerabilidades explotadas conocidas) recoge la **explotación activa confirmada** y una acción de remediación clara; la BOD 22-01 fija plazos a las agencias federales de EE. UU. Que algo no esté en KEV no prueba que no se explote.
+> 4. **Contexto del activo**: su criticidad, su exposición (¿se llega desde Internet? ¿sin login?), los datos que maneja y los controles compensatorios (CMDB, BIA).
 
 ![Priorizar la remediación: CVSS, EPSS, KEV y contexto del activo, con niveles de decisión de ejemplo](../shared/img/w11b-priorizacion-remediacion.svg)
 
 > [!REAL] Una cola de remediación ordenada (ejemplo)
+> Fíjate en cómo se razona esta cola de ejemplo: no manda el número más alto, sino la combinación de explotación, exposición e impacto.
+>
 > | Orden | Hallazgo | Por qué |
 > |---|---|---|
 > | 1 | CVE en KEV en la pasarela VPN expuesta (CVSS 9.8) | explotación confirmada + expuesta |
@@ -781,7 +818,7 @@ Con honestidad: el temario lista **Indexing** como mitigación **sin definirlo**
 > | 4 | TLS 1.0 y 3DES en el portal | exige una posición de intermediario |
 > | 5 | CVSS 9.8 en un servidor de pruebas aislado, datos sintéticos, EPSS 0,02 | probabilidad e impacto bajos |
 >
-> Lo que no puedas corregir ya recibe un **control compensatorio** temporal con dueño y fecha. CISA propone además **SSVC**, un árbol de decisión (`Track`, `Track*`, `Attend`, `Act`).
+> Lo que no puedas corregir ya recibe un **control compensatorio** temporal, con dueño y fecha. CISA propone además **SSVC**, un árbol de decisión cuyos resultados son `Track`, `Track*`, `Attend` y `Act`.
 
 Los hallazgos de **código** no suelen tener CVE, pero se razonan igual: ¿el camino es **alcanzable** desde un source no confiable? ¿Exige autenticación? ¿Qué hay detrás del sink? Y corrige **la clase**, no la instancia: un encoder central cierra cien hallazgos de una vez.
 

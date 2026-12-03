@@ -1,63 +1,71 @@
 # Cheatsheet -- GRC y frameworks (CAS-005)
 
-Referencia densa. Texto en espanol ASCII. Dominio 1.
+Referencia densa. Dominio 1. Sirve para distinguir documentos, marcos y conceptos de riesgo.
 
-## Jerarquia documental
+## Jerarquía documental {#jerarquia-documental}
 
-| Nivel | Proposito | Quien aprueba | Examen |
+La tabla ordena los cuatro tipos de documento según lo obligatorios que son y quién los aprueba.
+
+| Nivel | Propósito | Quién aprueba | Examen |
 |-------|-----------|---------------|--------|
-| Policy | Direccion de alto nivel, obligatorio | Direccion / CISO | "Que debe hacer la org" |
-| Standard | Requisito medible/tecnico | Seguridad + arquitectura | Mandatorio, especifico |
-| Procedure | Pasos operativos | Equipo dueno del proceso | "Como ejecutar" |
-| Guideline | Recomendacion flexible | Asesor | Opcional, best practice |
+| Policy | Dirección de alto nivel, obligatorio | Dirección / CISO | "Qué debe hacer la org" |
+| Standard | Requisito medible o técnico | Seguridad + arquitectura | Mandatorio y específico |
+| Procedure | Pasos operativos | Equipo dueño del proceso | "Cómo ejecutar" |
+| Guideline | Recomendación flexible | Asesor | Opcional, best practice |
 
-**Heuristica:** Si preguntan "primer documento al crear programa" -> **policy**. Si "pasos para parchear" -> **procedure**. Si "longitud minima de clave" -> **standard**.
+**Heurística:** si preguntan por el "primer documento al crear un programa", la respuesta es **policy**. Si preguntan por los "pasos para parchear", es un **procedure**. Si preguntan por la "longitud mínima de clave", es un **standard**.
 
-**Distractor tipico:** Confundir **standard** con **guideline** (este ultimo no es mandatorio).
+**Distractor típico:** confundir **standard** con **guideline**, porque este último no es mandatorio.
 
 ## Marcos comparados
 
-| Marco | Foco | Certificacion | Uso examen |
+Cuando el enunciado nombra un marco, esta tabla dice si certifica y para qué se usa en el examen.
+
+| Marco | Foco | Certificación | Uso examen |
 |-------|------|---------------|------------|
 | NIST CSF | Ciclo de vida ciber | No (marco) | Funciones I-P-D-R-R |
-| ISO 27001 | SMS + riesgo | Si (audit) | ISMS, Anexo A |
-| COBIT | Gobierno TI | No | Metricas negocio-IT |
-| ITIL | Servicios IT | No | Incidente/cambio |
-| CIS Controls | Controles priorizados | No | IG1 minimo viable |
-| PCI DSS | Datos tarjeta | Assess QSAC | Segmentacion CDE |
-| SOC 2 | Confianza servicio | Informe CPA | Type II = operacion |
-| GDPR | Privacidad UE | Regulacion | DPO, bases legales |
+| ISO 27001 | SGSI + riesgo | Sí (audit) | ISMS, Anexo A |
+| COBIT | Gobierno de TI | No | Métricas negocio-IT |
+| ITIL | Servicios de IT | No | Incidente y cambio |
+| CIS Controls | Controles priorizados | No | IG1 como mínimo viable |
+| PCI DSS | Datos de tarjeta | Evalúa un QSA | Segmentación del CDE |
+| SOC 2 | Confianza en el servicio | Informe de un CPA | Type II = operación |
+| GDPR | Privacidad en la UE | Regulación | DPO, bases legales |
 
-## NIST CSF rapido
+## NIST CSF rápido {#nist-csf-rapido}
 
-| Funcion | Pregunta clave | Controles ejemplo |
+Cada función del CSF responde a una pregunta, y los controles de ejemplo te ayudan a ubicar el escenario.
+
+| Función | Pregunta clave | Controles ejemplo |
 |---------|----------------|-------------------|
-| Identify | Que tenemos y que riesgo? | Inventario, BIA, asset mgmt |
-| Protect | Como lo defendemos? | IAM, training, segmentacion |
-| Detect | Sabemos cuando pasa algo? | SIEM, IDS, anomalias |
-| Respond | Que hacemos al detectar? | IR playbook, comunicacion |
-| Recover | Volvemos a lo normal? | DR, backups, lecciones |
+| Identify | ¿Qué tenemos y qué riesgo corre? | Inventario, BIA, asset mgmt |
+| Protect | ¿Cómo lo defendemos? | IAM, training, segmentación |
+| Detect | ¿Sabemos cuándo pasa algo? | SIEM, IDS, anomalías |
+| Respond | ¿Qué hacemos al detectar? | IR playbook, comunicación |
+| Recover | ¿Volvemos a la normalidad? | DR, backups, lecciones |
 
 ## Riesgo
 
-| Termino | Significado | Trampa examen |
+Esta tabla separa términos de riesgo que el examen intercambia a propósito.
+
+| Término | Significado | Trampa examen |
 |---------|-------------|---------------|
-| Risk appetite | Riesgo total aceptable org | No es lo mismo que tolerancia |
-| Risk tolerance | Variacion aceptable por categoria | Mas granular que appetite |
-| Transfer | Seguro, outsource | Reduce impacto financiero, no siempre tecnico |
-| Accept | Sin mas control; documentado | Requiere aprobacion si sobre tolerancia |
-| BIA | Impacto de parada | Alimenta RTO/RPO; no es lo mismo que risk assess |
+| Risk appetite | Riesgo total que acepta la org | No es lo mismo que la tolerancia |
+| Risk tolerance | Variación aceptable por categoría | Más granular que el appetite |
+| Transfer | Seguro, outsource | Reduce el impacto financiero, no siempre el técnico |
+| Accept | Se acepta sin más control, y queda documentado | Requiere aprobación si supera la tolerancia |
+| BIA | Impacto de una parada | Alimenta RTO/RPO; no es lo mismo que un risk assessment |
 
 ## AI governance (1.5)
 
-- Inventario de modelos, versiones, datos de entrenamiento.
-- Riesgos: poisoning, inversion, membership, sesgo, supply chain API AI.
-- **Primera accion** en escenario AI: gobierno y evaluacion de riesgo, no "desplegar mas ML".
+- Mantén un inventario de modelos, versiones y datos de entrenamiento.
+- Los riesgos son poisoning, inversion, membership, sesgo y supply chain de las API de IA.
+- La **primera acción** en un escenario de IA es el gobierno y la evaluación de riesgo, no "desplegar más ML".
 
-## Escenarios rapidos
+## Escenarios rápidos {#escenarios-rapidos}
 
 | Escenario | Mejor respuesta |
 |-----------|-----------------|
-| Auditor pide evidencia de control X | Recolectar logs, tickets, configs (compliance) |
-| Nuevo regulador sectorial | Gap analysis vs marco actual, actualizar standard |
-| Board pide lenguaje negocio | COBIT / FAIR / KPI KRIs, no detalle tecnico Snort |
+| El auditor pide evidencia del control X | Recolectar logs, tickets y configs (compliance) |
+| Nuevo regulador sectorial | Gap analysis contra el marco actual y actualizar el standard |
+| El board pide lenguaje de negocio | COBIT / FAIR / KPI y KRIs, no el detalle técnico de Snort |

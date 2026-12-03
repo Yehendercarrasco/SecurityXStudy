@@ -435,7 +435,34 @@ console.log("● Listo. Labs detectados:", labs.length);
     });
   }
   const TAIL = /resumen en ingl|glosario|cobertura|practica|pr[aá]ctica|siguientes pasos|autoevaluaci[oó]n final/i;
+  // scripts/lessons-lock.json congela qué secciones (h2) forman cada lección. Así los ids de lección (w07-l3…),
+  // de los que dependen el progreso y el repaso espaciado de cada alumno, no se mueven si el texto crece o se acorta.
+  // Una página nueva se agrupa por palabras y se añade al lock. Para reagrupar a propósito: node scripts/build.mjs --relock
+  const LOCK_FILE = P("scripts/lessons-lock.json");
+  const RELOCK = process.argv.includes("--relock");
+  const lock = !RELOCK && fs.existsSync(LOCK_FILE) ? JSON.parse(fs.readFileSync(LOCK_FILE, "utf8")) : {};
+  let lockChanged = RELOCK;
   function lessonsOf(page) {
+    if (lock[page]) {
+      const secs = sectionsOf(page), groups = lock[page].map(() => ({ secs: [], words: 0 }));
+      const where = {};
+      lock[page].forEach((ids, gi) => ids.forEach((id) => { where[id] = gi; }));
+      let gi = 0;
+      for (const s of secs) {
+        if (s.id && where[s.id] != null) gi = where[s.id]; // una h2 nueva se queda en la lección de la anterior
+        groups[gi].secs.push(s);
+        groups[gi].words += s.words;
+      }
+      const missing = Object.keys(where).filter((id) => !secs.some((s) => s.id === id));
+      if (missing.length) console.warn("  ⚠ lessons-lock:", page, "ya no tiene las secciones", missing.join(", "));
+      return groups.filter((g) => g.secs.length);
+    }
+    const groups = lessonsByWords(page);
+    lock[page] = groups.map((g) => g.secs.filter((s) => s.id).map((s) => s.id));
+    lockChanged = true;
+    return groups;
+  }
+  function lessonsByWords(page) {
     const secs = sectionsOf(page), T = 2600, groups = [];
     let cur = null;
     for (const s of secs) {
@@ -486,7 +513,7 @@ console.log("● Listo. Labs detectados:", labs.length);
             subtitle: real.map((s) => s.title).join(" · ").slice(0, 220),
             page: it.page, url: gi === 0 ? it.page : it.page + "#" + first.id,
             start: gi === 0 ? null : first.id, sections: g.secs.filter((s) => s.id).map((s) => s.id),
-            minutes: round5(studyWords / 70), words: studyWords,
+            minutes: round5(studyWords / 80), words: studyWords, // 80 palabras/min: prosa explicativa, con pausas para diagramas y QUIZ
             check: it.check && it.check.pool ? { pool: it.check.pool, anchors } : { ids: qids, objs: [...(pageObjs[it.page] || [])] },
           });
         });
@@ -519,6 +546,7 @@ console.log("● Listo. Labs detectados:", labs.length);
   if (fs.existsSync(chkDir)) for (const f of fs.readdirSync(chkDir).filter((x) => x.endsWith(".mjs"))) { const k = f.replace(/\.mjs$/, ""); checks[k] = ((await imp(path.join(chkDir, f))).default || []).map((q) => ({ ...q, pool: k, domain: q.domain || POOL_LABEL[k] || k })); }
   // pool: origen de cada pregunta (permite llevar sus fallos a la cola de repaso); SX_CHECKS_DIAG: las que ya salen en el diagnóstico de nivelación
   write("shared/checks.js", "/* Preguntas de repaso fuera de los bancos (generado por scripts/build.mjs) */\nwindow.SX_CHECKS = " + JSON.stringify(checks) + ";\nwindow.SX_CHECKS_DIAG = " + JSON.stringify(DIAG_NIV_IDS) + ";\n");
+  if (lockChanged) { fs.writeFileSync(LOCK_FILE, JSON.stringify(lock, null, 1) + "\n"); console.log("● lessons-lock.json actualizado (" + Object.keys(lock).length + " páginas)"); }
   const nl = activities.filter((a) => a.type === "lesson").length;
   console.log("● Curso:", weeks.length, "semanas ·", activities.length, "actividades (" + nl + " lecciones) · ~" + Math.round(totalMin / 60) + " h estimadas · repaso extra:", Object.entries(checks).map(([k, v]) => k + "(" + v.length + ")").join(", ") || "—");
 }

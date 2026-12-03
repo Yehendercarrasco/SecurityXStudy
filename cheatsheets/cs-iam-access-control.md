@@ -1,63 +1,71 @@
 # Cheatsheet -- IAM y control de acceso (CAS-005)
 
-Dominios 2.4 y 3.1.
+Dominios 2.4 y 3.1. Sirve para elegir modelo de acceso, protocolo y diagnóstico.
 
 ## Modelos de acceso
 
-| Modelo | Regla | Ejemplo | Error tipico |
+La tabla compara quién decide el acceso en cada modelo.
+
+| Modelo | Regla | Ejemplo | Error típico |
 |--------|-------|---------|--------------|
-| DAC | Dueno decide | NTFS owner | Confundir con RBAC |
-| MAC | Etiquetas sistema | Militar/clasificado | "Admin elige" -> NO |
-| RBAC | Rol -> permisos | Active Directory groups | Rol mal disenado |
-| ABAC | Politica atributos | Cloud IAM policy | Mas flexible, complejo |
+| DAC | Decide el dueño | NTFS owner | Confundir con RBAC |
+| MAC | Etiquetas del sistema | Militar/clasificado | "El admin elige" -> NO |
+| RBAC | Rol -> permisos | Grupos de Active Directory | Rol mal diseñado |
+| ABAC | Política por atributos | Cloud IAM policy | Más flexible, pero más complejo |
 
-**Heuristica:** Cloud con condiciones (IP, tags, hora) -> **ABAC**. Clasificacion obligatoria -> **MAC**.
+**Heurística:** si el cloud aplica condiciones (IP, tags, hora), la respuesta es **ABAC**; si hay clasificación obligatoria, es **MAC**.
 
-## Federacion y protocolos
+## Federación y protocolos {#federacion-y-protocolos}
+
+Cada protocolo resuelve un problema distinto; la columna final es el artefacto que aparece en los logs.
 
 | Protocolo | Uso | Token / artefacto |
 |-----------|-----|---------------------|
 | SAML | SSO enterprise, XML | Assertion |
-| OAuth 2.0 | Delegacion API | Access token |
+| OAuth 2.0 | Delegación de API | Access token |
 | OIDC | Identidad sobre OAuth | ID token + access |
-| LDAP | Directorio consulta | Bind, DN |
-| Kerberos | AD domain auth | TGT, service ticket |
+| LDAP | Consulta de directorio | Bind, DN |
+| Kerberos | Autenticación en dominio AD | TGT, service ticket |
 
 ## MFA y passwordless
 
-- Factores: algo que **sabes / tienes / eres**.
-- FIDO2/WebAuthn: resistente phishing, llave cripto.
-- **Distractor:** SMS como unico segundo factor en alto riesgo (debil vs SIM swap).
+- Los factores son algo que **sabes**, algo que **tienes** y algo que **eres**.
+- FIDO2/WebAuthn resiste el phishing porque usa una llave criptográfica.
+- **Distractor:** el SMS como único segundo factor en alto riesgo es débil frente al SIM swap.
 
 ## PAM / JIT
 
+La tabla dice qué problema resuelve cada control de privilegios.
+
 | Control | Beneficio |
 |---------|-----------|
-| Vault | Sin password admin compartido |
-| Session record | Auditoria forense |
-| JIT | Ventana minima privilegio |
-| LAPS | Password local unico rotado |
+| Vault | Evita compartir el password de admin |
+| Session record | Auditoría forense |
+| JIT | Ventana mínima de privilegio |
+| LAPS | Password local único y rotado |
 
 ## Troubleshooting (3.1)
 
-| Sintoma | Causa probable | Primer chequeo |
+Parte del síntoma, piensa en la causa probable y haz primero el chequeo de la última columna.
+
+| Síntoma | Causa probable | Primer chequeo |
 |---------|----------------|----------------|
-| Login falla todos | IdP caido / clock skew | NTP, status IdP |
-| Solo un usuario | MFA desincronizado | Re-enroll token |
-| Federacion 1 app | Cert metadata expirado | Renovar firma SAML |
-| Grupo no aplica | Replication lag AD | gpupdate / sync |
-| Token API invalido | Scope o expiracion | Revisar OAuth client |
+| Falla el login de todos | IdP caído / clock skew | NTP, estado del IdP |
+| Falla solo un usuario | MFA desincronizado | Re-enroll del token |
+| Falla la federación en una app | Cert de metadata expirado | Renovar la firma SAML |
+| La política de grupo no se aplica | Replication lag en AD | gpupdate / sync |
+| Token de API inválido | Scope o expiración | Revisar el OAuth client |
 
 ## PKI mini
 
-- Cadena: leaf <- intermediate <- root.
-- Revocacion: **OCSP** rapido online; **CRL** lista descargable.
-- Pinning: fija clave esperada; cuidado con rotacion.
+- La cadena es leaf, intermediate y root, y cada una firma a la anterior.
+- Para revocar, **OCSP** responde rápido y online, y **CRL** es una lista descargable.
+- El pinning fija la clave esperada, así que cuidado con la rotación.
 
 ## Escenarios examen
 
-| Escenario | Mejor accion |
+| Escenario | Mejor acción |
 |-----------|--------------|
-| Cuenta admin comprometida | Revocar sesiones, rotar, PAM audit |
-| Proveedor SaaS nuevo | SSO SAML/OIDC, SCIM provision |
-| Ex empleado aun accede | Desprovision + revocar tokens refresh |
+| Cuenta admin comprometida | Revocar sesiones, rotar y auditar con PAM |
+| Proveedor SaaS nuevo | SSO con SAML/OIDC y provisión con SCIM |
+| Un ex empleado aún accede | Desprovisionar y revocar los refresh tokens |

@@ -1,12 +1,14 @@
 # Lab 06 — Ransomware incident tabletop
 
 > [!KEY] De qué va
-> Un ejercicio de mesa (**tabletop**) jugado como un incidente real de ransomware en un proveedor sanitario ficticio: cada paso es un *inject*. Haces el triage de una ráfaga de alertas, delimitas el alcance, ordenas contención, preservación de evidencia, erradicación y recuperación, eliges la evidencia volátil a capturar, gestionas legal y comunicaciones, recuperas desde backups inmutables verificados, redactas la causa raíz y propones mejoras. Escenario y preguntas en inglés; retroalimentación en español.
+> Son las tres de la mañana y suena el teléfono: en un proveedor sanitario ficticio, decenas de equipos acaban de empezar a cifrar archivos. Este lab es un ejercicio de mesa (**tabletop**) en el que juegas ese incidente de ransomware, y cada paso es un *inject*, es decir, un hecho nuevo que te obliga a decidir. En el examen se evalúa que sepas el orden correcto y el porqué: si apagas un equipo demasiado pronto, destruyes la evidencia que necesitas. Al terminar sabrás hacer el triage de una ráfaga de alertas, delimitar el alcance, ordenar contención, preservación de evidencia, erradicación y recuperación, elegir la evidencia volátil que capturar, gestionar legal y comunicaciones, recuperar desde backups inmutables verificados, redactar la causa raíz y proponer mejoras. Escenario y preguntas en inglés; retroalimentación en español.
 > **Objetivo CAS-005:** 4.4 (Given a scenario, analyze data and artifacts in support of incident response activities) · **Duración:** ~45 min · **8 pasos**
 
 - [Abrir el lab](index.html)
 
 ## Qué practicas
+
+Esta tabla sigue el incidente de principio a fin; cada fila es una decisión que tomarías en la vida real.
 
 | Paso | Tarea | Tipo | Concepto |
 |---|---|---|---|
@@ -21,6 +23,8 @@
 
 ## Conceptos previos
 
+Antes de jugar el ejercicio, asegúrate de manejar el ciclo de respuesta y la evidencia.
+
 - [El ciclo de respuesta NIST SP 800-61](../../semana-12-ops-hunting-ir/teoria.md#ciclo-ir).
 - [Evidencia: order of volatility y chain of custody](../../semana-12-ops-hunting-ir/teoria.md#evidencia) y [almacenamiento volátil](../../semana-12-ops-hunting-ir/teoria.md#almacenamiento).
 - [Threat response](../../semana-12-ops-hunting-ir/teoria.md#threat-response).
@@ -28,6 +32,6 @@
 
 ## Cómo sacarle partido
 
-- Antes de elegir, di en voz alta en qué fase del ciclo estás y qué evidencia podrías destruir.
-- Todos los datos son sintéticos (IPs de documentación, hashes de ejemplo).
-- Objetivo: **≥ 85 %**. Repite el lab una semana después sin pistas.
+- Antes de elegir, di en voz alta en qué fase del ciclo estás y qué evidencia podrías destruir con tu decisión.
+- Todos los datos son sintéticos: IPs de documentación y hashes de ejemplo.
+- Tu objetivo es **≥ 85 %**, y conviene repetir el lab una semana después sin pistas.

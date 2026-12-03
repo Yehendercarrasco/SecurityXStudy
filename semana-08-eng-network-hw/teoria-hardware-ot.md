@@ -8,6 +8,8 @@
 
 ## 0. Fundamentos previos {#fundamentos}
 
+Esta semana tiene dos mitades que parecen lejanas y comparten una pregunta: ¿en qué puedo confiar cuando el software ya no es de fiar? En la primera mitad la respuesta son chips y firmas que el software no puede reescribir. En la segunda, un proceso físico (una bomba, un reactor) que no puede permitirse que la seguridad lo detenga. Antes de empezar, repasa estas cuatro ideas.
+
 > [!TIP] Repaso exprés
 > Si algo de esta sección te suena nuevo, repásalo en la Semana 00: [Security+ · arquitectura y resiliencia](../semana-00-nivelacion/teoria-security-plus.md#sp-arquitectura).
 
@@ -18,19 +20,26 @@
 | **Firmware, BIOS y UEFI** | El código que se ejecuta antes del SO; UEFI sustituye a la BIOS |
 | **Tríada CIA** | IT prioriza la confidencialidad; OT pone *safety* y disponibilidad primero |
 
+Dos detalles de la tabla merecen una frase más. El **firmware** es el programa que viene grabado en una memoria flash soldada a la placa base (en un PC, un chip de tipo SPI), así que está ahí antes de que exista cualquier disco, sistema operativo o antivirus. Y la **tríada CIA** (confidentiality, integrity, availability) es el orden de prioridades con el que se decide qué proteger primero: en una oficina gana la confidencialidad, en una planta industrial gana la seguridad física de las personas.
+
 > [!REMEMBER] Dos frases que ordenan la semana
 > 1. **Hardware security** es anclar la confianza en algo que el software no puede reescribir.
 > 2. En **OT** manda el proceso físico: los controles se adaptan a la seguridad de las personas y a la disponibilidad, nunca al revés.
 
 ## 1. Roots of trust: dónde empieza la confianza {#roots-of-trust}
 
+Cuando enciendes un portátil, ¿cómo sabes que el programa que arranca primero es el legítimo? Para comprobarlo necesitas otro programa que lo verifique, y a ese, otro más. Esa cadena de comprobaciones tiene que acabar en algún sitio: en un primer eslabón que nadie verifica y que simplemente se acepta. Elegir bien ese primer eslabón es todo el problema.
+
 **La idea en una frase:** una **[[root of trust|raíz de confianza]] (RoT)** es el componente que se acepta sin verificarlo desde arriba, porque desde él se verifica todo lo demás; por eso debe ser pequeño, inmutable y vivir en hardware.
 
 > [!ANALOGY] El notario que precinta la primera caja
 > En una cadena de custodia cada persona firma que recibió la caja intacta, pero todo depende del notario que la precintó: si es falso, las firmas posteriores valen cero. *Dónde se rompe:* al notario se le audita; a la RoT no, por eso se le exige ser inmutable o estar certificada.
 
+En la realidad, ese «notario» es un trozo de código grabado en una memoria de solo lectura (**ROM**) dentro del propio procesador o de un chip dedicado de la placa, o un chip criptográfico como el TPM. No se puede sobrescribir con un programa porque ni siquiera tiene una operación de escritura accesible al software. Esa es la diferencia con un antivirus, que es software y por tanto puede ser modificado por quien ya haya conseguido ejecutar código en el equipo.
+
 > [!HOW] Las tres funciones de una RoT (modelo del TCG)
-> 1. **Measurement (RTM):** el primer código que se ejecuta (*Core RTM*, en ROM) mide la siguiente etapa antes de cederle el control.
+> El **Trusted Computing Group (TCG)** es el consorcio de fabricantes que define estos estándares. Según su modelo, una raíz de confianza cumple tres tareas.
+> 1. **Measurement (RTM):** el primer código que se ejecuta (*Core RTM*, en ROM) mide la siguiente etapa antes de cederle el control. «Medir» significa calcular su hash y anotarlo.
 > 2. **Storage (RTS):** guarda medidas y claves fuera del alcance del software (los PCR y las claves del TPM).
 > 3. **Reporting (RTR):** firma un informe de lo medido para un verificador externo (*attestation*).
 
@@ -39,28 +48,32 @@
 
 ### 1.1 TPM 2.0 {#tpm}
 
+Imagina que quieres cifrar el disco de un portátil. La clave tiene que guardarse en algún sitio. Si está en un archivo del mismo disco, quien robe el equipo la lee junto con los datos. Si la escribes en un papel, nadie arranca el equipo sin ti. Hace falta un lugar que guarde la clave y la entregue solo si el equipo arrancó de forma legítima. Eso es un TPM.
+
 **La idea en una frase:** el **Trusted Platform Module (TPM)** es un criptoprocesador **pasivo** ligado a un equipo: guarda claves que no se exportan en claro y acumula medidas del arranque en registros que nadie puede reescribir.
 
-Puede ser un chip discreto (**dTPM**), firmware del entorno seguro del CPU (**fTPM**), parte de un *security processor* integrado (Microsoft **Pluton**) o virtual (**vTPM**, §1.3). Lo especifica el **Trusted Computing Group (TCG)**.
+Se presenta en cuatro formas. Puede ser un chip discreto (**dTPM**), una pastilla pequeña soldada a la placa y conectada por un bus de bajo ancho de banda; firmware que corre en el entorno seguro del CPU (**fTPM**); parte de un *security processor* integrado (Microsoft **Pluton**); o virtual (**vTPM**, §1.3). Lo especifica el **Trusted Computing Group (TCG)**. Pasivo significa que no da órdenes: espera peticiones del firmware y del SO y responde.
 
 > [!ANALOGY] Caja de seguridad y libro de actas con tinta indeleble
 > Las llaves no salen de la caja, y cada etapa del arranque escribe en el libro una línea que resume todas las anteriores: solo se añade, nunca se borra. *Dónde se rompe:* el libro no impide que entre nadie, solo deja constancia.
 
+Ahora, la realidad detrás de la analogía. Dentro del TPM hay varias piezas, cada una con un papel distinto, y conviene no confundirlas porque el examen juega con ellas.
+
 > [!HOW] Las piezas que debes reconocer
 > 1. **Endorsement Key (EK):** clave única de cada TPM con un certificado del fabricante: prueba «soy un TPM genuino». Es de descifrado, no de firma.
-> 2. **Storage Root Key (SRK):** **envuelve** (*wraps*) las claves hijas, que se guardan cifradas fuera del chip.
-> 3. **Attestation Key (AK):** clave de firma **restricted**: solo firma estructuras creadas por el propio TPM, como un *quote*.
+> 2. **Storage Root Key (SRK):** **envuelve** (*wraps*) las claves hijas, que se guardan cifradas fuera del chip. Así el TPM, que tiene muy poca memoria, puede proteger muchas claves.
+> 3. **Attestation Key (AK):** clave de firma **restricted**: solo firma estructuras creadas por el propio TPM, como un *quote*. Por eso nadie puede hacerle firmar un mensaje inventado.
 > 4. **Platform Configuration Registers (PCR):** 24 registros de hash por banco (SHA-1, SHA-256) que no se escriben, se **extienden**: `PCR = H(PCR_anterior || medida)`. Vuelven a cero solo al reiniciar.
 > 5. Además: generador aleatorio y **anti-hammering** (bloqueo tras demasiados PIN fallidos).
 
 ![TPM 2.0 por dentro: EK, SRK, AK y PCR; la operación extend y el sealing de la clave de BitLocker ligado a PCR7 y PCR11](../shared/img/w08b-tpm-pcr-sealing.svg)
 
-**Mapa de PCR:** **PCR0** código del firmware, **PCR2** option ROMs, **PCR4** boot manager, **PCR7** política de Secure Boot (estado, PK, KEK, db, dbx), **PCR 8-15** para el SO (BitLocker usa **PCR11**).
+Cada PCR guarda la huella de una parte concreta del arranque. Este es el mapa que te conviene memorizar: **PCR0** contiene el código del firmware, **PCR2** las option ROMs (el firmware de tarjetas añadidas), **PCR4** el boot manager, **PCR7** la política de Secure Boot (su estado, PK, KEK, db y dbx) y **PCR 8-15** quedan para el SO (BitLocker usa **PCR11**).
 
-**[[Sealing|sellado]]:** cifrar un secreto con una política del tipo «solo se descifra si estos PCR valen esto». BitLocker sella así su **Volume Master Key (VMK)**, en equipos UEFI con Secure Boot contra PCR7 y PCR11. Si cambia un PCR de la política (otro bootloader, Secure Boot desactivado, firmware nuevo si el perfil incluye PCR0), no hay *unseal* y aparece la pantalla de **recovery key**.
+**[[Sealing|sellado]]:** consiste en cifrar un secreto con una política del tipo «solo se descifra si estos PCR valen esto». BitLocker sella así su **Volume Master Key (VMK)**, en equipos UEFI con Secure Boot contra PCR7 y PCR11. Si cambia un PCR de la política (otro bootloader, Secure Boot desactivado, firmware nuevo si el perfil incluye PCR0), el TPM no hace el *unseal* y aparece la pantalla de **recovery key**. Es un comportamiento correcto: el TPM te avisa de que algo del arranque ya no es lo que era.
 
 > [!WHY] ¿Por qué *extend* y no *write*?
-> Si el software pudiera escribir un PCR, el malware pondría el valor «bueno». Con *extend*, el valor final depende de **todas** las medidas y de su **orden**: solo el software esperado produce el valor esperado, y lo que arranca después llega tarde, porque su medida ya quedó registrada.
+> Si el software pudiera escribir un PCR, el malware pondría el valor «bueno» y listo. Con *extend*, el valor final depende de **todas** las medidas y de su **orden**: solo el software esperado produce el valor esperado, y lo que arranca después llega tarde, porque su medida ya quedó registrada.
 
 > [!REAL] Ver los PCR y preparar una actualización de firmware
 > ```bash Linux (tpm2-tools)
@@ -85,24 +98,30 @@ Puede ser un chip discreto (**dTPM**), firmware del entorno seguro del CPU (**fT
 
 ### 1.2 HSM {#hsm}
 
+Un TPM protege las claves de un equipo. Pero una autoridad de certificación que firma miles de certificados al día, o un banco que valida miles de PINs por segundo, necesita algo más grande, más rápido y certificado por un tercero. Si su clave privada estuviera en un servidor normal, bastaría con comprometer ese servidor para suplantar a toda la organización.
+
 **La idea en una frase:** un **[[hardware security module|módulo de seguridad hardware]] (HSM)** es un dispositivo dedicado y certificado que genera, guarda y usa claves **dentro** de su frontera física: las aplicaciones le piden «firma esto», pero nunca reciben la clave.
 
 > [!ANALOGY] La cámara acorazada con ventanilla
 > Entregas el documento por la ventanilla y te lo devuelven sellado; nunca tocas el sello, y si alguien taladra la pared, la cámara lo destruye. *Dónde se rompe:* el cajero sella lo que pida quien tenga acceso a la ventanilla; si roban las credenciales de la aplicación, el HSM firmará para el atacante. De ahí los roles, el *quorum* y los logs.
 
+Físicamente, un HSM es una tarjeta PCIe dentro de un servidor, un aparato de rack conectado a la red o un dispositivo USB, según la escala. Dentro lleva su propio procesador, su generador de números aleatorios y sensores que detectan una apertura.
+
 > [!HOW] Cómo se opera
-> 1. Las claves nacen dentro y son **non-exportable**; para backup o alta disponibilidad solo salen **envueltas** hacia HSM del mismo dominio de seguridad.
-> 2. Las aplicaciones lo usan por **PKCS#11**, CNG/KSP o KMIP, separadas en **particiones**.
-> 3. Roles separados (*security officer*, *crypto officer*, *crypto user*) y operaciones críticas con **M-of-N** (por ejemplo, 3 de 5 tarjetas de custodios).
+> 1. Las claves nacen dentro y son **non-exportable**; para backup o alta disponibilidad solo salen **envueltas** (cifradas con otra clave) hacia HSM del mismo dominio de seguridad.
+> 2. Las aplicaciones lo usan por **PKCS#11** (una API estándar de claves en hardware), CNG/KSP (la capa equivalente de Windows) o KMIP (un protocolo para gestionar claves), separadas en **particiones**.
+> 3. Roles separados (*security officer*, *crypto officer*, *crypto user*) y operaciones críticas con **M-of-N** (por ejemplo, 3 de 5 tarjetas de custodios): ninguna persona sola puede hacer lo más delicado.
 > 4. Log de auditoría y cluster para no crear un punto único de fallo.
 
 **Usos típicos:** Root CA e intermedias, **code signing**, pagos (HSM de pago bajo PCI), DNSSEC, claves maestras de TDE y el respaldo de los **KMS cloud** y *cloud HSM*.
 
-**[[Key ceremony|ceremonia de claves]]:** la clave raíz se genera con guion escrito, roles (administrador, custodios M-of-N, testigos, auditor), sala controlada, equipo offline en bolsas *tamper-evident* numeradas, grabación y acta firmada; cada custodio guarda su tarjeta en una caja fuerte distinta.
+**[[Key ceremony|ceremonia de claves]]:** la clave raíz se genera con guion escrito, roles (administrador, custodios M-of-N, testigos, auditor), sala controlada, equipo offline en bolsas *tamper-evident* numeradas, grabación y acta firmada; cada custodio guarda su tarjeta en una caja fuerte distinta. Todo ese teatro tiene un motivo: que nadie tenga que fiarse de la palabra de una sola persona.
 
-**FIPS 140-3** (sustituye a FIPS 140-2, alineada con ISO/IEC 19790) valida módulos criptográficos a través del **CMVP** (NIST y el Canadian Centre for Cyber Security):
+Para saber cuánto se puede confiar en un HSM concreto existe una certificación. **FIPS 140-3** (sustituye a FIPS 140-2, alineada con ISO/IEC 19790) valida módulos criptográficos a través del **CMVP** (NIST y el Canadian Centre for Cyber Security):
 
 ![FIPS 140-3: los cuatro niveles; cada uno añade protección física y autenticación sobre el anterior](../shared/img/w08b-fips-140-3-levels.svg)
+
+Si el enunciado te describe el entorno físico del módulo (una sala vigilada, una sucursal sin personal), esta tabla te dice qué nivel exigir: cada nivel suma protección física y una forma de autenticación más fuerte.
 
 | Nivel | Protección física | Autenticación |
 |---|---|---|
@@ -112,7 +131,7 @@ Puede ser un chip discreto (**dTPM**), firmware del entorno seguro del CPU (**fT
 | 4 | Envolvente completa + protección ambiental | **Multi-factor** |
 
 > [!WHY] ¿Por qué no un archivo con buena contraseña?
-> Un archivo se copia y se ataca sin prisa; una clave que nunca sale del HSM solo se usa **a través** de él, con control de acceso y log, y desaparece si lo abren.
+> Un archivo se copia y se ataca sin prisa, con todos los equipos que el atacante quiera. Una clave que nunca sale del HSM solo se usa **a través** de él, con control de acceso y log, y desaparece si lo abren.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"FIPS 140-3 **Level 3 validated** HSM"*, *"**M-of-N** control"*, *"**split knowledge** and **dual control**"*, *"conduct a **key ceremony**"*.
@@ -128,6 +147,8 @@ Puede ser un chip discreto (**dTPM**), firmware del entorno seguro del CPU (**fT
 
 ### 1.3 Virtual TPM (vTPM) {#vtpm}
 
+En un centro de datos casi nadie ejecuta un sistema en un equipo físico propio: ejecuta máquinas virtuales (VM). Una VM no tiene placa base, así que tampoco tiene un chip TPM al que conectarse. Si quieres BitLocker o Measured Boot dentro de la VM, alguien tiene que ofrecerle uno.
+
 **La idea en una frase:** un **vTPM** es un TPM 2.0 que el hipervisor emula para cada VM, de modo que el invitado tiene BitLocker, Measured Boot o attestation como si tuviera el chip.
 
 > [!HOW] Cómo funciona y dónde está su raíz
@@ -139,11 +160,11 @@ Puede ser un chip discreto (**dTPM**), firmware del entorno seguro del CPU (**fT
 
 ## 2. Security coprocessors {#coprocessors}
 
-Un **security coprocessor** es un procesador aparte, aislado del CPU principal y del SO, dedicado a funciones de seguridad; si el SO cae, sigue siendo de fiar. Ejemplos: el **Secure Enclave** de Apple (datos de Face ID y claves), los chips **Titan** de Google, **Microsoft Pluton**, el **AMD Platform Security Processor** y los *secure elements* de tarjetas y móviles.
+¿Y si el procesador principal es el que está comprometido? Un **security coprocessor** es un procesador aparte, aislado del CPU principal y del SO, dedicado a funciones de seguridad; si el SO cae, él sigue siendo de fiar. Ejemplos: el **Secure Enclave** de Apple (datos de Face ID y claves), los chips **Titan** de Google, **Microsoft Pluton**, el **AMD Platform Security Processor** y los *secure elements* de tarjetas y móviles (la pastilla de la tarjeta bancaria con chip es uno de ellos).
 
 ### 2.1 CPU security extensions {#cpu-extensions}
 
-Instrucciones y modos del propio procesador que añaden protección sin chip extra:
+No todas las protecciones necesitan un chip extra: los procesadores modernos incorporan instrucciones y modos que añaden defensa por sí mismos. Esta tabla agrupa las que el examen menciona, con el ataque que cada familia frena (por ejemplo, **ROP** es el ataque que encadena trozos de código ya existente para saltarse la prohibición de ejecutar datos).
 
 | Familia | Ejemplos | Qué protege |
 |---|---|---|
@@ -156,14 +177,18 @@ Instrucciones y modos del propio procesador que añaden protección sin chip ext
 
 ### 2.2 Secure enclave y confidential computing {#secure-enclave}
 
+Los datos se pueden cifrar en el disco (*at rest*) y por la red (*in transit*), pero para calcular con ellos hay que descifrarlos en la memoria RAM. Ahí, durante el cálculo, quedan expuestos al SO, al hipervisor y, en la nube, a los administradores del proveedor. Ese hueco es el de los **datos en uso**.
+
 **La idea en una frase:** un **secure enclave** o **Trusted Execution Environment (TEE)** es una zona de ejecución aislada por hardware donde código y datos quedan protegidos (memoria cifrada) incluso frente al SO y el hipervisor; **confidential computing** es usarla para proteger los **datos en uso**.
 
 > [!ANALOGY] La sala blindada dentro de la biblioteca
 > El bibliotecario (el SO) controla el edificio y puede negarte la entrada, pero no ver qué lees en la sala blindada ni cambiar tus papeles; antes de que metas documentos valiosos, la sala enseña su certificado de fábrica (attestation). *Dónde se rompe:* el bibliotecario sí ve cuánto tiempo pasas dentro: los **side channels**, el talón de Aquiles de los TEE.
 
+En la práctica, el propio procesador cifra con una clave interna la parte de la RAM que pertenece al enclave, así que quien lea los módulos de memoria, o el SO, solo ve datos cifrados. Veamos cómo se entrega un secreto a ese entorno sin fiarse de nadie.
+
 > [!HOW] Cómo se protege un dato en uso
 > 1. El hardware lanza el TEE, **mide** el código cargado y emite un **attestation report** firmado con una clave del fabricante del CPU.
-> 2. El KMS verifica el informe y **solo entonces** entrega la clave de los datos (*secure key release*).
+> 2. El KMS (el servicio que custodia las claves) verifica el informe y **solo entonces** entrega la clave de los datos (*secure key release*).
 > 3. El dato se descifra únicamente dentro de la memoria protegida.
 
 > [!EXAM] Cómo lo verás en inglés
@@ -175,21 +200,23 @@ Instrucciones y modos del propio procesador que añaden protección sin chip ext
 
 ## 3. Virtual hardware {#virtual-hardware}
 
-En una VM todo es **virtual hardware** (vCPU, vNIC, discos, USB, UEFI virtual, vTPM), y cada dispositivo emulado es código del hipervisor expuesto al invitado: superficie para un **VM escape**.
+En una VM todo es **virtual hardware** (vCPU, vNIC, discos, USB, UEFI virtual, vTPM). El detalle que importa es que cada dispositivo emulado es código del hipervisor expuesto al invitado: cuanto más hardware virtual hay, más código que un atacante dentro de la VM puede intentar explotar para salir de ella, lo que se llama **VM escape**. Por eso endurecer una VM empieza quitando piezas.
 
 > [!STEPS] Endurecer el hardware virtual
-> 1. VM UEFI (en Hyper-V, *Generation 2*) con **Secure Boot virtual** y **vTPM**.
-> 2. Quita lo que no se usa (CD/DVD, puertos serie, USB, sonido) y desactiva copiar/pegar con la consola.
-> 3. El *passthrough* de un dispositivo físico da acceso **DMA**: solo con **IOMMU** y justificación.
-> 4. Protege el host (parches, Secure Boot, attestation) y cifra discos y snapshots (pueden contener memoria con claves).
+> 1. Usa VM con UEFI (en Hyper-V, *Generation 2*) con **Secure Boot virtual** y **vTPM**, para que el invitado tenga la misma cadena de arranque que un equipo físico.
+> 2. Quita lo que no se usa (CD/DVD, puertos serie, USB, sonido) y desactiva copiar/pegar con la consola, porque cada dispositivo es superficie de ataque y cada canal con el host es una vía de fuga.
+> 3. El *passthrough* de un dispositivo físico da acceso **DMA** (acceso directo a la memoria): solo con **IOMMU** y justificación.
+> 4. Protege el host (parches, Secure Boot, attestation) y cifra discos y snapshots, porque pueden contener memoria con claves.
 
 **Pista:** *"reduce the **attack surface** the hypervisor exposes to guests"* → quitar hardware virtual innecesario.
 
 ## 4. Cifrado de disco: host-based encryption y SED {#disk-encryption}
 
+Si alguien roba un portátil, puede sacar el disco y leerlo en otro equipo. Cifrar el disco es la defensa. La pregunta es quién hace el trabajo de cifrar: el procesador del equipo, con software del sistema operativo, o el propio disco con su controlador. Son las dos subsecciones que siguen.
+
 ### 4.1 Host-based encryption {#host-based-encryption}
 
-En **host-based encryption** cifra el sistema operativo con el CPU: BitLocker, FileVault, LUKS. En BitLocker, los datos se cifran con la **FVEK**, protegida por la **VMK**, que a su vez protegen los **protectors**: TPM, **TPM + PIN** (*pre-boot authentication*), llave USB y una **recovery password** de 48 dígitos custodiada en AD DS o Entra ID **antes** de cifrar.
+En **host-based encryption** cifra el sistema operativo con el CPU: BitLocker, FileVault, LUKS. En BitLocker, los datos se cifran con la **FVEK** (*Full Volume Encryption Key*), protegida por la **VMK**, que a su vez protegen los **protectors**: TPM, **TPM + PIN** (*pre-boot authentication*), llave USB y una **recovery password** de 48 dígitos custodiada en AD DS o Entra ID **antes** de cifrar. Esta jerarquía de claves en capas permite cambiar un protector sin recifrar todo el disco.
 
 ```powershell BitLocker con PIN de arranque (requiere la GPO que lo permite)
 manage-bde -protectors -add C: -TPMAndPIN
@@ -200,18 +227,22 @@ manage-bde -protectors -add C: -TPMAndPIN
 
 ### 4.2 Self-encrypting drive (SED) {#sed}
 
+El cifrado por software gasta CPU y depende de que el SO esté bien configurado. Los fabricantes de discos llegaron a una idea más sencilla: que el cifrado ocurra en el propio disco, en cada escritura y sin que nadie tenga que activarlo.
+
 **La idea en una frase:** un **[[self-encrypting drive|disco autocifrado]] (SED)** cifra en su controlador **todo** lo que escribe, siempre, con una clave que nace y muere dentro del disco (estándares **TCG Opal** y **TCG Enterprise**).
 
 > [!ANALOGY] La caja fuerte con cerradura integrada
 > Con host-based, el cerrajero es tu SO; con un SED, la caja trae su cerradura y tú solo das la combinación. Para inutilizar todo el contenido basta con destruir el mecanismo interno. *Dónde se rompe:* te fías de la cerradura del fabricante y no puedes revisar su firmware.
 
 > [!HOW] Claves, PBA y borrado
-> 1. El disco genera una **DEK/MEK** (AES-256) que nunca sale del controlador.
+> 1. El disco genera una **DEK/MEK** (AES-256) que nunca sale del controlador, el chip del propio disco que gestiona lecturas y escrituras.
 > 2. La DEK se guarda envuelta por una **KEK** derivada de la credencial; sin credencial configurada, el disco descifra para cualquiera: hay que **activar el bloqueo**.
-> 3. Al encender, presenta una **shadow MBR** con la **pre-boot authentication (PBA)**; con la credencial se desbloquea y arranca el SO real.
+> 3. Al encender, presenta una **shadow MBR** (un pequeño arranque falso guardado en el disco) con la **pre-boot authentication (PBA)**; con la credencial se desbloquea y arranca el SO real.
 > 4. **Crypto erase:** un comando (sanitize criptográfico o *PSID revert*) destruye la DEK y genera otra: los datos son ruido en segundos. NIST SP 800-88 lo admite, con verificación.
 
 ![Self-encrypting drive: jerarquía de claves, pre-boot authentication y crypto erase](../shared/img/w08b-sed-crypto-erase.svg)
+
+La consecuencia práctica del paso 4 es que dejas de sobrescribir terabytes durante horas: al destruir la única clave, lo que queda en las celdas es indescifrable.
 
 > [!REAL] Crypto erase de un NVMe con nvme-cli
 > ```bash
@@ -230,6 +261,8 @@ manage-bde -protectors -add C: -TPMAndPIN
 
 ## 5. Secure Boot y Measured Boot {#boot-integrity}
 
+Un **bootkit** es un malware que se instala en la cadena de arranque, antes de que el SO y el antivirus existan, de modo que nada de lo que carga después puede detectarlo. Hay dos respuestas complementarias: impedir que arranque lo que no esté firmado (Secure Boot) y dejar constancia de lo que arrancó (Measured Boot). Esta figura las contrasta.
+
 ![Secure Boot vs Measured Boot: uno verifica firmas y bloquea; el otro mide, extiende los PCR y deja evidencia para la remote attestation](../shared/img/w08b-secure-vs-measured-boot.svg)
 
 ### 5.1 Secure Boot {#secure-boot}
@@ -239,11 +272,13 @@ manage-bde -protectors -add C: -TPMAndPIN
 > [!ANALOGY] El portero con lista de invitados y lista negra
 > Solo entra quien trae invitación de los organizadores (db) y no está en la lista negra (dbx); las listas solo las cambian el dueño (PK) o su gerente (KEK). *Dónde se rompe:* el portero no juzga conductas; un invitado legítimo con malas intenciones (un bootloader firmado pero vulnerable) entra hasta que lo añadan a dbx.
 
+Esas listas son variables guardadas en la memoria no volátil del firmware UEFI, en la placa base, y el firmware las consulta cada vez que va a cargar un componente. Así se encadena la verificación.
+
 > [!HOW] La cadena de firmas
 > 1. Antes de UEFI, el hardware verifica el propio firmware (Intel Boot Guard, AMD Platform Secure Boot).
 > 2. **Platform Key (PK)**, del OEM, autoriza cambios en la **KEK**; la **KEK** autoriza cambios en **db** y **dbx**.
 > 3. **db** contiene las autoridades permitidas (la CA de Microsoft para Windows Boot Manager, la CA de UEFI que firma *shim* y option ROMs); **dbx**, lo revocado (bootloaders vulnerables como los afectados por BootHole o BlackLotus).
-> 4. Cada etapa verifica la siguiente: Windows **Trusted Boot** carga primero el antimalware **ELAM**; en Linux, *shim* verifica GRUB y el kernel con la clave de la distribución o con claves **MOK**.
+> 4. Cada etapa verifica la siguiente: Windows **Trusted Boot** carga primero el antimalware **ELAM**; en Linux, *shim* (un pequeño cargador firmado) verifica GRUB y el kernel con la clave de la distribución o con claves **MOK**.
 
 > [!REAL] Comprobar el estado
 > `mokutil --sb-state` (Linux) y `Confirm-SecureBootUEFI` (Windows). Mantén al día KEK, db y dbx: Microsoft está sustituyendo los certificados de Secure Boot de 2011, que caducan en 2026, por versiones de 2023.
@@ -256,13 +291,17 @@ manage-bde -protectors -add C: -TPMAndPIN
 
 ### 5.2 Measured Boot y remote attestation {#measured-boot}
 
+Secure Boot tiene un límite: decide en el propio equipo y nadie fuera se entera. Una empresa que quiere dejar entrar a su red solo a portátiles sanos necesita algo más: que el portátil demuestre, ante un tercero, cómo arrancó. Y no puede bastar con que el portátil lo afirme, porque un equipo infectado mentiría.
+
 **La idea en una frase:** con **Measured Boot** cada etapa **mide** la siguiente, **extiende** la medida en un PCR y la anota en el **TCG event log**; **no bloquea nada**: produce evidencia para un *unseal* o para una **[[remote attestation|atestación remota]]**.
 
 > [!ANALOGY] La cámara de la entrada y el auditor
 > Secure Boot es el portero; Measured Boot, la cámara de la puerta: graba quién entró y en qué orden, sin detener a nadie. La grabación solo sirve si un auditor la revisa: eso es la attestation. *Dónde se rompe:* una grabación se puede borrar; un PCR no, y el TPM firma el resumen.
 
+El event log es un archivo que el firmware y el SO van rellenando en memoria con una línea por medida (qué componente, qué hash). Se puede falsear por sí solo, pero los PCR no, y esa diferencia es lo que permite comprobarlo en el siguiente proceso.
+
 > [!HOW] Remote attestation paso a paso
-> 1. El **verifier** (servicio de attestation, NAC, MDM) envía un **nonce**.
+> 1. El **verifier** (servicio de attestation, NAC, MDM) envía un **nonce**, un número aleatorio de un solo uso.
 > 2. El TPM genera un **quote**: PCR seleccionados + nonce, firmados con el **AK**; el equipo adjunta el event log.
 > 3. El verifier valida la firma y la cadena del AK, comprueba el nonce (sin *replay*) y **reproduce** el log: si sus eventos dan los mismos PCR, el log es auténtico.
 > 4. Compara con los **golden values** (firmware aprobado, Secure Boot activo) y decide: acceso, acceso limitado o cuarentena.
@@ -283,23 +322,29 @@ manage-bde -protectors -add C: -TPMAndPIN
 
 ## 6. Self-healing hardware {#self-healing}
 
+Imagina un servidor en un centro de datos remoto cuyo firmware se corrompe, por un fallo de actualización o por un atacante. El SO no arranca, reinstalarlo no sirve (el firmware está en un chip, no en el disco) y el técnico más cercano está a cuatro horas. Los equipos modernos intentan evitar esa visita.
+
 **La idea en una frase:** **self-healing hardware** detecta por sí mismo que su firmware (o un componente) está corrupto o ha fallado y **se recupera solo** a un estado conocido y bueno. NIST lo ordena en **SP 800-193 (Platform Firmware Resiliency)**: **protect**, **detect**, **recover**.
 
 > [!HOW] Cómo se cura un firmware
 > 1. Un RoT de hardware guarda una **golden image** del firmware en memoria aislada.
-> 2. En cada arranque verifica la firma del firmware activo; si no cuadra, lo **restaura**, registra el evento y avisa (BMC, SIEM).
-> 3. La copia solo cambia con actualizaciones **firmadas** y **anti-rollback** (rechaza versiones anteriores aunque estén firmadas).
+> 2. En cada arranque verifica la firma del firmware activo; si no cuadra, lo **restaura**, registra el evento y avisa (BMC, SIEM). El **BMC** es el pequeño controlador de gestión remota de los servidores.
+> 3. La copia solo cambia con actualizaciones **firmadas** y **anti-rollback** (rechaza versiones anteriores aunque estén firmadas, para que nadie reinstale una versión vulnerable).
 
-Ejemplos: la recuperación automática de BIOS de portátiles empresariales (HP Sure Start) y los *silicon RoT* de los controladores de servidores; en sentido amplio, también la memoria **ECC** y los componentes redundantes.
+Ejemplos: la recuperación automática de BIOS de portátiles empresariales (HP Sure Start) y los *silicon RoT* de los controladores de servidores; en sentido amplio, también la memoria **ECC** (que corrige errores de bits) y los componentes redundantes.
 
 **Pista:** *"**automatically recover** from firmware corruption without technician intervention"* → self-healing. **Trampa:** reinstalar el SO no arregla un firmware corrupto.
 
 ## 7. Tamper detection and countermeasures {#tamper}
 
+Hasta aquí protegimos claves y arranque contra software. Pero hay atacantes que tienen el equipo en la mano: abren la carcasa, sueldan un cable, cambian un chip. Contra ellos ninguna firma ayuda. La defensa se plantea en tres escalones, cada uno más exigente.
+
 **La idea en una frase:** frente a quien tiene el equipo en la mano hay tres escalones: que se **note** (*tamper-evident*), que **cueste** (*tamper-resistant*) y que el dispositivo **reaccione** (*tamper-responsive*), normalmente con **[[zeroization|borrado activo de claves]]**.
 
 > [!ANALOGY] Mermelada, caja fuerte y maletín de tinta
 > El botón de la tapa de la mermelada delata la apertura (evident); la caja fuerte exige herramientas y tiempo (resistant); el maletín de fondos mancha los billetes si lo fuerzan (responsive). *Dónde se rompe:* el precinto solo sirve si alguien lo **inspecciona**.
+
+La tabla siguiente te sirve para decidir qué nivel de protección encaja con cada escenario y qué te cuesta mantenerlo.
 
 | Nivel | Ejemplos | Requiere |
 |---|---|---|
@@ -314,7 +359,7 @@ Ejemplos: la recuperación automática de BIOS de portátiles empresariales (HP 
 
 ## 8. Threat-actor TTPs de hardware y su control {#hw-ttps}
 
-El temario nombra siete amenazas; desde el lado defensivo basta con reconocerlas y saber qué las previene y qué las detecta:
+El temario nombra siete amenazas de hardware. Desde el lado defensivo basta con reconocer cada una y saber qué la previene y qué la detecta. La tabla es tu chuleta para los escenarios: busca la amenaza del enunciado y lee de izquierda a derecha el control preventivo y el detectivo.
 
 | Amenaza | En una frase | Previene | Detecta |
 |---|---|---|---|
@@ -331,7 +376,11 @@ El temario nombra siete amenazas; desde el lado defensivo basta con reconocerlas
 
 ## 9. Operational technology (OT): cuando el proceso manda {#ot}
 
+Cuando una cuenta de correo se compromete, se pierden datos. Cuando se compromete el sistema que dosifica el cloro en una planta de agua, se envenena a una ciudad. Esa diferencia de consecuencias es la que obliga a pensar la seguridad de otra manera.
+
 La **operational technology (OT)** vigila y **controla procesos físicos**: bombear agua, dosificar químicos, abrir un interruptor. Su fallo no es una fuga de datos sino una avería, una explosión o un apagón. Guía de referencia: **NIST SP 800-82 Rev. 3**.
+
+Esta tabla compara cómo se trabaja en IT y en OT. Si en un escenario te piden elegir entre «parchear ya» y «esperar a la parada», la fila de parches decide.
 
 | Rasgo | IT | OT |
 |---|---|---|
@@ -342,8 +391,12 @@ La **operational technology (OT)** vigila y **controla procesos físicos**: bomb
 
 ### 9.1 Componentes: ICS, SCADA, DCS, PLC, RTU, HMI, historian y SIS {#ot-components}
 
+Antes de proteger una planta hay que saber de qué piezas se compone. Todas son equipos reales: armarios metálicos con controladores, pantallas táctiles y cableado hasta los sensores. La analogía de la orquesta ordena quién hace qué.
+
 > [!ANALOGY] La orquesta
 > Sensores y actuadores son los músicos; el **PLC**, el jefe de sección que marca el compás cada pocos milisegundos; la **HMI**, el atril desde el que el operador ve y ordena; la **historian** graba el concierto; y el **SIS** es el bombero de guardia que desaloja si hay fuego. *Dónde se rompe:* en una orquesta nadie cambia la partitura a distancia; en una planta, quien llega al PLC sí.
+
+La tabla describe cada componente con la razón por la que lo vas a ver en preguntas de seguridad. Si tienes que priorizar qué aislar primero, la columna de la derecha te lo indica.
 
 | Componente | Qué hace | Por qué importa |
 |---|---|---|
@@ -359,13 +412,17 @@ La **operational technology (OT)** vigila y **controla procesos físicos**: bomb
 
 ### 9.2 HVAC/environmental {#hvac}
 
-Los **building automation systems (BAS)** controlan climatización (**HVAC**), presión de quirófanos o temperatura y humedad de centros de datos, con protocolos como **BACnet**, a menudo gestionados por un tercero con acceso remoto (la puerta de entrada de la brecha de Target en 2013). Controles: **segmentar** el BAS, acceso del proveedor por jump host con MFA y alarmas ambientales (temperatura, humedad, agua) monitorizadas.
+La climatización parece un asunto de edificios, pero en un centro de datos o en un quirófano es parte del proceso crítico. Los **building automation systems (BAS)** controlan climatización (**HVAC**), presión de quirófanos o temperatura y humedad de centros de datos, con protocolos como **BACnet**, a menudo gestionados por un tercero con acceso remoto (la puerta de entrada de la brecha de Target en 2013). Controles: **segmentar** el BAS, acceso del proveedor por jump host con MFA y alarmas ambientales (temperatura, humedad, agua) monitorizadas.
 
 ## 10. Modelo Purdue y la DMZ industrial {#purdue}
+
+Durante décadas las redes industriales estuvieron aisladas. Luego la empresa quiso ver la producción en tiempo real desde la oficina, y alguien tendió un cable. Una sola ruta entre la red corporativa y los PLC basta para que el ransomware de un correo llegue a la planta. El modelo Purdue da el orden para evitarlo.
 
 **La idea en una frase:** el **Purdue model** (derivado de PERA e ISA-95) ordena la red en **niveles**, del proceso físico (0) a la empresa (5), e intercala una **industrial DMZ (IDMZ, Level 3.5)** donde terminan todos los flujos entre IT y OT.
 
 ![Purdue model con IDMZ: niveles 0 a 5, firewalls a ambos lados de la DMZ y flujos permitidos y prohibidos](../shared/img/w08b-purdue-idmz.svg)
+
+En la parte baja (Levels 0 y 1) están los sensores, actuadores y PLC; en el Level 2 las HMI y el control de área; en el 3 las operaciones de la planta (historian, servidores de producción); y arriba, la red de empresa. De esa disposición salen las reglas.
 
 > [!HOW] Las reglas que se derivan
 > 1. **Nada atraviesa de un salto:** cada conexión de IT **termina** en un servidor de la DMZ.
@@ -385,6 +442,8 @@ Los **building automation systems (BAS)** controlan climatización (**HVAC**), p
 
 ## 11. ISA/IEC 62443: zones and conduits {#iec-62443}
 
+Purdue dice dónde va cada cosa, pero no cuánta seguridad necesita cada parte ni cómo demostrarla. Para eso existe la serie ISA/IEC 62443, un estándar pensado para quien diseña, fabrica y opera sistemas industriales.
+
 **La idea en una frase:** la serie **ISA/IEC 62443** (seguridad de sistemas de automatización y control industrial, IACS) agrupa los activos en **zones** con requisitos comunes, convierte cada canal entre zonas en un **conduit** controlado y asigna a cada uno un **security level (SL)** objetivo.
 
 ![ISA/IEC 62443: zones and conduits con unidirectional gateway y security levels](../shared/img/w08b-zones-conduits.svg)
@@ -392,8 +451,8 @@ Los **building automation systems (BAS)** controlan climatización (**HVAC**), p
 > [!HOW] Cómo se aplica
 > 1. Evaluación de riesgos del sistema (62443-3-2): activos y consecuencia física de su compromiso.
 > 2. **Zones** por función y criticidad; **conduits** con su control (firewall con DPI, gateway unidireccional, VPN).
-> 3. **SL-T** por zona: SL1 (violación casual), SL2 (intencional con medios simples), SL3 (sofisticada, con conocimientos de ICS), SL4 (recursos de estado-nación).
-> 4. Si el **SL-C** de los componentes no llega (62443-3-3, 4-2), el conduit compensa la diferencia.
+> 3. **SL-T** (el nivel objetivo) por zona: SL1 (violación casual), SL2 (intencional con medios simples), SL3 (sofisticada, con conocimientos de ICS), SL4 (recursos de estado-nación).
+> 4. Si el **SL-C** (la capacidad real) de los componentes no llega (62443-3-3, 4-2), el conduit compensa la diferencia.
 
 Otras partes: **2-1** (programa del propietario), **2-4** (proveedores de servicio), **4-1** (desarrollo seguro). Los siete *foundational requirements* van de identificación y autenticación a disponibilidad de recursos, pasando por **restricted data flow**.
 
@@ -402,11 +461,11 @@ Otras partes: **2-1** (programa del propietario), **2-4** (proveedores de servic
 
 ## 12. Por qué en OT mandan safety y availability {#ot-safety}
 
-**Safety** es que el proceso no dañe a personas ni al entorno; **availability**, que no se pare (un reactor detenido puede tardar semanas en volver). Consecuencias:
+**Safety** es que el proceso no dañe a personas ni al entorno; **availability**, que no se pare (un reactor detenido puede tardar semanas en volver). De ahí salen unas reglas de trabajo que en IT te parecerían raras.
 
 > [!STEPS] Cuatro reglas prácticas
-> 1. **Parcheo planificado:** prueba en una réplica, **visto bueno del fabricante** e instalación en paradas planificadas; mientras, *virtual patching* en el conduit, *allowlisting* y segmentación.
-> 2. **Monitoreo pasivo:** un escaneo activo puede colgar un PLC. El tráfico se copia por **SPAN o TAP** a un IDS industrial que entiende los protocolos e inventaría lo que ve.
+> 1. **Parcheo planificado:** prueba en una réplica, **visto bueno del fabricante** e instalación en paradas planificadas; mientras, *virtual patching* (una regla en la red que bloquea el ataque sin tocar el equipo), *allowlisting* y segmentación.
+> 2. **Monitoreo pasivo:** un escaneo activo puede colgar un PLC, porque muchos controladores antiguos se bloquean con tráfico inesperado. El tráfico se copia por **SPAN o TAP** a un IDS industrial que entiende los protocolos e inventaría lo que ve.
 > 3. **[[Unidirectional gateway|pasarela unidireccional]] (data diode):** si un flujo solo debe salir (historian, logs), un enlace físico de un solo sentido garantiza que nada entre, aunque alguien configure mal un firewall.
 > 4. **No estorbar a la seguridad física:** sin *account lockout* en las HMI (un operador bloqueado en una emergencia es un riesgo), IPS en modo detección en los lazos de control y paradas de emergencia sin contraseña; se compensa con seguridad física de la sala y monitoreo.
 
@@ -428,7 +487,7 @@ Otras partes: **2-1** (programa del propietario), **2-4** (proveedores de servic
 
 ### 12.1 Acceso remoto seguro para proveedores {#ot-remote-access}
 
-El patrón correcto, en orden:
+El fabricante de una turbina necesita diagnosticarla a las tres de la madrugada y no vive en la planta. Dejarle una VPN directa a la red de control es exactamente lo que no hay que hacer. El patrón correcto, en orden:
 1. **Solicitud y aprobación** del cambio (activo, alcance, ventana).
 2. **Cuenta nominal + MFA** en el jump host de la IDMZ; nunca una VPN directa a OT ni software de control remoto en la HMI.
 3. Acceso **just-in-time** al activo concreto: la regla del conduit solo se abre en la ventana.
@@ -437,7 +496,9 @@ El patrón correcto, en orden:
 
 ## 13. Protocolos industriales heredados y controles compensatorios {#ot-protocols}
 
-Nacieron en redes aisladas y de confianza: en su forma clásica casi ninguno autentica ni cifra, así que quien llega a la red puede **escribir** valores del proceso.
+Los protocolos industriales se diseñaron cuando la red de la planta era un cable propio, sin conexión al exterior, y se daba por hecho que todo el que hablaba era de confianza. Nacieron en redes aisladas: en su forma clásica casi ninguno autentica ni cifra, así que quien llega a la red puede **escribir** valores del proceso.
+
+Esta tabla te ayuda a reconocer el protocolo por su puerto y a saber qué seguridad lleva de serie, que casi siempre es poca.
 
 | Protocolo | Uso | Puerto | Seguridad nativa |
 |---|---|---|---|
@@ -447,7 +508,7 @@ Nacieron en redes aisladas y de confianza: en su forma clásica casi ninguno aut
 | **EtherNet/IP (CIP)** | Fabricación | TCP 44818 | Ninguna en su forma clásica (CIP Security) |
 | **OPC UA** | Integración moderna | TCP 4840 | Firma y cifrado con X.509: la opción segura |
 
-**[[Compensating control|control compensatorio]]s**, por orden: **segmentación**; **conduits con firewall industrial** que entienda el protocolo (DPI) y solo permita lo necesario (lecturas desde la historian, escrituras solo desde la EWS en ventana); **allowlist** de maestros; **IDS industrial** que alerte de escrituras, descargas de lógica o un maestro nuevo; **IPsec** en enlaces WAN hacia sitios remotos; y controles físicos (selector del PLC en RUN).
+Como no puedes cambiar el protocolo ni el PLC, compensas desde fuera. Los **[[Compensating control|control compensatorio]]s**, por orden: **segmentación**; **conduits con firewall industrial** que entienda el protocolo (DPI) y solo permita lo necesario (lecturas desde la historian, escrituras solo desde la EWS en ventana); **allowlist** de maestros; **IDS industrial** que alerte de escrituras, descargas de lógica o un maestro nuevo; **IPsec** en enlaces WAN hacia sitios remotos; y controles físicos (selector del PLC en RUN).
 
 **Pista:** *"the protocol **lacks authentication**"* + *"cannot be upgraded"* → segmentación + DPI + monitoreo, no «activa TLS en el PLC».
 
@@ -455,19 +516,19 @@ Nacieron en redes aisladas y de confianza: en su forma clásica casi ninguno aut
 
 ### 14.1 IoT {#iot}
 
-Dispositivos con sensores o actuadores conectados a la red y a la nube: cámaras, cerraduras, sensores de edificio, equipos médicos. Problemas típicos: **credenciales por defecto** (la botnet Mirai), firmware sin actualizaciones y servicios innecesarios. Controles: inventario y **perfilado por NAC**, **segmento propio** que solo hable con su controlador y su nube (*egress allowlist*), credenciales únicas, identidad por certificado (802.1X/EAP-TLS), **OTA firmadas** y requisitos de compra (soporte garantizado, SBOM, líneas base como **ETSI EN 303 645** o **NIST IR 8259**).
+En el **Internet of Things (IoT)** hay dispositivos con sensores o actuadores conectados a la red y a la nube: cámaras, cerraduras, sensores de edificio, equipos médicos. El problema es que se fabrican barato y salen al mercado sin pensar en seguridad. Los fallos típicos son las **credenciales por defecto** (la botnet Mirai se construyó con ellas), el firmware sin actualizaciones y los servicios innecesarios. Controles: inventario y **perfilado por NAC**, **segmento propio** que solo hable con su controlador y su nube (*egress allowlist*), credenciales únicas, identidad por certificado (802.1X/EAP-TLS), **OTA firmadas** (actualizaciones por el aire, con firma) y requisitos de compra (soporte garantizado, SBOM, líneas base como **ETSI EN 303 645** o **NIST IR 8259**).
 
 ### 14.2 System-on-chip (SoC) {#soc}
 
-Un **SoC** reúne CPU, radios y bloques de seguridad en un chip: boot ROM, aceleradores criptográficos, TEE y **eFuses** para claves y contadores anti-rollback. El **boot ROM** es la RoT y no se puede parchear; dependes del fabricante del SoC para el firmware, y **JTAG/UART** deben quedar deshabilitados en producción.
+Un **System-on-chip (SoC)** reúne CPU, radios y bloques de seguridad en un solo chip: boot ROM, aceleradores criptográficos, TEE y **eFuses** (pequeños fusibles que se queman una sola vez) para claves y contadores anti-rollback. El **boot ROM** es la RoT y no se puede parchear; dependes del fabricante del SoC para el firmware, y **JTAG/UART** (los puertos de depuración) deben quedar deshabilitados en producción.
 
 ### 14.3 Embedded systems {#embedded}
 
-Ordenadores de función fija dentro de otro equipo (bombas de infusión, ECU, impresoras, PLC), con RTOS, poca CPU, sin agente EDR posible y vida larga. La seguridad se diseña **dentro** (secure boot, firmware firmado, servicios mínimos) y se compensa **fuera** (red, monitoreo).
+Los **embedded systems** son ordenadores de función fija dentro de otro equipo (bombas de infusión, ECU, impresoras, PLC), con RTOS (un sistema operativo de tiempo real mínimo), poca CPU, sin agente EDR posible y vida larga. La seguridad se diseña **dentro** (secure boot, firmware firmado, servicios mínimos) y se compensa **fuera** (red, monitoreo).
 
 ### 14.4 Wireless technologies / RF {#wireless-rf}
 
-Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y radios licenciadas de telemetría SCADA. Amenazas: **jamming** (ataca la disponibilidad), escucha, *replay* y dispositivos falsos. Controles: cifrado y autenticación mutua en el enlace (WPA3-Enterprise, claves de sesión AES-128 en LoRaWAN), **WIDS** y monitorización del espectro, APN privado para los módems de las RTU y nunca depender **solo** de la radio para una función de safety.
+Allí donde no llega un cable se usa radio: Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y radios licenciadas de telemetría SCADA. Amenazas: **jamming** (ataca la disponibilidad), escucha, *replay* y dispositivos falsos. Controles: cifrado y autenticación mutua en el enlace (WPA3-Enterprise, claves de sesión AES-128 en LoRaWAN), **WIDS** y monitorización del espectro, APN privado para los módems de las RTU y nunca depender **solo** de la radio para una función de safety.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *"devices with **hard-coded credentials**"* → segmento aislado + compensar; *"devices may only talk to the vendor cloud"* → **egress allowlist**.
@@ -475,6 +536,8 @@ Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y r
 > - *"telemetry is lost when the radio is **jammed**"* → monitorización RF + **ruta alternativa**.
 
 ## 15. Consideraciones de seguridad y privacidad {#ot-considerations}
+
+Esta es la lista de ocho consideraciones que el temario agrupa para OT e IoT. La tabla explica cada una y el control típico, y sirve para contestar preguntas del estilo «¿qué falta en este diseño?».
 
 | Consideración | Qué significa | Control típico |
 |---|---|---|
@@ -492,6 +555,8 @@ Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y r
 
 ## 16. Retos por industria {#industries}
 
+Cada sector arrastra su propio problema de fondo. Esta tabla relaciona la industria que menciona el enunciado con su reto característico y con la respuesta que el examen espera.
+
 | Industria | Reto característico | Respuesta esperada |
 |---|---|---|
 | **Utilities** | SCADA extenso, subestaciones sin personal, estados nación (apagones de Ucrania de 2015 y 2016), PLC de agua expuestos a Internet | IDMZ y data diodes, seguridad física, DNP3 SA, cero exposición a Internet, **NERC CIP** |
@@ -502,6 +567,8 @@ Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y r
 | **Government/defense** | Redes clasificadas, sistemas de décadas, piezas falsificadas, emanaciones | **Cross-domain solutions**, control de medios, TEMPEST, NIST SP 800-171 y CMMC |
 
 ## 17. Sistemas legacy y especializados: características {#legacy}
+
+Una planta no puede apagar su sistema de control porque el fabricante dejó de dar soporte, y un marcapasos no se actualiza como un móvil. Los sistemas legacy y especializados comparten cuatro rasgos. Esta tabla los define con un ejemplo y la respuesta con la que se gestionan.
 
 | Característica | Ejemplo | Respuesta |
 |---|---|---|
@@ -514,7 +581,7 @@ Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y r
 > Un coche de 1975 no admite airbags (*unable to secure*), sus piezas ya no se fabrican (*obsolescence*), nadie le da servicio (*unsupported*) y su centralita no ejecuta nada moderno (*constrained*). No lo modernizas: rutas controladas, conductor experto y plan de sustitución. *Dónde se rompe:* el coche se queda en el garaje; el legacy de una planta no se puede apagar.
 
 > [!HOW] El marco de decisión que espera el examen
-> 1. **Inventariar** dueño, función y por qué no se actualiza.
+> 1. **Inventariar** dueño, función y por qué no se actualiza, porque no puedes proteger lo que no sabes que existe.
 > 2. **Evaluar el riesgo** por su consecuencia física y de negocio.
 > 3. **Aislar** (zona propia, conduit mínimo, sin Internet) y **compensar** (allowlisting, virtual patching, MFA en el salto).
 > 4. **Monitorizar** de forma pasiva.
@@ -533,11 +600,15 @@ Wi-Fi, Bluetooth, Zigbee, LoRaWAN, celular (LTE-M, 5G privado), WirelessHART y r
 
 ## 18. Comparativas y decisiones {#decisiones}
 
+Para cerrar, dos tablas de repaso. La primera compara las cuatro tecnologías que más se confunden (TPM, HSM, vTPM y TEE) por ámbito, función y raíz de confianza.
+
 | | TPM | HSM | vTPM | Secure enclave / TEE |
 |---|---|---|---|---|
 | Ámbito | Un equipo | Toda la organización | Una VM | Un proceso o VM |
 | Qué hace | Claves del equipo, medidas, attestation | Claves de alto valor a gran escala | TPM para el invitado | Ejecuta código sobre datos protegidos |
 | Raíz | Chip o firmware del CPU | Hardware FIPS 140-3 | Hipervisor | El propio CPU |
+
+La segunda tabla traduce frases típicas del enunciado en la respuesta que se espera.
 
 | Si el escenario dice… | Elige… |
 |---|---|

@@ -18,24 +18,31 @@
     </div>
     <article class="card doc">
 <h1 id="cheatsheet-cloud-y-zero-trust-cas-005">Cheatsheet -- Cloud y Zero Trust (CAS-005)</h1>
-<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#shared-responsibility">Shared responsibility</a></li><li><a href="#servicios-cloud-seguridad">Servicios cloud seguridad</a></li><li><a href="#contenedores-k8s-alto-nivel">Contenedores / K8s (alto nivel)</a></li><li><a href="#zero-trust-principios">Zero Trust principios</a></li><li><a href="#sase-ztna">SASE / ZTNA</a></li><li><a href="#heuristicas-examen">Heuristicas examen</a></li><li><a href="#distractores-comunes">Distractores comunes</a></li></ol></details>
-<p>Dominios 2.5, 2.6.</p>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#shared-responsibility">Shared responsibility</a></li><li><a href="#servicios-cloud-seguridad">Servicios cloud seguridad</a></li><li><a href="#contenedores-k8s-alto-nivel">Contenedores / K8s (alto nivel)</a></li><li><a href="#zero-trust-principios">Zero Trust principios</a></li><li><a href="#sase-ztna">SASE / ZTNA</a></li><li><a href="#heuristicas-examen">Heurísticas examen</a></li><li><a href="#distractores-comunes">Distractores comunes</a></li></ol></details>
+<p>Dominios 2.5, 2.6. Sirve para decidir quién responde de qué en la nube y cómo se aplica Zero Trust.</p>
 <h2 id="shared-responsibility">Shared responsibility<a class="anchor" href="#shared-responsibility" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Modelo</th><th>Proveedor</th><th>Cliente</th></tr></thead><tbody><tr><td>IaaS</td><td>HW, hipervisor, red fisica</td><td>SO, apps, datos, IAM</td></tr><tr><td>PaaS</td><td>Runtime, plataforma</td><td>Apps, datos, identidad</td></tr><tr><td>SaaS</td><td>App, plataforma</td><td>Datos, usuarios, config</td></tr></tbody></table></div>
-<p><strong>Trampa:</strong> "El cloud cifra todo" -&gt; cliente sigue dueno de <strong>IAM y datos</strong> en IaaS/SaaS.</p>
+<p>Esta tabla reparte la responsabilidad según el modelo de servicio.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Modelo</th><th>Proveedor</th><th>Cliente</th></tr></thead><tbody><tr><td>IaaS</td><td>HW, hipervisor, red física</td><td>SO, apps, datos, IAM</td></tr><tr><td>PaaS</td><td>Runtime, plataforma</td><td>Apps, datos, identidad</td></tr><tr><td>SaaS</td><td>App, plataforma</td><td>Datos, usuarios, configuración</td></tr></tbody></table></div>
+<p><strong>Trampa:</strong> si el enunciado dice "el cloud cifra todo", recuerda que el cliente sigue siendo dueño de <strong>IAM y datos</strong> en IaaS/SaaS.</p>
 <h2 id="servicios-cloud-seguridad">Servicios cloud seguridad<a class="anchor" href="#servicios-cloud-seguridad" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Sigla</th><th>Rol</th></tr></thead><tbody><tr><td>CASB</td><td>Politicas y visibilidad SaaS</td></tr><tr><td>CSPM</td><td>Misconfig cloud (S3 publico, SG abierto)</td></tr><tr><td>CWPP</td><td>Workloads, VMs, containers</td></tr><tr><td>CNAPP</td><td>Convergencia CSPM + CWPP + parte K8s</td></tr></tbody></table></div>
+<p>Cuatro siglas que se confunden: cada una vigila una capa distinta.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Sigla</th><th>Rol</th></tr></thead><tbody><tr><td>CASB</td><td>Políticas y visibilidad en SaaS</td></tr><tr><td>CSPM</td><td>Detecta misconfig en la nube (S3 público, SG abierto)</td></tr><tr><td>CWPP</td><td>Protege workloads, VMs y containers</td></tr><tr><td>CNAPP</td><td>Une CSPM + CWPP + parte de K8s</td></tr></tbody></table></div>
 <h2 id="contenedores-k8s-alto-nivel">Contenedores / K8s (alto nivel)<a class="anchor" href="#contenedores-k8s-alto-nivel" aria-hidden="true">#</a></h2>
-<ul><li>Image scanning en registry; no confiar en :latest.</li><li>RBAC K8s; network policies; secrets en vault, no en YAML claro.</li><li>Metadata IMDS: no roles IAM amplios en instancia.</li></ul>
+<p>Tres reglas cubren casi todo lo que se pregunta.</p>
+<ul><li>Escanea las imágenes en el registry y no confíes en :latest.</li><li>Aplica RBAC en K8s y network policies, y guarda los secretos en un vault, no en YAML claro.</li><li>Con el metadata IMDS, evita dar roles IAM amplios a la instancia.</li></ul>
 <h2 id="zero-trust-principios">Zero Trust principios<a class="anchor" href="#zero-trust-principios" aria-hidden="true">#</a></h2>
-<ol><li><strong>Verificar explicitamente</strong> (identidad, dispositivo, contexto).</li><li><strong>Minimo privilegio</strong> (micro-segmentacion, app-level).</li><li><strong>Asumir breach</strong> (monitor continuo, no confiar en red interna).</li></ol>
-<div class="table-wrap"><table class="table"><thead><tr><th>Legacy</th><th>Zero Trust</th></tr></thead><tbody><tr><td>VPN = confianza interior</td><td>ZTNA por app</td></tr><tr><td>Perimetro red</td><td>Perimetro identidad</td></tr><tr><td>VLAN "confiable"</td><td>Policy dinamica</td></tr></tbody></table></div>
+<p>Son tres ideas que el examen repite con otras palabras.</p>
+<ol><li><strong>Verificar explícitamente</strong> la identidad, el dispositivo y el contexto.</li><li><strong>Mínimo privilegio</strong>, con micro-segmentación y control a nivel de aplicación.</li><li><strong>Asumir breach</strong>: monitoriza de forma continua y no confíes en la red interna.</li></ol>
+<p>La tabla contrasta el enfoque antiguo con el de Zero Trust.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Legacy</th><th>Zero Trust</th></tr></thead><tbody><tr><td>VPN = confianza interior</td><td>ZTNA por app</td></tr><tr><td>Perímetro de red</td><td>Perímetro de identidad</td></tr><tr><td>VLAN "confiable"</td><td>Policy dinámica</td></tr></tbody></table></div>
 <h2 id="sase-ztna">SASE / ZTNA<a class="anchor" href="#sase-ztna" aria-hidden="true">#</a></h2>
-<ul><li><strong>SASE:</strong> SD-WAN + seguridad edge (FW, SWG, CASB, ZTNA).</li><li><strong>ZTNA:</strong> Tunel usuario-app; no red plana post-VPN.</li></ul>
-<h2 id="heuristicas-examen">Heuristicas examen<a class="anchor" href="#heuristicas-examen" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Pregunta</th><th>Senal</th><th>Respuesta</th></tr></thead><tbody><tr><td>Bucket S3 expuesto</td><td>CSPM + bucket policy</td><td>Bloquear public access</td></tr><tr><td>BYOD sin postura</td><td>NAC / MDM + ZTNA</td><td>No solo VPN</td></tr><tr><td>Microservicios este-oeste</td><td>mTLS + mesh policy</td><td>No solo perimeter FW</td></tr><tr><td>"Confiar VLAN empleados"</td><td>Anti-patron ZT</td><td>Segmentar y verificar cada flujo</td></tr></tbody></table></div>
+<p>Dos siglas que van juntas y no significan lo mismo.</p>
+<ul><li><strong>SASE:</strong> une SD-WAN con seguridad en el edge (FW, SWG, CASB, ZTNA).</li><li><strong>ZTNA:</strong> da al usuario un túnel hacia la app concreta, no una red plana tras la VPN.</li></ul>
+<h2 id="heuristicas-examen">Heurísticas examen<a class="anchor" href="#heuristicas-examen" aria-hidden="true">#</a></h2>
+<p>Si ves la señal en el enunciado, la última columna suele ser la respuesta.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Pregunta</th><th>Señal</th><th>Respuesta</th></tr></thead><tbody><tr><td>Bucket S3 expuesto</td><td>CSPM + bucket policy</td><td>Bloquear el public access</td></tr><tr><td>BYOD sin postura</td><td>NAC / MDM + ZTNA</td><td>No basta solo la VPN</td></tr><tr><td>Microservicios este-oeste</td><td>mTLS + mesh policy</td><td>No basta solo el perimeter FW</td></tr><tr><td>"Confiar en la VLAN de empleados"</td><td>Anti-patrón de ZT</td><td>Segmentar y verificar cada flujo</td></tr></tbody></table></div>
 <h2 id="distractores-comunes">Distractores comunes<a class="anchor" href="#distractores-comunes" aria-hidden="true">#</a></h2>
-<ul><li>"Zero Trust producto unico" -&gt; es <strong>estrategia + arquitectura</strong>.</li><li>Mover a SaaS sin CASB -&gt; pierde visibilidad shadow IT.</li></ul>
+<ul><li>"Zero Trust es un producto único" es falso: es <strong>estrategia + arquitectura</strong>.</li><li>Mover a SaaS sin CASB hace que pierdas visibilidad del shadow IT.</li></ul>
     </article>
   </div>
   <script src="../shared/doc.js"></script>

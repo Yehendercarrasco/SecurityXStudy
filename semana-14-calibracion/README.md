@@ -1,7 +1,7 @@
 # Semana 14 — Simulacro 2, calibración y go/no-go (Full practice exam #2)
 
 > [!KEY] Esta semana
-> Segundo ensayo con 90 preguntas **distintas** a las del simulacro 1, decisión de ir o no al examen, y preparación logística. Tiempo estimado: ~8 h.
+> Esta última semana tiene tres partes. Primero haces un segundo ensayo con 90 preguntas **distintas** a las del simulacro 1. Después decides, con datos y no con nervios, si estás listo para ir al examen. Por último, preparas la logística para que el día D no te dé sorpresas. Calcula unas 8 h.
 
 ## Plan de estudio
 
@@ -23,7 +23,7 @@
 | Cola de errores | Vacía o casi vacía |
 
 > [!TIP] Si no llegas
-> Un "no-go" no es un fracaso: es información. Reserva el examen 2-3 semanas más tarde, ataca los objetivos en rojo de Mi progreso (teoría → lab → práctica en modo examen) y repite los simulacros en orden inverso (2, luego 1) para comprobar que el aprendizaje es real y no memoria de las preguntas.
+> Un "no-go" no es un fracaso, es información. Reserva el examen 2-3 semanas más tarde y ataca los objetivos en rojo de Mi progreso, siguiendo siempre el orden teoría, lab y práctica en modo examen. Después repite los simulacros en orden inverso (primero el 2 y luego el 1), para comprobar que el aprendizaje es real y no simple memoria de las preguntas.
 
 ## Logística del examen
 
@@ -38,8 +38,8 @@
 
 ## Checklist
 
-- [ ] Simulacro 2 ≥ 80 %
-- [ ] Ambos simulacros ≥ 80 % y todos los dominios ≥ 75 %
-- [ ] Objetivos débiles reforzados y comprobados con práctica en modo examen
-- [ ] Políticas de Pearson VUE revisadas (identificación, entorno, reprogramación)
-- [ ] Examen reservado
+- [ ] Has sacado ≥ 80 % en el simulacro 2
+- [ ] Ambos simulacros están en ≥ 80 % y todos los dominios en ≥ 75 %
+- [ ] Has reforzado los objetivos débiles y lo has comprobado con práctica en modo examen
+- [ ] Has revisado las políticas de Pearson VUE (identificación, entorno, reprogramación)
+- [ ] Has reservado el examen

@@ -22,6 +22,42 @@
 9. **Exactitud ante todo.** Nada inventado. Si no estás seguro de un dato (número, fecha, nombre de campo, comportamiento de un protocolo), verifícalo en una fuente primaria (RFC, NIST CSRC, OWASP, MITRE, CISA, documentación oficial del fabricante) u omítelo. Prefiere conceptos estables a cifras que cambian.
 10. **Tono:** cercano, de tú, como un mentor senior en una pizarra. Claro, nada infantil, sin relleno.
 
+### La voz del kit: un mentor que enseña desde los primeros principios
+
+El contenido no puede sonar a manual ni a apuntes telegráficos. Tiene que sonar a alguien que sabe mucho, te tiene delante y te lo cuenta con calma: narrativa amigable con rigor de ingeniería real. Cuatro reglas:
+
+1. **Doble capa: analogía y realidad tangible.** Cada concepto entra con una analogía cotidiana y visual que dé intuición, e inmediatamente aterriza en lo físico: qué es exactamente (un archivo de texto, un chip soldado en la placa, un proceso en memoria, un paquete con una cabecera de 20 bytes), qué formato o extensión tiene, dónde se crea, dónde se guarda y cómo viaja. La analogía y el mecanismo real van **separados de forma explícita**: el recuadro `ANALOGY` (con su *Dónde se rompe*) y después el párrafo o el recuadro `HOW` con la realidad.
+2. **Cero cajas negras.** Ninguna sigla ni término aparece sin explicar qué es y de qué está hecho. La primera vez que sale una sigla en la prosa, di su nombre completo en inglés y qué hace en una frase (el tooltip de acrónimos ayuda, pero no sustituye la explicación). Ningún proceso se queda en abstracto: se cuenta paso a paso, quién envía qué a quién y qué se comprueba en cada punto.
+3. **Lógica causal: el problema antes que la solución.** Cuenta primero qué problema existía, por qué fallaban las alternativas anteriores y cómo se llega razonadamente a la solución actual. Quien entiende el problema recuerda la solución, y además sabe elegirla en un escenario.
+4. **Ritmo granular y tono cercano.** Lenguaje claro y envolvente, de tú, sin el tono seco de un manual académico. Los temas densos se parten en bloques cortos, y las bases quedan firmes antes de subir de nivel.
+
+**Cómo se nota en el texto:**
+
+- **Frases completas, con sujeto y verbo.** Nada de estilo telegrama. Mal: *"Máscara .192, bloque 64. Múltiplos: 0, 64, 128."* Bien: *"Con la máscara .192, el bloque mide 64, así que las subredes empiezan en 0, 64, 128 y 192."*
+- **Las flechas no sustituyen a los verbos.** En la prosa escribe "por eso", "así que", "lo que provoca". La flecha (→) solo vale en tablas, en flujos cortos tipo `cliente → proxy → servidor` y en la pista de los recuadros `EXAM` (*"…enunciado…"* → respuesta).
+- **Cada paso explica qué pasa y por qué.** Un paso de cuatro palabras no enseña nada. Los ejemplos resueltos se narran: *"Te dan `10.1.37.9/20`. La clave es ver que…"*.
+- **Párrafos de una idea**, de dos a cuatro frases. Mejor tres párrafos cortos que uno largo con cinco ideas.
+- **Conectores que muestran el razonamiento:** "el problema es que", "fíjate en que", "por eso", "en la práctica", "la consecuencia es".
+- **Las tablas se quedan** (son el resumen que se repasa), pero con un párrafo antes que diga qué compara la tabla y cómo leerla. Las celdas pueden ser breves.
+- **Español neutro, de tú.** Evita regionalismos ("ordenador" y "computadora" se cambian por "equipo"; nada de "vale", "guay" o "chévere").
+- **Sin relleno ni muletillas:** fuera "es importante destacar que", "cabe mencionar", "en resumen" al principio de cada cierre, "crucial", "fundamental" repetidos y las exclamaciones de entusiasmo.
+- **El inglés del examen no se toca:** los términos técnicos en inglés en **negrita** la primera vez y las frases de los recuadros `EXAM` en inglés, tal cual.
+
+**Antes y después** (el método del tamaño de bloque, [Network+ exprés](semana-00-nivelacion/teoria-network-plus.md#np-ip)):
+
+> [!MYTH] Antes: correcto, pero robótico
+> 1. Localiza el **octeto interesante**: el que no es 255 ni 0 en la máscara.
+> 2. **Bloque = 256 − valor de ese octeto de la máscara.** Las redes empiezan en múltiplos del bloque.
+>
+> **Ejemplo 1:** `192.0.2.77/26`. Máscara .192, bloque 64. Múltiplos: 0, 64, 128, 192. El 77 cae en 64 → red `192.0.2.64`, broadcast `192.0.2.127`, hosts `.65` a `.126`.
+
+> [!KEY] Después: el mismo contenido, contado por un mentor
+> Primero, el problema: cada vez que un equipo envía un paquete se pregunta si el destino está en su red o fuera, y para responder aplica su máscara (que, por cierto, nunca viaja en el paquete: es configuración local). Después, la analogía de las manzanas de una calle, con su *Dónde se rompe*. Y luego el método:
+>
+> 1. **Busca el octeto donde se corta la máscara.** Una dirección IPv4 son cuatro números del 0 al 255. Cada uno ocupa 8 bits, por eso se llaman *octetos*. En la máscara, un octeto que vale 255 es todo de red y uno que vale 0 es todo de host. El que tiene otro valor es donde está el corte, y es el único que tienes que mirar.
+>
+> **Ejemplo 1, el caso típico.** Te dan `192.0.2.77/26`. Un /26 equivale a la máscara `255.255.255.192`, así que el corte está en el cuarto octeto y el bloque mide 256 − 192 = 64. Los bloques empiezan en 0, 64, 128 y 192. El 77 está entre el 64 y el 128, de modo que pertenece al bloque que empieza en 64.
+
 ## 2. Plantilla de un módulo de teoría (`semana-XX/teoria.md`)
 
 ```markdown
@@ -297,7 +333,7 @@ export default [
 
 Entre 30 y 60 términos por semana: términos del objetivo + **verbos y colocaciones** de examen. `ex` es una frase en inglés como la leerías en una pregunta.
 
-**Acrónimos (tooltip al pasar el ratón).** `shared/abbr.js` marca en todas las páginas las siglas que conoce y muestra su expansión. No hay que escribir nada especial en el Markdown: basta con poner la sigla en mayúsculas, como en el examen. El diccionario lo genera `build.mjs` (`shared/acronyms-data.js`) a partir de `acronyms.md`, del mazo `scripts/flashcards/acronimos.mjs`, de los términos del glosario con forma "Nombre largo (ACR)" y de `scripts/acronyms-extra.mjs`, que manda sobre todos. Si una sigla nueva no muestra nada, o una tiene dos significados según el contexto (CSP, MAC, SOC…), añádela o corrígela en `acronyms-extra.mjs` como `ACR: ["Expansión en inglés", "explicación breve en español"]`. Nunca se marcan: el código, las flashcards, el buscador y las preguntas de un simulacro en curso.
+**Acrónimos (tooltip al pasar el ratón).** `shared/abbr.js` marca en todas las páginas las siglas que conoce y muestra su expansión. No hay que escribir nada especial en el Markdown: basta con poner la sigla en mayúsculas, como en el examen. El diccionario lo genera `build.mjs` (`shared/acronyms-data.js`) a partir de `acronyms.md`, del mazo `scripts/flashcards/acronimos.mjs`, de los términos del glosario con forma "Nombre largo (ACR)" y de `scripts/acronyms-extra.mjs`, que manda sobre todos. Si una sigla nueva no muestra nada, o una tiene dos significados según el contexto (CSP, MAC, SOC…), añádela o corrígela en `acronyms-extra.mjs` como `ACR: ["Expansión en inglés", "explicación breve en español"]`. Nunca se marcan: el código, las flashcards, los ejercicios de emparejar u ordenar (darían la respuesta), el buscador y las preguntas de un simulacro en curso.
 
 ## 10. Plan semanal (`semana-XX/README.md`)
 

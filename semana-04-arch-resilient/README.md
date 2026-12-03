@@ -1,7 +1,7 @@
 # Semana 04 — Sistemas resilientes, SDLC seguro y controles de arquitectura (Resilient systems, secure SDLC & architecture controls)
 
 > [!KEY] Esta semana
-> Aprendes a decidir **dónde va cada componente de seguridad y qué pasa cuando falla**, a diseñar servicios que aguantan caídas (load balancing, replicación, escalado, imágenes inmutables), a meter seguridad en todo el ciclo de vida del software (SAST, DAST, IAST, RASP, SBOM, branch protection, canary) y a integrar los controles que reducen la superficie de ataque, detectan intrusos y protegen los datos (hardening, defense in depth, sensores, clasificación, DLP). Es el bloque más pesado del dominio 2 y la base de muchas PBQ de *drag and drop*. Tiempo estimado: **~10 h**.
+> Esta semana aprendes a decidir **dónde va cada componente de seguridad y qué pasa cuando falla**. También diseñas servicios que aguantan caídas (load balancing, replicación, escalado, imágenes inmutables) y metes seguridad en todo el ciclo de vida del software (SAST, DAST, IAST, RASP, SBOM, branch protection, canary). Por último, integras los controles que reducen la superficie de ataque, detectan intrusos y protegen los datos (hardening, defense in depth, sensores, clasificación, DLP). Es el bloque más pesado del dominio 2 y la base de muchas PBQ de *drag and drop*. Calcula unas **10 h**.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Network+ · dispositivos de red](../semana-00-nivelacion/teoria-network-plus.md#np-dispositivos) · [Network+ · switching y VLAN](../semana-00-nivelacion/teoria-network-plus.md#np-switching) · [Network+ · routing y ACL](../semana-00-nivelacion/teoria-network-plus.md#np-routing) · [Security+ · arquitectura y resiliencia](../semana-00-nivelacion/teoria-security-plus.md#sp-arquitectura).
@@ -34,27 +34,27 @@
 ## Autoevaluación
 
 > [!QUIZ] El escenario dice "must not introduce latency or a single point of failure" y "detect lateral movement". ¿Qué pones y dónde?
-> Un **IDS** fuera de banda alimentado por un **network tap** en los enlaces **east-west** del core. Nada inline: un IPS añadiría latencia y un SPOF.
+> Un **IDS** fuera de banda, alimentado por un **network tap** en los enlaces **east-west** del core. No pones nada inline, porque un IPS añadiría latencia y un SPOF.
 
 > [!QUIZ] ¿Cuándo eliges fail-open y cuándo fail-closed para un IPS?
-> **Fail-open** cuando mandan la disponibilidad y la safety (hospital, OT), con alerta inmediata. **Fail-closed** cuando manda la confidencialidad (zona de pagos), con el IPS en **HA** para que fallar no signifique caer.
+> Eliges **fail-open** cuando mandan la disponibilidad y la safety (un hospital, un entorno OT), y en ese caso activas una alerta inmediata. Eliges **fail-closed** cuando manda la confidencialidad (una zona de pagos), y pones el IPS en **HA** para que un fallo no signifique una caída del servicio.
 
 > [!QUIZ] ¿Qué diferencia hay entre un forward proxy y un reverse proxy?
-> A quién representan: el forward proxy representa a los **clientes** (controla y registra su salida); el reverse proxy representa a los **servidores** (termina TLS, oculta el backend, reparte la carga).
+> La diferencia está en a quién representan. El forward proxy representa a los **clientes**: controla y registra su salida a Internet. El reverse proxy representa a los **servidores**: termina TLS, oculta el backend y reparte la carga.
 
 > [!QUIZ] Un SAST da 400 hallazgos y QA ya ejecuta pruebas automatizadas en cada build. ¿Qué añades para priorizar los explotables? ¿Y para proteger producción mientras se corrige?
-> **IAST** durante las pruebas de QA (confirma con la línea y la petición). En producción, **RASP** (o un virtual patch en el WAF) como control compensatorio.
+> Añades **IAST** durante las pruebas de QA, que confirma cada hallazgo con la línea de código y la petición que lo provoca. Para proteger producción mientras se corrige, usas **RASP** (o un virtual patch en el WAF) como control compensatorio.
 
 > [!QUIZ] Sale una CVE crítica en una librería muy usada. ¿Qué haces primero?
-> Consultar el **SBOM** de los productos propios y de terceros para saber cuáles la contienen; después, revisar los **VEX** de los proveedores y priorizar la remediación.
+> Consultas el **SBOM** de tus productos y de los de terceros para saber cuáles contienen esa librería. Después revisas los **VEX** de los proveedores y priorizas la remediación.
 
 > [!QUIZ] ¿Por qué una DLP de red conectada a un tap no detecta subidas a la nube personal?
-> Porque el tráfico va cifrado. Hace falta **TLS inspection** en el forward proxy (entregando el contenido a la DLP por ICAP) o una **DLP de endpoint**.
+> Porque el tráfico va cifrado y el tap solo ve datos ilegibles. Hace falta **TLS inspection** en el forward proxy (que entrega el contenido a la DLP por ICAP) o una **DLP de endpoint**.
 
 ## Checklist
 
-- [ ] Teoría leída y los 8 diagramas entendidos (sabría dibujar la arquitectura de referencia de memoria)
+- [ ] He leído la teoría y entiendo los 8 diagramas (sabría dibujar la arquitectura de referencia de memoria)
 - [ ] Para cada componente de 2.1 sé decir qué ve, qué decide, dónde va y qué pasa si falla
-- [ ] Lab 19 completado con ≥ 85 %
-- [ ] Práctica de 2.1, 2.2 y 2.3 con ≥ 80 %
-- [ ] 10 términos nuevos del glosario en mi error log, con su frase de ejemplo en inglés
+- [ ] He completado el Lab 19 con ≥ 85 %
+- [ ] He hecho la práctica de 2.1, 2.2 y 2.3 con ≥ 80 %
+- [ ] He anotado en mi error log 10 términos nuevos del glosario, cada uno con su frase de ejemplo en inglés

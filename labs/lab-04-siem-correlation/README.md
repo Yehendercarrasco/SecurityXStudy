@@ -1,12 +1,14 @@
 # Lab 04 — SOC shift: correlate or drown
 
 > [!KEY] De qué va
-> Un turno completo de SOC en formato PBQ: antes de investigar alertas compruebas que la telemetría es fiable, después construyes y pruebas una regla de correlación, ajustas una regla ruidosa sin crear puntos ciegos, priorizas la cola con los factores oficiales, evalúas una desviación de comportamiento y eliges las métricas del CISO. Escenario y preguntas en inglés; retroalimentación en español.
+> Entras a un turno de SOC en el que la cola de alertas no para de crecer. Antes de perseguir ninguna alerta, tienes que saber si puedes fiarte de lo que te muestra el SIEM, porque una fuente que se calla no genera alertas y eso es peor que el ruido. En el examen esto se pregunta como PBQ: te dan datos y te piden decidir. Al terminar sabrás comprobar que la telemetría es fiable, construir y probar una regla de correlación, ajustar una regla ruidosa sin crear puntos ciegos, priorizar la cola con los factores oficiales, evaluar una desviación de comportamiento y elegir las métricas que le interesan al CISO. Escenario y preguntas en inglés; retroalimentación en español.
 > **Objetivo CAS-005:** 4.1 (Given a scenario, analyze data to enable monitoring and response activities) · **Duración:** ~55 min · **13 pasos**
 
 - [Abrir el lab](index.html)
 
 ## Qué practicas
+
+Esta tabla es el recorrido del turno, paso a paso, con el tipo de tarea y el concepto que se evalúa en cada uno.
 
 | Paso | Tarea | Tipo | Concepto |
 |---|---|---|---|
@@ -26,6 +28,8 @@
 
 ## Conceptos previos
 
+Estos apartados de la semana 11 cubren lo que necesitas para no perderte en el turno.
+
 - [El SIEM de punta a punta](../../semana-11-ops-siem/teoria.md#pipeline): parsing, duplicados, dispositivos que no reportan y retención.
 - [Correlación](../../semana-11-ops-siem/teoria.md#correlacion) y [líneas base](../../semana-11-ops-siem/teoria.md#baselines).
 - [Tuning sin quedarte ciego](../../semana-11-ops-siem/teoria.md#fp-fn) y [factores de priorización](../../semana-11-ops-siem/teoria.md#priorizacion).
@@ -33,6 +37,6 @@
 
 ## Cómo sacarle partido
 
-- Lee los artefactos como en el examen: la respuesta casi siempre está en un detalle (una columna, una hora, un Event ID).
+- Lee los artefactos como en el examen, porque la respuesta casi siempre está en un detalle: una columna, una hora o un Event ID.
 - Antes de mirar la pista, di en voz alta qué eslabón del pipeline está fallando.
-- Objetivo: **≥ 85 %**. Repite el lab una semana después sin pistas.
+- Tu objetivo es **≥ 85 %**, y conviene repetir el lab una semana después sin pistas.

@@ -1,7 +1,7 @@
 # Semana 11 (parte A) — Monitoreo, SIEM y análisis de datos (Monitoring & response)
 
 > [!KEY] Qué vas a dominar
-> Cómo un SOC convierte millones de líneas de log en unas pocas alertas que merecen tu atención: cómo viaja un evento hasta el SIEM, dónde se rompe ese camino (parsers, duplicados, fuentes que se callan, retención), cómo se correlaciona, cómo se construye una línea base, qué aporta cada fuente de datos y cómo se priorizan, miden y reportan las alertas. En el examen lo verás como escenarios de *SOC analyst* o *security architect* con logs delante: tienes que decidir qué está fallando y qué hacer **primero**.
+> Cómo un SOC convierte millones de líneas de log en unas pocas alertas que merecen tu atención. Verás cómo viaja un evento hasta el SIEM y dónde se rompe ese camino (parsers, duplicados, fuentes que se callan, retención). Verás también cómo se correlaciona, cómo se construye una línea base, qué aporta cada fuente de datos y cómo se priorizan, miden y reportan las alertas. En el examen lo encontrarás como escenarios de *SOC analyst* o *security architect* con logs delante: tienes que decidir qué está fallando y qué hacer **primero**.
 >
 > **Objetivos CAS-005:** 4.1 (Given a scenario, analyze data to enable monitoring and response activities)
 >
@@ -14,14 +14,19 @@
 > [!TIP] Repaso exprés
 > Si algo de esta sección te suena nuevo, repásalo en la Semana 00: [CySA+ · leer logs](../semana-00-nivelacion/teoria-cysa-plus.md#cy-logs) · [CySA+ · SIEM y SOAR](../semana-00-nivelacion/teoria-cysa-plus.md#cy-siem) · [Network+ · DNS, DHCP, NTP y syslog](../semana-00-nivelacion/teoria-network-plus.md#np-servicios).
 
-**Evento, alerta, incidente.** Un **event** es cualquier cosa observable en un sistema (un inicio de sesión, una conexión bloqueada, un proceso que arranca) y el **log** es su registro. Una **alert** es la notificación que genera una regla cuando uno o varios eventos cumplen una condición. Un **incident** es un evento confirmado que compromete (o amenaza) la confidencialidad, la integridad o la disponibilidad, o viola una política. El embudo es: millones de eventos → cientos de alertas → unos pocos incidentes. El objetivo 4.1 trata de que ese embudo no pierda lo importante ni te ahogue en lo irrelevante.
+Antes de hablar de SIEM conviene fijar tres palabras que se confunden mucho. Un **event** es cualquier cosa observable en un sistema (un inicio de sesión, una conexión bloqueada, un proceso que arranca), y el **log** es el registro escrito de ese evento. Una **alert** es la notificación que genera una regla cuando uno o varios eventos cumplen una condición. Un **incident** es un evento confirmado que compromete (o amenaza) la confidencialidad, la integridad o la disponibilidad, o que viola una política.
 
-**Formatos que vas a ver.**
-- **Syslog**: cada mensaje empieza con `<PRI>` = facility × 8 + severity (0 = Emergency … 7 = Debug). RFC 3164 fecha así: `Dec  1 02:14:07`, **sin año ni zona horaria**; RFC 5424 usa ISO 8601 con zona. Transporte: UDP 514 (sin garantía de entrega), TCP o TLS (RFC 5425, puerto 6514).
-- **Windows Event Log**: canales (`Security`, `System`, `Microsoft-Windows-Sysmon/Operational`...), cada evento con su **Event ID** y un `EventRecordID` secuencial por canal.
-- **JSON por API**: lo habitual en cloud y SaaS (Microsoft 365, AWS CloudTrail); el SIEM consulta la API o lee de un bucket o una cola.
+Piensa en un embudo: millones de eventos se convierten en cientos de alertas, y esas alertas en unos pocos incidentes. El objetivo 4.1 consiste en que ese embudo no pierda lo importante ni te ahogue en lo irrelevante.
 
-**El tiempo lo es todo.** Correlacionar es ordenar eventos: sin **NTP**, "fallos → éxito" puede aparecer como "éxito → fallos". Regla de oro: **NTP en todo y normalización a UTC**. NIST SP 800-92 (*Guide to Computer Security Log Management*) cita las *inconsistent timestamps* entre los retos clásicos.
+**Los formatos que vas a ver.** Cada fuente escribe sus logs a su manera, y conviene reconocer los tres formatos más habituales:
+
+- **Syslog** es el estándar de los dispositivos de red y de Linux. Cada mensaje empieza con `<PRI>`, un número que se calcula como facility × 8 + severity (la severidad va de 0 = Emergency a 7 = Debug). El RFC 3164 fecha así: `Dec  1 02:14:07`, es decir, **sin año ni zona horaria**; el RFC 5424 usa ISO 8601 con zona. Viaja por UDP 514 (sin garantía de entrega), por TCP o por TLS (RFC 5425, puerto 6514).
+- **Windows Event Log** guarda los eventos en canales (`Security`, `System`, `Microsoft-Windows-Sysmon/Operational`...). Cada evento lleva su **Event ID** y un `EventRecordID`, un número secuencial dentro de cada canal.
+- **JSON por API** es lo habitual en cloud y SaaS (Microsoft 365, AWS CloudTrail). Aquí nadie te empuja el evento: el SIEM consulta la API, o lee de un bucket o de una cola.
+
+**El tiempo lo es todo.** Correlacionar es, en el fondo, ordenar eventos en el tiempo. Si los relojes no están sincronizados con **NTP** (*Network Time Protocol*, el protocolo que ajusta la hora de los equipos contra una fuente de referencia), una secuencia "fallos y luego éxito" puede aparecer como "éxito y luego fallos", y la investigación cuenta otra historia. Por eso la regla de oro es **NTP en todo y normalización a UTC**. NIST SP 800-92 (*Guide to Computer Security Log Management*) cita las *inconsistent timestamps* entre los retos clásicos de la gestión de logs.
+
+La tabla siguiente recoge los Event ID de Windows que más veces te encontrarás. Úsala para saber, ante un número suelto, qué cuenta ese evento y por qué lo miraría un analista.
 
 | Event ID | Título | Por qué le importa al SOC |
 |---|---|---|
@@ -35,37 +40,45 @@
 | 4719 | System audit policy was changed | Alguien toca (o apaga) la auditoría |
 | 1102 | The audit log was cleared | Borrado del log de seguridad: evasión clásica |
 
-Ojo: el 4625 se registra en el equipo **donde se intentó** el logon. Los controladores de dominio registran los fallos de credenciales de dominio como 4771 (Kerberos) o 4776 (NTLM); si solo recoges los DC, no verás los 4625 de servidores y estaciones.
+Ojo con un detalle: el 4625 se registra en el equipo **donde se intentó** el logon. Los controladores de dominio, en cambio, registran los fallos de credenciales de dominio como 4771 (Kerberos) o 4776 (NTLM). Si solo recoges los logs de los DC, no verás los 4625 de servidores y estaciones.
 
-**Matriz de confusión en una línea:** **true positive (TP)** = alerta ante algo malicioso; **false positive (FP)** = alerta ante algo benigno (ruido); **false negative (FN)** = algo malicioso sin alerta (el peor: no sabes que existe); **true negative (TN)** = silencio ante lo benigno. Y el reparto de papeles: el **SIEM** detecta; el **SOAR** (*security orchestration, automation and response*) ejecuta *playbooks* sobre las alertas; el **EDR/XDR** detecta y responde con telemetría propia.
+**La matriz de confusión en una línea.** Un **true positive (TP)** es una alerta ante algo malicioso. Un **false positive (FP)** es una alerta ante algo benigno, o sea, ruido. Un **false negative (FN)** es algo malicioso que no generó alerta, y es el peor caso porque no sabes que existe. Un **true negative (TN)** es el silencio ante lo benigno.
+
+Y para ubicar los papeles: el **SIEM** detecta, el **SOAR** (*security orchestration, automation and response*) ejecuta *playbooks* (procedimientos automatizados) sobre las alertas, y el **EDR/XDR** detecta y responde con telemetría propia, la que recoge directamente de los equipos.
 
 > [!QUIZ] ¿Por qué un SIEM que recibe syslog RFC 3164 de un firewall situado en otra zona horaria puede ordenar mal los eventos?
-> Porque esa marca de tiempo no trae año ni zona: el SIEM tiene que **suponerla**. Si supone la suya, los eventos quedan desplazados horas y las correlaciones "A y luego B en 10 minutos" fallan. Solución: RFC 5424 / ISO 8601 con zona en el dispositivo (o fijar la zona de esa fuente en el parser) y NTP en todo.
+> Porque esa marca de tiempo no trae año ni zona: el SIEM tiene que **suponerla**. Si supone la suya, los eventos quedan desplazados horas y las correlaciones "A y luego B en 10 minutos" fallan. La solución es usar RFC 5424 / ISO 8601 con zona en el dispositivo (o fijar la zona de esa fuente en el parser) y NTP en todo.
 
 ## 1. El SIEM de punta a punta {#pipeline}
 
-**La idea en una frase:** un **SIEM** (*security information and event management*) es una cadena de montaje: recoge eventos de cientos de fuentes, los traduce a un idioma común, les añade contexto, busca patrones y convierte los pocos que importan en alertas. Cada eslabón puede fallar **en silencio**, y casi todas las preguntas del tipo "el SIEM no detectó X" se resuelven encontrando **qué eslabón** se rompió.
+Imagina que mañana tu empresa tiene 400 servidores, 3.000 portátiles, dos firewalls y una docena de servicios en la nube, y cada uno escribe sus propios logs en su propio formato. Ningún analista puede leer eso. Un **SIEM** (*security information and event management*) es la cadena de montaje que lo hace manejable: recoge eventos de cientos de fuentes, los traduce a un idioma común, les añade contexto, busca patrones y convierte los pocos que importan en alertas.
+
+Lo importante es esto: cada eslabón de la cadena puede fallar **en silencio**. Casi todas las preguntas del tipo "el SIEM no detectó X" se resuelven encontrando **qué eslabón** se rompió.
 
 > [!ANALOGY] La central de emergencias 112
 > Llegan llamadas de móviles, alarmas automáticas y botones de pánico (las **fuentes**). El operador transcribe cada llamada a una ficha estándar (**parsing** y **normalización**) y el sistema añade el mapa y el historial de la dirección (**enrichment**). Si quince personas llaman por el mismo humo, el operador ve **un** incendio (**deduplicación** y **correlación**). Un infarto va antes que un gato en un árbol (**priorización**). Y si la alarma de un edificio deja de enviar su autotest diario, alguien debe revisarla (**non-reporting device**).
 > *Dónde se rompe la analogía:* al 112 casi solo se llama cuando pasa algo; un SIEM recibe millones de eventos aburridos y aun así debe **guardarlos**, porque el día del incidente son la evidencia.
 
+Ahora, la realidad física. Un SIEM no es una caja mágica: es un conjunto de procesos de software (colectores, parsers, un índice de búsqueda y un motor de reglas) que trabajan sobre líneas de texto o documentos JSON guardados en disco. Esto es lo que le pasa a un evento desde que nace hasta que lo ve un analista:
+
 > [!HOW] El viaje de un evento
-> 1. **Collect**: un agente, syslog, Windows Event Forwarding o una API entregan el evento crudo (a menudo vía un *collector/forwarder*).
-> 2. **Parse**: el *parser* separa el texto en campos (hora, host, usuario, IP, acción).
+> 1. **Collect**: un agente, syslog, Windows Event Forwarding o una API entregan el evento crudo, es decir, el texto tal como lo escribió la fuente (a menudo a través de un *collector/forwarder*, un servidor intermedio que reúne los eventos y los reenvía).
+> 2. **Parse**: el *parser* corta ese texto en campos con nombre (hora, host, usuario, IP, acción).
 > 3. **Normalize**: los campos pasan a un esquema común (`source.ip`, `user.name`) y los valores se unifican (UTC, `success`/`failure`).
-> 4. **Enrich**: se añade contexto: país y ASN de la IP (**geo-IP**), criticidad del activo, identidad, inteligencia de amenazas.
-> 5. **Store & index**: nivel "caliente" para buscar rápido; después, niveles más baratos según la **retention**.
-> 6. **Correlate / detect**: reglas, modelos estadísticos y búsqueda de IoC.
-> 7. **Alert**: alerta con severidad y contexto.
-> 8. **Triage / respond**: el analista o un *playbook* de SOAR la descarta o la convierte en caso.
+> 4. **Enrich**: se añade contexto, como el país y el ASN de la IP (**geo-IP**), la criticidad del activo, la identidad de la persona o la inteligencia de amenazas.
+> 5. **Store & index**: el evento se guarda en un nivel "caliente" para buscar rápido y, con el tiempo, pasa a niveles más baratos según la **retention**.
+> 6. **Correlate / detect**: las reglas, los modelos estadísticos y la búsqueda de IoC (indicadores de compromiso) lo comparan con patrones de ataque.
+> 7. **Alert**: si encaja, sale una alerta con severidad y contexto.
+> 8. **Triage / respond**: el analista, o un *playbook* de SOAR, la descarta o la convierte en caso.
 
 ![SIEM pipeline: ocho etapas y el modo típico en que falla cada una (en rojo)](../shared/img/w11-siem-pipeline.svg)
 
 > [!WHY] ¿Por qué tantas etapas?
-> Porque cada fuente "habla" distinto: Windows dice `IpAddress`, un firewall `src=` y una API cloud `sourceIPAddress`. Con parsing y normalización escribes **una** regla sobre `source.ip` para todos; con enriquecimiento, un fallo de login en el portátil de un becario deja de pesar lo mismo que uno en el controlador de dominio.
+> Porque cada fuente "habla" distinto: Windows dice `IpAddress`, un firewall `src=` y una API cloud `sourceIPAddress`. Si no tradujeras, tendrías que escribir una regla por cada dialecto. Con parsing y normalización escribes **una** regla sobre `source.ip` que sirve para todos. Y con el enriquecimiento, un fallo de login en el portátil de un becario deja de pesar lo mismo que uno en el controlador de dominio.
 
 ### 1.1 Recolección: cómo llegan los eventos {#recoleccion}
+
+El primer eslabón plantea una pregunta práctica: ¿quién da el primer paso, el equipo que genera el log o el SIEM que lo pide? De la respuesta dependen la carga de red, las credenciales que debes repartir y qué pasa si la red se cae. Esta tabla compara los cinco métodos habituales; si dudas entre agente y syslog, mira las columnas de ventaja e inconveniente.
 
 | Método | Cómo funciona | Ventaja | Inconveniente |
 |---|---|---|---|
@@ -75,10 +88,12 @@ Ojo: el 4625 se registra en el equipo **donde se intentó** el logon. Los contro
 | **Windows Event Forwarding (WEF)** | Los equipos reenvían eventos a un **Windows Event Collector (WEC)** vía WinRM | Nativo, cifrado con Kerberos en dominio | El WEC es otra pieza que vigilar |
 | **API** | El SIEM consulta la API del proveedor cloud/SaaS | A menudo la única vía para un SaaS | Latencia de minutos, *rate limits*, credenciales que caducan |
 
+De todos ellos, WEF merece un vistazo más de cerca porque es la opción nativa de Windows y el examen la nombra. Su idea es que no necesitas instalar nada en los equipos: Windows ya sabe reenviar sus propios eventos a un servidor central.
+
 > [!REAL] Windows Event Forwarding en la práctica
-> - **Source-initiated (push)**: los clientes reciben por GPO la URL del colector; es lo más escalable. **Collector-initiated (pull)**: el WEC lee de una lista de equipos; útil para vigilar de cerca unos pocos.
-> - En dominio, la conexión va cifrada y mutuamente autenticada con **Kerberos** aunque elijas "HTTP"; los eventos llegan al log **Forwarded Events** del WEC.
-> - Si el cliente no tiene nada que enviar, manda un **heartbeat** al WEC: así se distingue "no pasó nada" de "este equipo murió".
+> - **Source-initiated (push)**: los clientes reciben por GPO (directiva de grupo) la URL del colector y le envían sus eventos; es lo más escalable. **Collector-initiated (pull)**: el WEC lee de una lista de equipos; es útil para vigilar de cerca unos pocos.
+> - En dominio, la conexión va cifrada y mutuamente autenticada con **Kerberos** aunque elijas "HTTP". Los eventos llegan al log **Forwarded Events** del WEC.
+> - Si el cliente no tiene nada que enviar, manda un **heartbeat** (un latido) al WEC. Así se distingue "no pasó nada" de "este equipo murió".
 > - Si el log local se sobrescribe mientras el equipo está desconectado, **no hay aviso** de los eventos perdidos. El tamaño del log local es tu *buffer*.
 >
 > ```powershell Configuración mínima (ejemplo)
@@ -88,15 +103,17 @@ Ojo: el 4625 se registra en el equipo **donde se intentó** el logon. Los contro
 
 ### 1.2 Event parsing: cuando el parser no entiende {#parsing}
 
-**La idea:** el **parser** convierte una línea de texto en campos. Si falla, el evento llega, se guarda, consume licencia... y **no sirve**: las reglas que buscan `source.ip` no lo ven.
+Cuando un firewall escribe una línea de texto, para el SIEM eso es solo una cadena de caracteres. Para buscar "todas las conexiones desde esta IP" necesita saber qué parte de la cadena es la IP. Esa tarea es del **parser**: convierte una línea de texto en campos con nombre. Si falla, el evento llega, se guarda, consume licencia... y **no sirve**, porque las reglas que buscan `source.ip` no lo ven.
 
 > [!HOW] Cómo se parsea y cómo se rompe
-> 1. El SIEM identifica el tipo de fuente (puerto, etiqueta o formato) y elige un parser.
-> 2. El parser aplica regex o patrones *grok*, pares clave=valor, o lectura de JSON, XML o CEF.
-> 3. Extrae la **marca de tiempo** del evento; si no puede, muchos SIEM usan la hora de llegada y el evento queda mal fechado.
-> 4. Si nada encaja, el evento acaba como *unparsed* con los campos vacíos.
+> 1. El SIEM identifica el tipo de fuente (por puerto, etiqueta o formato) y elige un parser.
+> 2. El parser aplica expresiones regulares o patrones *grok*, pares clave=valor, o lee JSON, XML o CEF para sacar cada campo.
+> 3. Extrae la **marca de tiempo** del evento. Si no puede, muchos SIEM usan la hora de llegada y el evento queda mal fechado.
+> 4. Si nada encaja, el evento acaba como *unparsed*, con los campos vacíos.
 >
-> Causas típicas: un **firmware** que cambia el formato, una fuente sin parser o un campo nuevo que desplaza las columnas.
+> Las causas típicas de rotura son un **firmware** que cambia el formato del log, una fuente nueva sin parser o un campo añadido que desplaza las columnas.
+
+Veamos un caso real. Fíjate en cómo el mismo firewall cambia de formato tras una actualización, y en qué queda el evento dentro del SIEM.
 
 > [!REAL] El mismo evento, antes y después de un upgrade
 > ```text FW-EDGE-01, antes: clave=valor (el parser funciona)
@@ -111,10 +128,10 @@ Ojo: el 4625 se registra en el equipo **donde se intentó** el logon. Los contro
 > source.ip=(empty)  destination.port=(empty)  event.outcome=(empty)  parse_status=failed
 > ```
 >
-> Efecto dominó: la regla de *port scan* deja de disparar (**false negative**), el panel de "conexiones bloqueadas" cae a cero y, como los eventos siguen llegando, **el monitor de volumen no se queja**.
+> El efecto dominó es este: la regla de *port scan* deja de disparar (**false negative**), el panel de "conexiones bloqueadas" cae a cero y, como los eventos siguen llegando, **el monitor de volumen no se queja**.
 
 > [!WHY] ¿Por qué es tan peligroso?
-> Porque es **silencioso**: el volumen es normal y la fuente "reporta". Un SIEM maduro vigila por fuente el **% de eventos parseados** y la **tasa de relleno** de los campos críticos. ECS incluso reserva una categoría para estos casos: `event.kind: pipeline_error`.
+> Porque es **silencioso**: el volumen es normal y la fuente "reporta", así que ningún indicador básico se pone en rojo. Un SIEM maduro vigila por fuente el **% de eventos parseados** y la **tasa de relleno** de los campos críticos. ECS (*Elastic Common Schema*, que verás en la siguiente sección) incluso reserva una categoría para estos casos: `event.kind: pipeline_error`.
 
 > [!TRAP] Distractores típicos
 > - *"The firewall stopped sending logs"*: no, si los eventos llegan con volumen normal.
@@ -123,7 +140,9 @@ Ojo: el 4625 se registra en el equipo **donde se intentó** el logon. Los contro
 
 ### 1.3 Normalización y esquemas comunes {#normalizacion}
 
-**La idea:** normalizar es traducir todos los dialectos a **un** idioma: mismos nombres de campo, mismos valores, misma zona horaria. NIST SP 800-92 la describe como convertir cada campo a una representación concreta y categorizarlo de forma consistente.
+Mira la tabla de abajo antes de seguir: la misma información, una IP de origen, se llama de cinco maneras distintas según quién la escriba. Normalizar es traducir todos esos dialectos a **un** idioma: mismos nombres de campo, mismos valores, misma zona horaria. NIST SP 800-92 la describe como convertir cada campo a una representación concreta y categorizarlo de forma consistente.
+
+La tabla compara cómo expresa cada fuente cuatro datos básicos, y te sirve para ver por qué sin normalización una sola regla no podría cubrirlas a todas.
 
 | Dato | Windows 4625 | sshd (Linux) | Firewall | ECS (Elastic) | CIM (Splunk) |
 |---|---|---|---|---|---|
@@ -132,48 +151,50 @@ Ojo: el 4625 se registra en el equipo **donde se intentó** el logon. Los contro
 | Resultado | 4625 = fallo | `Failed password` | `action=deny` | `event.outcome: failure` | `action=failure` |
 | Hora | `TimeCreated` (UTC) | `Dec  1 05:12:44` (sin año ni zona) | ISO 8601 | `@timestamp` | `_time` |
 
-Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information Model (CIM)** de Splunk (modelos como *Authentication* o *Network_Traffic*), **OCSF** (*Open Cybersecurity Schema Framework*, multifabricante) y formatos de transporte como **CEF** y **LEEF**. El examen no pide nombres de campos, sino **para qué** sirve un esquema común: escribir detecciones y dashboards **una vez** para todas las fuentes.
+Reconoce los nombres de los esquemas: **Elastic Common Schema (ECS)**, el **Common Information Model (CIM)** de Splunk (con modelos como *Authentication* o *Network_Traffic*), **OCSF** (*Open Cybersecurity Schema Framework*, multifabricante) y formatos de transporte como **CEF** y **LEEF**. El examen no pide nombres de campos, sino **para qué** sirve un esquema común: escribir detecciones y dashboards **una vez** para todas las fuentes.
 
 > [!TIP] Normaliza, pero guarda el original
-> Conserva el mensaje crudo (en ECS, `event.original`): SP 800-92 pide que la gestión de logs no altere los originales, que es lo que les da valor como evidencia. Y compara `@timestamp` (cuándo ocurrió) con `event.ingested` (cuándo llegó): la diferencia es la **latencia de tu pipeline**.
+> Conserva el mensaje crudo (en ECS, el campo `event.original`): SP 800-92 pide que la gestión de logs no altere los originales, y eso es lo que les da valor como evidencia. Y compara `@timestamp` (cuándo ocurrió) con `event.ingested` (cuándo llegó): la diferencia es la **latencia de tu pipeline**.
 
 ### 1.4 Event duplication: el mismo evento dos veces {#duplicacion}
 
-**La idea:** un **duplicate** es **el mismo evento** registrado más de una vez. No lo confundas con una **repetición**: dos fallos de contraseña seguidos son dos eventos reales.
+Un día cambias la configuración de recolección y, de pronto, la regla de fuerza bruta dispara el doble de alertas sin que haya más ataques. Probablemente tienes un **duplicate**: **el mismo evento** registrado más de una vez. No lo confundas con una **repetición**: dos fallos de contraseña seguidos son dos eventos reales, no un duplicado.
 
 > [!HOW] De dónde salen los duplicados
-> - **Dos caminos de recolección** para la misma fuente (agente *y* syslog desde el mismo servidor).
+> - **Dos caminos de recolección** para la misma fuente: por ejemplo, un agente *y* syslog desde el mismo servidor.
 > - **Alta disponibilidad mal resuelta**: dos WEC con la misma suscripción (el cliente envía a ambos, como documenta Microsoft para HA) y **los dos** reenvían al SIEM.
-> - **Reintentos**: entrega *at-least-once*; si no llega el ACK, se reenvía aunque el original sí llegó.
+> - **Reintentos**: la entrega es *at-least-once* (al menos una vez). Si no llega el ACK, el emisor reenvía aunque el original sí hubiera llegado.
 > - **Ventanas de API solapadas**: pedir "los últimos 15 minutos" cada 10 minutos sin deduplicar.
 
 > [!WHY] ¿Por qué importa en seguridad, y no solo en la factura?
-> Las reglas de umbral **cuentan**. Si cada 4625 llega dos veces, "10 fallos en 5 minutos" se cumple con 5 fallos reales: **false positives** y alertas dobles. Las métricas mienten y pagas la ingesta dos veces.
+> Las reglas de umbral **cuentan**. Si cada 4625 llega dos veces, "10 fallos en 5 minutos" se cumple con solo 5 fallos reales, y el resultado son **false positives** y alertas dobles. Además, las métricas mienten y pagas la ingesta dos veces.
 
 > [!REAL] Deduplicar bien
-> 1. **Arregla el origen**: un solo camino por fuente, o HA activo/pasivo.
+> 1. **Arregla el origen**: deja un solo camino por fuente, o usa HA activo/pasivo.
 > 2. Si no puedes, deduplica por una **clave única**: en Windows, `Computer` + `Channel` + `EventRecordID`; en otras fuentes, el ID del evento o un hash del mensaje crudo + hora + host.
-> 3. Usa una **ventana de deduplicación** acotada (minutos).
-> 4. **Nunca** deduplices por "contenido parecido": dos 4625 idénticos salvo el `EventRecordID` son **dos intentos reales**. Para el ruido repetitivo está la **aggregation** (un registro con contador).
+> 3. Usa una **ventana de deduplicación** acotada (de minutos).
+> 4. **Nunca** deduplices por "contenido parecido": dos 4625 idénticos salvo el `EventRecordID` son **dos intentos reales**. Para el ruido repetitivo está la **aggregation** (un solo registro con un contador).
 
 > [!TRAP] Distractor típico
 > *"Double the threshold of the correlation rule"*: tapa el síntoma, crea **false negatives** el día que caiga un colector y deja las métricas infladas. La respuesta buena ataca la causa.
 
 ### 1.5 Non-reporting devices: el silencio también es una señal {#non-reporting}
 
-**La idea:** un SIEM solo ve lo que le llega. Un dispositivo que **deja de enviar** no genera alertas, y "sin alertas" se confunde con "todo bien".
+¿Qué pasa cuando un servidor deja de enviar logs? Pues nada: ni alertas ni errores. Un SIEM solo ve lo que le llega, y "sin alertas" se confunde fácilmente con "todo bien". Un dispositivo que **deja de enviar** es un punto ciego que nadie ve.
 
 > [!ANALOGY] El vigilante que deja de llamar
 > Si el vigilante nocturno llama a la central cada hora, una noche sin llamadas no es una noche tranquila: es un vigilante dormido, herido o maniatado. El **heartbeat** es esa llamada.
 > *Dónde se rompe:* una fuente puede "llamar" (heartbeat correcto) y aun así no enviar los eventos útiles (parser roto, auditoría desactivada). Vigila heartbeat, volumen **y** calidad.
 
 > [!HOW] Por qué se calla una fuente y cómo lo detectas
-> Causas benignas: caída del agente, cambio de ACL, disco lleno, certificado TLS caducado, cuota agotada. Causas **maliciosas**: borrar el log (1102), cambiar la auditoría (4719) o apagar la protección (Defender 5001); en MITRE ATT&CK, *Impair Defenses* (T1562) e *Indicator Removal* (T1070).
-> 1. **Inventario**: cruza el CMDB con las fuentes vistas en el SIEM; lo que nunca apareció es un punto ciego desde el primer día.
-> 2. **Last seen por fuente** frente a su **cadencia esperada**: un DC no puede pasar 10 minutos callado; el switch de una sucursal pequeña quizá sí.
+> Las causas benignas son la caída del agente, un cambio de ACL, un disco lleno, un certificado TLS caducado o una cuota agotada. Las causas **maliciosas** son borrar el log (1102), cambiar la auditoría (4719) o apagar la protección (Defender 5001); en MITRE ATT&CK, *Impair Defenses* (T1562) e *Indicator Removal* (T1070).
+> 1. **Inventario**: cruza el CMDB (la base de datos de activos de la empresa) con las fuentes que ha visto el SIEM. Lo que nunca apareció es un punto ciego desde el primer día.
+> 2. **Last seen por fuente** frente a su **cadencia esperada**: un DC no puede pasar 10 minutos callado, pero el switch de una sucursal pequeña quizá sí.
 > 3. **Heartbeats**: señales de vida aunque no haya eventos (los agentes de Azure Monitor escriben en la tabla `Heartbeat` una vez por minuto).
-> 4. **Volumen fuera de rango**: una caída brusca de EPS es tan sospechosa como un pico.
+> 4. **Volumen fuera de rango**: una caída brusca de EPS (eventos por segundo) es tan sospechosa como un pico.
 > 5. **Alerta con dueño**: el control AU-5 de NIST SP 800-53 exige alertar al personal definido cuando falla el registro de auditoría.
+
+Estas dos consultas, una en KQL (el lenguaje de Microsoft Sentinel) y otra en SPL (el de Splunk), hacen exactamente lo que describen los puntos 2 y 3: buscar fuentes cuyo último evento es demasiado antiguo.
 
 > [!REAL] Consultas de "silencio" (ejemplos didácticos)
 > ```kusto KQL: agentes sin heartbeat en 15 minutos
@@ -194,17 +215,21 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 
 ### 1.6 Retention: cuánto guardar, dónde y por qué {#retencion}
 
-**La idea:** retener logs cuesta dinero; no tenerlos cuesta investigaciones. La política de **retention** decide **cuánto tiempo** se guarda cada tipo de log, **en qué nivel** y **con qué integridad**.
+Guardar logs cuesta dinero, pero no tenerlos cuesta investigaciones: si descubres una intrusión hoy y tus logs solo llegan a hace una semana, no podrás saber cuándo empezó. La política de **retention** decide **cuánto tiempo** se guarda cada tipo de log, **en qué nivel** de almacenamiento y **con qué integridad**.
+
+La solución que se impuso es no tratar todos los logs igual: los recientes se guardan donde se buscan rápido (y cuesta más), y los antiguos se mueven a almacenamiento barato y lento.
 
 > [!HOW] Niveles de almacenamiento
 > - **Hot**: discos rápidos, indexado completo, búsquedas en segundos; ahí corren las reglas.
-> - **Warm**: consultable, más barato y algo más lento.
-> - **Cold / archive**: almacenamiento de objetos; búsqueda lenta o previa "rehidratación". Barato.
+> - **Warm**: sigue siendo consultable, pero más barato y algo más lento.
+> - **Cold / archive**: almacenamiento de objetos; la búsqueda es lenta o exige una "rehidratación" previa. Es barato.
 > - **Frozen / delete**: lo más barato y, al final del periodo, el borrado (*disposal*).
 >
 > Elasticsearch llama a sus fases *hot, warm, cold, frozen, delete*; Splunk habla de *buckets* hot, warm, cold y frozen.
 
 ![Retention tiers: coste frente a velocidad de búsqueda, requisitos legales y legal hold](../shared/img/w11-retention-tiers.svg)
+
+Los plazos no los inventa el equipo de seguridad: vienen de normas y leyes. Esta tabla te dice qué exige cada origen, y te sirve para fijar el mínimo antes de optimizar costes.
 
 > [!REAL] Requisitos que marcan la retención
 > | Origen | Qué exige |
@@ -215,7 +240,7 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 > | **Legal hold** | Suspende el borrado de los datos afectados mientras dure el caso |
 
 > [!WHY] ¿Cómo elijo el número?
-> Tres preguntas: **¿qué exigen ley y contratos?** (el mínimo), **¿cuánto tarda un atacante en ser detectado?** (con un [[dwell time|tiempo de permanencia del atacante]] de semanas, 7 días de logs te dejan a ciegas) y **¿cuánto cuesta?** (para eso existen los niveles). SP 800-92 distingue **log retention** (archivo rutinario) de **log preservation** (conservar lo que se borraría, típicamente para un incidente o una investigación).
+> Hazte tres preguntas. Primera: **¿qué exigen ley y contratos?**, que marca el mínimo. Segunda: **¿cuánto tarda un atacante en ser detectado?** Con un [[dwell time|tiempo de permanencia del atacante]] de semanas, 7 días de logs te dejan a ciegas. Tercera: **¿cuánto cuesta?**, y para eso existen los niveles. Además, SP 800-92 distingue **log retention** (el archivo rutinario) de **log preservation** (conservar lo que se borraría, típicamente para un incidente o una investigación).
 
 > [!TRAP] Distractores típicos
 > - *"Keep all logs in hot storage for 12 months"*: cumple, pero es lo **caro**. Si el escenario dice *cost*, la respuesta es **tiered storage**.
@@ -224,7 +249,7 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 
 ### 1.7 Enriquecimiento: dar contexto al evento {#enriquecimiento}
 
-**La idea:** un evento dice *qué* pasó; el **enrichment** añade *quién*, *dónde* y *cuánto importa*.
+Un evento como "login fallido desde 198.51.100.7" dice *qué* pasó, pero no te ayuda a decidir si te preocupa. El **enrichment** añade *quién*, *dónde* y *cuánto importa*, y eso es lo que permite priorizar. Esta tabla muestra de dónde sale cada dato extra y qué decisión habilita.
 
 | Enriquecimiento | De dónde sale | Qué permite |
 |---|---|---|
@@ -250,21 +275,25 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 
 ## 2. Análisis de datos agregados (aggregate data analysis) {#agregado}
 
-**La idea en una frase:** un evento aislado casi nunca cuenta una historia; la historia aparece cuando **juntas** eventos de distintas fuentes y momentos, **reduces** el ruido, **priorizas** lo que pesa y miras cómo **evoluciona**.
+Un evento aislado casi nunca cuenta una historia. Un solo login fallido es ruido; cien fallos seguidos desde la misma IP, seguidos de un éxito, ya son una historia. La historia aparece cuando **juntas** eventos de distintas fuentes y momentos, **reduces** el ruido para poder verla, **priorizas** lo que pesa y miras cómo **evoluciona** con el tiempo. Esta sección recorre esas cuatro habilidades.
 
 ### 2.1 Correlación {#correlacion}
 
-**La idea:** **correlation** es encontrar relaciones entre dos o más eventos. Según SP 800-92, la forma más común es la correlación **basada en reglas**, que relaciona entradas de una o varias fuentes por valores como la hora, la IP o el tipo de evento.
+Imagina que cada fuente es un testigo que solo vio un trozo de la escena: el firewall vio una conexión, el servidor vio un login y el proxy vio una descarga. Ninguno sabe que son el mismo atacante. La **correlation** es la tarea de relacionar dos o más eventos para reconstruir esa historia. Según SP 800-92, la forma más común es la correlación **basada en reglas**, que enlaza entradas de una o varias fuentes por valores como la hora, la IP o el tipo de evento.
+
+Una regla de correlación se construye con seis piezas. Esta es su anatomía, para que veas qué decide cada una:
 
 > [!HOW] Anatomía de una regla de correlación
-> 1. **Alcance**: qué eventos entran (logons, VPN, IdP) y de qué periodo (el [[lookback|periodo hacia atrás que revisa cada ejecución]]).
-> 2. **[[Join key|campo común que enlaza los eventos]]**: usuario, IP de origen, host o el `Logon ID` de Windows (que liga un 4624 con el 4672 de la misma sesión).
-> 3. **Ventana de tiempo**: **fija** (bloques 14:00-14:15) o **deslizante** (los 15 minutos anteriores a cada evento).
-> 4. **Condición**: umbral (≥ 10 fallos), **secuencia** (fallos *y después* éxito), **ausencia** ("backup started" sin "backup finished") o coincidencia con inteligencia.
+> 1. **Alcance**: qué eventos entran (logons, VPN, IdP) y de qué periodo, es decir, el [[lookback|periodo hacia atrás que revisa cada ejecución]].
+> 2. **[[Join key|campo común que enlaza los eventos]]**: puede ser el usuario, la IP de origen, el host o el `Logon ID` de Windows, que liga un 4624 con el 4672 de la misma sesión.
+> 3. **Ventana de tiempo**: **fija** (bloques de 14:00 a 14:15) o **deslizante** (los 15 minutos anteriores a cada evento).
+> 4. **Condición**: un umbral (≥ 10 fallos), una **secuencia** (fallos *y después* éxito), una **ausencia** ("backup started" sin "backup finished") o una coincidencia con inteligencia de amenazas.
 > 5. **Contexto**: el enriquecimiento sube o baja la prioridad.
-> 6. **Salida**: una alerta con la evidencia adjunta y supresión para no repetirla cada 5 minutos.
+> 6. **Salida**: una alerta con la evidencia adjunta y una supresión, para no repetirla cada 5 minutos.
 
 ![Correlación con ventana de tiempo: fuerza bruta por usuario frente a password spraying por IP](../shared/img/w11-correlation-window.svg)
+
+Veamos el patrón clásico en dos lenguajes de consulta. El caso es "muchos fallos, luego un éxito, desde un país nuevo", que casi siempre significa que alguien adivinó una contraseña. Presta atención a las diferencias entre las dos versiones, porque ahí está la lección.
 
 > [!REAL] El clásico: N fallos + un éxito + país nuevo (ejemplos didácticos, simplificados)
 > ```spl Pseudo-SPL: bloques fijos de 15 minutos por usuario
@@ -290,12 +319,12 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 > | project TimeGenerated, UserPrincipalName, IPAddress, Location, Fails
 > ```
 >
-> Los detalles deciden. La versión SPL usa bloques fijos: un ataque de 14:12 a 14:20 queda partido en dos bloques y puede no llegar a 10 en ninguno; además no comprueba el **orden**. La KQL sí exige que el éxito llegue después del primer fallo.
+> Los detalles deciden. La versión SPL usa bloques fijos: un ataque de 14:12 a 14:20 queda partido en dos bloques y puede no llegar a 10 en ninguno, y además no comprueba el **orden**. La KQL sí exige que el éxito llegue después del primer fallo.
 
 > [!WHY] Por qué falla una correlación aunque la lógica sea buena
-> - **Latencia de ingesta:** si la regla corre cada 5 minutos mirando los últimos 5 *por hora del evento* y los logs de una API llegan con 10-20 minutos de retraso, esos eventos caen **fuera** de todas las ejecuciones. Solución: un lookback mayor que la latencia (ventanas solapadas, deduplicando alertas); en KQL, `ingestion_time() - TimeGenerated` mide el retraso.
-> - **Relojes e identidades sin normalizar:** sin NTP, el éxito "ocurre" antes que los fallos; y `MERIDIAN\LGarcia`, `lgarcia@meridianfreight.example` y `lgarcia` deben ser el mismo usuario.
-> - **La clave equivocada:** agrupar por usuario detecta fuerza bruta, pero no el **password spraying** (pocas contraseñas contra **muchas** cuentas desde una IP, para no bloquear ninguna). Para eso agrupas por **IP de origen** y cuentas **usuarios distintos**:
+> - **Latencia de ingesta:** imagina que la regla corre cada 5 minutos mirando los últimos 5 *por hora del evento*, y que los logs de una API llegan con 10-20 minutos de retraso. Esos eventos caen **fuera** de todas las ejecuciones y nunca se evalúan. La solución es un lookback mayor que la latencia (ventanas solapadas, deduplicando alertas); en KQL, `ingestion_time() - TimeGenerated` mide ese retraso.
+> - **Relojes e identidades sin normalizar:** sin NTP, el éxito "ocurre" antes que los fallos. Y `MERIDIAN\LGarcia`, `lgarcia@meridianfreight.example` y `lgarcia` deben tratarse como el mismo usuario, o la regla verá tres personas distintas.
+> - **La clave equivocada:** agrupar por usuario detecta fuerza bruta, pero no el **password spraying** (pocas contraseñas contra **muchas** cuentas desde una IP, para no bloquear ninguna). Para eso agrupas por **IP de origen** y cuentas los **usuarios distintos**:
 >
 > ```kusto KQL: una IP, muchos usuarios distintos (password spraying)
 > SigninLogs
@@ -306,15 +335,17 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 
 ### 2.2 Audit log reduction: menos volumen sin perder evidencia {#reduccion}
 
-**La idea:** **audit log reduction** es reducir el volumen de datos de auditoría que se analiza o almacena (filtrando, agregando, resumiendo) **sin destruir** lo que necesitarás para investigar.
+Si guardas y analizas absolutamente todo, la factura de licencias se dispara y los analistas se ahogan. Pero si recortas sin criterio, el día del incidente te falta justo el evento que necesitabas. La **audit log reduction** es la forma de reducir el volumen de datos de auditoría que se analiza o almacena (filtrando, agregando, resumiendo) **sin destruir** lo que necesitarás para investigar.
 
 > [!HOW] Las herramientas (vocabulario de NIST SP 800-92)
 > - **Event filtering**: suprimir del análisis o del almacenamiento largo lo que casi seguro no interesa.
-> - **Event aggregation**: consolidar entradas similares en una con **contador** (1 000 denegaciones de una IP → 1 registro, count=1000).
-> - **Log reduction**: quitar entradas innecesarias; **event reduction**: quitar **campos** innecesarios.
-> - **Niveles**: resúmenes en el nivel caliente y el crudo en uno barato.
+> - **Event aggregation**: consolidar entradas similares en una sola con un **contador** (1 000 denegaciones de una IP se convierten en 1 registro con count=1000).
+> - **Log reduction**: quitar entradas innecesarias; **event reduction**: quitar **campos** innecesarios de cada entrada.
+> - **Niveles**: dejar resúmenes en el nivel caliente y el crudo en uno barato.
 >
-> Regla de oro: el control **AU-7** de NIST SP 800-53 pide que la reducción **no altere el contenido original ni el orden temporal** de los registros. Reduces lo que *analizas*; no reescribes la evidencia.
+> La regla de oro es esta: el control **AU-7** de NIST SP 800-53 pide que la reducción **no altere el contenido original ni el orden temporal** de los registros. Reduces lo que *analizas*; no reescribes la evidencia.
+
+La tabla te ayuda a decidir, para un tipo de evento concreto, si recortarlo es razonable o es crear un punto ciego.
 
 > [!REAL] Qué suele reducirse (y qué no)
 > | Candidato | ¿Reducir? | Cómo |
@@ -329,14 +360,17 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 
 ### 2.3 Priorización a partir de datos agregados {#priorizacion-datos}
 
-**La idea:** con 3 000 alertas en cola, agregar sirve para decidir **por dónde empezar**.
-- **Risk-based alerting (RBA)**: cada señal débil suma puntos al **riesgo de la entidad** (usuario o host) y se alerta cuando la suma cruza un umbral: diez señales "medias" sobre un usuario pesan más que una "alta" aislada.
-- **Stacking / frequency analysis**: lo que está en 9 000 equipos es normal; el proceso que solo existe en **uno** merece una mirada (*least frequency of occurrence*).
-- **Casos**: las 40 alertas del mismo host en 10 minutos son **un** caso.
+Con 3 000 alertas en cola no puedes mirarlas una a una, así que agregar sirve sobre todo para decidir **por dónde empezar**. Hay tres técnicas:
+
+- **Risk-based alerting (RBA)**: cada señal débil suma puntos al **riesgo de la entidad** (un usuario o un host), y solo se alerta cuando la suma cruza un umbral. Así, diez señales "medias" sobre un mismo usuario pesan más que una "alta" aislada.
+- **Stacking / frequency analysis**: lo que aparece en 9 000 equipos es normal, y el proceso que solo existe en **uno** merece una mirada. Es el principio de *least frequency of occurrence*.
+- **Casos**: las 40 alertas del mismo host en 10 minutos no son 40 problemas, son **un** caso.
 
 ### 2.4 Tendencias (trends) {#tendencias}
 
-**La idea:** una **trend** es el comportamiento de una métrica durante semanas o meses. Los umbrales miran minutos; las tendencias ven lo que ellos no ven: el **low-and-slow** (50 MB al día hacia el mismo destino nunca disparan "más de 1 GB por hora", pero en 90 días suman 4,5 GB), la efectividad de los controles (¿bajan los clics en phishing tras la formación?) y la salud del SOC (FP por regla, tiempos de respuesta, EPS frente a la licencia). Se mide periodo contra periodo, con medias móviles y separando la **estacionalidad** (los lunes hay más logins) del cambio real.
+Una **trend** es el comportamiento de una métrica durante semanas o meses. Los umbrales miran minutos, y por eso no ven el ataque *low-and-slow*: 50 MB al día hacia el mismo destino nunca disparan una regla de "más de 1 GB por hora", pero en 90 días suman 4,5 GB sacados de la empresa.
+
+Las tendencias sirven para tres cosas: detectar esos ataques lentos, medir la efectividad de los controles (¿bajan los clics en phishing tras la formación?) y vigilar la salud del SOC (FP por regla, tiempos de respuesta, EPS frente a la licencia). Se mide periodo contra periodo, con medias móviles, y hay que separar la **estacionalidad** (los lunes hay más logins) del cambio real.
 
 > [!EXAM] Análisis agregado en el examen
 > - "*multiple low-severity events from different sources involving the same user*" → **correlation** y riesgo por entidad.
@@ -350,24 +384,28 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 
 ## 3. Líneas base y analítica de comportamiento {#baselines}
 
-**La idea en una frase:** una **behavior baseline** (*línea base de comportamiento*) describe con números lo "normal" de una entidad (red, servidor, usuario, aplicación); la analítica de comportamiento alerta cuando la realidad se aleja de forma **significativa**.
+¿Cómo sabe un sistema que algo es raro si nadie le ha escrito una regla para eso? Comparándolo con lo que es normal. Una **behavior baseline** (*línea base de comportamiento*) describe con números lo "normal" de una entidad (una red, un servidor, un usuario, una aplicación), y la analítica de comportamiento alerta cuando la realidad se aleja de forma **significativa**.
 
 > [!ANALOGY] El portero del edificio
 > Sabe que Ana sale a las 8:10 y que el mensajero viene los jueves. Nadie le dio una lista de intrusos: nota lo que **no encaja**, como un desconocido a las 3 de la madrugada con una furgoneta de mudanzas. Eso es detección por **anomalía**; la detección por **firma** sería una lista de caras de ladrones conocidos.
 > *Dónde se rompe la analogía:* el portero tiene sentido común; la analítica solo estadística, así que un empleado nuevo o una reorganización también le parecen "anómalos". Y si el ladrón ya entraba cada noche antes de que el portero empezara, para él es lo "normal".
 
+Ahora, la realidad. Una línea base no es nada mágico: son números guardados (medias, desviaciones, percentiles) que el sistema calcula a partir de logs históricos y almacena junto a cada entidad. Así se construye:
+
 > [!HOW] Cómo se construye una línea base
-> 1. **Entidad y métrica**: "MB subidos por usuario al día", "conexiones salientes por servidor y hora".
-> 2. **Periodo de aprendizaje**: varias semanas, y debe estar **limpio**.
+> 1. **Entidad y métrica**: elige qué mides y de quién, por ejemplo "MB subidos por usuario al día" o "conexiones salientes por servidor y hora".
+> 2. **Periodo de aprendizaje**: se necesitan varias semanas de datos, y deben estar **limpios**, sin un atacante ya dentro.
 > 3. **Estacionalidad**: el lunes a las 9 no se compara con el domingo a las 4.
-> 4. **Lo normal**: media y desviación típica (σ), o mediana y percentiles, que resisten los extremos.
-> 5. **"Significativo"**: más de 3 σ (**z-score** = (valor − media) / σ), por encima del percentil 99, o "visto por primera vez".
-> 6. **Peer groups** y **reaprendizaje**: un DBA se compara con otros DBA, y una línea base de hace un año es arqueología.
+> 4. **Lo normal**: se resume con la media y la desviación típica (σ), o con la mediana y los percentiles, que resisten mejor los valores extremos.
+> 5. **"Significativo"**: se define como más de 3 σ (**z-score** = (valor − media) / σ), por encima del percentil 99, o "visto por primera vez".
+> 6. **Peer groups** y **reaprendizaje**: un DBA se compara con otros DBA, y una línea base de hace un año es arqueología, así que hay que recalcularla.
 
 ![Línea base con banda de normalidad, anomalía significativa y el riesgo de una línea base envenenada](../shared/img/w11-baseline-anomaly.svg)
 
 > [!WHY] ¿Qué hace "significativa" una desviación?
 > Pesan juntas la **magnitud** (z-score alto), la **rareza** (primera vez que esa cuenta usa RDP), el **contexto** (cuenta privilegiada, datos clasificados) y la **convergencia** de señales débiles (país nuevo + hora inusual + volumen alto). Un pico de descargas de un analista de datos en el cierre trimestral puede ser normal; el mismo pico en una cuenta de servicio, no.
+
+Cada tipo de línea base vigila algo distinto. Esta tabla te dice qué mide cada una y qué desviación concreta debería hacerte sospechar.
 
 | Línea base | Qué se mide | Desviación que debería alertar |
 |---|---|---|
@@ -376,7 +414,7 @@ Reconoce los nombres: **Elastic Common Schema (ECS)**, el **Common Information M
 | **Users** | Horarios, ubicaciones, dispositivos, recursos, volumen de datos | Descarga 20 veces mayor que la de su grupo de pares; país nunca visto |
 | **Applications/services** | Llamadas a la API, errores, tamaños de respuesta, cuentas de servicio | Cuenta de servicio con logon interactivo (tipo 10); pico de errores 401/403 |
 
-La versión industrial es **UEBA** (*user and entity behavior analytics*): líneas base por usuario **y** por entidad (hosts, cuentas de servicio, aplicaciones), grupos de pares y una puntuación de riesgo que combina desviaciones.
+La versión industrial de todo esto es **UEBA** (*user and entity behavior analytics*): líneas base por usuario **y** por entidad (hosts, cuentas de servicio, aplicaciones), grupos de pares y una puntuación de riesgo que combina las desviaciones.
 
 > [!REAL] Línea base y anomalías en KQL (ejemplo didáctico)
 > ```kusto KQL: logons por hora y usuario, con anomalías respecto a su propia serie
@@ -403,7 +441,9 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ## 4. Incorporar fuentes de datos diversas {#fuentes}
 
-**La idea en una frase:** ninguna fuente lo ve todo. El endpoint ve procesos pero no la red; el firewall ve conexiones pero no usuarios. El valor del SOC está en **combinar** fuentes para responder a la pregunta de cada alerta.
+Ninguna fuente lo ve todo. El endpoint ve procesos pero no la red; el firewall ve conexiones pero no usuarios. Por eso el valor del SOC está en **combinar** fuentes para responder a la pregunta concreta de cada alerta.
+
+Esta tabla es tu mapa de fuentes. Cuando una pregunta del examen diga "necesitas saber X", busca en la tercera columna qué fuente lo responde.
 
 | Fuente (EN) | Qué aporta | Pregunta que responde | Cuidado con |
 |---|---|---|---|
@@ -417,6 +457,8 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 | **Infrastructure device logs** | Firewalls, VPN, DNS, DHCP, proxies, WAF | "¿Con quién habló? ¿Qué equipo tenía esa IP?" | Volumen enorme; sin DHCP no sabes quién es quién |
 | **Application logs** | Autenticación, autorización y transacciones de apps propias | "¿Hubo abuso de la lógica de negocio?" | Si el desarrollador no registra el evento, no existe |
 | **CSPM data** | Configuración cloud: almacenamiento público, puertos abiertos, logging desactivado | "¿La nube está expuesta? ¿Se apagó el registro?" | *Logging disabled* es también un **non-reporting device** |
+
+Leer logs reales es una habilidad que se entrena con ejemplos. Los cuatro siguientes llevan una explicación debajo, campo por campo. Intenta primero leerlos tú y luego compara con la anotación.
 
 > [!REAL] Leer logs reales (anotados)
 > ```text Windows Security, Event ID 4625 (extracto)
@@ -435,7 +477,7 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 >     Authentication Package: NTLM
 > ```
 >
-> Logon de **red** (tipo 3) por NTLM desde una IP externa; `0xC000006A` = **la cuenta existe y la contraseña es incorrecta** (con `0xC0000064` el usuario no existiría: enumeración).
+> Es un logon de **red** (tipo 3) por NTLM desde una IP externa. El `0xC000006A` significa que **la cuenta existe y la contraseña es incorrecta** (con `0xC0000064` el usuario no existiría, lo que apuntaría a enumeración).
 >
 > ```text Windows Security, Event ID 4624 (extracto), 40 segundos después
 > An account was successfully logged on.
@@ -449,22 +491,22 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 >     Source Network Address: 203.0.113.45
 > ```
 >
-> **RDP** (tipo 10) con token elevado desde la misma IP. El `Logon ID` permite seguir esa sesión en los 4672 y 4688 posteriores. Con NLA activado, los fallos de RDP se registran como 4625 de tipo 3: por eso "muchos 4625 tipo 3 → un 4624 tipo 10 desde la misma IP" es la huella típica de una fuerza bruta contra RDP expuesto.
+> Aquí hay un **RDP** (tipo 10) con token elevado desde la misma IP. El `Logon ID` permite seguir esa sesión en los 4672 y 4688 posteriores. Con NLA activado, los fallos de RDP se registran como 4625 de tipo 3, y por eso "muchos 4625 tipo 3 y luego un 4624 tipo 10 desde la misma IP" es la huella típica de una fuerza bruta contra un RDP expuesto.
 >
 > ```text Firewall Cisco ASA (syslog)
 > Dec 01 2026 05:41:09 FW-EDGE-02 : %ASA-4-106023: Deny tcp src outside:203.0.113.45/51514 dst inside:10.20.1.15/445 by access-group "OUTSIDE_IN" [0x0, 0x0]
 > ```
 >
-> `%ASA-4-106023` = fabricante, **severidad 4 (Warning)** e ID de mensaje; `src outside:IP/puerto` y `dst inside:IP/puerto` = interfaz, IP y puerto (445/SMB desde Internet); `access-group "OUTSIDE_IN"` = la ACL que lo bloqueó.
+> En `%ASA-4-106023` van el fabricante, la **severidad 4 (Warning)** y el ID de mensaje. `src outside:IP/puerto` y `dst inside:IP/puerto` indican interfaz, IP y puerto (aquí, 445/SMB desde Internet), y `access-group "OUTSIDE_IN"` es la ACL que lo bloqueó.
 >
 > ```text Proxy web Squid (formato nativo)
 > 1796103669.204    312 10.30.4.22 TCP_DENIED/403 3890 GET http://files.newly-registered.example/setup.exe lgarcia HIER_NONE/- text/html
 > ```
 >
-> Hora **epoch** (UTC) · milisegundos · IP del cliente · resultado/código (`TCP_DENIED/403`: lo bloqueó el proxy) · bytes al cliente · método · URL · usuario · jerarquía (`HIER_NONE`: no contactó con ningún servidor) · tipo MIME. ¿Qué equipo era `10.30.4.22` a esa hora? Eso lo dice **DHCP**.
+> De izquierda a derecha, la línea trae la hora **epoch** (UTC), los milisegundos, la IP del cliente, el resultado y código (`TCP_DENIED/403`: lo bloqueó el proxy), los bytes enviados al cliente, el método, la URL, el usuario, la jerarquía (`HIER_NONE`: no contactó con ningún servidor) y el tipo MIME. Queda una pregunta: ¿qué equipo era `10.30.4.22` a esa hora? Eso lo dice **DHCP**.
 
 > [!WHY] Por qué combinar fuentes cambia la prioridad
-> "Exploit de CVE-X contra 10.20.1.15" es una alerta más. Con el **escaneo** ("sin parchear"), los **CVE details** ("en el catálogo KEV de CISA") y el **CMDB** ("servidor de facturación"), pasa a la cabeza de la cola; si el escaneo dice "parcheado", baja muchísimo. El **contexto** decide.
+> "Exploit de CVE-X contra 10.20.1.15" es una alerta más. Pero si el **escaneo** dice "sin parchear", los **CVE details** dicen "en el catálogo KEV de CISA" y el **CMDB** dice "servidor de facturación", esa alerta pasa a la cabeza de la cola. Si el escaneo dice "parcheado", baja muchísimo. El **contexto** decide.
 
 > [!EXAM] Fuentes en el examen
 > - "*determine which host had IP 10.30.4.22 at 09:14*" → **DHCP logs**.
@@ -477,9 +519,11 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ## 5. Alerting: falsos positivos, fallos y priorización {#alerting}
 
+Un SIEM con buenas fuentes y buena correlación sigue sirviendo de poco si sus alertas son inútiles. Esta sección trata de lo que pasa en el último tramo del camino: por qué las alertas fallan por exceso o por defecto, cómo se afinan sin quedarte ciego y cómo se decide cuál mirar primero.
+
 ### 5.1 False positives y false negatives: tuning sin quedarte ciego {#fp-fn}
 
-**La idea en una frase:** toda regla equilibra dos errores: alertar de lo que no es (**false positive**, ruido que agota) y callar ante lo que sí es (**false negative**, el ataque que no ves). Bajar uno a lo bruto sube el otro; el **tuning** bueno añade **contexto** para bajar los dos.
+Toda regla de detección equilibra dos errores. Puede alertar de lo que no es un ataque (**false positive**, el ruido que agota al analista) o callar ante lo que sí lo es (**false negative**, el ataque que no ves). Si intentas bajar uno a lo bruto, sube el otro. El **tuning** bueno añade **contexto** para bajar los dos a la vez.
 
 > [!ANALOGY] El detector de humo de la cocina
 > Si pita cada vez que tuestas pan (FP), la familia acaba quitándole la pila: el peor *false negative* posible. La solución no es quitar la pila (desactivar la regla) ni taparlo con cinta (subir el umbral hasta que nunca pite), sino **moverlo** o poner en la cocina un detector de **calor** (otra lógica para ese contexto), manteniendo el de humo en el resto de la casa.
@@ -487,17 +531,21 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ![Matriz TP/FP/FN/TN y efecto del tuning: subir el umbral cambia FP por FN; añadir contexto separa las curvas](../shared/img/w11-confusion-tuning.svg)
 
+Antes de tocar una regla, mídela. Dos números te dicen si el problema es de ruido o de ceguera:
+
 > [!HOW] Mide antes de tocar
 > - **Precision** = TP / (TP + FP): de las alertas, ¿cuántas eran reales? Lo sufre el analista.
 > - **Recall** (*detection rate*) = TP / (TP + FN): de los ataques, ¿cuántos vimos? Lo sufre el negocio.
 > - **La trampa de la tasa base:** con 1 000 000 de eventos al día y 10 maliciosos, una regla que detecta el 99 % y solo se equivoca con el 0,1 % de lo benigno produce unos 10 TP y unos 1 000 FP: **una alerta real de cada cien**.
 
+Cuando ya sabes qué ajustar, hazlo en este orden, del paso más seguro al más arriesgado. Cada paso explica por qué va donde va:
+
 > [!STEPS] Tuning en orden, del más seguro al más arriesgado
-> 1. **Arregla los datos**: duplicados → FP; parser roto o relojes desfasados → FN.
+> 1. **Arregla los datos**: los duplicados provocan FP, y un parser roto o unos relojes desfasados provocan FN. Es lo más seguro porque no toca la lógica de detección.
 > 2. **Añade contexto**: un PowerShell codificado lanzado por el agente de gestión firmado no es lo mismo que uno lanzado por `winword.exe`.
-> 3. **Excepciones estrechas**: proceso padre + firma + grupo de hosts + hash del comando, con **dueño**, **ticket** y **caducidad**. Nunca "excluir `powershell.exe`".
+> 3. **Excepciones estrechas**: define la excepción con proceso padre + firma + grupo de hosts + hash del comando, y con **dueño**, **ticket** y **caducidad**. Nunca "excluir `powershell.exe`".
 > 4. **Umbrales con datos** y **agrupación de repeticiones** ([[throttling|limitar alertas repetidas]]): una alerta por host y hora, no cien.
-> 5. **Degrada en vez de borrar**: lo ruidoso pero útil pasa a "señal que suma riesgo" (RBA).
+> 5. **Degrada en vez de borrar**: lo ruidoso pero útil pasa a ser una "señal que suma riesgo" (RBA).
 > 6. **Valida que no creaste FN**: reproduce el ataque (emulación, eventos sintéticos) y comprueba que la regla **sigue disparando**.
 
 > [!TRAP] Distractores típicos
@@ -507,19 +555,21 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ### 5.2 Alert failures: cuando la alarma no suena {#alert-failures}
 
-**La idea:** un **alert failure** es una alerta que **debía** dispararse y no lo hizo, aunque la regla figure como activa: el *false negative* nacido en la propia maquinaria.
+Hay un tipo de fallo peor que el ruido: la regla figura como activa, el panel está en verde y, sin embargo, el ataque pasa sin alerta. Es el **alert failure**, una alerta que **debía** dispararse y no lo hizo; en esencia, el *false negative* nacido en la propia maquinaria del SIEM.
 
 > [!HOW] Cómo falla una alerta y cómo lo previenes
 > - **Fuente callada o parser roto**: la regla no recibe datos válidos.
-> - **Cambio de esquema**: `src_ip` pasó a `source.ip`; la regla busca un campo inexistente y devuelve cero resultados, sin error.
+> - **Cambio de esquema**: `src_ip` pasó a `source.ip`; la regla busca un campo inexistente y devuelve cero resultados, sin ningún error.
 > - **Búsqueda que no corre** (planificador saturado, cuota agotada) o **lookback** menor que la latencia (§2.1).
-> - **Notificación rota** (webhook que falla, buzón que nadie lee) o **supresión olvidada** de hace un año.
+> - **Notificación rota** (un webhook que falla, un buzón que nadie lee) o una **supresión olvidada** de hace un año.
 >
-> Prevención: **detection-as-code** (reglas versionadas con pruebas), **eventos sintéticos** que deben disparar una alerta de prueba cada día, un panel que avise de "reglas sin disparar en N días" y ejercicios de emulación de adversarios (*purple teaming*).
+> Para prevenirlo se usa **detection-as-code** (reglas versionadas con pruebas), **eventos sintéticos** que deben disparar una alerta de prueba cada día, un panel que avise de "reglas sin disparar en N días" y ejercicios de emulación de adversarios (*purple teaming*).
 
 ### 5.3 Factores de priorización {#priorizacion}
 
-**La idea:** el objetivo oficial nombra cinco factores: **criticality**, **impact**, **asset type**, **residual risk** y **data classification**. Ninguno basta solo; juntos ordenan la cola.
+Son las nueve de la mañana y tienes dos alertas abiertas: una "critical" en un quiosco aislado y una "medium" en el servidor de facturación. ¿Cuál abres primero? El objetivo oficial nombra cinco factores para responder: **criticality**, **impact**, **asset type**, **residual risk** y **data classification**. Ninguno basta solo; juntos ordenan la cola.
+
+La tabla dice qué pregunta hace cada factor y qué lo sube o lo baja. Úsala para justificar por qué una alerta va antes que otra.
 
 | Factor (EN) | Qué pregunta responde | Sube la prioridad | La baja |
 |---|---|---|---|
@@ -531,8 +581,10 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ![Matriz de priorización: severidad de la detección × criticidad del activo, con modificadores por datos y riesgo residual](../shared/img/w11-alert-priority-matrix.svg)
 
+En la práctica, muchos SOC convierten estos factores en una matriz. Este es un modelo de ejemplo, y la tabla de abajo lo aplica a cuatro alertas concretas.
+
 > [!REAL] Un modelo de puntuación (ejemplo, no un estándar)
-> Matriz **severidad × criticidad** con modificadores: **+1 nivel** con datos *Restricted/Confidential*; **−1 nivel** si el **riesgo residual** es bajo (amenaza ya contenida). El **asset type** fija suelos: un DC o un sistema OT nunca bajan de P2.
+> Se usa una matriz **severidad × criticidad** con modificadores: **+1 nivel** si hay datos *Restricted/Confidential* y **−1 nivel** si el **riesgo residual** es bajo (la amenaza ya está contenida). El **asset type** fija suelos: un DC o un sistema OT nunca bajan de P2.
 >
 > | Alerta | Contexto | Prioridad |
 > |---|---|---|
@@ -547,6 +599,10 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ### 5.4 Alertas de malware y de vulnerabilidades {#malware-vulns}
 
+Los dos tipos de alerta más habituales tienen una trampa en común: parecen un punto final, pero solo son el principio. Un antivirus que "detectó" algo no dice que lo haya resuelto, y un CVE de la lista del escáner no dice que te importe.
+
+En el caso del malware, lo que debes mirar es la acción que tomó el antivirus después de detectarlo. Fíjate en esta tabla de eventos de Defender, porque separa "detecté" de "resolví".
+
 > [!HOW] Malware: "detectado" no significa "resuelto"
 > Microsoft Defender Antivirus registra en `Microsoft-Windows-Windows Defender/Operational`:
 >
@@ -560,12 +616,14 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 >
 > Ante un 1116 + 1118, trata el host como **infectado**: aíslalo con el EDR, busca el mismo hash en el resto del parque (*scoping*), revisa el proceso padre y la cuenta, y conserva evidencia. Un 1116 + 1117 en un activo poco crítico va a la cola normal, pero pregunta **cómo llegó**.
 
+Con las vulnerabilidades pasa algo parecido: la lista del escáner puede tener miles de líneas, y no todas merecen la misma urgencia. Para convertirla en una alerta accionable se responden tres preguntas, en este orden:
+
 > [!HOW] Vulnerabilidades: de la lista del escáner a la alerta accionable
 > 1. **Qué**: el CVE y su severidad **CVSS** (en v4.0, de FIRST, CVSS-B es solo la base; CVSS-BT/BE/BTE añaden amenaza y entorno).
 > 2. **Si se explota**: el catálogo **KEV** de CISA (explotación activa confirmada) y **EPSS** de FIRST (probabilidad, de 0 a 1, de explotación en los próximos 30 días).
 > 3. **Dónde y cuánto importa**: qué activos la tienen, cuáles están expuestos, su criticidad y los controles compensatorios.
 >
-> Un CVSS 9.8 en una aplicación interna aislada puede esperar al ciclo de parches; un CVSS 7.5 **en KEV** en la VPN expuesta es una emergencia hoy, y si el IDS ve un intento de explotación contra ella, ya es un posible incidente.
+> Un CVSS 9.8 en una aplicación interna aislada puede esperar al ciclo de parches. En cambio, un CVSS 7.5 **en KEV** en la VPN expuesta es una emergencia hoy, y si el IDS ve un intento de explotación contra ella, ya es un posible incidente.
 
 > [!EXAM] Alerting en el examen
 > - "*Which alert should the analyst investigate FIRST?*" → los cinco factores: activo crítico + datos sensibles + amenaza no contenida.
@@ -579,7 +637,9 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 
 ## 6. Reporting y métricas: visualización y dashboards {#reporting}
 
-**La idea en una frase:** un buen **dashboard** responde **la pregunta de su audiencia** con el nivel de agregación adecuado: detalle en tiempo real para el analista, tendencias para el CISO y riesgo de negocio para la junta.
+Un mismo dato se cuenta distinto según quién lo escucha. El analista necesita ver qué investigar ahora; el CISO, si el programa mejora; la junta, si el riesgo es aceptable. Un buen **dashboard** responde **la pregunta de su audiencia** con el nivel de agregación adecuado: detalle en tiempo real para el analista, tendencias para el CISO y riesgo de negocio para la junta.
+
+El primer paso es elegir el gráfico según la pregunta, no según lo que se vea más bonito. Esta tabla empareja cada pregunta con su visualización y con el error que más se comete al hacerlo.
 
 > [!HOW] Elige la visualización por la pregunta
 > | Pregunta | Visualización | Error típico |
@@ -590,18 +650,20 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 > | ¿Un número clave? | Indicador (KPI) con tendencia y objetivo | Un gráfico para un solo valor |
 > | ¿Qué investigo? | Tabla ordenada con enlace al evento | Gráfico sin acceso al detalle |
 
+Y estas son las métricas que alimentan esos gráficos. Fíjate en que *MTTR* tiene tres significados posibles, y que el examen puede esperar que preguntes cuál se usa.
+
 > [!REAL] Métricas que debes saber definir
 > - **MTTD** (*mean time to detect*): media del tiempo entre el compromiso y la detección.
 > - **MTTR**: ¡define cuál! *Mean time to respond* (de la detección a la contención), *to recover* o *to remediate*.
 > - **Dwell time**: cuánto estuvo el atacante dentro antes de ser detectado.
 > - **Calidad y visibilidad**: % de alertas TP por regla, cobertura de técnicas de MITRE ATT&CK, % de fuentes críticas reportando, latencia de ingesta.
 >
-> Cálculo: cuatro incidentes con 12 h, 48 h, 0,5 h y 3,5 h hasta la detección dan MTTD = 64 / 4 = **16 h**; la **mediana** es 7,75 h, porque un solo caso de 48 h arrastra la media. Reporta ambas y su tendencia.
+> Veamos el cálculo con números. Cuatro incidentes tardaron 12 h, 48 h, 0,5 h y 3,5 h en detectarse, así que MTTD = 64 / 4 = **16 h**. Sin embargo, la **mediana** es 7,75 h, porque un solo caso de 48 h arrastra la media hacia arriba. Reporta ambas y su tendencia.
 
 ![Un dashboard por audiencia: SOC (operativo), CISO (tendencias y cobertura) y junta (riesgo de negocio)](../shared/img/w11-dashboards-audience.svg)
 
 > [!WHY] ¿Por qué no un único dashboard para todos?
-> Porque cada audiencia decide cosas distintas: el analista, **qué investigar ahora** (cola por prioridad, salud de fuentes, SLA); el CISO, **dónde invertir** (¿mejora el MTTD?, ¿qué técnicas no cubrimos?); la junta, **si el riesgo está dentro del apetito** (pocos indicadores, con tendencia y objetivo).
+> Porque cada audiencia decide cosas distintas. El analista decide **qué investigar ahora** (cola por prioridad, salud de fuentes, SLA). El CISO decide **dónde invertir** (¿mejora el MTTD?, ¿qué técnicas no cubrimos?). La junta decide **si el riesgo está dentro del apetito** y necesita pocos indicadores, con tendencia y objetivo.
 
 > [!TRAP] Métricas de vanidad
 > "Ataques bloqueados" o "eventos ingeridos" impresionan y no dicen si estás más seguro. Y una métrica convertida en objetivo se manipula: si premias "alertas cerradas por hora", se cerrarán sin investigar. Prefiere métricas de resultado (MTTD/MTTR, dwell time, cobertura) con su tendencia.
@@ -616,6 +678,8 @@ La versión industrial es **UEBA** (*user and entity behavior analytics*): líne
 > Mide actividad, no resultados: sube con un duplicado y baja con una fuente caída. Mejor **MTTD y MTTR con tendencia**, **% de fuentes críticas reportando**, **cobertura ATT&CK** y **tasa de falsos positivos** de las reglas principales.
 
 ## 7. Comparativas y decisiones {#decisiones}
+
+Esta última tabla reúne toda la semana en forma de atajo: lee la frase del escenario en la primera columna y mira qué concepto debes reconocer y cuál suele ser la respuesta **BEST**. Úsala para repasar, no para memorizar sin entender cada fila.
 
 | Si el escenario dice... | Piensa en... | Respuesta BEST típica |
 |---|---|---|

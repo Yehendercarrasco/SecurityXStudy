@@ -9,7 +9,7 @@ Plataforma de estudio para el **CompTIA SecurityX (CAS-005)**: una semana 00 de 
 
 ## Cómo se navega el curso
 
-- **Curso guiado:** semana 00 de nivelación + 14 semanas, con 105 actividades en orden (lecciones → labs → práctica → vocabulario → evaluación) y unas 75 h estimadas. Las teorías largas se dividen en **lecciones de 25-60 min** dentro de la misma página.
+- **Curso guiado:** semana 00 de nivelación + 14 semanas, con 105 actividades en orden (lecciones → labs → práctica → vocabulario → evaluación) y unas 82 h estimadas. Las teorías largas se dividen en **lecciones de 25-60 min** dentro de la misma página.
 - **Barra del curso** (abajo, en cada página): dónde estás ("Semana 05 · 3/7"), horas cubiertas y los botones **← Anterior · ✓ Completar · Siguiente →**.
 - **✓ Completar** abre **3 preguntas** sobre lo que acabas de estudiar:
   - **3/3:** queda en verde.

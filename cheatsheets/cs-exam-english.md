@@ -1,7 +1,7 @@
 # Cheatsheet — Exam English (CAS-005)
 
 > [!KEY] Para qué sirve
-> Leer enunciados en inglés bajo presión **sin traducir palabra por palabra**. Combínalo con el [drill de lectura](../evaluaciones/drill-exam-english.html), las [flashcards de vocabulario](../flashcards/flashcards-vocabulario.html) (en modo ES → EN) y el [glosario buscable](../glosario.html).
+> Esta hoja te ayuda a leer enunciados en inglés bajo presión **sin traducir palabra por palabra**. Úsala junto con el [drill de lectura](../evaluaciones/drill-exam-english.html), las [flashcards de vocabulario](../flashcards/flashcards-vocabulario.html) (en modo ES → EN) y el [glosario buscable](../glosario.html).
 
 ## 1. Anatomía de un enunciado de CompTIA {#anatomia}
 
@@ -13,6 +13,8 @@
 [Ask]          Which of the following BEST meets these requirements?
 ```
 
+Cada enunciado se parece a este esquema, y esta tabla te dice qué hacer con cada pieza.
+
 | Pieza | Palabras que la delatan | Qué haces con ella |
 |---|---|---|
 | **Ask** (la última frase) | BEST, MOST, FIRST, NEXT, LEAST, PRIMARY | Léela **primero**: te dice qué tipo de decisión tomas |
@@ -23,15 +25,19 @@
 
 ## 2. Método de lectura (45-60 segundos) {#metodo}
 
+Con este método de cinco pasos decides sin perderte en el texto.
+
 1. **Ask:** lee la última frase y localiza BEST, FIRST, LEAST…
 2. **Constraint:** vuelve al escenario y marca la restricción.
 3. **Eliminate:** descarta las dos opciones que la violan.
-4. **Pick:** entre las restantes, la que resuelve el *ask* sin romper la restricción.
-5. **Re-read:** relee la última frase antes de confirmar (¿decía NOT o LEAST?).
+4. **Pick:** entre las que quedan, elige la que resuelve el *ask* sin romper la restricción.
+5. **Re-read:** relee la última frase antes de confirmar, por si decía NOT o LEAST.
 
 No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + ask**.
 
 ## 3. Palabras del ask {#ask}
+
+La palabra que acompaña a "Which of the following" cambia por completo lo que te piden, y esta tabla recoge cada una con su trampa.
 
 | Stem | Qué te piden | Trampa típica |
 |---|---|---|
@@ -48,6 +54,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 
 ## 4. Restricciones frecuentes → a qué apuntan {#restricciones}
 
+Una restricción del escenario casi siempre descarta una familia de respuestas y favorece otra.
+
 | Si lees… | Suele descartar… | Suele favorecer… |
 |---|---|---|
 | *cannot be patched*, *legacy*, *unsupported* | Parchear, instalar agentes | **Compensating controls**: segmentación, monitoreo, allow-listing |
@@ -60,6 +68,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 | *cloud-native*, *serverless* | Appliances físicos | Controles del proveedor, IaC, políticas como código |
 
 ## 5. Pistas del enunciado → concepto {#pistas}
+
+Cuando reconoces la frase en inglés de la primera columna, ya sabes qué concepto pide el enunciado.
 
 | Pista (EN) | Concepto que suele pedir |
 |---|---|
@@ -77,6 +87,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 | *after a merger/acquisition* | **Discovery + risk assessment** antes de integrar |
 
 ## 6. Verbos de examen {#verbos}
+
+Estos verbos aparecen una y otra vez en los enunciados, y cada uno sugiere una acción concreta.
 
 | EN | ES | En el examen suele implicar |
 |---|---|---|
@@ -98,6 +110,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 
 ## 7. Falsos amigos (cuidado) {#falsos-amigos}
 
+Estas palabras se parecen a una española pero significan otra cosa, y un error aquí cambia la respuesta.
+
 | Inglés | Significa | NO significa |
 |---|---|---|
 | **actual** | real, verdadero | actual (= *current*) |
@@ -115,6 +129,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 
 ## 8. Frases trampa (distractores) {#distractores}
 
+Estas frases suenan razonables, pero casi siempre son la opción incorrecta, y la columna derecha explica por qué.
+
 | Si lees… | Suele ser distractor porque… |
 |---|---|
 | *Disable logging to improve performance* | Rompe la detección y la forense |
@@ -128,6 +144,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 
 ## 9. Roles en los enunciados {#roles}
 
+El rol del enunciado te dice desde qué nivel debes decidir.
+
 | Rol en el stem | Desde dónde decides |
 |---|---|
 | **Security architect** | Diseño, controles, trade-offs, estándares |
@@ -139,6 +157,8 @@ No traduzcas el párrafo entero. Traduce solo **rol + problema + restricción + 
 
 ## 10. Rutina diaria (10 minutos) {#rutina}
 
-1. 10 tarjetas del mazo de [vocabulario](../flashcards/flashcards-vocabulario.html) (alterna EN → ES y ES → EN).
-2. 5 ítems del [drill de lectura](../evaluaciones/drill-exam-english.html) o de la [práctica](../evaluaciones/practica.html).
-3. Para cada pregunta fallada, una línea en tu cuaderno: `Ask | Constraint | Clue word | Por qué fallé`.
+Diez minutos al día bastan si los haces con constancia.
+
+1. Repasa 10 tarjetas del mazo de [vocabulario](../flashcards/flashcards-vocabulario.html), alternando EN → ES y ES → EN.
+2. Resuelve 5 ítems del [drill de lectura](../evaluaciones/drill-exam-english.html) o de la [práctica](../evaluaciones/practica.html).
+3. Por cada pregunta fallada, escribe una línea en tu cuaderno: `Ask | Constraint | Clue word | Por qué fallé`.

@@ -1,14 +1,16 @@
 # Lab 07 — Crypto architecture review
 
 > [!KEY] Qué practicas
-> Una revisión de arquitectura criptográfica completa, como la pediría un CISO antes de una auditoría: eliges algoritmos según las restricciones, detectas un nonce repetido en datos cifrados reales, priorizas la migración post-cuántica, diseñas envelope encryption con KMS y resuelves tokenización, borrado de discos alquilados, firma de código y phishing AitM. Escenario y preguntas en inglés, como en el examen; explicaciones en español.
+> Antes de una auditoría, el CISO te pide una revisión completa de la arquitectura criptográfica. En la práctica, la mayoría de los fallos no vienen de un algoritmo roto, sino de un buen algoritmo mal usado: un nonce repetido, una clave que vive demasiado tiempo o una copia de seguridad sin proteger. El examen pregunta justo por eso. Al terminar sabrás elegir algoritmos según las restricciones, detectar un nonce repetido en datos cifrados reales, priorizar la migración post-cuántica, diseñar envelope encryption con KMS y resolver casos de tokenización, borrado de discos alquilados, firma de código y phishing AitM. Escenario y preguntas en inglés, como en el examen; explicaciones en español.
 
-- **Objetivos CAS-005:** 3.7 (*Explain the importance of advanced cryptographic concepts*) y 3.8 (*Given a scenario, apply the appropriate cryptographic use case and/or technique*)
-- **Duración:** unos 50 minutos
-- **Formato:** 12 pasos tipo PBQ con artefactos (hoja de requisitos, registros cifrados, código, salidas de `openssl s_client`, CBOM, nota del QSA, acta de ceremonia de claves, pipeline de CI, logs de inicio de sesión y ticket de cambio)
-- **Tipos de tarea:** single, multi, order (×2), input numérico y match
+- **Objetivos CAS-005:** 3.7 (*Explain the importance of advanced cryptographic concepts*) y 3.8 (*Given a scenario, apply the appropriate cryptographic use case and/or technique*).
+- **Duración:** unos 50 minutos.
+- **Formato:** 12 pasos tipo PBQ con artefactos, como la hoja de requisitos, registros cifrados, código, salidas de `openssl s_client`, un CBOM, la nota del QSA, el acta de una ceremonia de claves, un pipeline de CI, logs de inicio de sesión y un ticket de cambio.
+- **Tipos de tarea:** single, multi, order (×2), input numérico y match.
 
 ## Pasos
+
+La tabla enumera los 12 pasos con el concepto que cada uno examina, para que sepas de antemano qué terreno cubre el lab.
 
 | # | Paso | Tarea | Concepto |
 |---|---|---|---|
@@ -27,6 +29,8 @@
 
 ## Conceptos previos
 
+Estos apartados de la semana 10 son la base teórica de los pasos; el último enlace es la base desde cero.
+
 - [AEAD y la regla del nonce](../../semana-10-eng-crypto/teoria.md#aead) y [forward secrecy](../../semana-10-eng-crypto/teoria.md#forward-secrecy)
 - [Post-quantum cryptography](../../semana-10-eng-crypto/teoria.md#pqc) y [crypto agility](../../semana-10-eng-crypto/teoria.md#crypto-agility)
 - [Envelope encryption](../../semana-10-eng-crypto/teoria.md#envelope) y [key splitting](../../semana-10-eng-crypto/teoria.md#key-splitting)
@@ -35,8 +39,8 @@
 
 ## Cómo hacerlo
 
-- [ ] Lee el escenario y cada artefacto antes de responder: la pista suele estar en una línea concreta (el `iv`, la ausencia de `Server Temp Key`, la cláusula del alquiler).
-- [ ] Apunta en tu error log cada pregunta fallada con el término en inglés que la resolvía.
-- [ ] Objetivo: 85 % o más. Si no llegas, repasa las secciones enlazadas y repite el lab al día siguiente.
+- [ ] Lee el escenario y cada artefacto antes de responder, porque la pista suele estar en una línea concreta: el `iv`, la ausencia de `Server Temp Key` o la cláusula del alquiler.
+- [ ] Apunta en tu error log cada pregunta que falles, junto con el término en inglés que la resolvía.
+- [ ] Tu objetivo es el 85 % o más. Si no llegas, repasa las secciones enlazadas y repite el lab al día siguiente.
 
 [Abrir el lab](index.html)

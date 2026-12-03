@@ -11,7 +11,9 @@
 
 **La idea en una frase:** la criptografía no es "una cosa"; es una caja con seis herramientas distintas, y cada una resuelve un problema distinto.
 
-Antes de hablar de claves, fija los cuatro problemas que queremos resolver. El examen los nombra siempre en inglés:
+Imagina que le mandas un mensaje a tu banco a través de una red que no controlas: el wifi de un aeropuerto, el router de tu operador, decenas de equipos intermedios. En ese trayecto pueden pasar cuatro cosas malas, y cada una pide una defensa distinta. Por eso, antes de hablar de claves, conviene fijar los cuatro problemas que queremos resolver. El examen los nombra siempre en inglés.
+
+Esta tabla es la base de todo el módulo: para cada propiedad, la pregunta que responde y un ejemplo cotidiano.
 
 | Propiedad (EN) | Pregunta que responde | Ejemplo |
 |---|---|---|
@@ -19,6 +21,8 @@ Antes de hablar de claves, fija los cuatro problemas que queremos resolver. El e
 | **Integrity** | ¿Ha cambiado algo por el camino? | Nadie cambió "100 EUR" por "900 EUR" |
 | **Authenticity** (origen) | ¿Viene de quien dice venir? | El correo es de verdad de tu banco |
 | **Non-repudiation** | ¿Puede el autor negar que lo hizo? | El cliente firmó el contrato y no puede decir "yo no fui" |
+
+Fíjate en que ninguna herramienta resuelve las cuatro a la vez. Un hash comprueba que nada cambió, pero no oculta nada; un cifrado oculta, pero no prueba quién escribió el mensaje. Las secciones siguientes van construyendo las piezas una a una, y al final se combinan en TLS.
 
 ![Las seis herramientas criptográficas y qué propiedad aporta cada una. Fíjate en que solo la firma digital da no repudio.](../shared/img/w01-cripto-herramientas.svg)
 
@@ -34,7 +38,9 @@ Antes de hablar de claves, fija los cuatro problemas que queremos resolver. El e
 
 **La idea en una frase:** *encoding* (codificar) solo cambia la forma de escribir los datos para que viajen bien; no tiene clave y cualquiera lo revierte.
 
-**Base64** convierte bytes en letras imprimibles. Se usa para meter binarios en sitios que solo aceptan texto: adjuntos de correo, tokens JWT y archivos `.pem` de certificados y claves.
+Muchos sistemas antiguos, como el correo electrónico, se diseñaron para transportar solo texto. Si querías adjuntar una foto, que son bytes arbitrarios, esos bytes podían romperse por el camino. La solución fue **Base64**: un esquema que convierte cualquier secuencia de bytes en letras, números y unos pocos símbolos imprimibles. Cada 3 bytes originales se convierten en 4 caracteres, así que el resultado ocupa algo más.
+
+Hoy lo encuentras en adjuntos de correo, en tokens JWT y, sobre todo para este módulo, en los archivos `.pem` de certificados y claves: lo que ves entre `-----BEGIN ...-----` y `-----END ...-----` es Base64 de un contenido binario. Mira un ejemplo, donde cualquiera puede ir y volver sin ninguna clave.
 
 ```bash
 $ echo -n "hola" | base64
@@ -44,24 +50,28 @@ hola
 ```
 
 > [!MYTH] "Lo vi en Base64, así que estaba cifrado"
-> No. Si un sistema "protege" una contraseña guardándola en Base64, la contraseña está en claro a todos los efectos. En el examen, *encoding* y *obfuscation* aparecen como **distractores** cuando la pregunta pide confidencialidad real.
+> No. Si un sistema "protege" una contraseña guardándola en Base64, la contraseña está en claro a todos los efectos, porque deshacerlo es un comando de una línea y no hace falta ningún secreto. En el examen, *encoding* y *obfuscation* aparecen como **distractores** cuando la pregunta pide confidencialidad real.
 
 ## 2. Hash: la huella digital de los datos {#hash}
 
 **La idea en una frase:** una **hash function** (*función hash*) convierte cualquier dato, sea una palabra o un disco de 1 TB, en una huella de tamaño fijo. La misma entrada da siempre la misma huella y no hay forma práctica de volver atrás.
+
+¿Cómo compruebas que un archivo de 4 GB que descargaste es idéntico al original, sin comparar byte a byte los 4 GB? Necesitas algo pequeño que lo represente de forma fiable. Eso es un hash: una "huella dactilar" del archivo, tan corta que cabe en una línea y tan sensible que cambia por completo si el archivo cambia en un solo bit.
 
 > [!ANALOGY] La licuadora
 > Meter fruta en una licuadora es fácil, y con la misma receta siempre sale el mismo batido. Pero nadie puede "deslicuar" el batido para recuperar la fresa entera. Y si cambias **una sola** semilla, el batido sabe completamente distinto: es el **avalanche effect** (efecto avalancha).
 >
 > *Dónde se rompe la analogía:* un batido no tiene tamaño fijo; un hash sí (SHA-256 siempre da 256 bits).
 
+La analogía da la intuición; ahora, qué ocurre de verdad dentro del algoritmo.
+
 > [!HOW] Qué ocurre realmente
-> 1. El algoritmo (p. ej. **SHA-256**) rellena el mensaje (*padding*) y lo parte en bloques de 512 bits.
+> 1. El algoritmo (p. ej. **SHA-256**) rellena el mensaje (*padding*) hasta que su longitud encaje y lo parte en bloques de 512 bits.
 > 2. Cada bloque pasa por 64 rondas de mezcla (rotaciones, XOR, sumas) que actualizan un estado interno de 256 bits.
 > 3. El estado final es el hash: 256 bits, que se escriben como 64 caracteres hexadecimales.
 > 4. **No hay ninguna clave**: cualquiera puede calcularlo. Por eso un hash da integridad, pero no confidencialidad ni, por sí solo, autenticidad.
 
-Míralo con datos reales (puedes repetirlo en tu terminal):
+Míralo con datos reales (puedes repetirlo en tu terminal). Fíjate en que en el segundo comando solo cambió una mayúscula, y en los dos últimos, solo un número.
 
 ```bash
 $ echo -n "hola" | sha256sum
@@ -74,7 +84,7 @@ $ echo -n "Transferir 900 EUR a Ana" | sha256sum
 782046f063fffd516ace47222eb3de6376824aa8efa2f65c5dde8e64098f053d
 ```
 
-Un solo carácter distinto y las huellas no se parecen en nada. Eso es lo que permite detectar cualquier alteración.
+Un solo carácter distinto y las huellas no se parecen en nada. Eso es lo que permite detectar cualquier alteración, por pequeña que sea.
 
 > [!WHY] ¿Por qué no se puede revertir?
 > Porque se pierde información a propósito: infinitas entradas posibles caen en "solo" 2^256 salidas. Un buen hash garantiza tres cosas:
@@ -86,14 +96,14 @@ Un solo carácter distinto y las huellas no se parecen en nada. Eso es lo que pe
 
 ### Hash para contraseñas: salt y algoritmos lentos {#salt}
 
-Las contraseñas no se cifran: se guardan como hash, para que ni el propio administrador pueda leerlas. Pero un hash rápido como SHA-256 tiene dos problemas:
+Cuando te registras en un sitio, el servidor no debería guardar tu contraseña, sino su hash: así, ni el propio administrador ni un ladrón de la base de datos pueden leerla directamente. Cuando haces login, el servidor calcula el hash de lo que escribes y lo compara con el guardado. Hasta aquí, bien. El problema es que un hash rápido como SHA-256 falla de dos maneras:
 
-1. **Mismas contraseñas, mismas huellas.** Si mil usuarios usan `Verano2026!`, aparecen mil hashes idénticos. Además, existen tablas precalculadas de millones de contraseñas comunes (**rainbow tables**).
-2. **Es demasiado rápido.** Una GPU calcula miles de millones de SHA-256 por segundo: probar diccionarios enteros es barato.
+1. **Mismas contraseñas, mismas huellas.** Si mil usuarios usan `Verano2026!`, aparecen mil hashes idénticos. Además, existen tablas precalculadas de millones de contraseñas comunes con su hash (**rainbow tables**), de modo que el atacante no calcula nada: busca.
+2. **Es demasiado rápido.** Una GPU calcula miles de millones de SHA-256 por segundo, así que probar diccionarios enteros es barato.
 
-Las soluciones:
+Tres piezas arreglan esto, y se combinan.
 
-- **Salt:** un valor aleatorio único por usuario que se mezcla con la contraseña antes del hash y se guarda junto a él (no es secreto). Mismas contraseñas → huellas distintas; las rainbow tables dejan de servir.
+- **Salt:** un valor aleatorio único por usuario que se mezcla con la contraseña antes del hash y se guarda junto a él (no es secreto). Así, la misma contraseña produce huellas distintas y las rainbow tables dejan de servir.
 - **Key stretching:** algoritmos diseñados para ser **lentos y costosos** a propósito: **bcrypt**, **scrypt**, **PBKDF2** y **Argon2id**. Para ti, verificar un login tarda 50 ms y no lo notas; para el atacante, probar mil millones de contraseñas se vuelve inviable.
 - **Pepper:** un secreto adicional, el mismo para todos, guardado **fuera** de la base de datos (en un HSM o un vault). Si roban solo la base de datos, les falta una pieza.
 
@@ -104,7 +114,7 @@ Las soluciones:
 
 ### HMAC: hash con un secreto compartido {#hmac}
 
-Si Ana y Beto comparten una clave secreta, pueden calcular **HMAC** = un hash del mensaje mezclado con esa clave. El receptor recalcula el HMAC con la misma clave: si coincide, el mensaje está intacto y lo hizo **alguien que conoce la clave**.
+Un hash tiene una debilidad: como no lleva clave, cualquiera que modifique un mensaje puede recalcular también su hash y que todo parezca coherente. Si Ana y Beto comparten una clave secreta, pueden cerrar ese hueco con un **HMAC** (*Hash-based Message Authentication Code*): un hash del mensaje mezclado con esa clave. Ana envía el mensaje junto con su HMAC; Beto lo recalcula con la misma clave y, si coincide, sabe que el mensaje está intacto y que lo generó **alguien que conoce la clave**.
 
 - Da **integrity + authenticity**.
 - **No** da *non-repudiation*: como los dos tienen la clave, cualquiera de los dos pudo generarlo.
@@ -117,8 +127,12 @@ Si Ana y Beto comparten una clave secreta, pueden calcular **HMAC** = un hash de
 
 **La idea en una frase:** en el cifrado **symmetric** la **misma clave** cierra y abre; es rapidísimo, y por eso cifra el 99,9 % de los datos del mundo.
 
+Es la forma más intuitiva de guardar un secreto: lo cierras con una llave y quien tenga esa llave lo abre. Es la que usa tu disco cifrado, tu wifi con WPA2 o WPA3 y el tráfico de cada página HTTPS una vez establecida la conexión.
+
 > [!ANALOGY] El candado con llaves copiadas
 > Tú y tu socio tenéis copias de la misma llave de un candado. Cualquiera de los dos cierra la caja y cualquiera de los dos la abre. Funciona de maravilla… si conseguís haceros llegar la copia de la llave sin que nadie la duplique por el camino.
+
+En la práctica, la "llave" es solo una cadena de bytes (por ejemplo, 32 bytes aleatorios para AES-256) que vive en memoria o en un archivo, y el "candado" es un algoritmo público. Lo que mantiene el secreto es la clave, nunca el algoritmo.
 
 > [!HOW] Cómo funciona AES
 > 1. **AES** (*Advanced Encryption Standard*) es un **block cipher**: trabaja en bloques de 128 bits, con claves de 128, 192 o 256 bits.
@@ -127,7 +141,7 @@ Si Ana y Beto comparten una clave secreta, pueden calcular **HMAC** = un hash de
 > 4. Los procesadores modernos tienen instrucciones dedicadas (**AES-NI**), así que cifrar gigabytes por segundo es normal.
 > 5. Alternativa muy usada en móviles: **ChaCha20-Poly1305**, un *stream cipher* también AEAD.
 
-**El gran problema: la distribución de claves (key distribution).** ¿Cómo le haces llegar la clave al otro? Si la mandas por la red, quien escuche la tiene. Si os veis en persona, no escala: con *n* personas que quieren hablar de dos en dos hacen falta n·(n−1)/2 claves; 100 personas son **4.950** claves y 1.000 personas, **499.500**. La criptografía asimétrica nació precisamente para resolver esto.
+**El gran problema: la distribución de claves (key distribution).** Todo lo anterior funciona si los dos extremos ya tienen la clave. Pero ¿cómo le haces llegar la clave al otro? Si la mandas por la red, quien escuche la tiene. Si os veis en persona, no escala: con *n* personas que quieren hablar de dos en dos hacen falta n·(n−1)/2 claves; 100 personas son **4.950** claves y 1.000 personas, **499.500**. La criptografía asimétrica nació precisamente para resolver esto.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *shared secret*, *pre-shared key (PSK)*, *symmetric key*, *bulk encryption*, *session key*.
@@ -138,6 +152,8 @@ Si Ana y Beto comparten una clave secreta, pueden calcular **HMAC** = un hash de
 
 **La idea en una frase:** en el cifrado **asymmetric** (o de **public-key cryptography**) cada persona tiene **dos claves unidas matemáticamente**, una pública y una privada; lo que hace una solo lo deshace la otra, y conocer la pública no permite deducir la privada.
 
+La idea tiene casi cincuenta años y parece magia: ¿cómo puede alguien enviarte un secreto sin haber compartido nada contigo antes? La respuesta es que la clave que cierra y la que abre son distintas. Tú publicas la que cierra, y la que abre no sale nunca de tu poder.
+
 ### 4.1 Qué es realmente un par de claves {#que-es-una-clave}
 
 > [!MYTH] "La clave pública es un archivo creado con un código encriptado con SHA-256"
@@ -145,22 +161,22 @@ Si Ana y Beto comparten una clave secreta, pueden calcular **HMAC** = un hash de
 >
 > ¿Dónde aparece entonces SHA-256? En dos sitios que conviene no mezclar: (1) cuando una CA **firma** un certificado, firma el **hash SHA-256** de su contenido (verás `ecdsa-with-SHA256` o `sha256WithRSAEncryption`), y (2) la **huella** (*fingerprint*) con la que identificamos un certificado es su hash SHA-256. El hash participa en la firma, no en la creación de la clave.
 
-**Con RSA** (el clásico):
+Veamos cómo nace cada tipo de par. Empezamos con **RSA** (el clásico), que se apoya en una asimetría de la aritmética: multiplicar es fácil, pero deshacer la multiplicación no.
 
 1. El equipo genera dos números primos gigantes y secretos, *p* y *q* (unos 1.024 bits cada uno para RSA-2048).
 2. Los multiplica: *n = p × q*. Multiplicar es instantáneo.
 3. La **clave pública** es el par (*n*, *e*), donde *e* suele ser 65537.
 4. La **clave privada** es un número *d* que solo se puede calcular si conoces *p* y *q*.
-5. La seguridad descansa en una asimetría: **multiplicar es fácil; factorizar *n* para recuperar *p* y *q* es inviable** con números de ese tamaño. Es una *trapdoor function* (función con trampilla).
+5. La seguridad descansa en una asimetría: **multiplicar es fácil; factorizar *n* para recuperar *p* y *q* es inviable** con números de ese tamaño. Es una *trapdoor function* (función con trampilla): un camino de ida fácil y un camino de vuelta que solo se abre si conoces el secreto.
 
-**Con curvas elípticas (ECC)**, lo habitual hoy:
+Las **curvas elípticas (ECC)**, lo habitual hoy, usan otra asimetría matemática pero con la misma filosofía:
 
 1. La clave privada es un número aleatorio de 256 bits, *k*.
 2. La clave pública es un punto de la curva: *Q = k × G* (sumar el punto base *G* consigo mismo *k* veces, con atajos).
 3. Ir de *k* a *Q* es rápido; ir de *Q* a *k* (el *discrete logarithm problem*) es inviable.
 4. Ventaja: claves mucho más cortas para la misma seguridad (ECC P-256 ≈ RSA-3072 ≈ 128 bits de seguridad).
 
-Así se ve una clave pública real (curva P-256) generada para este curso:
+Ahora, lo tangible. En el disco, una clave es un archivo de texto con un bloque Base64 entre marcas `BEGIN`/`END`, igual que cualquier `.pem`. Así se ve una clave pública real (curva P-256) generada para este curso:
 
 ```bash openssl
 $ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out server.key   # privada
@@ -172,11 +188,11 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExwokJFsI7PhG5lE+/7YMZbtHX9pT
 -----END PUBLIC KEY-----
 ```
 
-Ese bloque de letras es **Base64** (encoding, sección 1) de una estructura binaria (ASN.1/DER) que dice: "algoritmo: curva P-256; punto público: 04:c7:0a:24…". No está cifrada: es pública por definición. La clave **privada** sí puede guardarse cifrada con una contraseña (formato PKCS#8 cifrado); de ahí viene en parte la confusión.
+Ese bloque de letras es **Base64** (encoding, sección 1) de una estructura binaria (ASN.1/DER) que dice: "algoritmo: curva P-256; punto público: 04:c7:0a:24…". No está cifrada: es pública por definición. El archivo `server.key` tiene la misma forma, pero con la marca `BEGIN PRIVATE KEY`, y ese sí hay que proteger. La clave **privada** puede guardarse cifrada con una contraseña (formato PKCS#8 cifrado); de ahí viene en parte la confusión de que "las claves son archivos cifrados".
 
 ### 4.2 Dos usos opuestos: el buzón y el sello {#buzon-y-sello}
 
-Tu analogía del buzón es exactamente la correcta para el **cifrado**. Solo hay que completarla con su gemela, el **sello**, para la **firma**:
+Con un solo par de claves puedes hacer dos cosas opuestas, y casi todo el examen consiste en no mezclarlas. La analogía del buzón es exactamente la correcta para el **cifrado**. Solo hay que completarla con su gemela, el **sello**, para la **firma**:
 
 ![Un mismo par de claves sirve para dos cosas opuestas. Para CIFRAR usas la pública del destinatario (el buzón); para FIRMAR usas tu propia privada (el sello).](../shared/img/w01-buzon-y-sello.svg)
 
@@ -190,7 +206,7 @@ Tu analogía del buzón es exactamente la correcta para el **cifrado**. Solo hay
 >
 > *Dónde se rompe:* un sello físico es el mismo para todos los documentos; una firma digital es distinta para cada documento, porque se calcula sobre su hash.
 
-**¿Quién usa qué clave?** Es, literalmente, la pregunta de cripto más repetida del examen:
+**¿Quién usa qué clave?** Es, literalmente, la pregunta de cripto más repetida del examen. La tabla te la resuelve de un vistazo: lee la primera columna como lo que quieres lograr y la segunda como la clave que debes tener en la mano.
 
 | Quiero… | Uso la clave… | Propiedad |
 |---|---|---|
@@ -209,11 +225,13 @@ Regla mnemotécnica: **"la pública es para cerrarle algo a alguien; la privada 
 
 ### 4.3 Por qué no lo ciframos todo con asimétrica {#por-que-lenta}
 
+Si la asimétrica resuelve la distribución de claves, ¿por qué no usarla siempre? Por tres razones prácticas.
+
 - **Es lenta:** las operaciones con números de cientos de dígitos son cientos o miles de veces más costosas que AES.
 - **Tiene límite de tamaño:** con RSA-2048 y el relleno moderno (OAEP con SHA-256) solo puedes cifrar **190 bytes** de una vez. Una foto no cabe.
 - **Tamaños equivalentes** (NIST SP 800-57): RSA-2048 ≈ 112 bits de seguridad; RSA-3072 ≈ ECC P-256 ≈ AES-128; ECC P-384 ≈ AES-192.
 
-Conclusión: la asimétrica no se usa para cifrar datos, sino para **mover o acordar una clave simétrica** y para **firmar**. Las dos secciones siguientes muestran cómo.
+La conclusión es que la asimétrica no se usa para cifrar datos, sino para **mover o acordar una clave simétrica** y para **firmar**. Las dos secciones siguientes muestran cómo.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *key pair*, *public key*, *private key*, *asymmetric algorithm*, *key length*, *elliptic curve*.
@@ -225,13 +243,15 @@ Conclusión: la asimétrica no se usa para cifrar datos, sino para **mover o aco
 
 **La idea en una frase:** se cifra el contenido con una clave simétrica nueva y aleatoria, y solo esa clave pequeña se protege con la clave pública del destinatario.
 
+Tenemos dos herramientas con defectos opuestos: la simétrica es rápida pero no sabe cómo entregar su clave, y la asimétrica sabe entregar secretos pero es lenta y solo admite mensajes diminutos. La solución es usar cada una donde brilla: la rápida para el archivo grande y la lenta solo para proteger la clave pequeña que lo abre. Es como enviar un tesoro en una caja fuerte enorme y meter la llave de la caja en un buzón.
+
 ![Cifrado híbrido o "digital envelope": la caja fuerte grande (AES) viaja junto a su llave, guardada dentro del buzón del destinatario (su clave pública).](../shared/img/w01-hibrido.svg)
 
 > [!STEPS] El sobre digital paso a paso
-> 1. Beto genera una **session key** aleatoria de AES-256 (32 bytes).
-> 2. Cifra el archivo grande con AES y esa clave: rápido.
-> 3. Cifra **solo la session key** con la **clave pública de Ana**: el resultado se llama *wrapped key*.
-> 4. Envía las dos cosas juntas: datos cifrados + clave envuelta.
+> 1. Beto genera una **session key** aleatoria de AES-256 (32 bytes). Es nueva en cada envío y no se reutiliza.
+> 2. Cifra el archivo grande con AES y esa clave: rápido, aunque el archivo pese gigabytes.
+> 3. Cifra **solo la session key** con la **clave pública de Ana**: el resultado se llama *wrapped key*. Solo son 32 bytes, así que cabe de sobra en el límite de RSA.
+> 4. Envía las dos cosas juntas: datos cifrados + clave envuelta. Puede hacerlo por un canal inseguro, porque lo único que permite abrir la caja está dentro del buzón de Ana.
 > 5. Ana abre la clave envuelta con su **privada** y recupera la session key.
 > 6. Descifra el archivo con AES.
 
@@ -244,6 +264,8 @@ Así funcionan **PGP** y **S/MIME** en el correo, y la misma idea, con una clave
 
 **La idea en una frase:** con **Diffie-Hellman (DH)** dos equipos que nunca se han visto calculan el mismo secreto intercambiando solo valores públicos; la clave nunca viaja por la red.
 
+Hasta ahora hemos entregado la clave de sesión dentro de un buzón. Pero existe una idea aún más elegante: ¿y si la clave no se envía nunca, sino que cada lado la calcula por su cuenta? Dos personas hablando a gritos en una sala llena de gente pueden acabar compartiendo un secreto que nadie más conoce. Eso es DH, y es la forma en que TLS 1.3 obtiene sus claves.
+
 ![Diffie-Hellman con la analogía de las pinturas: mezclar es fácil, separar una mezcla es imposible. Abajo, los mismos pasos con números reales pequeños.](../shared/img/w01-diffie-hellman.svg)
 
 > [!ANALOGY] La mezcla de pinturas
@@ -252,6 +274,8 @@ Así funcionan **PGP** y **S/MIME** en el correo, y la misma idea, con una clave
 > 3. Cada uno mezcla el amarillo con su secreto y envía la mezcla: Ana manda naranja y Beto, verde. Eve, que espía, ve amarillo, naranja y verde.
 > 4. Cada uno añade **su** secreto a la mezcla que recibió: Ana, rojo al verde; Beto, azul al naranja. Los dos obtienen **el mismo marrón**.
 > 5. Eve no puede reproducirlo: tendría que "desmezclar" el naranja para sacar el rojo, y eso es inviable.
+
+Ahora lo mismo con aritmética real. Las pinturas son "mezclar", y la operación equivalente es elevar a una potencia y quedarse con el resto de una división (módulo): fácil de calcular, pero imposible de deshacer a gran escala.
 
 > [!HOW] Con números de verdad (pequeños para que se vean)
 > Parámetros públicos: p = 23 y g = 5. Ana elige en secreto a = 6 y Beto, b = 15.
@@ -266,10 +290,10 @@ Así funcionan **PGP** y **S/MIME** en el correo, y la misma idea, con una clave
 
 ### Forward secrecy: claves de usar y tirar {#forward-secrecy}
 
-Si en cada sesión se generan valores DH **nuevos** y se borran al terminar (**ephemeral**: DHE o ECDHE), ocurre algo muy valioso. Aunque mañana alguien robe la clave privada del servidor, **no podrá descifrar las sesiones que grabó ayer**, porque las claves de esas sesiones ya no existen en ningún sitio. Esa propiedad se llama **forward secrecy** (o *perfect forward secrecy*, PFS).
+Piensa en un ladrón que graba hoy todo tu tráfico cifrado y espera. Si en cada sesión se generan valores DH **nuevos** y se borran al terminar (**ephemeral**: DHE o ECDHE), ocurre algo muy valioso. Aunque mañana alguien robe la clave privada del servidor, **no podrá descifrar las sesiones que grabó ayer**, porque las claves de esas sesiones ya no existen en ningún sitio. Esa propiedad se llama **forward secrecy** (o *perfect forward secrecy*, PFS).
 
 > [!WHY] ¿Por qué tanta insistencia en "efímero"?
-> Porque existe la estrategia *"harvest now, decrypt later"*: grabar hoy tráfico cifrado con la esperanza de obtener la clave mañana (por un robo, una orden judicial o un ordenador cuántico). Sin forward secrecy, una sola clave robada abre años de tráfico grabado. Con ECDHE efímero, cada sesión es una caja fuerte distinta cuya llave se destruyó.
+> Porque existe la estrategia *"harvest now, decrypt later"*: grabar hoy tráfico cifrado con la esperanza de obtener la clave mañana (por un robo, una orden judicial o la computación cuántica). Sin forward secrecy, una sola clave robada abre años de tráfico grabado. Con ECDHE efímero, cada sesión es una caja fuerte distinta cuya llave se destruyó.
 
 > [!EXAM] Cómo lo verás en inglés
 > - *key exchange*, *key agreement*, *ephemeral*, *ECDHE*, *(perfect) forward secrecy*.
@@ -280,18 +304,22 @@ Si en cada sesión se generan valores DH **nuevos** y se borran al terminar (**e
 
 **La idea en una frase:** firmar es calcular el hash de un documento y procesarlo con tu clave privada; cualquiera puede comprobarlo con tu clave pública, y si cambia un solo bit, la verificación falla.
 
+Una firma en papel demuestra que tú estuviste ahí, pero se puede copiar de un documento a otro. Una firma digital resuelve ambas cosas: está ligada al contenido exacto del documento y solo puede producirla quien tiene la clave privada. Reúne las dos herramientas que ya conoces, el hash (sección 2) y el par de claves (sección 4).
+
 ![El emisor firma el hash con su clave privada; el receptor recalcula el hash y verifica la firma con la clave pública del emisor.](../shared/img/w01-firma-digital.svg)
 
 > [!STEPS] Firmar y verificar
 > **Firmar (Ana):**
-> 1. Calcula el hash SHA-256 del documento.
-> 2. Firma ese hash con su **clave privada** → obtiene la *signature*.
-> 3. Envía el documento + la firma (+ normalmente su certificado).
+> 1. Calcula el hash SHA-256 del documento, para obtener una huella pequeña de tamaño fijo.
+> 2. Firma ese hash con su **clave privada** → obtiene la *signature*. Esto es lo que nadie más puede hacer.
+> 3. Envía el documento + la firma (+ normalmente su certificado, para que el receptor tenga a mano su clave pública).
 >
 > **Verificar (cualquiera):**
-> 1. Recalcula el hash del documento recibido.
-> 2. Verifica la firma con la **clave pública de Ana**, que saca de su certificado.
+> 1. Recalcula el hash del documento recibido, con el mismo algoritmo.
+> 2. Verifica la firma con la **clave pública de Ana**, que saca de su certificado. La verificación comprueba que la firma corresponde a ese hash.
 > 3. Si todo cuadra, hay **integridad** (no cambió), **autenticidad** (lo firmó quien tiene la privada de Ana) y **no repudio** (solo Ana tiene esa privada; no puede negar que firmó).
+
+En la práctica, la firma es un archivo binario pequeño (en este ejemplo, `doc.sig`) o un bloque de bytes dentro de otro formato, como un certificado. Puedes comprobarlo con OpenSSL.
 
 > [!REAL] Pruébalo con OpenSSL (salida real)
 > ```bash
@@ -316,16 +344,18 @@ Si en cada sesión se generan valores DH **nuevos** y se borran al terminar (**e
 
 ## 8. El problema de la confianza: certificados {#certificados}
 
-Todo lo anterior tiene un agujero: **¿cómo sé que una clave pública es de verdad de Ana?** Si un atacante te da *su* clave pública diciendo "soy Ana", cifrarás para él y aceptarás firmas suyas. En la analogía: alguien quita el buzón de Ana y pone el suyo con el cartel "ANA".
+Todo lo anterior tiene un agujero: **¿cómo sé que una clave pública es de verdad de Ana?** Si un atacante te da *su* clave pública diciendo "soy Ana", cifrarás para él y aceptarás firmas suyas. En la analogía: alguien quita el buzón de Ana y pone el suyo con el cartel "ANA". Una clave pública son solo números, y unos números no llevan escrito de quién son.
 
-La solución es que un tercero en quien todos confiamos **certifique** que esa clave pública pertenece a esa identidad. Ese documento es el **digital certificate** (estándar **X.509**).
+Compartir las claves en persona no escala a Internet, y publicarlas en una web cualquiera no sirve, porque esa web también podría ser falsa. La solución es que un tercero en quien todos confiamos **certifique** que esa clave pública pertenece a esa identidad. Ese documento es el **digital certificate** (estándar **X.509**): básicamente, una clave pública con una etiqueta de identidad, todo ello firmado por ese tercero.
 
 > [!ANALOGY] El pasaporte
 > Un certificado es el **pasaporte de una clave pública**. Lo emite una autoridad reconocida (la **CA**, como el ministerio que expide pasaportes); contiene tu identidad y tu "foto" (la clave pública); tiene fecha de caducidad; y lleva sellos y hologramas (la **firma de la CA**) que el agente de frontera (el **navegador**) sabe comprobar porque conoce de antemano los sellos oficiales (las **raíces** de su *trust store*).
 >
 > *Dónde se rompe:* un pasaporte sirve para muchas cosas; un certificado solo para los usos que declaran sus extensiones (*Key Usage*, *EKU*).
 
-Así es un certificado real de servidor, generado para este curso con una pequeña PKI de laboratorio (los nombres son de ejemplo):
+La realidad física es modesta: un certificado es un archivo pequeño (normalmente de uno o dos kilobytes) que contiene una estructura de datos X.509 codificada en binario ASN.1/DER. Se guarda como texto Base64 con extensión `.pem` o `.crt` (entre las marcas `-----BEGIN CERTIFICATE-----` y `-----END CERTIFICATE-----`), o directamente en binario como `.der`. El servidor lo envía a cualquiera que se conecte, porque es público.
+
+Así es un certificado real de servidor, generado para este curso con una pequeña PKI de laboratorio (los nombres son de ejemplo). Es lo que muestra `openssl` al decodificar el archivo:
 
 ```text openssl x509 -in server.crt -noout -text
 Certificate:
@@ -366,7 +396,7 @@ Certificate:
         30:45:02:20:72:0f:ba:09:9f:bf:37:53:98:4e:02:7b:c8:a0: ...
 ```
 
-Léelo como lo haría un ingeniero:
+Léelo como lo haría un ingeniero. Esta tabla traduce cada campo del volcado anterior a lo que significa y a por qué un cliente se fija en él; si una pregunta de troubleshooting menciona un error de certificado, casi siempre la causa es una de estas filas.
 
 | Campo | Qué significa | Por qué importa |
 |---|---|---|
@@ -386,15 +416,19 @@ Léelo como lo haría un ingeniero:
 
 ## 9. Cadena de confianza y trust store {#cadena-de-confianza}
 
-Una CA no firma todos los certificados directamente con su clave más valiosa. Se organiza en una **jerarquía**:
+Si todas las CAs del mundo firmaran certificados con su clave más valiosa, bastaría con que un solo servidor de firma fuera atacado para que toda la confianza de esa CA se derrumbara. Por eso las CAs se organizan en una **jerarquía** en la que la clave más valiosa casi nunca se usa:
 
-- **Root CA:** su certificado está **autofirmado** (*self-signed*). Su clave privada se guarda **offline** en un HSM, a menudo en una sala de seguridad, y solo se usa unas pocas veces al año para firmar CAs intermedias.
+- **Root CA:** su certificado está **autofirmado** (*self-signed*): el emisor y el sujeto son el mismo. Su clave privada se guarda **offline** en un HSM, a menudo en una sala de seguridad, y solo se usa unas pocas veces al año para firmar CAs intermedias.
 - **Intermediate (issuing) CA:** está **online** y firma los certificados finales. Si la comprometen, se revoca solo esa intermedia y la raíz sigue a salvo.
 - **Leaf / end-entity certificate:** el certificado del servidor, del usuario o del dispositivo.
 
 ![El navegador encadena firmas desde el certificado del servidor hasta una raíz que ya trae preinstalada. Si falla cualquier eslabón, no hay candado.](../shared/img/pki-cadena-confianza.svg)
 
-**¿Y por qué el navegador confía en la raíz?** Porque **viene preinstalada**. Cada sistema operativo y navegador mantiene un **trust store** (o *root store*) con unos cientos de certificados raíz. Lo gestionan los **root programs** de Microsoft, Apple, Mozilla y Google. Para entrar, una CA debe superar auditorías independientes (WebTrust o ETSI) y cumplir las *Baseline Requirements* del **CA/Browser Forum**. Las empresas añaden sus propias raíces internas a los equipos corporativos mediante GPO o MDM.
+**¿Y por qué el navegador confía en la raíz?** Porque **viene preinstalada**: nadie la firma por encima, así que la confianza tiene que empezar en algún punto que no se demuestra. Cada sistema operativo y navegador mantiene un **trust store** (o *root store*) con unos cientos de certificados raíz. Físicamente son certificados X.509 normales que se guardan en el sistema; en Windows puedes verlos con `certmgr.msc` (usuario) o `certlm.msc` (equipo), y en muchas distribuciones de Linux están bajo `/etc/ssl/certs`.
+
+Los gestionan los **root programs** de Microsoft, Apple, Mozilla y Google. Para entrar, una CA debe superar auditorías independientes (WebTrust o ETSI) y cumplir las *Baseline Requirements* del **CA/Browser Forum**. Las empresas añaden sus propias raíces internas a los equipos corporativos mediante GPO o MDM.
+
+La validación de la cadena es lo que hace el navegador cada vez que te conectas. Observa que la raíz es la única pieza que el servidor no envía.
 
 > [!HOW] Path validation: lo que hace el navegador en milisegundos
 > 1. Recibe del servidor el certificado **leaf + las intermedias**. La raíz **no** se envía: el cliente debe tenerla ya.
@@ -424,17 +458,23 @@ Una CA no firma todos los certificados directamente con su clave más valiosa. S
 
 **La idea en una frase:** el servidor genera su par de claves, envía a la CA solo la **clave pública** dentro de una **CSR** (*Certificate Signing Request*) y recibe el certificado firmado; la clave privada nunca sale del servidor.
 
+Piensa en pedir un pasaporte: llevas tu foto y tus datos, pero tu cara no la entrega nadie más que tú. Con el certificado pasa lo mismo. Si la CA generara la clave privada por ti, tendría que enviártela y alguien podría interceptarla o quedarse con una copia. Por eso el par de claves nace en tu servidor, y a la CA solo viaja lo que es público dentro de una CSR.
+
+La CSR es físicamente otro archivo de texto Base64, esta vez entre `-----BEGIN CERTIFICATE REQUEST-----` y `-----END CERTIFICATE REQUEST-----` (extensión habitual `.csr`). Contiene el nombre solicitado, la clave pública y una firma hecha con la clave privada correspondiente.
+
 ![Emisión de un certificado: la CA valida quién eres y firma tu clave pública; jamás ve tu clave privada.](../shared/img/w01-csr-emision.svg)
 
 > [!STEPS] Del par de claves al candado
-> 1. **Generar el par de claves** en el servidor (o mejor, en un HSM).
+> 1. **Generar el par de claves** en el servidor (o mejor, en un HSM). La privada se queda ahí.
 > 2. **Crear la CSR**: clave pública + nombre (CN/SAN), firmada con la propia clave privada. Esa firma es la **proof of possession**: demuestra que quien pide el certificado tiene la privada correspondiente.
-> 3. **Enviar la CSR** a la CA.
+> 3. **Enviar la CSR** a la CA. No hace falta protegerla como secreto, porque no contiene nada secreto.
 > 4. **Validación** por parte de la **RA** (*Registration Authority*, la "ventanilla" de la CA):
 >    - **DV** (*Domain Validated*): demuestras que controlas el dominio, por ejemplo publicando un token en `http://dominio/.well-known/acme-challenge/` (**HTTP-01**) o un registro TXT en el DNS (**DNS-01**).
 >    - **OV** / **EV**: además se verifica la organización legal.
 > 5. **Firma**: la CA firma el certificado con su clave privada (guardada en un HSM).
-> 6. **Instalación**: certificado + intermedias (full chain) en el servidor.
+> 6. **Instalación**: certificado + intermedias (full chain) en el servidor, junto a la clave privada que ya tenía. En Nginx, por ejemplo, se indican con las directivas `ssl_certificate` y `ssl_certificate_key`.
+
+Así se ve la CSR de este curso, creada con OpenSSL y decodificada para leerla.
 
 > [!REAL] La CSR real de este curso
 > ```text
@@ -464,9 +504,11 @@ Una CA no firma todos los certificados directamente con su clave más valiosa. S
 
 ## 11. TLS 1.3: todo junto en 100 milisegundos {#tls}
 
-Cuando abres `https://www.example.com`, todas las piezas anteriores trabajan juntas en el **TLS handshake**. Vamos paso a paso, porque aquí es donde mucha gente tiene el modelo mental equivocado.
+Cuando abres `https://www.example.com`, todas las piezas anteriores trabajan juntas en el **TLS handshake** (*Transport Layer Security*, el protocolo que protege la conexión): una conversación corta sobre una conexión TCP, normalmente al puerto 443, en la que cliente y servidor se ponen de acuerdo en cómo cifrar y comprueban quién es quién. Vamos paso a paso, porque aquí es donde mucha gente tiene el modelo mental equivocado.
 
 ![El handshake de TLS 1.3. Las claves se acuerdan con ECDHE efímero; el certificado sirve para que el cliente compruebe la firma del servidor, no para cifrar la clave de sesión.](../shared/img/w01-tls13-handshake.svg)
+
+Fíjate, mientras lees los pasos, en qué viaja en claro y qué ya va cifrado. Los dos primeros mensajes (ClientHello y ServerHello) van sin cifrar; a partir de que los dos lados calculan el secreto, todo lo demás, incluido el certificado, va protegido.
 
 > [!STEPS] El handshake de TLS 1.3 (1-RTT)
 > 1. **ClientHello** (cliente → servidor): versiones soportadas, *cipher suites*, un **key_share** (su valor público ECDHE, normalmente X25519) y el **SNI**, el nombre del sitio al que quiere ir.
@@ -477,6 +519,8 @@ Cuando abres `https://www.example.com`, todas las piezas anteriores trabajan jun
 > 6. **Finished**: un HMAC de todo el handshake. Si alguien hubiera alterado cualquier mensaje (por ejemplo, para forzar un cifrado débil), no cuadraría.
 > 7. El cliente **valida** la cadena (sección 9), verifica la firma de *CertificateVerify* con la clave pública del certificado y envía su propio **Finished**.
 > 8. **Application data**: todo lo demás va cifrado con **AES-GCM** o **ChaCha20-Poly1305**, simétricos y AEAD.
+
+Veamos ahora un handshake real contra un servidor local, para comprobar que cada línea de la salida corresponde a una pieza de este módulo.
 
 > [!REAL] Un handshake real (servidor y cliente locales, PKI de laboratorio)
 > ```text
@@ -507,9 +551,13 @@ Cuando abres `https://www.example.com`, todas las piezas anteriores trabajan jun
 
 **La idea en una frase:** si la clave privada de un certificado se compromete antes de que caduque, la CA lo **revoca**, y los clientes necesitan una forma de enterarse.
 
+Un certificado lleva una fecha de caducidad, pero ¿qué pasa si te roban la clave privada a los tres meses de un certificado de un año? Quien la tenga puede hacerse pasar por tu servidor durante nueve meses más. No hay forma de "recoger" los certificados que ya circulan, así que la CA necesita un mecanismo para declarar públicamente que ese certificado ya no vale.
+
 Motivos típicos: robo o filtración de la clave privada, baja de un empleado (certificado de usuario o de VPN), certificado emitido por error o con datos incorrectos, o una CA comprometida. Ojo: revocar **no borra** el certificado. Sigue existiendo en manos de quien lo tenga; lo que cambia es que la CA declara oficialmente que ya no es válido.
 
 ![Tres mecanismos para comprobar la revocación y sus ventajas. En el examen se pregunta sobre todo cuándo elegir OCSP stapling.](../shared/img/w01-revocacion.svg)
+
+Si dudas entre CRL, OCSP y stapling, esta tabla te lo resuelve: cada fila es una forma distinta de que el cliente se entere, y las dos últimas columnas explican por qué se inventó la siguiente. Una CRL es físicamente un archivo firmado por la CA (con extensión habitual `.crl`) que contiene los números de serie revocados; el certificado dice dónde descargarla en su campo CRL Distribution Points.
 
 | Mecanismo | Cómo funciona | A favor | En contra |
 |---|---|---|---|
@@ -528,6 +576,8 @@ Motivos típicos: robo o filtración de la clave privada, baja de un empleado (c
 
 ## 13. Tipos y formatos de certificado {#tipos-de-certificado}
 
+No todos los certificados sirven para lo mismo, y el examen te pide elegir el adecuado según el escenario. Esta primera tabla clasifica los tipos por su propósito; lo que más cae es la columna de detalle, porque ahí están las trampas (qué cubre un wildcard y qué no, por qué el code signing lleva timestamp).
+
 | Tipo | Para qué | Detalle de examen |
 |---|---|---|
 | **DV / OV / EV** | Distintos niveles de validación de identidad | Todos cifran igual; cambia cuánto se verificó al solicitante |
@@ -539,7 +589,7 @@ Motivos típicos: robo o filtración de la clave privada, baja de un empleado (c
 | **Client / user / machine** | Autenticar personas o equipos (mTLS, 802.1X, VPN, smart cards PIV) | Base del *certificate-based authentication* |
 | **Root / intermediate** | Firmar otros certificados | `Basic Constraints: CA:TRUE` |
 
-**Formatos de archivo** (pregunta clásica de troubleshooting):
+**Formatos de archivo** (pregunta clásica de troubleshooting). El contenido de un certificado es siempre el mismo; lo que cambia es cómo se empaqueta en el disco. Cuando alguien te dice "el servidor no acepta mi certificado", muchas veces el problema es que tiene el formato equivocado. Esta tabla te dice qué es cada uno y qué lleva dentro. Recuerda que la extensión es solo una convención: un `.cer` puede ser PEM o DER, y la forma segura de saberlo es abrirlo con un editor de texto (si ves `-----BEGIN`, es PEM).
 
 | Formato | Contenido | Pista |
 |---|---|---|
@@ -553,7 +603,9 @@ Motivos típicos: robo o filtración de la clave privada, baja de un empleado (c
 
 ## 14. Dónde viven las claves {#donde-viven-las-claves}
 
-Toda esta matemática no vale nada si la clave privada está en un archivo que cualquiera puede copiar. Por eso existe una escalera de protección:
+Toda esta matemática no vale nada si la clave privada está en un archivo que cualquiera puede copiar: quien copia la clave, se convierte en tu servidor o en ti. Por eso existe una escalera de protección, en la que cada peldaño dificulta más sacar la clave del lugar donde se usa.
+
+Esta tabla ordena los lugares donde puede vivir una clave, de menos a más protección. En un escenario de examen, elige el peldaño que encaje con el valor de lo que protege la clave.
 
 | Dónde | Nivel de protección | Uso típico |
 |---|---|---|
@@ -564,6 +616,8 @@ Toda esta matemática no vale nada si la clave privada está en un archivo que c
 | **HSM** (*Hardware Security Module*) | Muy alto: hardware certificado (FIPS 140-3), con borrado ante manipulación | Root CAs, pagos, firma de código, KMS de la nube |
 | **Cloud KMS / Key Vault** | Alto (respaldado por HSM), gestionado | Envelope encryption y claves de aplicaciones |
 
+Lo que distingue a los peldaños altos es que la clave se genera y se usa **dentro** de un chip o un dispositivo. Tú le envías datos para firmar o descifrar y él devuelve el resultado, pero la clave privada no sale nunca. Un TPM es un chip en la placa base (o firmware equivalente); una smart card o una YubiKey es un chip en una tarjeta o un llavero USB; un HSM es un equipo o tarjeta dedicada que se compra, se instala en el centro de datos y se protege físicamente.
+
 **El ciclo de vida de una clave** (*key lifecycle*): generación → distribución/instalación → almacenamiento → uso → **rotación** → revocación/archivo → **destrucción**. Las preguntas de examen suelen fallar en los extremos: claves generadas fuera del HSM, claves que nunca rotan o claves que nadie destruye al retirar el sistema.
 
 > [!EXAM] Cómo lo verás en inglés
@@ -572,6 +626,8 @@ Toda esta matemática no vale nada si la clave privada está en un archivo que c
 > - *key escrow* (una copia de la clave en manos de un tercero de confianza, por exigencia legal o de recuperación) frente a *key recovery* (procedimiento para recuperarla).
 
 ## 15. Malentendidos que el examen explota {#malentendidos}
+
+Los distractores del examen casi siempre son una de estas frases que "suenan bien". Si las reconoces, las descartas sin pensar. Úsala como repaso final: a la izquierda, el malentendido; a la derecha, la corrección.
 
 | Malentendido | La realidad |
 |---|---|
@@ -586,6 +642,8 @@ Toda esta matemática no vale nada si la clave privada está en un archivo que c
 | "Si renuevo el certificado tras un robo de clave, estoy a salvo" | Hay que **revocar**, generar un **par de claves nuevo** y emitir un certificado nuevo |
 
 ## 16. Mapa de decisiones: si el escenario dice X, elige Y {#decisiones}
+
+Este es el resumen operativo del módulo: lee el requisito del enunciado en la columna izquierda y salta a la herramienta de la derecha. Si dudas entre dos filas, vuelve al apartado que explica cada una, porque la diferencia suele estar en un detalle (quién comparte la clave, si importa el no repudio, si hay una red insegura de por medio).
 
 | Si el escenario pide… | Elige… |
 |---|---|

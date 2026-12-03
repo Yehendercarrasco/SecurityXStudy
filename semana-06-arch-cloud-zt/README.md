@@ -1,7 +1,7 @@
 # Semana 06 — Seguridad cloud y Zero Trust (Cloud security & Zero Trust)
 
 > [!KEY] Esta semana
-> Aprenderás a implantar capacidades cloud con seguridad (responsabilidad compartida, CASB, CI/CD e IaC, contenedores, Kubernetes, serverless, APIs, claves y datos) y a diseñar arquitecturas Zero Trust: PE/PA/PEP según NIST SP 800-207, autorización continua, microsegmentación, ZTNA, data perimeters y SASE. Cierra el dominio 2 (27 % del examen), donde abundan los escenarios de arquitectura con respuesta «BEST». Tiempo estimado: ~9 h.
+> Esta semana tiene dos partes. En la primera aprendes a implantar capacidades cloud con seguridad: responsabilidad compartida, CASB, CI/CD e IaC, contenedores, Kubernetes, serverless, APIs, claves y datos. En la segunda diseñas arquitecturas Zero Trust: PE/PA/PEP según NIST SP 800-207, autorización continua, microsegmentación, ZTNA, data perimeters y SASE. Con ella cierras el dominio 2 (27 % del examen), donde abundan los escenarios de arquitectura con respuesta «BEST». Calcula unas 9 h.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Cloud+ · modelos y responsabilidad compartida](../semana-00-nivelacion/teoria-cloud-plus.md#cl-modelos) · [Cloud+ · redes en la nube](../semana-00-nivelacion/teoria-cloud-plus.md#cl-red) · [Cloud+ · identidad cloud](../semana-00-nivelacion/teoria-cloud-plus.md#cl-iam) · [Network+ · VPN y WAN](../semana-00-nivelacion/teoria-network-plus.md#np-wan).
@@ -34,31 +34,31 @@
 ## Autoevaluación
 
 > [!QUIZ] En SaaS, ¿qué tres cosas siguen siendo siempre responsabilidad del cliente?
-> Los **datos** (y su clasificación), las **identidades y accesos** (quién entra, con qué MFA y permisos) y la **configuración del servicio** (compartición, acceso público, logging).
+> Los **datos** (y su clasificación), las **identidades y accesos** (quién entra, con qué MFA y con qué permisos) y la **configuración del servicio** (compartición, acceso público, logging). El proveedor se ocupa del resto.
 
 > [!QUIZ] ¿Qué modo de CASB elegirías para bloquear descargas en equipos BYOD sin instalar nada? ¿Y para encontrar archivos que ya se compartieron públicamente?
-> **Reverse proxy** (session controls a través del IdP) para lo primero; **API-based** (escaneo de datos en reposo y remediación por API) para lo segundo.
+> Para bloquear descargas en BYOD, el modo **reverse proxy**, que aplica session controls a través del IdP. Para encontrar archivos ya compartidos públicamente, el modo **API-based**, que escanea los datos en reposo y remedia por API.
 
 > [!QUIZ] ¿Por qué `sensitive = true` no protege un secreto en Terraform?
-> Porque solo oculta el valor en la salida del CLI: sigue guardándose en claro en el **state** y en el **plan**. Hay que proteger el state (backend remoto cifrado, con locking y acceso mínimo) o evitar que el valor se persista (valores *ephemeral*, *write-only arguments*).
+> Porque solo oculta el valor en la salida del CLI, pero el secreto sigue guardado en claro en el **state** y en el **plan**. Hay que proteger el state (backend remoto cifrado, con locking y acceso mínimo) o evitar que el valor se persista, con valores *ephemeral* o *write-only arguments*.
 
 > [!QUIZ] Un SSRF permite pedir URLs internas desde una instancia EC2. ¿Qué configuración frena el robo de credenciales del rol y por qué?
-> **IMDSv2** con `HttpTokens=required`: exige un `PUT` con cabecera para obtener un token antes de cualquier lectura, algo que un SSRF típico (solo `GET`) no consigue. Los security groups no filtran el tráfico al metadata service.
+> **IMDSv2** con `HttpTokens=required`. Exige un `PUT` con cabecera para obtener un token antes de cualquier lectura, y un SSRF típico (que solo hace `GET`) no lo consigue. Los security groups no sirven aquí, porque no filtran el tráfico hacia el metadata service.
 
 > [!QUIZ] En NIST SP 800-207, ¿qué hacen el PE, el PA y el PEP?
-> El **policy engine** decide (grant, deny, revoke), el **policy administrator** ejecuta la decisión configurando el PEP y emitiendo el token de sesión, y el **policy enforcement point** habilita, vigila y corta la conexión.
+> El **policy engine** decide (grant, deny, revoke). El **policy administrator** ejecuta esa decisión: configura el PEP y emite el token de sesión. El **policy enforcement point** habilita la conexión, la vigila y la corta cuando toca.
 
 > [!QUIZ] ¿Qué diferencia funcional hay entre una always-on VPN y ZTNA?
-> La always-on VPN garantiza que el equipo está siempre en el túnel (incluso antes del login), pero da **acceso de red**. ZTNA concede **acceso por aplicación y por sesión**, con identidad y postura evaluadas de forma continua, y las apps quedan ocultas tras conectores de salida.
+> La always-on VPN garantiza que el equipo está siempre dentro del túnel (incluso antes del login), pero da **acceso de red**. ZTNA concede **acceso por aplicación y por sesión**, con la identidad y la postura evaluadas de forma continua, y las aplicaciones quedan ocultas tras conectores de salida.
 
 > [!QUIZ] ¿Qué es SASE y en qué se diferencia de SSE?
-> **SSE** es la parte de seguridad entregada desde la nube (SWG, CASB, ZTNA, a menudo FWaaS y DLP). **SASE** = SSE + **SD-WAN**: añade la conectividad inteligente de sucursales y usuarios.
+> **SSE** es la parte de seguridad entregada desde la nube (SWG, CASB, ZTNA y, a menudo, FWaaS y DLP). **SASE** es SSE más **SD-WAN**, es decir, añade la conectividad inteligente de las sucursales y los usuarios.
 
 ## Checklist
 
-- [ ] Teoría leída y los 9 diagramas entendidos (sabrías redibujar el de NIST 800-207)
-- [ ] Lab 09 completado con ≥ 85 %
-- [ ] Lab 20 completado con ≥ 85 %
-- [ ] Práctica de 2.5 y 2.6 con ≥ 80 %
-- [ ] Resumen en inglés leído en voz alta sin traducir
-- [ ] 10 términos nuevos del glosario en tu error log, con su frase de ejemplo
+- [ ] Has leído la teoría y entiendes los 9 diagramas (sabrías redibujar el de NIST 800-207)
+- [ ] Has completado el Lab 09 con ≥ 85 %
+- [ ] Has completado el Lab 20 con ≥ 85 %
+- [ ] Has hecho la práctica de 2.5 y 2.6 con ≥ 80 %
+- [ ] Has leído el resumen en inglés en voz alta, sin traducirlo
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario, cada uno con su frase de ejemplo

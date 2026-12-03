@@ -1,7 +1,7 @@
 # Semana 08 — Red, hardware y sistemas especializados (Network, hardware & specialized systems)
 
 > [!KEY] Esta semana
-> Dos mitades del dominio 3 (Security Engineering). En la **parte A** aprendes a diagnosticar la infraestructura de red como un ingeniero senior: deriva de configuración, routing, switching, VPN, ACL, IDS/IPS, observabilidad, DNS, correo, TLS, PKI y DDoS, leyendo salidas reales y aplicando el arreglo que no degrada la seguridad. En la **parte B**, las raíces de confianza de hardware (TPM, HSM, Secure Boot) y la protección de OT, IoT y sistemas legacy, donde la disponibilidad y la *safety* mandan. Es la semana con más escenarios de "lee el artefacto y decide". Tiempo estimado: ~11 h.
+> Esta semana tiene dos mitades dentro del dominio 3 (Security Engineering). En la **parte A** aprendes a diagnosticar la infraestructura de red como lo haría un ingeniero senior: deriva de configuración, routing, switching, VPN, ACL, IDS/IPS, observabilidad, DNS, correo, TLS, PKI y DDoS. Lo haces leyendo salidas reales y aplicando el arreglo que no degrada la seguridad. En la **parte B** estudias las raíces de confianza del hardware (TPM, HSM, Secure Boot) y la protección de OT, IoT y sistemas legacy, donde mandan la disponibilidad y la *safety*. Es la semana con más escenarios del tipo "lee el artefacto y decide". Calcula unas 11 h.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Network+ · IP, subnetting y NAT](../semana-00-nivelacion/teoria-network-plus.md#np-ip) · [Network+ · DNS, DHCP, NTP y syslog](../semana-00-nivelacion/teoria-network-plus.md#np-servicios) · [Network+ · wireless](../semana-00-nivelacion/teoria-network-plus.md#np-wireless) · [Network+ · troubleshooting](../semana-00-nivelacion/teoria-network-plus.md#np-troubleshooting) · [Security+ · arquitectura y resiliencia](../semana-00-nivelacion/teoria-security-plus.md#sp-arquitectura).
@@ -39,35 +39,35 @@
 ## Autoevaluación
 
 > [!QUIZ] Tras añadir un segundo enlace, el firewall nuevo registra «Deny TCP (no connection) … flags SYN ACK». ¿Qué ocurre y cómo se arregla?
-> **Asymmetric routing**: el SYN salió por el otro firewall y este solo ve la respuesta, sin estado. Se arregla devolviendo la simetría (métricas, PBR) o con un clúster que comparta estado; abrir reglas no sirve.
+> Es **asymmetric routing**: el SYN salió por el otro firewall, así que este solo ve la respuesta y no tiene estado de la conexión. Se arregla devolviendo la simetría al tráfico (con métricas o PBR) o con un clúster que comparta el estado. Abrir reglas no sirve.
 
 > [!QUIZ] En un log de IKEv2, ¿qué te dicen `NO_PROPOSAL_CHOSEN`, `AUTHENTICATION_FAILED` y `TS_UNACCEPTABLE`?
-> Propuestas distintas en IKE_SA_INIT (iguala el peer al estándar endurecido); PSK o certificado/identidad incorrectos en IKE_AUTH; subredes (*traffic selectors*) que no son espejo, con la IKE SA arriba y sin Child SA.
+> `NO_PROPOSAL_CHOSEN` indica propuestas distintas en IKE_SA_INIT, y se corrige igualando el peer al estándar endurecido. `AUTHENTICATION_FAILED` indica una PSK o un certificado o identidad incorrectos en IKE_AUTH. `TS_UNACCEPTABLE` indica que las subredes (*traffic selectors*) de los dos extremos no son espejo, de modo que la IKE SA está arriba pero no se crea la Child SA.
 
 > [!QUIZ] SPF y DKIM pasan, pero DMARC falla para los boletines de un proveedor. ¿Por qué y qué haces?
-> Falta **alineación**: el proveedor usa su dominio en el `MAIL FROM` y en `d=`. Configura **custom DKIM** con `d=` tu dominio y/o un **custom return-path** en un subdominio tuyo; no vuelvas a `p=none`.
+> Falta **alineación**: el proveedor usa su propio dominio en el `MAIL FROM` y en `d=`. Configura **custom DKIM** con `d=` de tu dominio o un **custom return-path** en un subdominio tuyo, y no vuelvas a `p=none`.
 
 > [!QUIZ] Un nombre da SERVFAIL solo en los resolvers que validan y con `dig +cd` resuelve. ¿Qué miras primero?
-> La validación **DNSSEC** de la zona: una **RRSIG caducada** (primer sello de tiempo = expiración) o un **DS** en el padre que no corresponde a la KSK actual. No desactives la validación.
+> La validación **DNSSEC** de la zona. Busca una **RRSIG caducada** (el primer sello de tiempo es la expiración) o un **DS** en la zona padre que no corresponde a la KSK actual. No desactives la validación.
 
 > [!QUIZ] Una API «funciona en el navegador» pero el cliente Java falla con *unable to verify the first certificate*. ¿Causa?
-> **Cadena incompleta**: el servidor no envía la intermedia (el navegador la completa por su cuenta). Configura la *full chain* en el servidor.
+> Es una **cadena incompleta**: el servidor no envía el certificado intermedio, y el navegador lo completa por su cuenta pero el cliente Java no. Configura la *full chain* en el servidor.
 
 > [!QUIZ] Una regla `deny` de la ACL no muestra contador de coincidencias. ¿Qué sospechas?
-> **Rule shadowing**: una regla más amplia por encima coincide primero. Inserta la denegación antes (número de secuencia menor) y elimina la regla muerta.
+> Sospechas de **rule shadowing**: una regla más amplia, situada por encima, coincide primero. Inserta la denegación antes (con un número de secuencia menor) y elimina la regla muerta.
 
 > [!QUIZ] (3.4) ¿En qué se diferencian Secure Boot y Measured Boot?
-> **Secure Boot** impide ejecutar componentes de arranque que no estén firmados por una clave de confianza. **Measured Boot** no bloquea: registra un hash de cada componente en los PCR del TPM para que un verificador compruebe después el estado (*remote attestation*).
+> **Secure Boot** impide ejecutar componentes de arranque que no estén firmados por una clave de confianza. **Measured Boot** no bloquea nada: registra un hash de cada componente en los PCR del TPM para que un verificador compruebe después el estado del equipo (*remote attestation*).
 
 > [!QUIZ] (3.5) ¿Por qué no se lanza un escaneo activo agresivo sobre los PLC de una planta en producción?
-> Porque en OT mandan la **disponibilidad** y la **safety**: equipos con poca capacidad pueden colgarse ante tráfico inesperado. Se prefiere monitorización pasiva, inventario a partir del tráfico, ventanas de mantenimiento y controles compensatorios.
+> Porque en OT mandan la **disponibilidad** y la **safety**, y los equipos con poca capacidad pueden colgarse ante tráfico inesperado. Se prefiere la monitorización pasiva, un inventario construido a partir del tráfico, las ventanas de mantenimiento y los controles compensatorios.
 
 ## Checklist
 
-- [ ] Teoría parte A leída y los 7 diagramas entendidos (sabrías redibujar el de DNSSEC y el de SPF/DKIM/DMARC)
-- [ ] Teoría parte B leída
-- [ ] Lab 08 y Lab 11 completados con ≥ 85 %
-- [ ] Lab 12 y Lab 18 completados con ≥ 85 %
-- [ ] Práctica de 3.3, 3.4 y 3.5 con ≥ 80 %
-- [ ] Resúmenes en inglés de ambas partes leídos en voz alta sin traducir
-- [ ] 10 términos nuevos de cada glosario en tu error log, con su frase de ejemplo
+- [ ] Has leído la parte A de la teoría y entiendes los 7 diagramas (sabrías redibujar el de DNSSEC y el de SPF/DKIM/DMARC)
+- [ ] Has leído la parte B de la teoría
+- [ ] Has completado el Lab 08 y el Lab 11 con ≥ 85 %
+- [ ] Has completado el Lab 12 y el Lab 18 con ≥ 85 %
+- [ ] Has hecho la práctica de 3.3, 3.4 y 3.5 con ≥ 80 %
+- [ ] Has leído en voz alta los resúmenes en inglés de ambas partes, sin traducirlos
+- [ ] Has anotado en tu error log 10 términos nuevos de cada glosario, con su frase de ejemplo

@@ -488,7 +488,12 @@ html.sx-modal-open { overflow: hidden; }
 .sx-pw .sxw-list { padding: 4px 10px 12px; }
 
 @media (max-width: 720px) {
-  .sx-cbar { padding: 8px 10px; gap: 8px; flex-wrap: wrap; }
+  /* móvil: barra compacta (semana, título y botones); las horas y "Lección X de Y" están en el hub y en el índice */
+  .sx-cbar { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px; flex-wrap: wrap; transition: transform 0.22s ease; }
+  .sx-cbar.is-away { transform: translateY(calc(100% + 10px)); }
+  .sx-cb-sub, .sx-cb-hours { display: none; }
+  .sx-cb-top { font-size: 0.7rem; }
+  .sx-cb-title { font-size: 0.92rem; }
   .sx-cb-info { flex: 1 1 100%; }
   .sx-cb-hours .sx-meter { width: 90px; }
   .sx-cb-actions { flex: 1 1 100%; justify-content: space-between; }
@@ -564,3 +569,22 @@ a abbr.sx-abbr, button abbr.sx-abbr, summary abbr.sx-abbr, label abbr.sx-abbr { 
 .sx-abbr-tip .en { font-weight: 600; }
 .sx-abbr-tip .es { display: block; margin-top: 2px; color: #a9b6c6; font-size: 0.8rem; }
 @media print { abbr.sx-abbr { text-decoration: none; } .sx-abbr-tip { display: none !important; } }
+/* con abbr.js activo, los términos bilingües usan el mismo tooltip fijo (el ::after absoluto podía ensanchar la página en móvil) */
+.sx-tips .term::after { content: none; display: none; }
+.sx-abbr-tip .exp { color: #cfd8e3; }
+@media (prefers-reduced-motion: reduce) { .sx-cbar { transition: none; } }
+/* ningún bloque de código puede ensanchar la página: desplaza dentro de su caja (logs y código conservan su alineación) */
+pre { max-width: 100%; overflow-x: auto; }
+.q-stem pre, .feedback pre, .stem-es pre { padding: 10px 12px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem; line-height: 1.5; overflow-x: auto; overscroll-behavior-x: contain; }
+/* cadenas largas sin espacios (hashes, URLs en código en línea) parten la línea en vez de ensanchar la página */
+code { overflow-wrap: anywhere; }
+.card, .q-stem, #labStem, .feedback { overflow-wrap: break-word; }
+/* widgets de quiz y labs en pantallas estrechas: textos largos sin espacios (dominios, CPE, ids de reglas) parten la línea
+   y ningún select crece más que su celda */
+.option > span:not(.opt-letter) { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+.order-list li .ord-text { min-width: 0; overflow-wrap: anywhere; }
+.order-list li .ord-btns { flex: 0 0 auto; }
+.match-table { table-layout: fixed; }
+.match-table td { overflow-wrap: anywhere; }
+select { max-width: 100%; }
+.match-table select { width: 100%; }

@@ -1,24 +1,26 @@
 # Lab 09 — Cloud account security audit
 
 > [!KEY] En una frase
-> Auditas la cuenta AWS de producción de un hospital (ficticio) antes de una auditoría SOC 2 Type II: mides una exposición de datos real en los logs, corriges IAM, Terraform y contenedores, investigas un SSRF contra el metadata service y eliges el modelo de claves. **Duración:** ~55 min · **Objetivos CAS-005:** 2.5 (y 4.2 para el SSRF).
+> Un hospital (ficticio) tiene que superar una auditoría SOC 2 Type II y te piden auditar antes su cuenta AWS de producción. En la nube, un solo bucket mal configurado o un rol con permisos de más basta para exponer datos de pacientes, y el examen lo sabe: casi todas sus preguntas de cloud parten de una configuración que parece normal y esconde un fallo. Al terminar sabrás medir una exposición de datos real en los logs, corregir IAM, Terraform y contenedores, investigar un SSRF contra el metadata service y elegir el modelo de claves adecuado. **Duración:** ~55 min · **Objetivos CAS-005:** 2.5 (y 4.2 para el SSRF).
 
 ## Qué practicas
 
-- Delimitar el alcance de una auditoría con el **shared responsibility model** (IaaS, PaaS, SaaS).
-- Leer políticas de S3 y **server access logs** para medir una *data exposure* y contenerla con un guardrail de cuenta.
-- Aplicar **least privilege** a un rol de CI a partir de su actividad real.
-- Detectar secretos en el **state de Terraform** y diagnosticar **configuration drift** en un `terraform plan`.
-- Endurecer un **Dockerfile** y elegir controles de **Kubernetes** (RBAC, Pod Security Admission, NetworkPolicy, cifrado de etcd, firma de imágenes).
-- Reconocer un **SSRF** contra el metadata service y forzar **IMDSv2**.
-- Elegir entre claves *provider-managed*, **CMK**, BYOK y HYOK.
-- Responder a hallazgos de **shadow IT** y clasificar controles en **proactive, preventative, detective** y corrective.
+- Delimitarás el alcance de una auditoría con el **shared responsibility model** (IaaS, PaaS, SaaS).
+- Leerás políticas de S3 y **server access logs** para medir una *data exposure* y contenerla con un guardrail de cuenta.
+- Aplicarás **least privilege** a un rol de CI a partir de su actividad real.
+- Detectarás secretos en el **state de Terraform** y diagnosticarás **configuration drift** en un `terraform plan`.
+- Endurecerás un **Dockerfile** y elegirás controles de **Kubernetes**: RBAC, Pod Security Admission, NetworkPolicy, cifrado de etcd y firma de imágenes.
+- Reconocerás un **SSRF** contra el metadata service y forzarás **IMDSv2**.
+- Elegirás entre claves *provider-managed*, **CMK**, BYOK y HYOK.
+- Responderás a hallazgos de **shadow IT** y clasificarás controles en **proactive, preventative, detective** y corrective.
 
 ## Formato
 
-14 pasos con artefactos reales (salidas de AWS CLI, logs de S3 y de un servidor web, eventos de CloudTrail, un state de Terraform, un Dockerfile, un informe de CASB) y cinco tipos de tarea: selección única, selección múltiple, respuesta corta, emparejar y ordenar. Enunciados en inglés, como en el examen; pistas y explicaciones en español.
+El lab tiene 14 pasos con artefactos reales: salidas de AWS CLI, logs de S3 y de un servidor web, eventos de CloudTrail, un state de Terraform, un Dockerfile y un informe de CASB. Hay cinco tipos de tarea: selección única, selección múltiple, respuesta corta, emparejar y ordenar. Los enunciados están en inglés, como en el examen, y las pistas y explicaciones en español.
 
 ## Conceptos previos
+
+Estos apartados de la semana 6 son la base de lo que vas a auditar.
 
 - [Shared responsibility model](../../semana-06-arch-cloud-zt/teoria.md#shared-responsibility)
 - [CASB y shadow IT](../../semana-06-arch-cloud-zt/teoria.md#casb)

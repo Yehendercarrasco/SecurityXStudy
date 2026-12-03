@@ -1,9 +1,9 @@
 # Semana 00 — Nivelación: lo que SecurityX da por sabido (Prerequisite refresh)
 
 > [!KEY] Esta semana
-> SecurityX es un examen de nivel experto y **no vuelve a explicar lo básico**: da por hecho que sabes qué es una VLAN, un evento 4625, un security group o un *rules of engagement*. CompTIA recomienda llegar con el nivel de **cinco certificaciones previas** (o conocimiento equivalente). Esta semana te da un **módulo exprés por cada una**, centrado solo en lo que SecurityX usa después.
+> SecurityX es un examen de nivel experto y **no vuelve a explicar lo básico**: da por hecho que ya sabes qué es una VLAN, qué significa un evento 4625, qué es un security group o qué son las *rules of engagement*. CompTIA recomienda llegar con el nivel de **cinco certificaciones previas** (o un conocimiento equivalente), y esta semana te da un **módulo exprés por cada una**, centrado solo en lo que SecurityX usa después.
 >
-> **No son cursos completos ni sustituyen a esas certificaciones.** Son el atajo para que ninguna semana del curso se te atasque por falta de base. Tiempo: de ~1 h (si el diagnóstico sale bien y solo repasas) a ~8 h (si haces los cinco módulos completos).
+> **No son cursos completos ni sustituyen a esas certificaciones.** Son un atajo para que ninguna semana del curso se te atasque por falta de base. Calcula entre ~1 h (si el diagnóstico sale bien y solo repasas) y ~10 h (si haces los cinco módulos completos, con sus preguntas).
 
 ## Cómo usar esta semana
 
@@ -20,11 +20,11 @@
 
 | Módulo | Base oficial | Qué te llevas | Lo usarás en | Tiempo |
 |---|---|---|---|---|
-| [Network+ exprés](teoria-network-plus.md) | Network+ **N10-009** | OSI, subnetting, puertos, DNS/DHCP/NTP, VLAN, routing y ACL, wireless, VPN, troubleshooting | Semanas 04, 06, 08, 11 | 60-90 min |
-| [Security+ exprés](teoria-security-plus.md) | Security+ **SY0-801** (V8) | Controles, amenazas y malware, mitigaciones, arquitectura, IAM, operaciones, gobierno y riesgo | Semanas 02, 03, 04, 05, 07, 11, 12 | 60-90 min |
-| [Cloud+ exprés](teoria-cloud-plus.md) | Cloud+ **CV0-004** | IaaS/PaaS/SaaS, virtualización y contenedores, almacenamiento, VPC, IAM cloud, IaC y CI/CD, operaciones | Semanas 04, 06, 09 | 60-90 min |
-| [CySA+ exprés](teoria-cysa-plus.md) | CySA+ **CS0-004** (V4) | SOC, lectura de logs, SIEM/SOAR, IoC e inteligencia, hunting, vulnerabilidades, respuesta a incidentes | Semanas 09, 11, 12 | 60-90 min |
-| [PenTest+ exprés](teoria-pentest-plus.md) | PenTest+ **PT0-003** | Engagement y RoE, tipos de prueba, ciclo de ataque visto por el defensor, informe y purple team | Semanas 03, 04, 07, 11, 12 | ~60 min |
+| [Network+ exprés](teoria-network-plus.md) | Network+ **N10-009** | OSI, subnetting, puertos, DNS/DHCP/NTP, VLAN, routing y ACL, wireless, VPN, troubleshooting | Semanas 04, 06, 08, 11 | ~2 h 25 min |
+| [Security+ exprés](teoria-security-plus.md) | Security+ **SY0-801** (V8) | Controles, amenazas y malware, mitigaciones, arquitectura, IAM, operaciones, gobierno y riesgo | Semanas 02, 03, 04, 05, 07, 11, 12 | ~1 h 40 min |
+| [Cloud+ exprés](teoria-cloud-plus.md) | Cloud+ **CV0-004** | IaaS/PaaS/SaaS, virtualización y contenedores, almacenamiento, VPC, IAM cloud, IaC y CI/CD, operaciones | Semanas 04, 06, 09 | ~1 h 50 min |
+| [CySA+ exprés](teoria-cysa-plus.md) | CySA+ **CS0-004** (V4) | SOC, lectura de logs, SIEM/SOAR, IoC e inteligencia, hunting, vulnerabilidades, respuesta a incidentes | Semanas 09, 11, 12 | ~1 h 45 min |
+| [PenTest+ exprés](teoria-pentest-plus.md) | PenTest+ **PT0-003** | Engagement y RoE, tipos de prueba, ciclo de ataque visto por el defensor, informe y purple team | Semanas 03, 04, 07, 11, 12 | ~1 h 25 min |
 
 El módulo de PenTest+ tiene **enfoque defensivo**: cómo se contrata, se acota y se lee una prueba de penetración, y qué señales deja cada fase de un ataque para detectarla y cortarla. Es lo que pide SecurityX a un arquitecto de seguridad.
 

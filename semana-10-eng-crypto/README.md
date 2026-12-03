@@ -1,7 +1,7 @@
 # Semana 10 — Criptografía avanzada y casos de uso (Advanced cryptography and use cases)
 
 > [!KEY] Esta semana
-> Cierras el dominio 3 con la criptografía de nivel arquitecto: por qué hay que migrar RSA y ECC a algoritmos post-cuánticos y cómo se planifica, qué aportan key stretching, key splitting, cifrado homomórfico, SMPC, forward secrecy, AEAD y envelope encryption, y cómo elegir la técnica correcta para cada caso de uso (datos en reposo, en tránsito y en uso, email, PCI, borrado, passkeys, firma de código). Es el objetivo con más vocabulario técnico en inglés del examen. Tiempo estimado: ~9 h.
+> Esta semana cierras el dominio 3 con la criptografía de nivel arquitecto. Primero entenderás por qué hay que migrar RSA y ECC a algoritmos post-cuánticos y cómo se planifica esa migración. Luego verás qué aportan key stretching, key splitting, el cifrado homomórfico, SMPC, forward secrecy, AEAD y envelope encryption. Por último, aprenderás a elegir la técnica correcta para cada caso de uso: datos en reposo, en tránsito y en uso, email, PCI, borrado, passkeys y firma de código. Es el objetivo con más vocabulario técnico en inglés de todo el examen. Calcula unas 9 h.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Cripto y PKI desde cero](../semana-01-fundamentos/teoria-cripto-pki.md) · [Security+ · criptografía](../semana-00-nivelacion/teoria-security-plus.md#sp-cripto).
@@ -34,27 +34,27 @@
 ## Autoevaluación
 
 > [!QUIZ] ¿Por qué AES-256 sobrevive a un ordenador cuántico y RSA-4096 no?
-> Shor resuelve en tiempo polinómico la factorización y el logaritmo discreto, así que rompe RSA, DH y ECC de cualquier tamaño práctico. Grover solo acelera la búsqueda de forma cuadrática: AES-256 conserva unos 128 bits efectivos.
+> El algoritmo de Shor resuelve en tiempo polinómico la factorización y el logaritmo discreto, así que rompe RSA, DH y ECC de cualquier tamaño práctico. El de Grover solo acelera la búsqueda de forma cuadrática, de modo que AES-256 conserva unos 128 bits efectivos.
 
 > [!QUIZ] En una migración PQC, ¿qué se migra primero y por qué?
-> El intercambio de claves (TLS, VPN, SSH) de los canales con datos de vida larga, en modo híbrido con ML-KEM, porque el riesgo *harvest now, decrypt later* existe ya: lo grabado hoy se descifrará mañana. Antes de nada, el inventario (CBOM).
+> Se migra primero el intercambio de claves (TLS, VPN, SSH) de los canales que llevan datos de vida larga, en modo híbrido con ML-KEM. La razón es que el riesgo *harvest now, decrypt later* existe ya hoy: lo que alguien graba ahora se podrá descifrar mañana. Antes de empezar hace falta el inventario (CBOM).
 
 > [!QUIZ] ¿Qué se pierde si se repite un nonce con la misma clave en AES-GCM?
-> La confidencialidad (el keystream se repite: C₁ ⊕ C₂ = P₁ ⊕ P₂) y la integridad (se puede recuperar la subclave de GHASH y forjar tags). Remedio: nonce único, rotar la clave y re-cifrar.
+> Se pierde la confidencialidad, porque el keystream se repite (C₁ ⊕ C₂ = P₁ ⊕ P₂), y también la integridad, porque se puede recuperar la subclave de GHASH y forjar tags. El remedio es usar un nonce único, rotar la clave y re-cifrar.
 
 > [!QUIZ] ¿Rotar la KEK en el KMS obliga a re-cifrar todos los datos?
-> No. La rotación crea material nuevo para envolver DEKs futuras y conserva el viejo para descifrar; si quieres las DEKs antiguas bajo la KEK nueva, las re-envuelves (*re-wrap*) sin tocar los datos. Rotar una DEK sí implica re-cifrar lo que protege.
+> No. La rotación crea material nuevo para envolver las DEKs futuras y conserva el viejo para poder descifrar. Si quieres que las DEKs antiguas queden bajo la KEK nueva, las re-envuelves (*re-wrap*) sin tocar los datos. Rotar una DEK, en cambio, sí implica re-cifrar lo que protege.
 
 > [!QUIZ] Un e-commerce quiere sacar sistemas del alcance PCI DSS y seguir cobrando cada mes. ¿Tokenización, cifrado o masking?
-> Tokenización: los sistemas guardan tokens sin relación matemática con el PAN y el vault del procesador detokeniza para cobrar. El cifrado mantiene el PAN (y los sistemas) en alcance; el masking solo cambia lo que se muestra.
+> **Tokenización**. Los sistemas guardan tokens sin relación matemática con el PAN, y el vault del procesador los detokeniza para cobrar. El cifrado mantiene el PAN (y los sistemas) en alcance, y el masking solo cambia lo que se muestra.
 
 > [!QUIZ] ¿Por qué una passkey resiste el phishing y un código TOTP no?
-> La firma FIDO2 cubre el origin y el RP ID que escribe el navegador: en un dominio falso no hay credencial y no viaja nada reutilizable. Un TOTP se teclea en el sitio falso y un proxy AitM lo reenvía al sitio real en segundos.
+> Porque la firma FIDO2 cubre el origin y el RP ID que aporta el navegador, así que en un dominio falso no existe credencial y no viaja nada reutilizable. Un TOTP, en cambio, se teclea en el sitio falso y un proxy AitM lo reenvía al sitio real en segundos.
 
 ## Checklist
 
-- [ ] Teoría leída y los 9 diagramas entendidos
-- [ ] Ejemplos reales revisados (ML-KEM, AES-GCM con AAD, nonce reuse, `openssl s_client`)
-- [ ] Lab 07 completado con ≥ 85 %
-- [ ] Práctica 3.7 y 3.8 con ≥ 80 %
-- [ ] 10 términos nuevos del glosario en tu error log
+- [ ] Has leído la teoría y entiendes los 9 diagramas
+- [ ] Has revisado los ejemplos reales (ML-KEM, AES-GCM con AAD, nonce reuse, `openssl s_client`)
+- [ ] Has completado el Lab 07 con ≥ 85 %
+- [ ] Has hecho la práctica de 3.7 y 3.8 con ≥ 80 %
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario

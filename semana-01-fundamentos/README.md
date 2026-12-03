@@ -1,7 +1,7 @@
 # Semana 01 — Fundamentos y punto de partida (Foundations)
 
 > [!KEY] Esta semana
-> Tres metas: **saber dónde estás** (diagnóstico), **montar el método** que usarás 14 semanas y **dominar los fundamentos de criptografía y PKI** que aparecen en media docena de objetivos del examen. Tiempo estimado: ~9 h en 3 días.
+> Esta primera semana tiene tres metas. La primera es **saber dónde estás**, y para eso haces un diagnóstico sin ayudas. La segunda es **montar el método** de estudio que usarás durante 14 semanas. La tercera es **dominar los fundamentos de criptografía y PKI**, que aparecen en media docena de objetivos del examen y que, si los entiendes bien ahora, te facilitan todo lo que viene después. Calcula unas 9 h repartidas en 3 días.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Network+ · OSI y TCP/IP](../semana-00-nivelacion/teoria-network-plus.md#np-modelos) · [Network+ · puertos y protocolos](../semana-00-nivelacion/teoria-network-plus.md#np-puertos) · [Security+ · conceptos y tipos de control](../semana-00-nivelacion/teoria-security-plus.md#sp-conceptos).
@@ -63,19 +63,19 @@
 ## Autoevaluación
 
 > [!QUIZ] ¿Qué porcentaje del examen pesa el dominio 3 y cuántas preguntas supone en un examen de 90?
-> **31 %**, unas **28 preguntas**. Es el dominio más pesado (Security Engineering: IAM, endpoints, red, hardware, OT, automatización y criptografía).
+> Pesa un **31 %**, es decir, unas **28 preguntas**. Es el dominio más pesado del examen y cubre Security Engineering: IAM, endpoints, red, hardware, OT, automatización y criptografía.
 
 > [!QUIZ] Para enviar un archivo que solo Ana pueda leer, ¿qué clave usas?
-> La **pública de Ana** (en la práctica: cifrado híbrido, con AES para el archivo y la pública de Ana para la clave AES).
+> Usas la **clave pública de Ana**. En la práctica se hace con cifrado híbrido: cifras el archivo con AES y cifras la clave AES con la pública de Ana.
 
 > [!QUIZ] ¿Qué significa que un objetivo empiece con "Given a scenario"?
-> Que te darán un caso con restricciones y tendrás que elegir la **mejor** acción entre varias plausibles, no recitar una definición.
+> Que te presentarán un caso con restricciones y tendrás que elegir la **mejor** acción entre varias opciones que parecen razonables, no recitar una definición.
 
 ## Checklist
 
-- [ ] Diagnóstico hecho y % por dominio anotado en Mi progreso
-- [ ] Mapa de objetivos leído (sabes los 4 dominios y sus pesos)
-- [ ] Módulo de criptografía y PKI leído completo, con todas las ❓ respondidas
-- [ ] Sabes explicar sin mirar: el buzón y el sello, la cadena de confianza y el handshake de TLS 1.3
-- [ ] Cuaderno de errores creado con el formato Ask / Constraint / Clue word / Por qué fallé
-- [ ] Rutina de 10 min diarios de flashcards de vocabulario en marcha
+- [ ] Has hecho el diagnóstico y anotado tu % por dominio en Mi progreso
+- [ ] Has leído el mapa de objetivos y conoces los 4 dominios y sus pesos
+- [ ] Has leído el módulo de criptografía y PKI completo y respondido todas las ❓
+- [ ] Sabes explicar sin mirar el buzón y el sello, la cadena de confianza y el handshake de TLS 1.3
+- [ ] Tienes creado tu cuaderno de errores con el formato Ask / Constraint / Clue word / Por qué fallé
+- [ ] Ya practicas 10 minutos diarios de flashcards de vocabulario

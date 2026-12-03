@@ -1,7 +1,7 @@
 # Semana 05 — Acceso, autenticación, autorización y PKI (Access, authentication & authorization design + PKI architecture)
 
 > [!KEY] Esta semana
-> Diseñas la identidad de una empresa completa: el ciclo de vida de las cuentas (JML, SCIM, proofing, service accounts), la federación y el SSO (SAML, OAuth 2.0, OIDC), las decisiones de acceso en tiempo real (conditional access, attestations, PDP/PEP, modelos de control de acceso) y la PKI empresarial que lo sostiene (jerarquía 2-tier, plantillas, extensiones, OCSP stapling, ACME). Es uno de los objetivos más preguntados del dominio 2, casi siempre como escenario de diseño. Tiempo estimado: **~9 h**.
+> Esta semana diseñas la identidad de una empresa completa. Empiezas por el ciclo de vida de las cuentas (JML, SCIM, proofing, service accounts), sigues con la federación y el SSO (SAML, OAuth 2.0, OIDC) y con las decisiones de acceso en tiempo real (conditional access, attestations, PDP/PEP, modelos de control de acceso), y terminas con la PKI empresarial que lo sostiene todo (jerarquía 2-tier, plantillas, extensiones, OCSP stapling, ACME). Es uno de los objetivos más preguntados del dominio 2, casi siempre como escenario de diseño. Calcula unas **9 h**.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Security+ · identidad y acceso](../semana-00-nivelacion/teoria-security-plus.md#sp-iam) · [Network+ · puertos y protocolos](../semana-00-nivelacion/teoria-network-plus.md#np-puertos) · [Network+ · DNS, DHCP, NTP y syslog](../semana-00-nivelacion/teoria-network-plus.md#np-servicios).
@@ -33,28 +33,28 @@
 ## Autoevaluación
 
 > [!QUIZ] ¿Por qué el JIT provisioning de SAML no resuelve las bajas y qué lo resuelve?
-> Porque solo crea la cuenta en el primer login; nunca la desactiva. Las bajas se automatizan con **SCIM** (o la API de la app) desde la fuente autoritativa de RR. HH.
+> Porque solo crea la cuenta en el primer login y nunca la desactiva. Las bajas se automatizan con **SCIM** (o con la API de la aplicación) a partir de la fuente autoritativa de RR. HH.
 
 > [!QUIZ] Una SPA y un servicio batch nocturno deben llamar a la misma API. ¿Qué grant usa cada uno?
-> La SPA, **authorization code + PKCE** (hay usuario y es un public client); el batch, **client credentials** (no hay usuario).
+> La SPA usa **authorization code + PKCE**, porque hay un usuario y es un public client. El servicio batch usa **client credentials**, porque no hay ningún usuario de por medio.
 
 > [!QUIZ] ¿Qué dos comprobaciones de un ID token evitan que tu app acepte tokens emitidos para otra app o capturados en otra sesión?
-> **`aud`** debe contener tu `client_id` y el **`nonce`** debe coincidir con el que enviaste (además de firma, `iss` y `exp`).
+> El **`aud`** debe contener tu `client_id` y el **`nonce`** debe coincidir con el que enviaste. Además, por supuesto, compruebas la firma, el `iss` y el `exp`.
 
 > [!QUIZ] El examen describe "access depends on department, device posture, location and time". ¿Qué modelo y qué componentes?
-> **ABAC**, con un **PDP** que evalúa la política, un **PIP** que aporta los atributos y un **PEP** que aplica la decisión.
+> El modelo es **ABAC**. Un **PDP** evalúa la política, un **PIP** aporta los atributos y un **PEP** aplica la decisión.
 
 > [!QUIZ] ¿Qué tres problemas del OCSP clásico resuelve el stapling y cuál no?
-> Resuelve la **latencia**, la **privacidad** y la **carga** del responder. El **soft-fail** solo se cierra si el cliente exige la grapa (**Must-Staple**).
+> Resuelve la **latencia**, la **privacidad** y la **carga** del responder. Lo que no resuelve es el **soft-fail**, que solo se cierra si el cliente exige la grapa (**Must-Staple**).
 
 > [!QUIZ] ¿Qué combinación de una plantilla de AD CS permite a un usuario normal autenticarse como un administrador?
-> *Supply in the request* + EKU **Client Authentication** + permiso **Enroll** amplio + **sin aprobación** del CA manager (el patrón ESC1).
+> La combinación de *Supply in the request*, el EKU **Client Authentication**, un permiso **Enroll** amplio y **ninguna aprobación** del CA manager. Es el patrón conocido como ESC1.
 
 ## Checklist
 
-- [ ] Teoría leída y los nueve diagramas entendidos
-- [ ] Sé dibujar de memoria el flujo SAML SP-initiated y el de authorization code + PKCE
-- [ ] Lab 02 completado con ≥ 85 %
-- [ ] Lab 03 completado con ≥ 85 %
-- [ ] Práctica del objetivo 2.4 con ≥ 80 %
-- [ ] 10 términos nuevos del glosario en tu error log
+- [ ] Has leído la teoría y entiendes los nueve diagramas
+- [ ] Sabes dibujar de memoria el flujo SAML SP-initiated y el de authorization code + PKCE
+- [ ] Has completado el Lab 02 con ≥ 85 %
+- [ ] Has completado el Lab 03 con ≥ 85 %
+- [ ] Has hecho la práctica del objetivo 2.4 con ≥ 80 %
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario

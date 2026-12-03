@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cheatsheet -- Criptografia (CAS-005) | SecurityX CAS-005</title>
+  <title>Cheatsheet -- Criptografía (CAS-005) | SecurityX CAS-005</title>
   <link rel="stylesheet" href="../shared/styles.css" />
   <script>try{if(localStorage.getItem("sx-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
@@ -17,31 +17,37 @@
       </div>
     </div>
     <article class="card doc">
-<h1 id="cheatsheet-criptografia-cas-005">Cheatsheet -- Criptografia (CAS-005)</h1>
-<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#simetrico-vs-asimetrico">Simetrico vs asimetrico</a></li><li><a href="#modos-y-aead">Modos y AEAD</a></li><li><a href="#password-storage">Password storage</a></li><li><a href="#envelope-encryption">Envelope encryption</a></li><li><a href="#pfs-y-tls">PFS y TLS</a></li><li><a href="#pqc-conceptual">PQC (conceptual)</a></li><li><a href="#firmas-y-operaciones">Firmas y operaciones</a></li><li><a href="#hsm-vs-tpm">HSM vs TPM</a></li><li><a href="#escenarios">Escenarios</a></li></ol></details>
-<p>Dominios 3.7 y 3.8.</p>
-<h2 id="simetrico-vs-asimetrico">Simetrico vs asimetrico<a class="anchor" href="#simetrico-vs-asimetrico" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Tipo</th><th>Clave</th><th>Uso</th><th>Ejemplos</th></tr></thead><tbody><tr><td>Simetrico</td><td>Una secreta</td><td>Bulk data, velocidad</td><td>AES-GCM, ChaCha20</td></tr><tr><td>Asimetrico</td><td>Par pub/priv</td><td>Intercambio, firma</td><td>RSA, ECDSA, ECDH</td></tr><tr><td>Hash</td><td>Ninguna (one-way)</td><td>Integridad</td><td>SHA-256, SHA-3</td></tr></tbody></table></div>
-<p><strong>No</strong> cifrar con hash; <strong>no</strong> usar RSA para datos grandes (usar simetrico + wrap).</p>
+<h1 id="cheatsheet-criptografia-cas-005">Cheatsheet -- Criptografía (CAS-005)</h1>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#simetrico-vs-asimetrico">Simétrico vs asimétrico</a></li><li><a href="#modos-y-aead">Modos y AEAD</a></li><li><a href="#password-storage">Password storage</a></li><li><a href="#envelope-encryption">Envelope encryption</a></li><li><a href="#pfs-y-tls">PFS y TLS</a></li><li><a href="#pqc-conceptual">PQC (conceptual)</a></li><li><a href="#firmas-y-operaciones">Firmas y operaciones</a></li><li><a href="#hsm-vs-tpm">HSM vs TPM</a></li><li><a href="#escenarios">Escenarios</a></li></ol></details>
+<p>Dominios 3.7 y 3.8. Sirve para elegir el algoritmo o la técnica según el escenario.</p>
+<h2 id="simetrico-vs-asimetrico">Simétrico vs asimétrico<a class="anchor" href="#simetrico-vs-asimetrico" aria-hidden="true">#</a></h2>
+<p>Primero decide la familia: la tabla las separa por clave y uso.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Tipo</th><th>Clave</th><th>Uso</th><th>Ejemplos</th></tr></thead><tbody><tr><td>Simétrico</td><td>Una secreta</td><td>Bulk data, velocidad</td><td>AES-GCM, ChaCha20</td></tr><tr><td>Asimétrico</td><td>Par pub/priv</td><td>Intercambio, firma</td><td>RSA, ECDSA, ECDH</td></tr><tr><td>Hash</td><td>Ninguna (one-way)</td><td>Integridad</td><td>SHA-256, SHA-3</td></tr></tbody></table></div>
+<p><strong>No</strong> se cifra con un hash, y <strong>no</strong> se usa RSA para datos grandes: se cifran con simétrico y se envuelve la clave (wrap).</p>
 <h2 id="modos-y-aead">Modos y AEAD<a class="anchor" href="#modos-y-aead" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Modo</th><th>Nota examen</th></tr></thead><tbody><tr><td>GCM / ChaCha-Poly</td><td>AEAD preferido TLS 1.3</td></tr><tr><td>CBC + HMAC</td><td>Legacy; cuidado padding oracle</td></tr><tr><td>ECB</td><td>No usar (patrones visibles)</td></tr></tbody></table></div>
-<p>Nonce/IV en GCM: <strong>nunca repetir</strong> con misma clave.</p>
+<p>La tabla dice qué modo aceptar y cuál rechazar.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Modo</th><th>Nota examen</th></tr></thead><tbody><tr><td>GCM / ChaCha-Poly</td><td>AEAD preferido en TLS 1.3</td></tr><tr><td>CBC + HMAC</td><td>Legacy; cuidado con el padding oracle</td></tr><tr><td>ECB</td><td>No usar (deja patrones visibles)</td></tr></tbody></table></div>
+<p>En GCM, el nonce/IV <strong>nunca se repite</strong> con la misma clave.</p>
 <h2 id="password-storage">Password storage<a class="anchor" href="#password-storage" aria-hidden="true">#</a></h2>
-<ol><li>Salt unico por usuario.</li><li>KDF lento (Argon2, PBKDF2, bcrypt).</li><li>Pepper opcional en HSM/app secret.</li><li><strong>Distractor:</strong> MD5/SHA1 solo para passwords -&gt; mal.</li></ol>
+<p>Se guarda una contraseña en cuatro pasos.</p>
+<ol><li>Usa un salt único por usuario.</li><li>Aplica un KDF lento (Argon2, PBKDF2, bcrypt).</li><li>Añade, si quieres, un pepper guardado en un HSM o como secreto de la app.</li><li><strong>Distractor:</strong> MD5 o SHA1 solos para passwords es una mala respuesta.</li></ol>
 <h2 id="envelope-encryption">Envelope encryption<a class="anchor" href="#envelope-encryption" aria-hidden="true">#</a></h2>
+<p>Los datos se cifran con una clave de datos (DEK), y esa clave se cifra con otra de nivel superior (KEK).</p>
 <div class="code-block"><pre class="code"><code>Plaintext -&gt; DEK cifra datos
 DEK -&gt; cifrado con KEK (KMS/HSM)</code></pre></div>
-<p>Rotar KEK sin re-cifrar todos los objetos (re-wrap DEKs).</p>
+<p>Así puedes rotar la KEK sin re-cifrar todos los objetos, porque basta con re-envolver las DEK (re-wrap).</p>
 <h2 id="pfs-y-tls">PFS y TLS<a class="anchor" href="#pfs-y-tls" aria-hidden="true">#</a></h2>
-<ul><li>Ephemeral DH (ECDHE) en handshake -&gt; PFS.</li><li>Compromiso clave servidor pasado no abre sesiones viejas si PFS.</li></ul>
+<p>La forward secrecy impide que una clave robada hoy abra el tráfico de ayer.</p>
+<ul><li>Un Ephemeral DH (ECDHE) en el handshake da PFS.</li><li>Con PFS, el compromiso de la clave del servidor no abre las sesiones pasadas.</li></ul>
 <h2 id="pqc-conceptual">PQC (conceptual)<a class="anchor" href="#pqc-conceptual" aria-hidden="true">#</a></h2>
-<ul><li>Amenaza: Shor rompe RSA/ECC; Grover acorta simetrico (subir bits).</li><li>NIST: KEM (Kyber) y firmas (Dilithium, SPHINCS+).</li><li><strong>Hibrido</strong> transitorio: clasico + PQC.</li></ul>
+<ul><li>La amenaza es que Shor rompe RSA/ECC y que Grover acorta la seguridad simétrica (hay que subir bits).</li><li>NIST ha elegido KEM (Kyber) y firmas (Dilithium, SPHINCS+).</li><li>El enfoque <strong>híbrido</strong> es transitorio: combina clásico y PQC.</li></ul>
 <h2 id="firmas-y-operaciones">Firmas y operaciones<a class="anchor" href="#firmas-y-operaciones" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Uso</th><th>Mecanismo</th></tr></thead><tbody><tr><td>Code signing</td><td>Cert publisher, timestamp</td></tr><tr><td>Email S/MIME</td><td>Cert usuario, cifrado/firma</td></tr><tr><td>Documento</td><td>PDF signed hash</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Uso</th><th>Mecanismo</th></tr></thead><tbody><tr><td>Code signing</td><td>Cert del publisher y timestamp</td></tr><tr><td>Email S/MIME</td><td>Cert del usuario para cifrar y firmar</td></tr><tr><td>Documento</td><td>PDF con hash firmado</td></tr></tbody></table></div>
 <h2 id="hsm-vs-tpm">HSM vs TPM<a class="anchor" href="#hsm-vs-tpm" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th></th><th>HSM</th><th>TPM</th></tr></thead><tbody><tr><td>Escala</td><td>Data center, pagos</td><td>Endpoint</td></tr><tr><td>Claves</td><td>No exportables FIPS</td><td>Sellado, attest</td></tr><tr><td>Caso</td><td>CA offline, KEK</td><td>Boot medido, BitLocker</td></tr></tbody></table></div>
+<p>Si la pregunta habla de data center o pagos, piensa en HSM; si habla de un equipo y su arranque, en TPM.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th></th><th>HSM</th><th>TPM</th></tr></thead><tbody><tr><td>Escala</td><td>Data center, pagos</td><td>Endpoint</td></tr><tr><td>Claves</td><td>No exportables, FIPS</td><td>Selladas, con attestation</td></tr><tr><td>Caso</td><td>CA offline, KEK</td><td>Boot medido, BitLocker</td></tr></tbody></table></div>
 <h2 id="escenarios">Escenarios<a class="anchor" href="#escenarios" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Caso</th><th>Elegir</th></tr></thead><tbody><tr><td>Millones objetos S3 cifrados</td><td>Envelope + KMS</td></tr><tr><td>Integridad paquete software</td><td>Firma + distribuir pubkey</td></tr><tr><td>Cumplir forward secrecy</td><td>TLS con ECDHE</td></tr><tr><td>Tokenizar PAN</td><td>Token vault; no solo hash</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Caso</th><th>Elegir</th></tr></thead><tbody><tr><td>Millones de objetos S3 cifrados</td><td>Envelope + KMS</td></tr><tr><td>Integridad de un paquete de software</td><td>Firma + distribuir la pubkey</td></tr><tr><td>Cumplir forward secrecy</td><td>TLS con ECDHE</td></tr><tr><td>Tokenizar PAN</td><td>Token vault; no basta un hash</td></tr></tbody></table></div>
     </article>
   </div>
   <script src="../shared/doc.js"></script>

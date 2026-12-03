@@ -1,12 +1,14 @@
 # Lab 15 — Forensics & timeline
 
 > [!KEY] De qué va
-> Como analista forense de un equipo de IR, preservas y analizas la evidencia de un incidente por phishing: orden de recogida, cadena de custodia, normalización de horas a UTC, cabecera de email, metadatos EXIF, marcas de tiempo MACB, reconstrucción de la línea de tiempo, integridad con hashes y fuentes de un caso de insider threat. Escenario y preguntas en inglés; retroalimentación en español.
+> Un empleado ha caído en un phishing y tú eres la persona del equipo de IR que debe contar, con pruebas, qué pasó y cuándo. Una evidencia mal recogida, con la cadena de custodia rota o con las horas sin normalizar, pierde su valor y puede hundir un caso legal. Por eso el examen insiste en el método. Al terminar sabrás preservar y analizar evidencia: el orden de recogida, la cadena de custodia, la normalización de horas a UTC, la cabecera de email, los metadatos EXIF, las marcas de tiempo MACB, la reconstrucción de la línea de tiempo, la integridad con hashes y las fuentes de un caso de insider threat. Escenario y preguntas en inglés; retroalimentación en español.
 > **Objetivo CAS-005:** 4.4 (Given a scenario, analyze data and artifacts in support of incident response activities) · **Duración:** ~50 min · **9 pasos**
 
 - [Abrir el lab](index.html)
 
 ## Qué practicas
+
+La tabla recorre el caso en el orden en que lo trabajarías: primero recoger y custodiar, después analizar y, por último, reconstruir.
 
 | Paso | Tarea | Tipo | Concepto |
 |---|---|---|---|
@@ -22,6 +24,8 @@
 
 ## Conceptos previos
 
+Estos apartados de la semana 12 cubren la evidencia y las fuentes que vas a analizar.
+
 - [Evidencia: order of volatility y chain of custody](../../semana-12-ops-hunting-ir/teoria.md#evidencia).
 - [Host analysis y MACB](../../semana-12-ops-hunting-ir/teoria.md#host).
 - [Cabeceras de email](../../semana-12-ops-hunting-ir/teoria.md#email-header) y [EXIF](../../semana-12-ops-hunting-ir/teoria.md#exif).
@@ -30,6 +34,6 @@
 
 ## Cómo sacarle partido
 
-- En los pasos 3 y 7, convierte las horas a mano: es la habilidad que más se pierde con las herramientas.
-- Todos los datos son sintéticos (dominios `example`, IPs de documentación, hashes de ejemplo).
-- Objetivo: **≥ 85 %**. Repite el lab una semana después sin pistas.
+- En los pasos 3 y 7, convierte las horas a mano, porque es la habilidad que más se pierde cuando dependes de las herramientas.
+- Todos los datos son sintéticos: dominios `example`, IPs de documentación y hashes de ejemplo.
+- Tu objetivo es **≥ 85 %**, y conviene repetir el lab una semana después sin pistas.

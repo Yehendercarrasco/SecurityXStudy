@@ -1,7 +1,7 @@
 # Semana 07 — IAM troubleshooting y seguridad de endpoints (IAM troubleshooting & endpoint hardening)
 
 > [!KEY] Esta semana
-> Aprenderás a **diagnosticar** fallos de identidad (Kerberos, SAML, OIDC, MFA, 802.1X, políticas IAM en la nube, secretos, acceso condicional y privilegios) y a **endurecer y vigilar** endpoints y servidores (application control, EDR, logging, LAPS, SELinux, MDM, baselines y las TTPs del temario vistas desde la defensa). Es la mayor parte del dominio 3 (31 % del examen), donde casi todo llega como un log o un mensaje de error. Tiempo estimado: ~9 h.
+> Esta semana aprendes dos cosas. La primera es **diagnosticar** fallos de identidad: Kerberos, SAML, OIDC, MFA, 802.1X, políticas IAM en la nube, secretos, acceso condicional y privilegios. La segunda es **endurecer y vigilar** endpoints y servidores, con application control, EDR, logging, LAPS, SELinux, MDM, baselines y las TTPs del temario vistas desde la defensa. Es la mayor parte del dominio 3 (31 % del examen), donde casi todo llega en forma de log o de mensaje de error, así que practicar a leerlos te da mucha ventaja. Calcula unas 9 h.
 
 > [!TIP] Repaso exprés
 > ¿Te falta base para esta semana? La tienes resumida en la [Semana 00 · Nivelación](../semana-00-nivelacion/README.md): [Security+ · identidad y acceso](../semana-00-nivelacion/teoria-security-plus.md#sp-iam) · [Security+ · malware](../semana-00-nivelacion/teoria-security-plus.md#sp-malware) · [CySA+ · análisis de endpoint](../semana-00-nivelacion/teoria-cysa-plus.md#cy-endpoint).
@@ -34,27 +34,27 @@
 ## Autoevaluación
 
 > [!QUIZ] Un log de Kerberos muestra el código 0x25. ¿Qué es y qué corriges?
-> **KRB_AP_ERR_SKEW**: desfase de reloj mayor que la tolerancia (5 minutos por defecto). Se corrige **sincronizando la hora** (NTP / jerarquía del dominio), no ampliando la tolerancia.
+> Es **KRB_AP_ERR_SKEW**: el reloj del cliente se desfasa más que la tolerancia (5 minutos por defecto). Se corrige **sincronizando la hora** (NTP o la jerarquía del dominio), no ampliando la tolerancia.
 
 > [!QUIZ] ¿Por qué un SPN duplicado hace que los usuarios caigan a NTLM?
-> El KDC necesita **una sola cuenta** por SPN para saber con qué clave cifrar el ticket; con dos, no puede decidir y el cliente recurre a NTLM. Se elimina el duplicado con `setspn -D` tras `setspn -X`.
+> Porque el KDC necesita **una sola cuenta** por SPN para saber con qué clave cifrar el ticket. Con dos cuentas no puede decidir y el cliente recurre a NTLM. Se localiza el duplicado con `setspn -X` y se elimina con `setspn -D`.
 
 > [!QUIZ] Tras renovar el certificado del IdP, todos fallan en un SaaS con SAML. ¿Qué actualizas?
-> La **metadata / el certificado de firma** del IdP en el SP. Mejor, consumir la metadata por URL y mantener un periodo de solapamiento con ambos certificados.
+> La **metadata (el certificado de firma)** del IdP en el SP. Lo ideal es consumir la metadata por URL y mantener un periodo de solapamiento en el que ambos certificados sean válidos.
 
 > [!QUIZ] ¿Cuál es la diferencia entre una trust policy y una permissions policy en AWS?
-> La **trust policy** dice **quién puede asumir** el rol (`sts:AssumeRole`); la **permissions policy** dice **qué puede hacer** después. Un **explicit deny** en cualquier capa vence a todos los allow.
+> La **trust policy** dice **quién puede asumir** el rol (`sts:AssumeRole`), y la **permissions policy** dice **qué puede hacer** una vez que lo asume. Recuerda que un **explicit deny** en cualquier capa vence a todos los allow.
 
 > [!QUIZ] ¿Por qué una allow-list vence a una deny-list ante malware nuevo?
-> La allow-list bloquea **todo lo no aprobado**, incluido lo desconocido; la deny-list solo bloquea lo que alguien ya identificó.
+> Porque la allow-list bloquea **todo lo que no está aprobado**, incluido lo desconocido. La deny-list solo bloquea lo que alguien ya identificó antes.
 
 > [!QUIZ] Un servidor Apache con SELinux en enforcing devuelve 403 tras mover los ficheros. ¿Qué haces y qué no?
-> Revisas `ls -Z` y el AVC, y corriges el **contexto** con `semanage fcontext` + `restorecon`. **No** desactivas SELinux ni usas `chmod 777`.
+> Revisas `ls -Z` y el AVC, y corriges el **contexto** con `semanage fcontext` y `restorecon`. **No** desactivas SELinux ni usas `chmod 777`.
 
 ## Checklist
 
-- [ ] Teoría leída y diagramas entendidos
-- [ ] Lab 17 completado con ≥ 85 %
-- [ ] Práctica de 3.1 y 3.2 con ≥ 80 %
-- [ ] Sé interpretar de memoria los códigos 0x25, 0x7 y 0x18 de Kerberos y los eventos 4688, 4104, 1102 y Sysmon 1/10
-- [ ] 10 términos nuevos del glosario en tu error log
+- [ ] Has leído la teoría y entiendes los diagramas
+- [ ] Has completado el Lab 17 con ≥ 85 %
+- [ ] Has hecho la práctica de 3.1 y 3.2 con ≥ 80 %
+- [ ] Sabes interpretar de memoria los códigos 0x25, 0x7 y 0x18 de Kerberos y los eventos 4688, 4104, 1102 y Sysmon 1/10
+- [ ] Has anotado en tu error log 10 términos nuevos del glosario

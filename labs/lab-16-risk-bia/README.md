@@ -1,13 +1,15 @@
 # Lab 16 — Risk & BIA workshop
 
 > [!KEY] Qué es este lab
-> Un PBQ de 13 pasos en el que actúas como responsable de riesgos de **Harborview Health Partners**, una red sanitaria de EE. UU. con pagos con tarjeta y pacientes de telemedicina en Irlanda. Calculas riesgos en dinero, decides su tratamiento, validas la BIA, corriges backups y pruebas DR, y resuelves tres situaciones legales reales: un nuevo subprocessor, una carta de litigio y un portátil robado. Escenario y preguntas en inglés, como en el examen; retroalimentación en español.
+> Un consejo de dirección no quiere oír que un riesgo es «alto»: quiere saber cuánto dinero está en juego y si merece la pena gastar en reducirlo. Este PBQ de 13 pasos te sitúa como responsable de riesgos de **Harborview Health Partners**, una red sanitaria de EE. UU. con pagos con tarjeta y pacientes de telemedicina en Irlanda. En el examen, las preguntas de GRC mezclan cálculo, criterio y normativa, y aquí practicas las tres cosas. Al terminar sabrás calcular riesgos en dinero, decidir su tratamiento, validar una BIA, corregir backups y pruebas de DR, y resolver tres situaciones legales reales: un nuevo subprocessor, una carta de litigio y un portátil robado. Escenario y preguntas en inglés, como en el examen; retroalimentación en español.
 
 - **Abrir el lab:** [index.html](index.html)
 - **Duración:** unos 60 minutos.
 - **Objetivos CAS-005:** **1.2** (risk management activities), **1.3** (compliance) y **1.1** (governance: excepciones y control mapping).
 
 ## Qué practicas
+
+Esta tabla agrupa los 13 pasos en tres bloques: los números del riesgo, la continuidad del negocio y las obligaciones legales.
 
 | Paso | Tarea | Tipo |
 |---|---|---|
@@ -26,6 +28,8 @@
 
 ## Conceptos previos
 
+Estos apartados de la semana 2 cubren los cálculos, la continuidad y los aspectos legales del lab.
+
 - [Análisis cualitativo y cuantitativo: SLE, ARO, ALE y valor del control](../../semana-02-grc/teoria.md#cuantitativo)
 - [Appetite, tolerance y respuesta al riesgo](../../semana-02-grc/teoria.md#ciclo-riesgo) · [Remediation y validation](../../semana-02-grc/teoria.md#remediacion)
 - [BIA, RTO, RPO, WRT y MTD](../../semana-02-grc/teoria.md#bia) · [Pruebas de BC/DR](../../semana-02-grc/teoria.md#pruebas-dr) · [Backups](../../semana-02-grc/teoria.md#backups)
@@ -34,4 +38,4 @@
 - [Legal hold y e-discovery](../../semana-02-grc/teoria.md#legal-hold) · [Plazos de notificación de brechas](../../semana-02-grc/teoria.md#crisis)
 
 > [!TIP] Cómo sacarle partido
-> Haz los cálculos de los pasos 1-3 a mano antes de escribir la respuesta. Después de cada paso, lee el debrief: explica el porqué y la pista del enunciado que delata la respuesta correcta.
+> Haz a mano los cálculos de los pasos 1-3 antes de escribir la respuesta. Después de cada paso, lee el debrief: explica el porqué y señala la pista del enunciado que delata la respuesta correcta.

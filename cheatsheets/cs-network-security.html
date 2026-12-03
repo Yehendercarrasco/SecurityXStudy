@@ -18,26 +18,32 @@
     </div>
     <article class="card doc">
 <h1 id="cheatsheet-seguridad-de-red-cas-005">Cheatsheet -- Seguridad de red (CAS-005)</h1>
-<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#segmentacion">Segmentacion</a></li><li><a href="#dispositivos">Dispositivos</a></li><li><a href="#dns-y-email">DNS y email</a></li><li><a href="#wireless">Wireless</a></li><li><a href="#tls-troubleshooting">TLS troubleshooting</a></li><li><a href="#protocolos-ot-solo-concepto">Protocolos OT (solo concepto)</a></li><li><a href="#ddos-capas">DDoS capas</a></li><li><a href="#heuristicas">Heuristicas</a></li><li><a href="#distractores">Distractores</a></li></ol></details>
-<p>Dominios 2.3, 3.3, 4.x ops.</p>
-<h2 id="segmentacion">Segmentacion<a class="anchor" href="#segmentacion" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Control</th><th>Funcion</th></tr></thead><tbody><tr><td>VLAN</td><td>Aislamiento L2 logico</td></tr><tr><td>DMZ</td><td>Servicios publicos aislados</td></tr><tr><td>Micro-segmentation</td><td>Politicas este-oeste granulares</td></tr><tr><td>NAC</td><td>Postura antes de conectar</td></tr></tbody></table></div>
+<details class="toc" open><summary>Contenido de esta página</summary><ol><li><a href="#segmentacion">Segmentación</a></li><li><a href="#dispositivos">Dispositivos</a></li><li><a href="#dns-y-email">DNS y email</a></li><li><a href="#wireless">Wireless</a></li><li><a href="#tls-troubleshooting">TLS troubleshooting</a></li><li><a href="#protocolos-ot-solo-concepto">Protocolos OT (solo concepto)</a></li><li><a href="#ddos-capas">DDoS capas</a></li><li><a href="#heuristicas">Heurísticas</a></li><li><a href="#distractores">Distractores</a></li></ol></details>
+<p>Dominios 2.3, 3.3, 4.x ops. Sirve para elegir el control de red adecuado y reconocer su error típico.</p>
+<h2 id="segmentacion">Segmentación<a class="anchor" href="#segmentacion" aria-hidden="true">#</a></h2>
+<p>La tabla dice qué aporta cada forma de separar la red.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Control</th><th>Función</th></tr></thead><tbody><tr><td>VLAN</td><td>Aislamiento lógico en L2</td></tr><tr><td>DMZ</td><td>Aísla los servicios públicos</td></tr><tr><td>Micro-segmentation</td><td>Políticas este-oeste granulares</td></tr><tr><td>NAC</td><td>Comprueba la postura antes de conectar</td></tr></tbody></table></div>
 <h2 id="dispositivos">Dispositivos<a class="anchor" href="#dispositivos" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Dispositivo</th><th>Modo</th><th>Examen</th></tr></thead><tbody><tr><td>NGFW</td><td>L3-L7, app-ID</td><td>Politica app-aware</td></tr><tr><td>IDS</td><td>Detecta, copia trafico</td><td>No bloquea inline por defecto</td></tr><tr><td>IPS</td><td>Inline bloquea</td><td>Riesgo falso positivo corte</td></tr><tr><td>WAF</td><td>HTTP app layer</td><td>OWASP, no reemplaza patch</td></tr><tr><td>Proxy/SWG</td><td>Salida web filtrada</td><td>SSL inspection politica</td></tr></tbody></table></div>
+<p>Cada dispositivo vigila de una forma distinta; la última columna es lo que el examen suele preguntar.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Dispositivo</th><th>Modo</th><th>Examen</th></tr></thead><tbody><tr><td>NGFW</td><td>L3-L7, app-ID</td><td>Política app-aware</td></tr><tr><td>IDS</td><td>Detecta sobre una copia del tráfico</td><td>No bloquea inline por defecto</td></tr><tr><td>IPS</td><td>Inline, bloquea</td><td>Un falso positivo corta tráfico legítimo</td></tr><tr><td>WAF</td><td>Capa de aplicación HTTP</td><td>OWASP; no reemplaza el patch</td></tr><tr><td>Proxy/SWG</td><td>Filtra la salida web</td><td>SSL inspection según política</td></tr></tbody></table></div>
 <h2 id="dns-y-email">DNS y email<a class="anchor" href="#dns-y-email" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Control</th><th>Mitiga</th></tr></thead><tbody><tr><td>SPF</td><td>Spoof origen SMTP</td></tr><tr><td>DKIM</td><td>Integridad mensaje</td></tr><tr><td>DMARC</td><td>Politica alineacion + reportes</td></tr><tr><td>DNSSEC</td><td>Integridad respuestas DNS</td></tr><tr><td>DoH/DoT</td><td>Privacidad consultas (no sustituye DNSSEC)</td></tr></tbody></table></div>
+<p>Cada control de la tabla protege contra un ataque concreto de suplantación o espionaje.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Control</th><th>Mitiga</th></tr></thead><tbody><tr><td>SPF</td><td>Spoof del origen SMTP</td></tr><tr><td>DKIM</td><td>Integridad del mensaje</td></tr><tr><td>DMARC</td><td>Política de alineación + reportes</td></tr><tr><td>DNSSEC</td><td>Integridad de las respuestas DNS</td></tr><tr><td>DoH/DoT</td><td>Privacidad de las consultas (no sustituye DNSSEC)</td></tr></tbody></table></div>
 <h2 id="wireless">Wireless<a class="anchor" href="#wireless" aria-hidden="true">#</a></h2>
-<ul><li>WPA3 &gt; WPA2; deshabilitar WEP.</li><li>Rogue AP / evil twin: surveys, 802.1X, cliente cert.</li></ul>
+<ul><li>WPA3 es mejor que WPA2, y WEP debe deshabilitarse.</li><li>Contra un rogue AP o evil twin, usa surveys, 802.1X y certificado de cliente.</li></ul>
 <h2 id="tls-troubleshooting">TLS troubleshooting<a class="anchor" href="#tls-troubleshooting" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Problema</th><th>Causa</th></tr></thead><tbody><tr><td>Cert name mismatch</td><td>CN/SAN incorrecto</td></tr><tr><td>Expired</td><td>Renovacion fallida</td></tr><tr><td>Weak cipher</td><td>Politica servidor antigua</td></tr></tbody></table></div>
+<p>Esta tabla relaciona el síntoma de TLS con su causa.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Problema</th><th>Causa</th></tr></thead><tbody><tr><td>Cert name mismatch</td><td>CN/SAN incorrecto</td></tr><tr><td>Expired</td><td>Falló la renovación</td></tr><tr><td>Weak cipher</td><td>Política antigua en el servidor</td></tr></tbody></table></div>
 <h2 id="protocolos-ot-solo-concepto">Protocolos OT (solo concepto)<a class="anchor" href="#protocolos-ot-solo-concepto" aria-hidden="true">#</a></h2>
-<ul><li>Purdue: niveles IT/OT separados.</li><li><strong>Disponibilidad</strong> OT &gt; parche agresivo; compensating controls.</li></ul>
+<ul><li>En Purdue, los niveles IT y OT quedan separados.</li><li>En OT, la <strong>disponibilidad</strong> pesa más que un parche agresivo, así que se usan compensating controls.</li></ul>
 <h2 id="ddos-capas">DDoS capas<a class="anchor" href="#ddos-capas" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Capa</th><th>Tipo</th><th>Mitigacion</th></tr></thead><tbody><tr><td>L3/L4</td><td>Volumetric / SYN</td><td>ISP scrub, CDN</td></tr><tr><td>L7</td><td>HTTP flood</td><td>WAF, challenge</td></tr></tbody></table></div>
-<h2 id="heuristicas">Heuristicas<a class="anchor" href="#heuristicas" aria-hidden="true">#</a></h2>
-<div class="table-wrap"><table class="table"><thead><tr><th>Escenario</th><th>Respuesta</th></tr></thead><tbody><tr><td>ARP spoof LAN</td><td>DAI, priv VLAN, segmentar</td></tr><tr><td>MITM Wi-Fi publico</td><td>VPN corporativo o ZTNA, no login bancario</td></tr><tr><td>Puertos admin expuestos</td><td>Bastion, jump host, no SSH internet raw</td></tr><tr><td>Email dominio falsificado</td><td>SPF+DKIM+DMARC p=reject gradual</td></tr></tbody></table></div>
+<p>Según la capa del ataque cambia la mitigación.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Capa</th><th>Tipo</th><th>Mitigación</th></tr></thead><tbody><tr><td>L3/L4</td><td>Volumetric / SYN</td><td>ISP scrub, CDN</td></tr><tr><td>L7</td><td>HTTP flood</td><td>WAF, challenge</td></tr></tbody></table></div>
+<h2 id="heuristicas">Heurísticas<a class="anchor" href="#heuristicas" aria-hidden="true">#</a></h2>
+<p>Si reconoces el escenario, la segunda columna es la respuesta esperada.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Escenario</th><th>Respuesta</th></tr></thead><tbody><tr><td>ARP spoof en la LAN</td><td>DAI, private VLAN y segmentar</td></tr><tr><td>MITM en Wi-Fi público</td><td>VPN corporativa o ZTNA; no entrar al login bancario</td></tr><tr><td>Puertos admin expuestos</td><td>Bastion o jump host; no SSH crudo a internet</td></tr><tr><td>Email con dominio falsificado</td><td>SPF+DKIM+DMARC con p=reject de forma gradual</td></tr></tbody></table></div>
 <h2 id="distractores">Distractores<a class="anchor" href="#distractores" aria-hidden="true">#</a></h2>
-<ul><li>Confundir <strong>port scan</strong> con <strong>lateral movement</strong> (este requiere acceso previo).</li><li>Firewall solo perimetro sin este-oeste en data center moderno.</li></ul>
+<ul><li>No confundas un <strong>port scan</strong> con <strong>lateral movement</strong>, que requiere acceso previo.</li><li>Un firewall solo de perímetro, sin protección este-oeste, no basta en un data center moderno.</li></ul>
     </article>
   </div>
   <script src="../shared/doc.js"></script>
