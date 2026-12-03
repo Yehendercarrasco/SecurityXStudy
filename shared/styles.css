@@ -548,3 +548,19 @@ html.sx-search-open, html.sx-search-open body { overflow: hidden; }
 .callout-quiz summary { flex-wrap: wrap; }
 .doc code { overflow-wrap: anywhere; }
 .doc img, .doc svg, .doc video { max-width: 100%; height: auto; }
+
+/* ------------------------------------------------ acrónimos con su significado (abbr.js) */
+abbr.sx-abbr { text-decoration: underline dotted; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+a abbr.sx-abbr, button abbr.sx-abbr, summary abbr.sx-abbr, label abbr.sx-abbr { cursor: inherit; }
+[data-no-abbr] abbr.sx-abbr { text-decoration: none; cursor: inherit; }
+.sx-abbr-tip {
+  position: fixed; left: 0; top: 0; z-index: 10050; box-sizing: border-box; max-width: min(360px, calc(100vw - 16px));
+  padding: 7px 11px; background: #0b1220; color: #e8eef5; border: 1px solid var(--accent); border-radius: 8px;
+  font: 400 0.84rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: left; white-space: normal;
+  overflow-wrap: anywhere; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); pointer-events: none;
+}
+.sx-abbr-tip[hidden] { display: none; }
+.sx-abbr-tip b { font-family: var(--mono); font-weight: 700; color: #7dd3fc; margin-right: 2px; }
+.sx-abbr-tip .en { font-weight: 600; }
+.sx-abbr-tip .es { display: block; margin-top: 2px; color: #a9b6c6; font-size: 0.8rem; }
+@media print { abbr.sx-abbr { text-decoration: none; } .sx-abbr-tip { display: none !important; } }

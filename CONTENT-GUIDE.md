@@ -297,6 +297,8 @@ export default [
 
 Entre 30 y 60 términos por semana: términos del objetivo + **verbos y colocaciones** de examen. `ex` es una frase en inglés como la leerías en una pregunta.
 
+**Acrónimos (tooltip al pasar el ratón).** `shared/abbr.js` marca en todas las páginas las siglas que conoce y muestra su expansión. No hay que escribir nada especial en el Markdown: basta con poner la sigla en mayúsculas, como en el examen. El diccionario lo genera `build.mjs` (`shared/acronyms-data.js`) a partir de `acronyms.md`, del mazo `scripts/flashcards/acronimos.mjs`, de los términos del glosario con forma "Nombre largo (ACR)" y de `scripts/acronyms-extra.mjs`, que manda sobre todos. Si una sigla nueva no muestra nada, o una tiene dos significados según el contexto (CSP, MAC, SOC…), añádela o corrígela en `acronyms-extra.mjs` como `ACR: ["Expansión en inglés", "explicación breve en español"]`. Nunca se marcan: el código, las flashcards, el buscador y las preguntas de un simulacro en curso.
+
 ## 10. Plan semanal (`semana-XX/README.md`)
 
 ```markdown

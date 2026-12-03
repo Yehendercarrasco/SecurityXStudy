@@ -186,6 +186,7 @@ LabEngine.init({
   }
 ];</code></pre></div>
 <p>Entre 30 y 60 términos por semana: términos del objetivo + <strong>verbos y colocaciones</strong> de examen. <code>ex</code> es una frase en inglés como la leerías en una pregunta.</p>
+<p><strong>Acrónimos (tooltip al pasar el ratón).</strong> <code>shared/abbr.js</code> marca en todas las páginas las siglas que conoce y muestra su expansión. No hay que escribir nada especial en el Markdown: basta con poner la sigla en mayúsculas, como en el examen. El diccionario lo genera <code>build.mjs</code> (<code>shared/acronyms-data.js</code>) a partir de <code>acronyms.md</code>, del mazo <code>scripts/flashcards/acronimos.mjs</code>, de los términos del glosario con forma "Nombre largo (ACR)" y de <code>scripts/acronyms-extra.mjs</code>, que manda sobre todos. Si una sigla nueva no muestra nada, o una tiene dos significados según el contexto (CSP, MAC, SOC…), añádela o corrígela en <code>acronyms-extra.mjs</code> como <code>ACR: ["Expansión en inglés", "explicación breve en español"]</code>. Nunca se marcan: el código, las flashcards, el buscador y las preguntas de un simulacro en curso.</p>
 <h2 id="10-plan-semanal-semana-xxreadmemd">10. Plan semanal (<code>semana-XX/README.md</code>)<a class="anchor" href="#10-plan-semanal-semana-xxreadmemd" aria-hidden="true">#</a></h2>
 <div class="code-block"><div class="code-head"><span></span><span class="code-lang">markdown</span></div><pre class="code" data-lang="markdown"><code># Semana XX — Título (English title)
 

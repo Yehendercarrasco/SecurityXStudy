@@ -191,6 +191,8 @@ var QuizEngine = (function () {
     if (S.finished) h += '<button type="button" class="btn btn-primary" id="btnNext">' + (last ? "Ver resultados" : "Siguiente →") + "</button>";
     else h += '<button type="button" class="btn btn-primary" id="btnNext">' + (last ? (S.exam ? "Revisar y terminar" : "Terminar") : "Siguiente →") + "</button>";
     h += "</div></div>";
+    // en modo examen, sin ayudas: los acrónimos no muestran su significado hasta terminar (como en Pearson VUE)
+    if (exam) root.setAttribute("data-no-abbr", ""); else root.removeAttribute("data-no-abbr");
     root.innerHTML = h;
 
     if (S.vocab) SX.vocabularize($("qStem"));
@@ -350,6 +352,7 @@ var QuizEngine = (function () {
       '<button type="button" class="btn" id="btnRetry">Reintentar (nuevo orden)</button>' +
       '<a class="btn" href="' + SX.root + 'evaluaciones/repaso.html">Repasar mis errores</a>' +
       '<a class="btn" href="' + SX.root + 'progreso.html">Mi progreso</a></div></div>';
+    root.removeAttribute("data-no-abbr");
     root.innerHTML = h;
     $("btnRevAll").addEventListener("click", function () { S.review = S.states.map(function (_, i) { return i; }); S.idx = 0; renderQuestion(); });
     var w = $("btnRevWrong");

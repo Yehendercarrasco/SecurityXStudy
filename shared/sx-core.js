@@ -153,7 +153,7 @@
     var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentNode;
-        if (!p || /^(CODE|PRE|SCRIPT|STYLE|BUTTON|SELECT|OPTION)$/.test(p.nodeName) || (p.classList && p.classList.contains("vocab"))) return NodeFilter.FILTER_REJECT;
+        if (!p || /^(CODE|PRE|SCRIPT|STYLE|BUTTON|SELECT|OPTION|ABBR)$/.test(p.nodeName) || (p.classList && p.classList.contains("vocab"))) return NodeFilter.FILTER_REJECT;
         return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       },
     });
@@ -166,6 +166,7 @@
       vocabRe.lastIndex = 0;
       var frag = document.createDocumentFragment(), last = 0, m;
       while ((m = vocabRe.exec(text))) {
+        if (global.SXAbbr && global.SXAbbr.has(m[0])) continue; // los acrónimos (HMAC, SIEM…) los explica abbr.js con su expansión
         if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
         var span = document.createElement("span");
         span.className = "term vocab";
@@ -397,6 +398,14 @@
     if (global.SX_NO_SEARCH || SX.root == null || document.querySelector("script[src*=\"shared/search.js\"]")) return;
     var s = document.createElement("script");
     s.src = SX.root + "shared/search.js";
+    document.head.appendChild(s);
+  })();
+
+  /* ------------------------------------------- significado de los acrónimos al pasar el ratón */
+  (function () {
+    if (global.SX_NO_ABBR || SX.root == null || document.querySelector("script[src*=\"shared/abbr.js\"]")) return;
+    var s = document.createElement("script");
+    s.src = SX.root + "shared/abbr.js";
     document.head.appendChild(s);
   })();
 })(window);

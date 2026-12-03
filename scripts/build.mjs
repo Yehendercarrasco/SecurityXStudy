@@ -580,3 +580,52 @@ console.log("● Listo. Labs detectados:", labs.length);
   write("shared/search-index.js", "/* Índice de búsqueda (generado por scripts/build.mjs) */\nwindow.SX_SEARCH = " + inlineJSON(entries) + ";\n");
   console.log("● Búsqueda:", entries.length, "entradas ·", Math.round(fs.statSync(P("shared/search-index.js")).size / 1024), "KB");
 }
+
+/* ==================================================== acrónimos (tooltip al pasar el ratón) */
+// shared/acronyms-data.js: { ACR: ["expansión en inglés", "español"] } para shared/abbr.js.
+// Prioridad: scripts/acronyms-extra.mjs > acronyms.md > flashcards/acronimos.mjs > glosario ("Nombre largo (ACR)").
+{
+  const ext = fs.existsSync(P("scripts/acronyms-extra.mjs")) ? await imp(P("scripts/acronyms-extra.mjs")) : {};
+  const EXTRA = ext.default || {}, EXCL = new Set(ext.EXCLUDE || []);
+  const isKey = (k, curated) => (/^[A-Za-z0-9&/-]{2,12}$/.test(k) || k === "PCI DSS") && (curated || (k.match(/[A-Z]/g) || []).length >= 2) && !EXCL.has(k);
+  const tidy = (s) => String(s == null ? "" : s).replace(/\*\*?|`/g, "").replace(/\s+/g, " ").trim().replace(/[.;:,]$/, "");
+  const acr = {};
+  const put = (k, en) => { k = String(k || "").trim(); en = tidy(en); if (isKey(k) && en && en !== k && !acr[k]) acr[k] = [en, ""]; };
+  if (fs.existsSync(P("acronyms.md"))) {
+    for (const line of fs.readFileSync(P("acronyms.md"), "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/);
+      if (m && m[1] !== "Acronym" && !/^-+$/.test(m[1])) put(m[1], m[2].split(";")[0]);
+    }
+  }
+  try { for (const c of (await imp(P("scripts/flashcards/acronimos.mjs"))).default || []) put(c.front, String(c.back).split(":")[0]); } catch (e) { /* sin mazo de acrónimos */ }
+  // glosario: solo si la expansión empieza por la misma letra que el acrónimo ("Forward proxy (CASB)" no es una expansión)
+  for (const t of glossary) {
+    const m = String(t.en).match(/^(.+?)\s*\(([A-Za-z0-9&/-]{2,10})\)$/);
+    if (m && m[1][0].toUpperCase() === m[2][0].toUpperCase()) put(m[2], m[1]);
+  }
+  let bad = 0;
+  for (const [k, v] of Object.entries(EXTRA)) {
+    if (!isKey(k, true)) { console.warn("  ⚠ acronyms-extra: clave no válida o excluida:", k); bad++; continue; }
+    const en = tidy(v && v[0]) || (acr[k] ? acr[k][0] : "");
+    if (en) acr[k] = [en, tidy(v && v[1])];
+  }
+  // español: del propio extra o del glosario (entrada "HMAC", "Nombre (HMAC)" o misma expansión)
+  const esBy = {};
+  const keep = (key, es) => { es = tidy(String(es || "").replace(/\s*\([^)]*\)\s*$/, "")); if (es && !esBy[key]) esBy[key] = es; };
+  for (const t of glossary) {
+    const en = String(t.en).trim(), m = en.match(/^(.+?)\s*\(([A-Za-z0-9&/-]{2,10})\)$/);
+    if (acr[en]) keep(en, t.es);
+    if (m && acr[m[2]] && m[1][0].toUpperCase() === m[2][0].toUpperCase()) keep(m[2], t.es);
+    keep("~" + (m ? m[1] : en).toLowerCase(), t.es);
+  }
+  const out = {};
+  for (const k of Object.keys(acr).sort((a, b) => a.localeCompare(b))) {
+    let [en, es] = acr[k];
+    es = es || esBy[k] || esBy["~" + en.toLowerCase()] || "";
+    if (es.toLowerCase() === en.toLowerCase() || es === k) es = "";
+    if (es) es = es.charAt(0).toUpperCase() + es.slice(1);
+    out[k] = es ? [en, es] : [en];
+  }
+  write("shared/acronyms-data.js", "/* Acrónimos para el tooltip de las páginas (generado por scripts/build.mjs desde acronyms.md,\n * flashcards de acrónimos, glosario y scripts/acronyms-extra.mjs). Lo usa shared/abbr.js. */\nwindow.SX_ACRONYMS = " + inlineJSON(out) + ";\n");
+  console.log("● Acrónimos:", Object.keys(out).length, "con tooltip ·", Object.values(out).filter((v) => v[1]).length, "con traducción" + (bad ? " · " + bad + " claves rechazadas" : ""));
+}

@@ -21,6 +21,7 @@ Plataforma de estudio para el **CompTIA SecurityX (CAS-005)**: una semana 00 de 
 - **Repaso espaciado:** cada lección completada vuelve a preguntarse a los 2, 7, 21 y 60 días (3 preguntas). Si fallas, vuelve al día siguiente. El hub avisa de cuántas tocan hoy (**🧠 Repasar ahora**).
 - **Fecha de examen:** ponla en el hub (**Tu estado**) y verás las horas por semana que necesitas para terminar una semana antes, tu ritmo real de las últimas 2 semanas y la fecha a la que terminarías.
 - **Búsqueda global:** **🔎 Buscar**, **Ctrl + K** o **/** en cualquier página. Busca en inglés o en español en los títulos y términos clave de todas las teorías, en labs, cheatsheets, evaluaciones y el glosario.
+- **Acrónimos con su significado:** pasa el ratón por cualquier sigla subrayada con puntos (WAF, TLS, SIEM…) o tócala en el móvil. Verás la expansión en inglés, tal como sale en el examen, y una línea en español. Son más de 700. En los simulacros en modo examen se desactiva, porque en Pearson VUE no tendrás esa ayuda.
 - **Índice de cada semana** (su README): lista de lecciones y actividades con su estado, sus minutos y un botón directo ("Ir a la lección", "Ir al lab", "Hacer la práctica"…).
 
 ## Qué incluye
