@@ -7,6 +7,10 @@ Plataforma de estudio para el **CompTIA SecurityX (CAS-005)**: una semana 00 de 
 > 2. Pulsa **▶ Empezar el curso** (las veces siguientes verás **▶ Continuar donde lo dejaste**).
 > 3. Avanza con la barra inferior: **✓ Completar** al terminar cada actividad y **Siguiente →** para pasar a la próxima.
 
+> [!TIP] En el móvil, ábrelo como web
+> Si abres `index.html` desde el gestor de archivos del móvil, o desde la vista de archivos de GitHub, lo verás en blanco y como texto plano. El navegador no puede cargar los estilos ni los scripts de la carpeta `shared/`. En el móvil, usa la versión web: **https://yehendercarrasco.github.io/SecurityXStudy/**. Si tienes tu propia copia (un *fork*), publícala igual en **Settings → Pages → Deploy from a branch → `main` / (root)**.
+> El progreso se guarda en cada navegador por separado. Para seguir en el móvil donde ibas en el PC, usa **Mi progreso → Exportar progreso (JSON)** en uno e **Importar** en el otro.
+
 ## Cómo se navega el curso
 
 - **Curso guiado:** semana 00 de nivelación + 14 semanas, con 105 actividades en orden (lecciones → labs → práctica → vocabulario → evaluación) y unas 82 h estimadas. Las teorías largas se dividen en **lecciones de 25-60 min** dentro de la misma página.
